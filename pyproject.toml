@@ -1,0 +1,11 @@
+[project]
+name = "pssc-physics-digitization"
+version = "0.1.0"
+description = "Auxiliary scripts for the Typst digital reset of PSSC Physics, Second Edition"
+requires-python = ">=3.13"
+dependencies = [
+    "pymupdf>=1.24",
+]
+
+[tool.uv]
+package = false
