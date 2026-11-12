@@ -149,4 +149,275 @@ We can sum up by saying that there are many uniform materials in which chemists 
 
 So far these results—which were new in Dalton's time—fit well enough with the idea of atoms. If the elements are each a collection of identical atoms which link together in small groups to form the compounds, we should expect large-scale samples to exhibit constant proportions of the elements. For example, we found that water is always composed of one gram of hydrogen to eight grams of oxygen. If the natural unit of water—the water molecule—were made of one atom of hydrogen and one atom of oxygen, then any sample of water should contain equal numbers of hydrogen and oxygen atoms. Also, the masses of hydrogen and oxygen should always occur in the same ratio as the masses of their atoms. On the other hand, if the molecule of water consists of two hydrogen atoms and one oxygen atom (as we now know it does), then every sample of water must contain hydrogen and oxygen atoms in the ratio two to one. Again the ratio of the masses of the elements will be constant, this time in the ratio of the mass of two hydrogen atoms to that of one oxygen atom. As long as atoms of one kind combine in any definite way with those of another kind, we get the law of constant chemical composition.
 
-Perhaps there are several different kinds of molecules containing only hydrogen and oxygen. For example, if the water molecule is made of two hydrogen atoms and one oxygen—which we then write $H_2$O—a molecule with only one hydrogen and one oxygen atom would be a molecule of a different compound. There is an-
+Perhaps there are several different kinds of molecules containing only hydrogen and oxygen. For example, if the water molecule is made of two hydrogen atoms and one oxygen—which we then write $H_2$O—a molecule with only one hydrogen and one oxygen atom would be a molecule of a different compound. There is an/* p.135 */other simple compound of hydrogen and oxygen. This is the substance we call hydrogen peroxide.
+
+How would we decide how many atoms of hydrogen and how many of oxygen form one hydrogen peroxide molecule? We can make one relevant test by decomposing some of the peroxide and finding the ratio of the masses of hydrogen and oxygen. The result is that in the peroxide as compared with water only one half as much hydrogen is combined with a given amount of oxygen. In water there are 2 grams of hydrogen for every 16 grams of oxygen, and in hydrogen peroxide there is only 1 gram of hydrogen for 16 grams of oxygen. This result is consistent with the idea that hydrogen peroxide molecules are HO and water molecules $H_2$O; but it does not prove it. Water molecules might be HO, as Dalton thought (Fig. 8-7), and hydrogen peroxide molecules $H "O"_2$. Or, if we know that water is $H_2$O, the hydrogen peroxide molecule might be $H_2 "O"_2$. (This means two hydrogen and two oxygen atoms combining to form the natural unit of the compound.)
+
+Water and hydrogen peroxide are only examples. In the course of this chapter we shall see many more. For all compounds, the combinations of definite numbers of atoms of various kinds lead to constant proportions of the elements. What is more, as we have seen with our simple example, whenever two elements combine in more than one way into different molecules, the ratio of the different masses of one element which combine with a given mass of the other comes out as a ratio of small whole numbers. It is not always one-to-two as it was for the amount of hydrogen that will combine with the same amount of oxygen in hydrogen peroxide and in water. But it is always some ratio of small whole numbers. This law, based on observation, is just what we should expect if it is atoms that are combining. If only whole numbers of atoms can combine to form a molecule, only ratios of small whole numbers are possible. This law of ratios is known as the _law of multiple proportions_; it is one of the other major pieces of evidence for the atomic composition of matter that Dalton brought forward.
+
+Probably the most striking example of multiple proportions occurs for the combinations of nitrogen and oxygen. With one gram of nitrogen $4/7$ of a gram of oxygen will combine to make laughing gas. Exactly twice as much oxygen ($8/7$ gram) will combine to make nitric oxide. In other nitrogen and oxygen compounds there are just three times, four times, and five times the original amount of oxygen per gram of nitrogen.
+
+// FIG 8-7: 线条图（Dalton 的元素符号表：圆形刻纹符号编号 1–37，按组排列，组名手写体 Sample / Binary / Ternary / Quaternary / Quinquenary & Senary / Septenary），印刷页 p.135 右栏；图注中水分子式作 H_2O。
+// 图来源：待插图批次（扫描裁剪或 CeTZ 重绘，扫描 p.135）
+#todofig("8-7")[Dalton's symbols. Early in the nineteenth century (between 1802 and 1808), John Dalton tried to discover the number and kind of atoms in molecules of compounds. These are some of the symbols he used: (1) hydrogen, (2) azote (nitrogen), (3) carbon, (4) oxygen, (5) phosphorus, (6) sulfur, (7) magnesia, (8) lime, (9) soda, (10) potash, (11) strontia, (12) baryta, (13) iron, (14) zinc, (15) copper, (16) lead, (17) silver, (18) platinum, (19) gold, (20) mercury. Note (21), Dalton's formula for water. He gave it as HO, although we now know it to be $H_2$O. Data from combining masses alone are not enough to determine a molecular formula. His formulas for carbon monoxide (25) and carbon dioxide (28) are correct.]
+
+// p.136
+In other words, with 1 gram of nitrogen we find in different compounds $1 times 4/7$ gram, $2 times 4/7$ gram, $3 times 4/7$ gram, $4 times 4/7$ gram, and $5 times 4/7$ gram of oxygen. These whole numbers (and the similar whole numbers for other combinations of elements) are a direct reflection of the atomic nature of matter.
+
+The constant proportions and in particular the multiple proportions which are observed in the chemical composition of compounds are strong evidence for the existence of atoms. But unlike Dalton, who brought this evidence forward at the beginning of the nineteenth century, we have seen other evidence of atoms. We have seen the evidence of the existence of natural units in monolayers and other microstructures. We have counted atoms by counting their radioactive emissions. Now we can add the chemical evidence to all these other indications of the existence of atoms.
+
+== The Problem of Determining Molecular Formulas
+
+How many atoms of each different kind combine to form the molecules of pure substances? If we look back at the last section we see that the laws of chemical composition do not uniquely determine the chemical formulas for molecules. We could not be sure that the molecule of water was $H_2$O (2 atoms of hydrogen and 1 of oxygen) or that hydrogen peroxide was HO. (In fact, it is $H_2 "O"_2$.) How to determine exact molecular formulas will be the subject of the next sections.
+
+As often happens, there are many ways of determining chemical formulas, and many lines of evidence have contributed to the practical determination of a large number of them. The problem of making a table of chemical formulas is something like that of assembling one of those Chinese puzzles in which a set of separate wooden pieces lock together to form a compact solid. Where you place a particular piece in the puzzle, or a compound in the table, depends on where you have placed the others. By comparing the ratios of masses found in a wide variety of compounds and by using many other pieces of evidence, chemists have gradually arrived at formulas of which they can be certain.
+
+In the story of ascertaining molecular formulas, the chemical reactions of gases play a large part. Here we shall not follow the historical development of the story; but by using some information gained with modern techniques of counting radioactive disintegrations and some information from the traditional methods of gas chemistry, we shall illustrate how chemical formulas can be pinned down. The formulas so established agree with those worked out from the huge mass of evidence accumulated during the past century. They are checked by other modern techniques, for instance by measuring the masses of individual atoms and molecules with the mass spectroscope which we shall study in Part IV. In order to illustrate the determination of molecular formulas we shall discuss gases briefly in the next section, and then in Section 8-8 we shall determine a few complete formulas.
+
+== The Number of Particles in Gases
+
+In Section 8-3 we described an experiment counting polonium atoms by their radioactive disintegrations. As we saw there, each polonium atom sooner or later "explodes," sending out a fast-moving particle which we can detect and count. From $10^(-7)$ kg of polonium $3 times 10^17$ of these particles are eventually ejected—corresponding to $3 times 10^17$ atoms of polonium originally present. But the story does not stop there. The ejected particles are themselves matter. When the polonium ejects a particle it loses mass. By weighing the sample after the experiment we find that the particles take away about 2 percent of the original mass. Also, by performing the experiment again, this time in a sealed glass tube, we can prevent the escape of the particles. At the end of this new experiment the tube contains not only a metal but also another substance, the gas helium. Weighing now shows that this helium, formed from the emitted particles, accounts for almost all the change in mass of the metal. Moreover, in either experiment the metal sample remaining at the end is no longer polonium. It has turned into a more common nonradioactive metal, lead.
+
+Apparently, when an atom of polonium explodes, it fires out a particle of helium, and what is left behind is a particle of lead. The helium /* p.137 */ can be collected, as was first done by Rutherford; and we can thus obtain a sample of helium containing a known number of helium particles. From $10^(-7)$ kg of polonium we get $3 times 10^17$ particles; from 1 gm we get $3 times 10^23$ particles. By weighing this amount of helium, we find that the mass is 0.02 gram, or about $6.7 times 10^(-24)$ gram per particle of helium.
+
+Now, using this information, we can learn something about the behavior of a gas. We can find out how many separate helium particles occupy a certain volume at a particular temperature and pressure. We can take a very light plastic balloon, a bag which when inflated has a definite volume, say 5 liters, and find out at room temperature how many particles must be put in the bag to fill it out so that it just barely maintains its shape against the pressure of the atmosphere outside squeezing it in. Of course, accurate experiments are not done in just this way; but with experiments which are entirely similar in principle and which are closely approximated by the experiment described, we find that 0.89 gram of helium gas occupies a volume of 5 liters ($5 times 10^(-3) "m"^3$) at atmospheric pressure and the temperature of melting ice (that is at 0°C). This 0.89 gram consists of
+
+$ ((.89 "gram"))/((6.7 times 10^(-24) "gram/particle")) \
+  &= 1.34 times 10^23 "particles of helium". $
+
+// 原书此式分子印作 ".89 gram"（排版丢了前导 0；正文作 0.89 gram），照录。
+So we conclude that $1.34 times 10^23$ particles occupy 5 liters under these conditions.
+
+Notice that the volume occupied by one particle in the gas is
+
+$ ((5 times 10^(-3) "m"^3))/((1.34 times 10^23)) \
+  &= 4 times 10^(-26) "m"^3. $
+
+As we saw earlier in this chapter, this is about a thousand times greater than the typical volume, some $30 times 10^(-30) "m"^3$, occupied by an atom in a molecule. Can a helium particle really be so large? To answer this question, let us think of the properties of gases. We shall look at them in more detail later, but all of us have certainly observed the compression of gases. For instance, with some extra pressure, we can force more gas to occupy the same volume in an auto tire. Also we see that gases are mobile; they get out of our way; they mix easily with one another—one gas interpenetrating the other; and they move about in a volume until they fill it, no matter what its shape. These common observations indicate that gases may consist of many molecules which take up only a small part of the space occupied by the gas as a whole. Between the molecules there are empty regions larger than the molecules themselves, and it is through these spaces that the molecules of one gas move as it penetrates into another.
+
+A model of a gas with separate molecules flying about and spaced widely compared to their own size will explain the common properties of gases. This model makes it reasonable that each helium particle is much smaller than the 40,000 cubic angstroms#footnote[One angstrom = $10^(-10)$ m; one cubic angstrom = $10^(-30) "m"^3$; $4 times 10^(-26) "m"^3 ÷ 10^(-30) "m"^3"/Å"^3 = 40,000 "Å"^3$.] volume which it seems to occupy at normal temperature and pressure. But what then determines the number of gas particles that occupy a given volume? Do all gases have the same number of particles in identical volumes? Does the number depend on the mass of the individual molecules, or does it perhaps depend on some other property? To start answering these questions we now turn to a different gas.
+
+The gas radon is the product of the radioactive disintegration of radium, and we can determine the number of particles in a sample of radon.#footnote[We take a sample of radium and pump away the radon formed from its disintegration. Then from the rate at which the radium disintegrates, we find how many radon particles are made in any short interval of time. This gives us a known number. But in this case we must go further. The radon itself disintegrates. One half of its atoms change, each firing out a particle of helium, in a little under 4 days. From the rate at which it is steadily formed from the disintegration of radium and the rate at which it disintegrates itself, we can know exactly how many radon particles we have in a sample at any time.] By using radon gas we find that $1.34 times 10^23$ particles of radon would occupy a volume of 5 liters at atmospheric pressure and 0°C. In other words, at 0°C and atmospheric pressure, the same numbers of particles of helium and of radon occupy exactly the same volumes. The mass of radon in this sample, however, instead of being 0.89 gram, which we found for the mass of helium, would be 49.5 grams. The mass of each particle of radon is therefore about 55 times the mass of a helium particle; but as a gas the particles act the same way.
+
+// p.138
+Suppose we repeat the experiment for both helium and radon, this time working at a different temperature and pressure. We find that as long as the pressures and temperatures are the same for both gases, the number of particles per volume will be the same for helium as for radon.
+
+Since the same number of particles of two entirely different gases act the same, we would certainly like to know whether equal numbers of particles of all gases occupy identical volumes at the same temperature and at the same pressure. Unfortunately, it is not so easy to count the particles in samples of most gases. We shall have to use a somewhat less direct method of investigation. This indirect method will show that the numbers of particles are the same. It will also allow us to determine molecular formulas.
+
+== The Determination of Molecular Formulas
+
+Let us start out by collecting samples of different gases which contain hydrogen. Some of the common hydrogen-containing compounds are hydrochloric acid, hydrogen gas, water, and ammonia. Suppose that we take equal volumes of the gases of each of these compounds at the same temperature and pressure. Now we tentatively assume that the number of molecules—that is, the number of particles of gas—in each sample is the same. This assumption is known as _Avogadro's hypothesis_, after the Italian physicist who proposed it in 1811. What consequences—what observable behavior—can we expect on the basis of this hypothesis?
+
+According to our ideas of atoms and molecules, all the molecules of a particular gas should be the same. If the molecules contain hydrogen, each molecule should contain the same number of hydrogen atoms. Furthermore, that number must be one hydrogen atom per molecule, or two hydrogen atoms per molecule, or three per molecule, etc. It can only be a whole number. Now if there are the same number of molecules in each of our different gas samples, we can conclude that there should be the same mass of hydrogen in every sample in which the molecules contain only one atom of hydrogen. There should be exactly twice this mass of hydrogen in every gas with two atoms of hydrogen per molecule and there should be three times the mass of hydrogen in every gas with three atoms of hydrogen per molecule. If we decompose the compounds and measure the masses of hydrogen in our various samples, these masses should be the same or else their ratio should be a ratio of small whole numbers.
+
+Here is a consequence of Avogadro's hypothesis that can be tested experimentally. By the middle of the nineteenth century the masses of various elements contained in standard samples of gases had been measured. At that time Stanislao Cannizzaro made a collection of the results. Many such experiments have been performed since. For instance, we find the following experimentally: (1) the mass of hydrogen in a particular volume of hydrogen gas is just two times the mass in the same volume of hydrochloric acid vapor under the same conditions; (2) the mass of hydrogen in water vapor is also just two times that in hydrochloric acid vapor; and (3) the mass of hydrogen in ammonia vapor is three times that in hydrochloric acid. Table 1 contains these results and several others. Notice the whole-number ratios. Their appearance strongly supports our hypothesis that at the same temperature and pressure equal volumes of any gas contain the same number of molecules. In addition, it makes it appear likely that each molecule of hydrochloric acid contains one hydrogen atom; the molecules of hydrogen gas and those of water vapor contain two hydrogen atoms apiece, and each molecule /* p.139 */ of ammonia vapor contains three hydrogen atoms.
+
+#align(center)[
+  #text(weight: "bold")[TABLE 1] \
+  _Masses of Hydrogen from Gas Samples of Equal Volume at the Same Temperature and Pressure_
+]
+
+#table(
+  columns: (1fr, auto),
+  align: (left, right),
+  inset: (x: 6pt, y: 2.5pt),
+  stroke: none,
+  table.hline(stroke: 0.8pt),
+  table.header(
+    table.cell(align: center)[*GAS*],
+    table.cell(align: center)[*MASS OF HYDROGEN \ (IN GRAMS)*],
+  ),
+  table.hline(stroke: 0.4pt),
+  [Hydrochloric acid vapor], [0.1],
+  [Hydrogen], [0.2],
+  [Water vapor], [0.2],
+  [Ammonia vapor], [0.3],
+  [Methane], [0.4],
+  [Nitric acid vapor], [0.1],
+  [Acetylene], [0.2],
+  [Propane], [0.8],
+  [Ethylene], [0.4],
+  [Ammonium chloride], [0.4],
+  [Ethane], [0.6],
+  table.hline(stroke: 0.8pt),
+)
+
+Of course, the molecules of hydrochloric acid might contain two hydrogen atoms apiece, those of hydrogen gas and of water vapor four hydrogen atoms, and those of ammonia six hydrogen atoms, but this possibility seems extremely unlikely. Even after years and years of searching, chemists have not found any compounds in which the amount of hydrogen is less per molecule than that contained in hydrochloric acid. They have found no compound in which the amount of hydrogen is intermediate between the amount found in hydrochloric acid and the amount found in water vapor, and none intermediate between that in water vapor and that in ammonia vapor. If there were really two atoms of hydrogen in a hydrochloric acid molecule, we would expect to find other compounds with only one atom per molecule. These would give us a mass of hydrogen half that found in hydrochloric acid. We should also find molecules with three atoms of hydrogen. They would have a mass of hydrogen between that of hydrochloric acid and water vapor. The absence of any such compounds is strong evidence in support of the idea that the molecules we have discussed contain exactly one, two, and three atoms of hydrogen per molecule rather than two, four, and six, or any other number. The idea that the samples with the smallest amount of hydrogen are made of molecules with only one hydrogen atom follows almost directly from the definition of an atom as the basic unit or smallest amount of an element. It is bolstered by the fact that all the other masses are whole-number multiples. Consequently we reason that those whole numbers of the same basic units are present in the molecules. We have, therefore, found concrete evidence from which we can get detailed molecular composition.
+
+Other evidence (some of which we shall discuss in Part IV) agrees perfectly with our conclusions. For example, a molecule of hydrogen gas is about twice as long as it is wide. It seems to be made of two units, in agreement with our earlier conclusion that each molecule of hydrogen contains two hydrogen atoms. Furthermore, at sufficiently high temperatures we can decompose the molecules of ordinary hydrogen gas into two atoms of hydrogen. The evidence is that molecules of hydrogen gas are definitely $H_2$ molecules. Furthermore, we can now see that water vapor does contain exactly two hydrogen atoms per molecule; hydrochloric acid has one and ammonia has three. We have exactly determined one part of the formulas for these molecules.
+
+We have now learned the numbers of hydrogen atoms per molecule in certain compounds, but what is the number of chlorine atoms in a molecule of hydrochloric acid vapor, or the number of oxygen atoms in a molecule of water vapor? There are several ways to answer these questions. One way is to use exactly the same method we employed to determine the number of hydrogen atoms in a molecule. For instance, to learn the complete formula of hydrochloric acid molecules, we can take a series of gaseous compounds of chlorine. In addition to hydrochloric acid we take chlorine itself, which exists as a poisonous greenish gas. We also use two other gases containing chlorine, the vapors of chloroform and of carbon tetrachloride (the first used by criminals in detective stories and the second a common poisonous cleaning fluid). We collect equal volumes of these gases at a definite temperature and pressure, and then measure the masses of chlorine contained in our samples. We find that the mass of chlorine in the chlorine gas is exactly twice that of the chlorine in hydrochloric acid. The mass of chlorine in chloroform vapor is three times the mass in the hydrochloric acid, and the mass of chlorine in carbon tetrachloride is just four times the amount in the acid. We therefore conclude that there is one atom of chlorine per molecule of hydrochloric acid, two atoms per molecule of chlorine gas, three per molecule of chloroform, and four per molecule of carbon tetrachloride. We have now completely determined the molecular composition of hydrochloric acid. Molecules of hydrochloric acid contain one atom of hydrogen and one atom of chlorine, and the molecular formula of hydrochloric acid is HCl. Incidentally we also have found that, like hydrogen gas, the molecules of chlorine gas each contain two atoms. These gas molecules are $"Cl"_2$ just as those of hydrogen gas are $H_2$.
+
+We can extend this kind of analysis to many compounds. For example, by studying the /* p.140 */ gases which contain nitrogen and oxygen we find that the molecule of ammonia is $"NH"_3$, water is $H_2$O, nitrous oxide is $N_2$O, oxygen gas $O_2$, nitrogen is $N_2$, and so on. Eventually by using such evidence we obtain a reasonably complete set of chemical formulas for the molecules.
+
+== The Law of Combining Volumes
+
+Everything seems to be in order, and the consistency of our results lends strong support to Avogadro's hypothesis that equal numbers of gaseous molecules occupy the same volume at a given temperature and pressure. Further evidence for this hypothesis can be found by studying the _volumes_ of the gases into which various compounds are decomposed. Suppose we decompose hydrochloric acid. We start with the hydrochloric acid vapor occupying a known volume at a certain temperature and pressure. We decompose the hydrochloric acid into hydrogen and chlorine (Fig. 8-8). The hydrogen and chlorine are also gaseous, and we can collect the hydrogen and chlorine gases separately. At the original temperature and pressure each gas occupies exactly half of the volume originally occupied by the hydrochloric acid vapor.
+
+This result is exactly what we should expect. Each molecule of hydrochloric acid vapor is HCl. Each contains only one atom of hydrogen and one of chlorine according to our earlier conclusion (Fig. 8-8). On the other hand, each molecule of hydrogen contains two atoms of hydrogen, and each molecule of chlorine gas also contains two atoms. Consequently, there should be only half as many hydrogen and half as many chlorine gas molecules as there were originally hydrochloric acid vapor molecules. According to Avogadro's hypothesis, half as many molecules of any kind should occupy half the volume. Under the same conditions of temperature and pressure, therefore, the hydrogen gas should occupy only half the volume originally occupied by HCl vapor, and the chlorine gas should also occupy half the volume. This is just what we find.
+
+// FIG 8-8: 线条示意图（三只方框内画双原子分子团：左侧框组标注 Hydrochloric acid vapor，经箭头分为 Hydrogen 与 Chlorine 两框，两框之间有加号；黑白圆圈表示原子），印刷页 p.140 底部通栏。
+// 图来源：待插图批次（CeTZ 重绘，扫描 p.140）
+#todofig("8-8")[Two volumes of HCl vapor yield one volume of hydrogen gas and one volume of chlorine gas at the original temperature and pressure.]
+
+Let us consider one more example. Suppose we decompose water. We believe that the formula of a water vapor molecule is $H_2$O. When we decompose water, therefore, each molecule should provide one atom of oxygen and two atoms of hydrogen. In the decomposition of water vapor, therefore, we should obtain the same number of molecules of hydrogen that we originally had of water. (Remember, hydrogen gas is $H_2$; each of its molecules has two H atoms.) Therefore, at the same temperature and pressure the hydrogen gas should occupy the same volume as was originally occupied by water vapor. This is exactly what is found experimentally.
+
+Since we know that oxygen molecules contain two atoms apiece, and each molecule of water vapor supplies only one atom of oxygen, we now expect that under the same conditions of temperature and pressure, the volume of oxygen released will be only half as big as the original volume of water vapor. This too is exactly what happens.
+
+In general, we expect that when substances are decomposed the volumes of gases produced under the same conditions of temperature and pressure should bear simple whole-number relations to each other. Also, when compounds are made in a chemical reaction between gases, the /* p.141 */ volumes of gases used up should exhibit simple whole-number relations. This expectation about combining volumes is generally borne out.
+
+We have put history out of order—almost reversed it—in our discussion. The _law of combining volumes_ at which we have just arrived was actually formulated by the French chemist Gay-Lussac in 1808. Then in 1811 the Italian physicist Avogadro showed that the law of combining volumes made sense in an atomic picture of matter. He introduced the assumption that equal volumes of gases at the same temperature and pressure contain the same number of molecules. The work of Cannizzaro about 1858 convinced many that Avogadro was right. As we have seen, Avogadro's hypothesis is now amply justified—it has become _Avogadro's law_. With modern methods we can even count the number of molecules in a gas sample.
+
+// p.142
+// 原书此节标题漏印 "8-"，印作 "-10 Molecular and Atomic Masses"；页眉为 8-10。数字版节号自动生成，按 8-10 呈现。
+== Molecular and Atomic Masses
+
+Because we know the number of molecules in a gas sample and can measure the mass of the sample, we can easily find the mass of a molecule. The mass of a molecule of hydrogen gas measured this way is about $3.34 times 10^(-24)$ gram. The mass of an oxygen molecule is 16 times this much—that is, $5.3 times 10^(-23)$ gram. We could write down a long list of molecular masses determined in this way.
+
+From the masses of the molecules we can go on to the masses of atoms. We know that hydrogen molecules are each made of two hydrogen atoms. Consequently the mass of a hydrogen atom is
+
+$ ((3.34 times 10^(-24) "gram"))/(2) \
+  &= 1.67 times 10^(-24) "gram". $
+
+In the same way we find the masses of the atoms listed in Table 2.
+
+#align(center)[
+  #text(weight: "bold")[TABLE 2]
+]
+
+#table(
+  columns: (1fr, auto),
+  align: (left, right),
+  inset: (x: 6pt, y: 2.5pt),
+  stroke: none,
+  table.hline(stroke: 0.8pt),
+  table.header(
+    table.cell(align: center)[*ATOM*],
+    table.cell(align: center)[*MASS ($10^(-24)$ GRAM)*],
+  ),
+  table.hline(stroke: 0.4pt),
+  [Chlorine], [58.9],
+  [Fluorine], [31.5],
+  [Helium], [6.64],
+  [Hydrogen], [1.67],
+  [Nitrogen], [23.2],
+  [Oxygen], [26.6],
+  [Sodium], [38.1],
+  table.hline(stroke: 0.8pt),
+)
+
+Not every element can conveniently be made into a gas. We obtain pure carbon, for example, as graphite or diamond, neither of which vaporizes easily. But we can find the mass of a carbon atom by measuring the mass of a gaseous carbon dioxide molecule. The formula for carbon dioxide (as the name implies) is $"CO"_2$. We know that formula by applying the method of Section 8-8 to many gaseous carbon compounds (and from other evidence). Now we find the mass of a $"CO"_2$ molecule by measuring the mass in a standard volume of $"CO"_2$ at standard temperature and pressure. We find that it is $7.3 times 10^(-23)$ gram per molecule. Since we already know that the mass of $O_2$ is $5.3 times 10^(-23)$ gram, this leaves $2.0 times 10^(-23)$ gram for the mass of one carbon atom. Using similar chemical methods we can find the masses of all the different kinds of atoms. Some are shown in Table 3, and a complete table is included at the end of this book. From various methods the masses of some 100 elements are known with considerable precision.
+
+#align(center)[
+  #text(weight: "bold")[TABLE 3]
+]
+
+#table(
+  columns: (1fr, auto, auto),
+  align: (left, right, right),
+  inset: (x: 6pt, y: 2.5pt),
+  stroke: none,
+  table.hline(stroke: 0.8pt),
+  table.header(
+    table.cell(align: center)[*ATOM*],
+    table.cell(align: center)[*MASS ($10^(-24)$ GRAM)*],
+    table.cell(align: center)[*MASS (AMU)*],
+  ),
+  table.hline(stroke: 0.4pt),
+  [Aluminum], [44.8], [26.98],
+  [Carbon], [19.9], [12.01],
+  [Chlorine], [58.9], [35.45],
+  [Copper], [105.], [63.54],
+  [Fluorine], [31.5], [19.00],
+  [Gold], [327.], [196.97],
+  [Helium], [6.64], [4.003],
+  [Hydrogen], [1.67], [1.008],
+  [Iron], [92.8], [55.85],
+  [Lead], [344.], [207.19],
+  [Mercury], [333.], [200.59],
+  [Neon], [33.5], [20.18],
+  [Nitrogen], [23.2], [14.01],
+  [Oxygen], [26.6], [15.999],
+  [Silicon], [46.6], [28.09],
+  [Silver], [179.], [107.87],
+  [Sodium], [38.1], [22.99],
+  [Sulfur], [53.2], [32.06],
+  [Uranium], [394.], [238.03],
+  [Zinc], [109.], [65.37],
+  table.hline(stroke: 0.8pt),
+)
+
+// 原书表 3 中三位数的原子质量印作 "105."、"327."、"344."、"333."、"179."、"394."、"109."（末位句点），照录。
+When we are dealing with the masses of atoms and molecules, it is sometimes inconvenient to express them in grams or kilograms. We are always dividing by a large factor (about $10^24$) which scales us down from the size of our thumb to the size of an atom. Long before this scale factor was accurately known, atomic and molecular masses were put on a convenient relative scale. John Dalton himself chose the lightest element, hydrogen, as the basis for the system of relative atomic masses.
+
+However, later measurements showed that the masses of the atoms of the other elements were not exact integral multiples of the mass of the hydrogen atom. Furthermore, it was discovered that several elements were composed of two or more kinds of atoms, differing in mass but having almost identical chemical properties; for example, 75 percent of the chlorine atoms found in nature have a mass of about 35 times the hydrogen atomic mass, while 25 percent have a mass of about 37 times the hydrogen atomic mass. Atoms of the same element which differ in mass we call different _isotopes_ of the element. The two chlorine isotopes are called $"Cl"^35$ and $"Cl"^37$. As you will learn in more detail in Section 8-12, the superscript (called the _mass number_) labeling an isotope is an indication of the internal structure of the atoms of the isotope.
+
+An isotope of carbon, $C^12$, has been chosen as the standard for the currently used scale of _atomic mass units_#footnote[Incidentally, most of the tables of atomic masses printed before 1961 were based on oxygen as an even 16 amu. Due to a number of serious difficulties, the oxygen scale was officially abandoned in 1961 and replaced by the carbon-12 scale.]. Its atomic mass is defined to be precisely 12 atomic mass units; on this scale hydrogen has an atomic mass of 1.008 amu and oxygen has an atomic mass of 15.999 amu, for example (Table 3). You will notice that the atomic mass of carbon is listed as 12.01 amu; this value, like the others in the table, is the average atomic mass of the element, when all isotopes are considered in their natural abundances. The $C^13$ isotope, which has an abundance of 1.1 percent, raises the average atomic mass of carbon, as it occurs in nature, to a value slightly greater than an even 12 amu.
+
+One advantage of the $C^12$ scale over a hydrogen-based scale is that the mass of any isotope in amu is then very close to the mass number of that isotope. For example, the uranium isotope $U^238$ has an atomic mass of 238.05 amu on the $C^12$ scale, although it has only 236.20 times the mass of a hydrogen atom.
+
+Once we know the table of atomic masses, or even just the table of their relative masses, we can easily find the combining masses in various compounds. For example, nitrous oxide is $N_2$O, and 28 grams of nitrogen do combine with 16 of oxygen to give the 7-to-4 ratio mentioned earlier. Ammonia is $"NH"_3$, and 14 grams of nitrogen combine with 3 of hydrogen. Nitric acid is $"HNO"_3$, and 1 gram of hydrogen is combined with 14 of nitrogen and 48 of oxygen in that compound.
+
+These examples are of limited interest. The combining masses are well known, and they contributed to setting up the table. From Table 3, however, we can get the combining masses of all sorts of compounds without having to determine each one separately by experiment. Such computations are employed in estimating the amounts of various chemicals needed for all the chemical processes used in industry.
+
+A much more exciting application of our knowledge of relative atomic masses arises when we investigate an unknown compound. From the observed combining masses and the known relative masses of the atoms, we can then learn about the unknown chemical formula. Pretend, for example, that we don't know the formula of a compound in which oxygen and hydrogen combine with the relative _masses_ 16 to 1. We then learn from the table that in this compound oxygen and hydrogen _atoms_ combine in 1-to-1 ratio. The example is trivial—we undoubtedly have hydrogen peroxide—but the principle is clear. In the same way the chemist has found out about more complex compounds.
+
+== Avogadro's Number and Moles
+
+It was mentioned in the last section that whereas the mass of a molecule in grams is of the order of $10^(-24)$ gram, the mass in amu is of the order of one amu. What is the exact /* p.143 */ conversion factor? Taking, say, hydrogen, we see that
+
+$ 1.67 times 10^(-24) "gram" = 1.008 "amu" \
+  "or" quad 1.00 "gram" = ((1.008))/((1.67 times 10^(-24))) "amu" \
+  quad quad = 6.02 times 10^23 "amu". $
+
+In other words, the gram unit of mass is $6.02 times 10^23$ times bigger than the atomic mass unit. If you had 1.008 grams of hydrogen, you would have a mass of $6.02 times 10^23$ times 1.008 amu, or $6.02 times 10^23$ times the mass of one hydrogen atom. Hence, 1.008 grams of hydrogen must contain $6.02 times 10^23$ atoms of hydrogen. Similarly, 4.003 grams of helium have a mass $6.02 times 10^23$ times the mass of one helium atom and contain $6.02 times 10^23$ atoms of helium. The number $6.02 times 10^23$ is called Avogadro's number.
+
+As we have just shown, if one atom of an element has a mass of $m$ amu, then Avogadro's number of atoms of that element have a mass of $m$ grams. For example, one atom of hydrogen has a mass of 1.008 amu, and $6.02 times 10^23$ atoms of hydrogen have a mass of 1.008 grams. We call $6.02 times 10^23$ identical particles of any kind a _mole_ of those particles; for example, we can say that a mole of hydrogen atoms has a mass of 1.008 grams. Similarly, a mole of oxygen atoms has a mass of 15.999 grams.
+
+This way of getting to a mole is long-winded—and even so we have omitted a lot of history in giving our account. If we were to reorganize physics now on a rational basis, we would undoubtedly go a different way. We would begin by choosing a nice round number like $10^24$ to define a mole of identical objects. Then we would introduce a unit of mass $1/12$ that of a mole of carbon-12. In this way nature would supply a unit of mass to replace the gram, and the scale factor between atoms and ordinary objects would be a power of ten. Unfortunately such a change would now confront a worldwide set of gram masses. Many of our units like those for force and energy depend on the present units of mass. A change is impractical, and we shall continue to use the kilogram at Sèvres and moles of $6.02 times 10^23$ objects.
+
+From the chemical formula of a given molecule, we can foresee what the mass of a mole of that kind of molecule must be. A mole of hydrogen molecules (each containing two atoms of hydrogen) has a mass of 2.016 grams. A mole of water molecules has a mass of 18.015 grams. The number of grams in a mole (of molecules) of a substance is the same as the number of atomic mass units in the mass of one molecule.
+
+In Sections 8-7 through 8-9, we learned that every mole of sufficiently small, separated particles in a gas occupies the same volume at atmospheric pressure and the melting point of ice. As we saw there, $1.34 times 10^23$ gas molecules occupy 5.00 liters under these conditions. Consequently, a mole of gas molecules occupies
+
+$ (5.00 "liters") times ((6.02 times 10^23 "molecules"))/((1.34 times 10^23 "molecules")) \
+  &= 22.4 $
+
+liters, at atmospheric pressure and the melting point of ice.
+
+Conversely, if a compound or an element can exist as a gas at this pressure and temperature, then by measuring the mass of 22.4 liters of this gas we determine the number of atomic mass units for one molecule of this gas. For example, if we found that 22.4 liters of carbon dioxide at 0°C and atmospheric pressure had a mass of 44.0 grams, we would know that one molecule of carbon dioxide has a mass of 44.0 amu.
+
+Although a mole of any gas of sufficiently small particles occupies the same volume at the same temperature and pressure, when the gases are condensed into a liquid or solid the volumes they occupy differ—i.e., 2.016 grams of liquid hydrogen do not occupy the same volume as 31.999 grams of liquid oxygen, even when both liquids are at the same temperature and pressure. Rather, the volumes of liquids and solids depend on the sizes of the molecules themselves.
+
+== The Innermost Structure of Matter
+
+Behind the diversity of compounds, chemists found the unity of the hundred elements. Today we have gone still further. Now the units of the elements can themselves be analyzed. Although this cannot be done with the traditional tools of the chemist, it can be done by such devices as the cyclotron of the nuclear physicist.
+
+// p.144
+We find that all atoms appear to be made of the same basic units: the electron, the proton, and the neutron. The masses of the proton and the neutron are almost equal, while the electron has a mass only $1/1836$ as great. Isotopes of the same element differ by the number of neutrons each has. For example, the common hydrogen atom is composed of one proton and one electron, but there is a rare, naturally occurring isotope of hydrogen which has an additional neutron. (It has a mass of 2.015 amu and is often called deuterium, from the Greek word _deuteros_, "second.")
+
+Now we see why one might expect that the mass of any atom will be approximately a whole-number multiple of the proton mass. To be sure, various corrections must be made for the proton-neutron mass difference, for the mass of the electrons, etc., but we can see that the mass number of an isotope, which is defined as the sum of the number of protons and neutrons in one atom, does approximate the numerical value of the atomic mass in amu.
+
+== Molecules and Solids
+
+The structure of matter is one of the problems explored by the physicist. Not only the structure within the atom, but the arrangement of groups of atoms is of interest. In gases it is natural to speak of molecules, since the molecules, or clumps of atoms, are far apart in a gas. But sometimes, in some solids for example, the clumps are so closely tied together that it is hard or impossible to decide to which clump a given atom belongs. In a piece of common salt (sodium chloride), the formula for which is NaCl, each Na atom is surrounded by Cl atoms and each Cl atom by Na atoms (Fig. 8-9). Which way shall we break it mentally into molecules? In a diamond all the atoms are the same, and there are no clumps of definite size. Groups of only a few hundred carbon atoms in the right pattern as well as groups of $10^22$ atoms (one-fifth gram) may retain most of the diamond properties. How many atoms make a diamond molecule? Clearly the word "molecule" is not so valuable as the word "atom" in describing all atomic arrangements. Because chemistry is the study of all possible atomic arrangements and how they come about, we must often consider arrangements of atoms to which the word "molecules" must be applied with caution. We now turn to a general discussion of the structure of solid matter, a field of study which physicists and chemists share.
+
+// FIG 8-9: 照片（氯化钠堆积模型，球上引线标注 Na = Sodium / Cl = Chlorine），印刷页 p.144 右栏上部。
+// 图来源：待插图批次（扫描裁剪 p.144）
+#todofig("8-9")[In sodium chloride, each sodium atom (smaller) is surrounded by chlorine atoms (larger) and each chlorine atom is surrounded by sodium atoms. Is it possible to decide which particular pair of atoms makes up a sodium chloride molecule? (A portion of Fig. 4-10 from H. P. Knauss, "Discovering Physics," Addison-Wesley, 1951.)]
+
+== Crystals: The Physics of the Solid State
+
+The hard, smooth faces of the natural crystal of quartz, like the little cubes of table salt, were not smoothed or shaped by tools in human hands. But the cool symmetry of crystals has always fascinated men; shining crystals have been found where cavemen collectors stored them. Their uniformity in the face of the apparent jumble of the inorganic world seems to carry meaning. How can matter take forms of such order and beauty?
+
+If crystals were as rare as the fine specimens in the museum cases, or the cut gems of the jeweler, we might defer answering this question. The study of crystals would be a small corner of the study of matter, to be entered after we knew all the rest of the broad sweep. But this apparent rareness is an illusion. Nature has grown her beauties over the long span of geo/* p.145 */logical time, out of materials like quartz which need the conditions of the hot, compressed layers beneath the earth. But anyone in his basement can grow a fine, large crystal in a Mason jar out of a solution of commonplace chemicals such as sugar, alum, or sodium bromate (Fig. 8-11). Patience need be measured only in days, not eons. A wide variety of substances will form crystals, once the proper conditions have been established. So crystals, even large ones, are not simply the result of unknown geological action.
+
+// FIG 8-10: 照片（墨西哥铅矿的石膏晶簇，旁立一人），印刷页 p.145 顶部通栏。
+// 图来源：待插图批次（扫描裁剪 p.145）
+#todofig("8-10")[A large group of gypsum crystals from a lead mine in Mexico. This group is over a meter high, but even the tiniest sample of gypsum that you may grow on a microscope slide will show the same crystal structure when viewed under a lens. Given the proper conditions and a sufficiently long period of time, comparable structures can be produced by man in the laboratory.]
+
+// FIG 8-11: 照片（手中细线吊起的溴酸钠四面体晶体），印刷页 p.145 左栏。
+// 图来源：待插图批次（扫描裁剪 p.145）
+#todofig("8-11")[Crystals of sodium bromate. Similar, well-formed crystals may be grown in a few days' time in your basement or refrigerator. These are regular tetrahedrons grown on seed crystals tied to a length of string.]
+
+Small crystals are common. The microscope will show the crystallinity of salt or sugar or baking soda. More than that, every piece of metal, like almost every mineral substance down to the clay and sand of the soil, is simply a compacted mass of tiny crystals, whose regularities can be disclosed by the right sort of examination. In a sheet of aluminum the

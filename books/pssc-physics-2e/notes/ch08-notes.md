@@ -56,3 +56,67 @@
 
 - **p.135–159**（§8-5 后半、§8-6 起、FOR HOME, DESK, AND LAB、Problems、FURTHER READING）全部未录入，留给后续批次。
 - p.134 末行 "There is an-" 是跨页断词（p.135 起为 "other…"），按任务范围停在此处，源码保留原书断字形式，待下一批衔接时还原为完整词并去掉多余连字符。
+
+---
+
+# ch08 录入报告 — 第二批（p.135–145，中段）
+
+录入员：cont-ch08a（并行子 agent）
+范围：p.135–145；p.146–159 未录入，留给下一批次。只在 ch08.typ 末尾续写，并把 p.134 末断词接上（"There is an-" → "There is an/\* p.135 \*/other…"，断字连字符按规则去掉）。
+
+## 1. 完成页范围与看图清单
+
+- 续写 `books/pssc-physics-2e/chapters/ch08.typ`（p.135–145，止于 p.145 末行 "In a sheet of aluminum the"，p.146 起留给下一批）。
+- 逐页看图（`build/agents/cont-ch08a/pages/p0135.png…p0145.png`，200 dpi）：**p.135、136、137、138、139、140、141、142、143、144、145 全部 11 页均已看图**。
+- 关键小字另做 clip 放大（`build/agents/cont-ch08a/p135-*.png` 等，400–900 dpi）核对：
+  - p.135：右栏顶部两个分数 **4/7、8/7**（低分辨率下形似 1/2，放大后确认为 4/7、8/7；与 N₂O、NO 的质量比 16/28、16/14 一致）；图注 8-7 全文（Dalton 符号 1–20 清单、(21) 水分子式 HO、(25)/(28)）；
+  - p.136：左栏分数行 1×4/7 … 5×4/7；右栏 10⁻⁷ kg、3 × 10¹⁷；
+  - p.137：两个行间公式（0.89 gram 除式与 5 × 10⁻³ m³ 除式）、* 脚注（Å 换算含除号 ÷）、† 脚注（radon，"little under 4 days"）、0°C 无空格；
+  - p.138：Table 1 全部 11 行（Hydrochloric acid vapor 0.1 … Ethane 0.6）；
+  - p.139：H₂、HCl、Cl₂ 等；
+  - p.140：图注 8-8 全文；
+  - p.141：节标题放大确认为 **"-10 Molecular and Atomic Masses"（漏印 "8-"）**；3.34 × 10⁻²⁴ gram 除式；Table 2（7 行）与 Table 3（20 行，三位数原子质量带末位句点：105. / 327. / 344. / 333. / 179. / 394. / 109.）逐格核对；
+  - p.142：开头句无上标（预览低分辨率把 "(about 10²⁴)" 错并成 "We²⁴⁾"，600 dpi 确认为 "We are always dividing by a large factor (about 10²⁴)"）；* 脚注（1961 年氧尺度废止）；"undoubtedly"（预览误读 undoutedbly）；
+  - p.143：三行 amu 换算公式、(5.00 liters) × … = 22.4 公式、1/12 分数、2.016 g / 31.999 g 液体句、Sèvres；
+  - p.144：**1/1836**；图注 8-9 全文（含 Knauss 出处）；**10²²**（预览误读 10²³，放大确认为 10²²，且与 1/5 克碳 ≈ 10²² 原子一致）；
+  - p.145：图注 8-10、8-11 全文（"days' time"）。
+
+## 2. #unclear、todofig、存疑处
+
+- `#unclear`：**0 处**。所有看不清的字均经放大确认后录入。
+- `#todofig`：5 处
+  - 8-7：Dalton 元素符号表（p.135 右栏，线条图，符号 1–37 分组 Sample/Binary/Ternary/Quaternary/Quinquenary & Senary/Septenary，组名手写体；符号繁多，建议扫描裁剪）；
+  - 8-8：HCl 分解示意图（p.140 底部通栏，线条图，CeTZ 重绘；框标注 Hydrochloric acid vapor / Hydrogen / Chlorine，中间加号）；
+  - 8-9：NaCl 堆积模型照片（p.144 右栏上部，扫描裁剪；标注 Na = Sodium / Cl = Chlorine）；
+  - 8-10：墨西哥铅矿石膏晶簇照片（p.145 顶部通栏，扫描裁剪）；
+  - 8-11：溴酸钠四面体晶体照片（p.145 左栏，扫描裁剪）。
+- 存疑（不构成 unclear）：
+  - p.137 行间除式分子原书印作 **".89 gram"**（无前导 0；同段正文作 "0.89 gram"）。照录并在源码加注 `// 原书此式分子印作 ".89 gram"…`。疑似排版特征（分数分子丢前导 0），登记 REVISIONS 时请负责人定夺是否属"明显印刷错误"。
+  - p.141 表 3 三位数原子质量的末位句点（"105." 等）为原书对齐记法，照录，源码已加注释。
+
+## 3. 疑似原书错误
+
+- **p.141 节标题漏印章号**：印作 "-10 Molecular and Atomic Masses"（800 dpi 放大确认 "-" 前无 "8"），页眉与上下文均为 8-10。数字版节号由模板自动生成，自然呈现为 8-10，无需改文字；已在源码加注释说明。未登记 REVISIONS（本 agent 无权改），请主会话登记。
+- p.137 除式分子 ".89 gram"（见上）。
+
+## 4. 新发现的表外写法（建议 TERMINOLOGY 登记）
+
+- **多字母化学式的 Typst 写法**：`$H_2$O$_2$` 这类"文本+独立下标式"会报 `unexpected underscore`（`$_2$` 无底字）；本批统一改写为**整体一个数学式、元素符号加引号保持正体**：`$H_2 "O"_2$`、`$"Cl"_2$`、`$"NH"_3$`、`$"HNO"_3$`、`$"CO"_2$`、`$"Cl"^35$` 等。与既有 `$H_2$O`（H 斜体、O 正体混排）风格不完全一致，建议整章（乃至整书）统一化学式记法后一并替换。
+- 行内页界注释在**词边界**处必须留空格（`the helium /* p.137 */ can`），否则前后词粘连；断词处则不留空格（`an/* p.135 */other`、`geo/* p.145 */logical`）。parallel-brief 的示例 `and/* p.9 */ calculation` 只示了断词一侧，建议在 pitfalls 里补明。
+- 度数写法：原书为 "0°C"（° 与 C 间无空格，两处放大确认），与 ch09 已录的 "20°C" 一致。
+
+## 5. 单章编译结果
+
+- `build/agents/cont-ch08a/main.typ`（`#counter(heading).update(7)` + include ch08.typ）：
+  `typst compile … --root . --font-path fonts --ignore-system-fonts` — **无错误、无警告**。
+- 导出 `c-5.png…c-21.png`（80 ppi，共 21 页）与原书 p.135–145 逐段核对：断词衔接（There is another）、8-6～8-14 节号与标题、Table 1/2/3 全部数值、四组行间公式、三个脚注（*、†、*）、全部数字与指数、"geo-logical/geological" 断词还原，均与扫描一致。中途修掉的问题：`$_2$` 无底字报错、`Cl`/`NH`/`CO`/`HNO` 未加引号报 `unknown variable`、词边界页界标记吞空格（heliumcan / exactconversion）、geo- 断词连字符未去。
+
+## 6. 障碍
+
+- 无实质性障碍。Git Bash 偶发 `add_item … failed` 崩溃（exit -1073741819），重跑即恢复；MuPDF `unknown keyword: 'Qq'` 告警不影响渲染。
+- clip 放大脚本对 y 超出页高（830 pt）的矩形报 `Invalid bandwriter header dimensions`，改在页界内取坐标即正常（脚本 `build/agents/cont-ch08a/clip.py`）。
+
+## 7. 本段之外未录入的页
+
+- **p.146–159**（8-14 后半、FOR HOME, DESK, AND LAB、Problems、FURTHER READING）未录入，留给下一批次。
+- 停点：p.145 末行 "In a sheet of aluminum the"（p.146 起接续，跨页无断词）。

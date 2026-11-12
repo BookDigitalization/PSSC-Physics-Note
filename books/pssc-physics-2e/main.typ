@@ -19,8 +19,14 @@
 #include "/books/pssc-physics-2e/chapters/ch09.typ"
 #include "/books/pssc-physics-2e/chapters/ch10.typ"
 
-// 后续批次：ch07 p.115–124、ch08 p.135–159、ch09 p.171–177，
-// #part("Part II — Optics and Waves")、ch11–ch18、
+#part("Part II — Optics and Waves")
+
+#include "/books/pssc-physics-2e/chapters/ch11.typ"
+#include "/books/pssc-physics-2e/chapters/ch12.typ"
+#include "/books/pssc-physics-2e/chapters/ch13.typ"
+
+// 后续批次：ch08 p.146–159、ch12 p.211–219、ch13 p.231–240、
+// ch14–ch18（ch18 含图版 18-A…18-G）、
 // #part("Part III — Mechanics")、ch19–ch25、#part("Part IV — Electricity and Atomic Structure")、
 // ch26–ch34，最后 back matter（Appendix / Index / Answers to Short Problems）。
 // back matter 的一级标题不编号，照原书写全称。

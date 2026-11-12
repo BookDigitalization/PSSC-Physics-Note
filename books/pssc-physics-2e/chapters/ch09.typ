@@ -168,4 +168,168 @@ One unexpected result has turned up in the gas laws. A sample of a given number 
 // FIG 9-11: 线条图（分子速度测量装置：烘箱、三道狭缝、旋转圆筒），印刷页 p.170 右栏下部；图中标注：oven、1st slit、2nd slit、3rd slit、revolving cylinder；原书图注全文：9-11 Measuring the speed of molecules. Molecules emerge from the gas in the oven into a vacuum and are formed into a narrow beam by the second slit. The third slit permits a short burst to enter the revolving cylinder. Because the cylinder is revolving, the molecules do not land directly opposite the slit. Using the position where they do hit and the cylinder's rate of rotation, it is possible to compute the speed of the molecules. (From O. Oldenberg, "Introduction to Atomic Physics," McGraw-Hill Book Company.)
 #todofig("9-11")[Measuring the speed of molecules. Molecules emerge from the gas in the oven into a vacuum and are formed into a narrow beam by the second slit. The third slit permits a short burst to enter the revolving cylinder. Because the cylinder is revolving, the molecules do not land directly opposite the slit. Using the position where they do hit and the cylinder's rate of rotation, it is possible to compute the speed of the molecules. (From O. Oldenberg, "Introduction to Atomic Physics," McGraw-Hill Book Company.)]
 
-It is easy to see approximately how these
+It is easy to see approximately how these/* p.171 */ differences in speed come about. Molecular motion is not achieved by magic. Molecules move because they are struck by other moving molecules. Massive ones are harder to set in motion, and the same blows will set lighter molecules into faster motion. This suggests, though it does not prove, the observed result.
+
+The nature of heat and of temperature is far too rich a tale to dismiss with these paragraphs; Chapter 25 will go a bit beyond our present description. After we have studied some mechanics, we shall give more detailed reasons showing that the temperature of a gas is proportional to $m v^2$. Further study, which we cannot go into in this book, indicates that if we wait, the average values of $m v^2$ for different kinds of molecules which hit each other should become the same. The temperature does tend to equalize in just this way. In the bicycle pump, after compression the motions of the molecules in the hot gas slow down while the other molecules around speed up. After a while the temperatures of the pump and that of its surroundings equalize near the original temperature of the larger collection of molecules.
+
+== Brownian Motion and Noise
+
+On a sufficiently small scale, the density of a gas depends on what little volume you choose to consider. Here and there a molecule flies along; the rest of the space is empty. The constant density we usually observe must be an average one: the number of molecules in a small cube if we count them at different times and average the results. (See Fig. 9-2.) The same is true for pressure. The pressure we detect by weight or with a gauge is also an average pressure, averaged over space and over time. A quick-reading tiny gauge would fluctuate wildly, reading high when a molecule struck, low when no molecule was present. With such a gauge we would obtain direct evidence of the chaotic motions of gas molecules, but our normal gauges read only averages.
+
+Is there no sign of this chaos that we can directly perceive? Because it is all on a very small scale, we do not usually see the wild fluctuations. Nevertheless, the chaos of the molecules can be directly seen in a fascinating group of experiments. The botanist Robert Brown was skilled in the use of a simple microscope such as you might well build in the laboratory. In 1827, using a single lens, a bead of glass, "the focal length of which is about $1/32$ of an inch," he was excited to see that tiny particles from the pollen grains of flowers constantly moved about in the water in which they were immersed. "These motions were such as to satisfy me," he wrote, "that they belonged to the particle itself," and were not due, for example, to currents in the water. He thought that these particles moved because they were alive, that he had discovered a new characteristic of life; but then he found that even boiled particles continued to move. Finally, he found, as we now know well, that any very small particle never stands still. This motion is called _Brownian motion_.
+
+We can record the Brownian motion of a small particle as in Fig. 9-12, where the randomness and chaos of its way are made plain. About fifty years ago, when the nature of this motion/* p.172 */ was understood, it became one of the most convincing pieces of evidence for the matter-of-fact reality of the molecule.
+
+// FIG 9-12: 半色调照片（布朗运动径迹：颗粒每 20 秒曝光一次的位置连线），印刷页 p.171 右栏上部；原书图注全文：9-12 Brownian motion. Pictured is the erratic motion of a particle as photographed once every 20 seconds. In each time interval, the particle moved from one point to the next. Between photographic exposures, the particle may well have traveled an erratic path similar to the entire path shown.
+#todofig("9-12")[Brownian motion. Pictured is the erratic motion of a particle as photographed once every 20 seconds. In each time interval, the particle moved from one point to the next. Between photographic exposures, the particle may well have traveled an erratic path similar to the entire path shown.]
+
+Such a small particle behaves like a huge molecule. If it is big enough to see in the microscope, it is big enough to contain some $10^10$ or $10^11$ atoms; it is really gigantic on the molecular scale. Whether it is in a liquid or in a gas, at any moment such a particle is being struck by swarms of moving molecules. They exert a fluctuating push on the little grain. Now it is pushed a little harder from one side, now from the other, and it moves accordingly. It spins, too, as the molecular chaos twists it about. From the fundamental laws of heat and from the mathematical theory of probability, it is possible to calculate just what the average motion of such a particle should be, and measurements of its path confirm these calculations. The path is different only in scale from the path of a single molecule as it passes from collision to collision. It is the same kind of path that molecules take as they slowly diffuse, carrying the odor of ammonia or cooking gas across a room.
+
+In Fig. 9-13 we see little grains, heavier than the liquid in which they are immersed. They are kept up against gravity by the effect of Brownian/* p.173 */ motion. They behave like the molecules of the atmosphere, which are denser near the bottom, and more dilute near the top; but in this toy "atmosphere" the height extends only a fraction of a millimeter, while the air extends upward for a distance of many kilometers. The height of the suspension times the effective mass of the grains regarded as molecules is equal to the height of the air times the mass of its molecules. Iron filings or even nails would also have such an "atmospheric" height; but as molecules they are so heavy that this height would be quite without meaning—it is less than the size of the filings or nails themselves, in fact an extremely small fraction of the size of one atom.
+
+// FIG 9-13: 点分布半色调图（Perrin 悬浮颗粒随深度的分布，底部密集），印刷页 p.172 左栏下部；原书图注全文：9-13 Early in this century Jean Perrin carefully observed the numbers of small particles suspended at various depths in a liquid. He found the distribution of suspended particles which is illustrated here on an enlarged scale. It resembles the distribution of molecules in a gas. The upper particles in the suspension (or the upper molecules in the gas) push down on those below and crowd them together. Those nearest the bottom have the most particles above them and so are pushed closest together, with the result that the density is greatest near the bottom. This illustrates what happens in the earth's atmosphere, in which one half of the mass is in the first 5.5 km above the earth's surface. The higher we go, the less dense the air becomes.
+#todofig("9-13")[Early in this century Jean Perrin carefully observed the numbers of small particles suspended at various depths in a liquid. He found the distribution of suspended particles which is illustrated here on an enlarged scale. It resembles the distribution of molecules in a gas. The upper particles in the suspension (or the upper molecules in the gas) push down on those below and crowd them together. Those nearest the bottom have the most particles above them and so are pushed closest together, with the result that the density is greatest near the bottom. This illustrates what happens in the earth's atmosphere, in which one half of the mass is in the first 5.5 km above the earth's surface. The higher we go, the less dense the air becomes.]
+
+Even large-scale objects show Brownian motion; but usually it is too small to detect. It is small because big objects don't respond fast and because so many molecules strike that their effects almost exactly balance in small time intervals. With sufficiently sensitive apparatus, however, we may see the fluctuations even in moderately large objects. In Fig. 9-14 a small mirror, free to turn, is shown mounted in a chamber which is carefully protected from all vibration, air currents, and other disturbances. It turns to and fro in a random way—another example of Brownian motion. Because a small change in the angle of the mirror can make a large displacement in the position of a reflected light beam, we can detect these fluctuations.
+
+The Brownian motion plainly sets a limit to the use of small instruments to measure small quantities. The beam of a balance undergoes Brownian motion, and this sets a limit on the precision with which two masses can be compared. Every pointer on every instrument feels this same gentle but irresistible trembling. It sets a general limit to the precision of measurement. In electrical measurements, it puts a random fluctuating signal into every circuit. This signal can be heard as noise, called _Johnson noise_ after its first observer. It is simply another manifestation of the Brownian motion of the materials of the circuit, and it cannot be eliminated. A TV receiver in a quiet location shows between channels a random pattern called "snow," much of which is simply the effect of the random electrical signals of the Johnson noise. It seems probable, too, that the human ear is just on the borderline of being able to hear/* p.173 */ the Brownian motion of the air as a constant noise in the quietest of rooms, where only the random molecular motion exists. Only one way is known to reduce Brownian motion: cold. At low temperatures, Brownian motion and Johnson noise diminish. A thermometer has been made which works by measuring the noise.
+
+The size of the Brownian fluctuations can be used to measure Avogadro's number $N_0$. If $N_0$ were small so that molecules were as big as sand grains, the fluctuations we observe in the motion of pollen or of little mirrors would be large—that is, assuming the pollen and the mirrors do not change in size. If $N_0$ were even larger than it is, the observed fluctuations would be balanced out more completely than they are.
+
+From the size of the fluctuations, the numbers of molecules causing the motion can be calculated. From detailed theory and observation of Brownian effects, Perrin and others in the first decades of this century made several measurements of $N_0$. The Brownian motions are thus connected directly with the molecular scale, and we know quantitatively that they reflect the thermal motion of the submicroscopic world.
+
+These fluctuation effects go far to confirm the kinetic model of gases, and indeed the kinetic model of all gross matter. Here is evidence that molecules in liquids and solids are in motion. They have this property in common with gases, whose behavior is so much simpler. The incessant molecular chaos is all but visible.
+
+// FIG 9-14: 三联图（a 线条装置图＋b/c 光斑径迹照片），印刷页 p.173 下半页；图中标注（a）：light source、mirror、camera、to vacuum pump；原书分图注全文：
+// 9-14a Demonstrating another case of Brownian motion. Light from the source is focused on the freely suspended mirror in a protective chamber. Any motion of the mirror causes the spot of light reflected to the camera to move on the film. As the film moves through the camera, the reflected spot of light creates a wavy track, showing that the mirror turns slowly to and fro. Typical tracks are shown below.
+// 14b During this exposure, the pressure in the chamber was equal to atmospheric pressure.
+// 14c This track was prepared under conditions similar to (b) except that the pressure in the chamber was reduced to about 1 × 10⁻⁵ of atmospheric pressure (enough to support a mercury column 4 × 10⁻³ mm high). The effect of the molecular collisions is now much more apparent.
+#todofig("9-14a")[Demonstrating another case of Brownian motion. Light from the source is focused on the freely suspended mirror in a protective chamber. Any motion of the mirror causes the spot of light reflected to the camera to move on the film. As the film moves through the camera, the reflected spot of light creates a wavy track, showing that the mirror turns slowly to and fro. Typical tracks are shown below.]
+#todofig("9-14b")[During this exposure, the pressure in the chamber was equal to atmospheric pressure.]
+#todofig("9-14c")[This track was prepared under conditions similar to (b) except that the pressure in the chamber was reduced to about $1 times 10^(-5)$ of atmospheric pressure (enough to support a mercury column $4 times 10^(-3)$ mm high). The effect of the molecular collisions is now much more apparent.]
+
+// p.174
+== Gases Without Walls
+
+It seems a paradox to speak of a gas without walls. Surely such a gas would spread out rapidly and dissipate. In fact, however, we live immersed in one. The atmosphere is a gas with only an inner wall, the surface of the earth. Above the earth there is no second wall. Gravity holds the molecules of the atmosphere in place. In the relatively dense air near sea level, a molecule flies only a micron ($10^(-6)$ m) or less before hitting another molecule. At the upper fringe of the atmosphere, hundreds of kilometers high, the density is low; the molecules fly many kilometers between collisions. There the molecules act like so many little bullets; they fly in curved paths, arcing up when hit from below and returning downward under the pull of the earth. There is no sharp edge to our atmosphere, only a gradual fading out of the density of the air.
+
+The star cluster of Fig. 9-15 is another sort of gas without walls. Its "molecules" are great stars: they fly about but rarely escape their mutual gravitational attractions. Thus it is with the galaxies. In a galaxy like ours there is/* p.175 */ a "gas" of stars and also a gas of atoms filling the spaces between the stars. The motions and the attractions which rule these structures are the subject matter of astrophysics. The idea of a system without walls and without solidity is one which we shall meet over and over again; the atom itself is such a structure and the nucleus another. It is worthwhile recalling that the atmosphere gives us an example of how such things may be.
+
+// FIG 9-15: 半色调照片（大麦哲伦云星空），印刷页 p.174 下半页通栏；原书图注全文：9-15 The Large Cloud of Magellan. This is a satellite galaxy of the Milky Way at a distance of 1.75 × 10⁵ light-years from the earth. It is similar in nature to a gas that is not confined by walls. The stars represent the atoms in the "gas," although actually there are also atoms of ordinary gas among the stars.
+#todofig("9-15")[The Large Cloud of Magellan. This is a satellite galaxy of the Milky Way at a distance of $1.75 times 10^5$ light-years from the earth. It is similar in nature to a gas that is not confined by walls. The stars represent the atoms in the "gas," although actually there are also atoms of ordinary gas among the stars.]
+
+// p.175
+#sidebar[
+  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+
+  + (a) Outline the atomic model of solids that was discussed briefly in the last chapter. \
+    #h(1em)\(b) How is the volume of a solid related to the volumes of the individual atoms? For instance, is the volume of a solid about the same as the total volume of the individual atoms? Much greater? Much less? \
+    #h(1em)\(c) On an atomic model, how would you expect the compressibilities of solids and gases to differ?
+
+  + Does the shape or exact size of the molecules enter into our molecular model of a gas in Section 9-2? Why?
+
+  + #short-problem("9-2")[Suppose a 1 m³ sample of a gas in which the molecules are $10^(-9)$ m apart on the average expands until the molecules are separated by an average distance of $3 times 10^(-9)$ m. To what volume does the gas expand? (Section 2.)]
+
+  + #short-problem("9-2")[A container divided into two compartments by a partition contains a different gas in each compartment. If a valve is opened between the compartments, the two gases soon mix. What properties of our molecular model of a gas account for this mixing? (Section 2.)]
+
+  + Consider a model for gases in which a gas is made of widely spaced molecules which are at rest. What phenomena does this model explain, and what does it fail to explain?
+
+  + (a) What will happen when you turn a glass upside down and shove it down into water? \
+    #h(1em)\(b) Can you use this effect to reconstruct the reasoning that Hero of Alexandria used to show that air is a material substance?
+
+  + What evidence can you think of that shows the mobility, interpenetrability, and mixing of gases? As a start, answer the questions, "How do most odors reach you?" and "What happens to the air when you move around?"
+
+  + Two students set out to determine the density of air. First they weigh an empty container and find its mass to be 20 gm. Next they inflate a limp plastic balloon to a diameter of 21 cm and squeeze its contents into the container. The container with the air from the balloon now is found to have a mass of 26 gm. What is the density of air from this measurement?
+
+  + #short-problem("9-3")[What is the number of molecules in 22.4 liters of a gas at the temperature of melting ice and a pressure of two atmospheres? (Section 3.)]
+
+  + #short-problem("9-3")[What would happen to the pressure in a container if after a period of time $1/3$ of the molecules inside became stuck to the walls? (Section 3.)]
+
+  + At sea level a mercury barometer reads a pressure of 76 cm of mercury, and at an elevation of 1500 meters it reads 63 cm. What is the relative density of the air at this altitude compared with that at sea level? Assume that the temperature is the same at both levels.
+
+  + A scuba-diving tank with a volume of 12 liters is filled with air at high pressure and is allowed to cool down to room temperature. The pressure in the tank is measured to be 170 atmospheres and the mass of the tank is now 2.5 kg more than when it was empty. \
+    #h(1em)\(a) What is the density of the air in the tank? \
+    #h(1em)\(b) What is the density of the air in the room?
+
+  + To the apparatus shown in Fig. 9-5 we attach a plastic bag of volume $V_0$ full of gas. We squeeze this gas into the gas space $V_0$ on the right side of the apparatus. The height of the mercury on the left rises about 76 cm. We close the valve on the right; then we attach another bag of gas of volume $V_0$ at atmospheric pressure. Finally we open the valve and squeeze the gas out of this bag into the volume $V_0$. \
+    #h(1em)\(a) By what additional height does the column of mercury rise? \
+    #h(1em)\(b) With the plastic bag still attached we open the valve. By what amount does the column of mercury fall? \
+    #h(1em)\(c) Why does the column fall farther than 76 cm?
+
+// p.176
+  + In a mercury barometer (Fig. 9-16) at sea level, the normal pressure of the air (one atmosphere), acting on the mercury in the dish, supports a column of mercury in a closed tube. \
+    #h(1em)\(a) What height $h$ would you expect for the column of mercury in the barometer? \
+    #h(1em)\(b) If you go up in the air until the density has fallen to half its sea-level value, what height $h$ would you now expect?
+
+    // FIG 9-16: 线条图（气压计：封闭竖管内水银柱、下方皿中水银），印刷页 p.176 左栏下部；图中标注：empty (no air)、h = ?、mercury；原书图注全文：9-16 For Problem 14.
+    #todofig("9-16")[For Problem 14.]
+
+  + #short-problem("9-3")[Does Boyle's law predict the pressure of a real gas better when the volume of the gas is decreased or when the volume is increased? (Section 3.)]
+
+  + #short-problem("9-4")[How does the size of a centigrade degree compare with the size of a degree on the Kelvin scale? (Section 4.)]
+
+  + #short-problem("9-4")[How is zero on the centigrade scale related to zero on the Kelvin scale? (Section 4.)]
+
+  + A flask contains air at 1 atmosphere pressure and 20°C. To what temperature must this flask be heated to drive out one fifth of the molecules originally present?
+
+  + An evacuated tank has a mass of 500.00 grams. When filled with hydrogen at 300°K, it has a mass of 500.20 grams. What is its mass when \
+    #h(1em)\(a) filled to the same pressure with nitrogen (molecular mass 28 amu)? \
+    #h(1em)\(b) filled to the same pressure with hydrogen, but at a temperature of 100°K?
+
+  + (a) A gas thermometer containing helium is at the temperature of melting ammonia in which it has been immersed for some time. The volume of He at standard atmospheric pressure is read. Then the thermometer is moved into a bath of boiling water. The pressure on the He gas volume is still atmospheric pressure. By what factor does the volume of He change? (Use Fig. 9-10 to estimate the temperature of melting ammonia.) \
+    #h(1em)\(b) If the thermometer had a constant volume, by what factor would the pressure of the He gas change? \
+    #h(1em)\(c) If we used oxygen gas instead of He in the thermometer, how would that affect the answers to (a) and (b)?
+
+  + Consider two tanks of equal volume. One contains hydrogen (molecular mass 2 amu); the other contains an equal mass of helium (molecular mass 4). Both tanks are at a temperature of 300°K. The pressure in the hydrogen gas is 4 atmospheres. \
+    #h(1em)\(a) What are the relative numbers of molecules in the two tanks? \
+    #h(1em)\(b) What is the pressure in the helium? \
+    #h(1em)\(c) If the temperature of the tank containing hydrogen can be changed, while the helium tank is kept at 300°K, at what temperature of the hydrogen tank would the two pressures be the same?
+
+  + #short-problem("9-5")[We can compare the plunger of a bicycle pump to a Ping-Pong paddle. What happens to the speed of the Ping-Pong ball if you shove the paddle toward the ball as you hit it? If you draw the paddle back as you hit the ball? (Section 5.)]
+
+  + #short-problem("9-5")[What is the total number of molecules in a mixture of two gases in a volume of 22.4 liters at 0°C and a pressure of one atmosphere? (Section 5.)]
+
+  + The pressure in a tube of volume $1.00 times 10^(-3)$ m³ containing helium has been reduced to $1.00 times 10^(-2)$ cm height of mercury at 0°C. \
+    #h(1em)\(a) What is the number of molecules per unit volume? What is the total number of molecules in the tube? \
+    #h(1em)\(b) The tube is immersed in liquid nitrogen. After a while, the pressure gauge connected to it settles down to $2.68 times 10^(-3)$ cm of mercury. What is the temperature on the basic gas scale ($theta$)? What is the temperature on the Kelvin scale? \
+    #h(1em)\(c) If the helium were replaced by air, how would your answers to (a) and (b) be affected? (Look at Fig. 9-10.)
+
+  + Is air containing water vapor denser or less dense/* p.177 */ than dry air at the same temperature and pressure?
+
+  + When a car is driven for an extended period, particularly in summer, the tires and their inflating air are heated both from the flexing and friction on the tires and from the warmth of the road surface. When the daytime temperature is 27°C, by what factor would you expect the pressure to increase with a 30°C temperature rise in the tire and air?
+
+  + #short-problem("9-6")[In Fig. 9-12, we see an example of Brownian motion. The motion of how many different particles is shown in the figure? (Section 6.)]
+
+  + #short-problem("9-6")[What would be the effect on the motion of the mirror if the temperature of the chamber shown in Fig. 9-14 were reduced? (Section 6.)]
+
+  + Brownian motion occurs because in a short interval of time a particle is hit by more molecules from one side than from the other. In this way the particle moves at random to the right or the left.
+
+    // FIG 9-17: 坐标示意图（钟形曲线；纵轴 Number of trials，原点 0；横轴标 Start 与 Net distance in one direction moved in a given time），印刷页 p.177 左栏下部；原书图注全文：9-17 For Problem 29.
+    #todofig("9-17")[For Problem 29.]
+
+    #h(1em)\(a) As a rough model of this Brownian motion, flip a coin and move one pace to the right if it comes up heads, or one pace to the left if it comes up tails. Flip the coin 10 times over, following the directions it gives you each time. Then write down how far away you are from your starting point and whether you are to the right or to the left. Go through this whole procedure several times. After 10 flips do you always come out at the same place? \
+    #h(1em)\(b) Pool your results with those of your classmates and make a plot showing (vertically) the total number of times that any of you came to a given final position against (horizontally) the final position measured from the starting point. For example, if in all the various tries you or any one of your classmates landed 3 paces to the left 18 different times, you will plot a point on the graph 3 units to the left of center and 18 units high. If you and your classmates landed back at the start 27 times, you will plot a point at the center of the horizontal axis 27 units high, etc. \
+    #h(1em)\(c) Examine this plot to see where you (or a particle in Brownian motion) are most likely to end up. Should the curve be symmetric about the starting point? Is it? \
+    #h(1em)\(d) If you measure the distances moved without regard to direction away from the starting point, about what is the average distance in paces gone in 10 flips? Would you expect this average to be zero? \
+    #h(1em)\(e) Compare the kind of motion you have just studied with observations of real Brownian motion. See Fig. 9-17 or take your own observations of Brownian motion. Remember that the coin flipping, telling you which way to go, represents chance bombardment of molecules hitting a Brownian particle.
+]
+
+=== FURTHER READING
+
+These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
+
+BORN, MAX, _The Restless Universe_. Dover. Second Revised Edition, 1957. Starting with a particle model of a gas the author leads the reader through heat concepts, particle counting, Avogadro's number, and light scattering to the periodic table of the elements. (Chapter 1)
+
+CONANT, JAMES B., _Harvard Case Histories in Experimental Science_. Harvard University Press, 1950. Includes extensive quotations from the letters and papers of Robert Boyle, together with a critical analysis of how discoveries are made through experimentation. (Case 1)
+
+DAVIS, KENNETH S., and DAY, JOHN ARTHUR, _Water—The Mirror of Science_. Doubleday Anchor, 1961: Science Study Series. (Chapter 3)
+
+EINSTEIN, ALBERT, and INFELD, LEOPOLD, _The Evolution of Physics_. Simon & Schuster, 1938; paperback, 1961. A clear description of Brownian motion in relation to the kinetic theory of gases. (Pages 59–67)
+
+GAMOW, GEORGE, _One, Two, Three . . . Infinity_. Mentor Books, 1957. An entertaining and informal description of the ideal gas model and the concepts of disorder. (Pages 184–219)
+
+HOLTON, G., and ROLLER, D. H. D., _Foundations of Modern Physical Science_. Addison-Wesley, 1958. (Chapter 25)
+
+MACDONALD, D. K. C., _Near Zero_. Doubleday Anchor, 1961: Science Study Series. A good exposition of the technology and scientific frontiers of low temperature physics. (Chapters 1 and 2)
+
+SANDFORT, JOHN F., _Heat Engines_. Doubleday Anchor, 1962: Science Study Series. (Chapters 4 and 5)

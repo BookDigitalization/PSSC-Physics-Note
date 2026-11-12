@@ -120,3 +120,104 @@
 
 - **本章剩余：p.171–p.177（共 7 页）**，属后续批次。p.170 末句 `It is easy to see approximately how these` 为未完句（原书在 p.171 续），按「只录已确认内容」停在此处，未补写 p.171 及以后。
 - 章末 Problems（若在 p.171–177 内）、chapter-end 栏目、书末 Answers to Short Problems 均不在本批范围，未编造。
+
+---
+
+# ch09 录入报告（后半/收尾）— The Nature of a Gas（p.171–177）
+
+录入员：第 9 章续录员（收尾）｜范围：印刷页 p.171–p.177（共 7 页），接续前半批次 p.160–170 的断句。
+
+---
+
+## ① 完成页范围、逐页看图情况、改动文件
+
+**完成页范围：p.171–p.177 全 7 页，全章（p.160–177）至此录完。** 断句已接上：`It is easy to see approximately how these/* p.171 */ differences in speed come about.`
+
+逐页用 `ViewImage` 看过 200 dpi 整页图（`build/agents/cont-ch09/pages/p0171.png…p0177.png`），并做了多块 400–800 dpi 局部放大（脚本 `build/agents/cont-ch09/clip.py…clip14.py`，rect 用归一化坐标）。页码均取自源码 `// p.N` / `/* p.N */` 标记：
+
+| 印刷页 | 源码页界标记 | 整页图 | 放大核对部位 |
+|---|---|---|---|
+| p.171 | `/* p.171 */`（段中，接前半断句） | `pages/p0171.png` | `p171-mv2`（mv² 两处）、`p171-left2`（9-6 标题＋两段）、`p171-right1`（Brown 段前半）、`p171-frac`（1827、1/32 分式）、`p171-boiled`（boiled particles / stands still）、`p171-cap12`（图 9-12 图注全文） |
+| p.172 | `/* p.172 */`（段中） | `pages/p0172.png` | `p172-L1`、`p172-L2`（含 9-13 图注全文）、`p172-R1`、`p172-R2`（Johnson noise 斜体、snow） |
+| p.173 | `/* p.173 */`（段中） | `pages/p0173.png` | `p173-L1`、`p173-L2`（N₀ 两段＋9-14a 图注）、`p173-R1`（14b）、`p173-R2`（14c，1×10⁻⁵、4×10⁻³ mm）、右栏两段见整页图＋clip |
+| p.174 | `// p.174`（9-7 节标题前） | `pages/p0174.png` | `p174-R2`（右栏两段）、`p174-cap15b/c/d/f/g`（图 9-15 图注逐字，800 dpi 确认指数为 10⁵） |
+| p.175 | `/* p.175 */`（段中） | `pages/p0175.png` | `p175-L1`、`p175-L2`（题 1–6）、`p175-R1`（题 6b–11）、`p175-R2`（题 12–13） |
+| p.176 | `// p.176`（题 13 与 14 之间） | `pages/p0176.png` | `p176-L1`（题 14＋图 9-16 上半）、`p176-L2`（图注 For Problem 14、题 15–19）、`p176-R1`（题 19a–21）、`p176-R2`（题 21c–25） |
+| p.177 | `/* p.177 */`（题 25 段中） | `pages/p0177.png` | `p177-L1`（题 25 尾–28＋图 9-17）、`p177-L2`（题 29）、`p177-R1`（题 29b–e＋FURTHER READING 开头）、`p177-R2`（书目全文） |
+
+页眉（`9-6 · BROWNIAN MOTION AND NOISE 171`、`FOR HOME, DESK, AND LAB 176` 等）按 TERMINOLOGY 不录入。
+
+**改动文件（仅限允许范围）**：
+- `books/pssc-physics-2e/chapters/ch09.typ`：仅末尾续写（p.170 断句起至章末），前半内容一字未动
+- `books/pssc-physics-2e/notes/ch09-notes.md`：追加本节
+- `build/agents/cont-ch09/` 下临时文件：`pages/`、`clip*.py`、`main.typ`、`out.pdf`、`c-5..19.png`、`z-enum3.png`、`p17*-*.png`、`compile.log`
+
+未改：`common/`、`main.typ`、`CHAPTERS.md`、`REVISIONS.md`、`CHECKLIST.md`、`TERMINOLOGY.md`、其它章文件、`original/`；未执行 git。
+
+---
+
+## ② `#unclear` 与 `todofig` 清单
+
+**`#unclear`：0 处。** 7 页正文、图注、习题、数字在整页 + 局部放大下均可辨认，未凭 OCR 或常识补写。
+
+**`todofig`：6 处（本批新增）**，连同前半共 17 处（9-1…9-17）：
+
+| 图号 | 印刷页 | 类型 | 依据 |
+|---|---|---|---|
+| 9-12 | p.171 | 半色调照片（布朗运动径迹，20 秒/次曝光） | `p171-cap12`；图注全文逐字确认 |
+| 9-13 | p.172 | 点分布半色调图（Perrin 悬浮颗粒分布） | `p172-L2` |
+| 9-14a/b/c | p.173 | 三联图：a 线条装置图（light source / mirror / camera / to vacuum pump）＋b、c 光斑径迹照片 | `p173-L1`/`R1`/`R2`；原书分图标签为 9-14a / 14b / 14c，源码统一用 "9-14a/b/c" 编号（见 ④.2） |
+| 9-15 | p.174 | 半色调照片（大麦哲伦云，通栏） | `p174-cap15g` 800 dpi 确认 `1.75 × 10⁵ light-years` 的指数是 5 |
+| 9-16 | p.176 | 线条图（气压计；标注 empty (no air) / h = ? / mercury） | `p176-L1`/`L2` |
+| 9-17 | p.177 | 坐标示意图（钟形曲线；纵轴 Number of trials，横轴 Start / Net distance in one direction moved in a given time） | `p177-L1`/`L2`；图注 For Problem 29. |
+
+---
+
+## ③ 疑似原书错误／存疑处（一律照录，未改）
+
+| 页码 | 原文 | 疑点与依据 |
+|---|---|---|
+| p.171 | `even boiled particles continued to move` | Brown 实验对象是煮沸过的花粉／颗粒，原书表述含混但字面如此；`p171-boiled` 500 dpi 确认，照录。 |
+| p.173 | `Perrin and others in the first decades of this century` | 「this century」以 1965 年为准指 20 世纪，属原书时代表述，照录。 |
+| p.176 题 19 | `When filled with hydrogen at 300°K, it has a mass of 500.20 grams. What is its mass when (a)…(b)…` | `when` 悬在 p.176 末、(a)(b) 在次页，原书跨页如此，照录。 |
+
+另核对：题 3 数值自洽（间距 10⁻⁹→3×10⁻⁹ 即体积 ×27，1 m³→27 m³）；题 10 答案方向合理；无算术矛盾。
+
+---
+
+## ④ 表外写法（TERMINOLOGY 未登记，均未改 common/）
+
+1. **章末结构**：本章 Problems 即 `FOR HOME, DESK, AND LAB` 栏目（题 1–29，无独立 Problems 标题），按 ch02/ch06 做法整体并入 `#sidebar[...]`（居中栏目题 + `+` 枚举 1–29）；带 `*` 的题（3、4、9、10、15、16、17、22、23、27、28）用 `#short-problem("9-N")`，节号取题尾括号 `(Section N.)`。`FURTHER READING` 用 `===`（不编号小标题），书目作者大写、书名 `_斜体_`，与 ch02–ch06 一致。
+2. **图 9-14 分图编号**：原书分图标签作 `9-14a`、`14b`、`14c`（b/c 无章前缀）；源码统一写 `#todofig("9-14a"/"9-14b"/"9-14c")`，编号呈现为 `Fig. 9-14b` 等。若需严格复刻原书 `14b` 前缀，插图批次再定。
+3. **图 9-15 指数**：`1.75 × 10⁵` 经 800 dpi 放大确认为 5（非 3），物理上亦与麦哲伦云距离一致。
+4. **温度写法**：本批习题中 `300°K`、`100°K` 均无空格（与前半 `5° K` 带空格并存），逐处照录；`20°C`、`27°C`、`30°C`、`0°C` 无空格。
+5. **`He` 正体**：题 20 中氦的元素符号 He 原书正体，照录。
+6. **斜体**：`Brownian motion`（p.171 首次定义）、`Johnson noise`（p.172 首次定义）斜体，其后各处正体；`N₀`、`V₀`、`h`、`θ`、`mv²` 用 Typst 数学。
+7. **分式**：`1/32`（p.171）、`1/3`（题 10）按原书堆叠分式用 `$1/32$`、`$1/3$`。
+8. **单位上标**：`m³`、`22.4 liters`、`gm`、`kg`、`amu` 等照原书写法；`1 m³ sample`（题 3）、`1.00 × 10⁻³ m³`（题 24）数字部分用数学、单位用 Unicode 上标，与前半批次口径一致。
+
+---
+
+## ⑤ 单章编译结果
+
+- `build/agents/cont-ch09/main.typ`：`#import "/common/series.typ": *` + `#show: series` + `#counter(heading).update(8)` + `#include ch09.typ`
+- 命令：`typst compile build/agents/cont-ch09/main.typ build/agents/cont-ch09/out.pdf --root . --font-path fonts --ignore-system-fonts`
+- **退出码 0，stdout/stderr 均空（compile.log 0 字节）——无错误、无警告。**
+- 成书 19 页：模板前置页 1–4，正文 PDF 页 5–19；节标题渲染 `9-1`…`9-7`（连字符）。页眉中 `9.5`/`9.6`/`9.7` 为模板硬编码 `1.1` 形式（已知限制），未改。
+- 导出 `c-{p}.png --ppi 110 --pages 5-24`，逐页看过 `c-13.png`…`c-19.png`（新内容页），与前半页 `c-13` 衔接处（9.5 节末段＋9-11 图占位）无异常；与原书 p.171–177 逐段核对文字、数字、公式、图注、题号。文本层复核命中：`differences in speed come about`、`boiled particles`、`Johnson noise`、`matter-of-fact`、`Gases Without Walls`、`Large Cloud of Magellan`、`FOR HOME, DESK, AND LAB`、`Hero of Alexandria`、`scuba-diving`、`2.68`、`molecular mass 28 amu`、`27 units high`、`SANDFORT` 等。**不核对版面。**
+- 文本层两处检索 MISS 均非缺字：`Net distance…` 仅存在于 `// FIG 9-17` 注释（图内标注，不渲染）；`paperback` 被 Typst 断词为 `paper-­back`（正常排版连字符）。
+
+---
+
+## ⑥ 障碍
+
+1. **Git Bash 持续 `fatal error - add_item … errno 1` 崩溃**（与 ch09 前半批次相同），全部命令改用 PowerShell 执行，文件内容未受影响。
+2. PyMuPDF 渲染该 PDF 时反复输出 `MuPDF error: syntax error: unknown keyword: 'Qq'`（OCR 层内容流问题），不影响输出的页面位图，忽略。
+3. 行内分式行框偏紧问题沿用前半批次记录（待整书统一进 `common/series.typ`），本批未在章文件自带 show 规则。
+4. 无组件缺口；`#todofig`、`#short-problem`、`#sidebar`、`===` 均按已有组件使用，编译无 `unknown variable`。
+
+---
+
+## ⑦ 本段之外未录入的页
+
+**无——本章 p.160–177 已全部录入完毕。** 书末 `ANSWERS TO SHORT PROBLEMS` 中 §9-2…9-6 的答案属 back matter，不在章文件范围。

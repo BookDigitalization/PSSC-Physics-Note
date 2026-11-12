@@ -112,3 +112,110 @@
 
 - **ch07 p.115–p.124**：§7-6 后半（含 p.115 起的混合物分离与化合物讨论）、§7-7 The Elements、§7-8 Spectrum Analysis、章末 Problems（含 short problems，答案在书末 p.679+），以及本章可能出现的 `FOR HOME, DESK, AND LAB` 栏目与剩余插图——留给下一批次。
 - 章文件末尾已加注释：`// 本批次止于 p.114（§7-6 未完）；p.115–124 由下一批次录入。`
+
+---
+
+# ch07 录入报告（后半续录）— Mass and the Elements（p.115–124）
+
+录入员：第 7 章续录员（后半批次）｜范围：印刷页 p.115–p.124（共 10 页，§7-6 后半、§7-7 The Elements、§7-8 Spectrum Analysis、FOR HOME, DESK, AND LAB、FURTHER READING）
+
+---
+
+## ① 完成页范围、逐页看图情况、改动文件
+
+**完成页范围：p.115–p.124 全 10 页，未跳页、未超出范围。** 起点与断点均经核对：p.114 末行 "…are kinds of mixtures."（与源码 `/* p.114 */` 段一致），p.124 末行为 FURTHER READING 最后一条 WEISSKOPF 条目（本章到此结束）。
+
+逐页确实用 `ViewImage` 看过图（200 dpi 整页 + 300–400 dpi 局部放大），页码取自源码 `// p.N` / `/* p.N */` 标记：
+
+| 印刷页 | 源码页界标记 | 整页图 | 放大核对部位 |
+|---|---|---|---|
+| p.114（断点核对） | — | `pages/p0114.png` | 全页通读，确认断句 |
+| p.115 | `// p.115` | `pages/p0115.png` | `p115_L.png`（mercuric oxide 段）、`p115_boyle.png` / `p115_boyle2.png`（Boyle 引文逐字：`1627-1691`、_The Sceptical Chymist_ 斜体、`. . .` 省略号、`mixt bodies`）、`p115_R.png`（muriatic acid） |
+| p.116 | `// p.116` | `pages/p0116.png` | `p116_L.png`（twenty-five or thirty／ninety／ten）、`p116_t3.png` / `p116_t4.png`（表 3、表 4 全部数字逐行）、`p116_R1.png`（tungsten、`the list mounts to about a hundred`） |
+| p.117 | —（p.116→117 行内界） | `pages/p0117.png` | `p117_cap77.png`（图 7-7 图题全文） |
+| p.118 | `/* p.118 */`（"a red flare is" 与 "made with" 之间） | `pages/p0118.png` | `p118_cap78.png`（图 7-8 图题） |
+| p.119 | `// p.119` | `pages/p0119.png` | `p119_cap79.png`（图 7-9 图题全文、D lines 斜体）、`p119_cap710.png` / `p119_cap710b.png`（图 7-10 图题全文：$CaF_2$、$CaCO_3$、$Ca(OH)_2$） |
+| p.120 | —（p.119→120 段间界） | `pages/p0120.png` | `p120_R.png`（a quarter of a million／hundred thousand）、`p120_R2.png`（near-hundred）、`p120_cap711.png`（图 7-11 图题全文，_The Astrophysical Journal_ 斜体） |
+| p.121 | `// p.121` | `pages/p0121.png` | 全页通读（1860's、helium、"sun."） |
+| p.122 | `// p.122` | `pages/p0122.png` | `p122_p12.png`（题 1、2，含题 2 的 mass ratio）、`p122_p3b.png`（题 3 的 ¼-kg 分数）、`p122_p3.png`（题 4）、`p122_gravL.png` / `p122_gravR.png`（题 7 引力表 5 个数值与地名）、`p122_p8.png`（题 8 结尾与题 9、10） |
+| p.123 | `/* p.123 */`（题 13 "Could" 与 "you lift" 之间）；`// p.123` | `pages/p0123.png` | `p123_t20.png`（Table for Problem 20 全部数值）、`p123_L.png`（题 15、16 及 16 题数据表）、`p123_R.png`（题 19 及 Note: 斜体） |
+| p.124 | `// p.124`（题 22 (b) 与 (c) 之间） | `pages/p0124.png` | `p124_fr.png`（FURTHER READING 八条逐字：PHYLIS、Pages 108-112、Chapters 21-25 等） |
+
+**改动/新建文件（仅限允许范围）**：
+- 追加 `books/pssc-physics-2e/chapters/ch07.typ`（p.115–124；删掉了前半批次留下的"本批次止于 p.114"注释行；正文破折号统一写成字符 `—`，与前半批次一致）
+- 追加本报告 `books/pssc-physics-2e/notes/ch07-notes.md`
+- `build/agents/cont-ch07/` 下临时文件：`pages/`（p0114–p0124.png）、`clips/`（放大图）、`clip.py`、`main.typ`、`out.pdf`、`c-5..20.png`、`hi-12..20.png`
+
+未改：`common/`、`main.typ`、`CHAPTERS.md`、`REVISIONS.md`、`CHECKLIST.md`、`TERMINOLOGY.md`、其它章文件、`original/`；未执行 git 任何命令。
+
+---
+
+## ② #unclear 与 todofig 清单
+
+**`#unclear`：0 处。** 10 页正文、数字、图题、题号、表值在放大下均可辨认，未凭 OCR 或常识补写。
+
+**`#todofig`：5 处**（图题全文照录 + 紧邻 `// FIG 7-N:` 注释）：
+
+| 图号 | 类型 | 印刷页 | 图题要点 |
+|---|---|---|---|
+| 7-7 | 线条图（RYB 三色滤片狭缝屏看钠焰与 NEON 霓虹灯，下方 Red/Yellow/Blue 亮度柱状图） | p.117 底部通栏 | 图内标注 NEON、RYB、Red/Yellow/Blue |
+| 7-8 | 线条图（LP 唱片当分光镜） | p.118 右栏底 | Using an LP record as a crude spectroscope. |
+| 7-9 | 光谱照片（(a) 钠光谱、(b) 放大的 D 双线） | p.119 顶部通栏 | potassium impurity、sodium _D_ lines（D 斜体照录） |
+| 7-10 | 光谱照片（四条钙光谱：金属／CaF₂／CaCO₃／Ca(OH)₂） | p.119 底部通栏 | 化学式为真文字数学 |
+| 7-11 | 光谱照片（铁四条光谱 a–d，自下而上升温） | p.120 底部通栏 | `(Courtesy: Arthur S. King, in _The Astrophysical Journal_, November 1922.)` |
+
+**版式说明**：图 7-7 在原书 p.117 底部通栏，但同页正文最后一句 "In fireworks a red flare is/* p.118 */ made with strontium…" 跨页延续；数字版把 todofig 7-7 放在该句所在段之后（正文内容顺序未变，仅图位按单栏流排后移），源码注释已记录原位。图 7-8（p.118 右栏底）与图 7-9（p.119 顶）同理，置于跨页段 "…the only/* p.119 */ light reaching…dyed filters." 之后。
+
+**跨页/跨栏位置与处理**（页界用行内注释）：
+- p.116→117：`…one task of the sciences of/* p.117 */ the earth—geochemistry…`
+- p.117→118：`…In fireworks a red flare is/* p.118 */ made with strontium…`
+- p.118→119：`…so that the only/* p.119 */ light reaching…`（行内注释；初稿曾用换行 + `// p.119`，后按规范改回行内并重新编译核对）
+- p.119→120：`…the spectra of three/* p.120 */ different compounds…`（行内注释）
+- p.120→121：`…hundred thousand of them. Besides/* p.121 */ this careful…`（原书跨页断字 Be- / sides 已拼回整词，行内注释紧随其后；todofig 7-11 置于该段之后，见 ② 版式说明）
+- p.122→123（题 13）：`…Could/* p.123 */ you lift a sphere of cork…`
+- p.123→124（题 22）：`// p.124` 置于 (b) 与 (c) 两个子段之间
+
+---
+
+## ③ 疑似原书错误 / 存疑照录
+
+1. **p.116**：`and the list mounts to about a hundred.` — "mounts"（升高）此处用法略旧，经放大确认确为 mounts，照录。
+2. **p.124 FURTHER READING**：`HOLDEN, ALAN, and SINGER, PHYLIS` — PHYLIS 少一个 l（通常拼 Phyllis），放大确认为 PHYLIS，照录。
+3. **p.116 表 4**：Sodium 行 "0.10 / 0.04"，与 Potassium 行 "0.11 / 0.03" 及 Sulfur 行 "0.14 / 0.04" 的相对原子数关系不甚自洽（钠原子更重，原子数比应更低），但放大核对数字无误，原书如此，照录。
+4. **p.122 题 2**：`Which is larger, the mass ratio of the sun to the earth, or of an oxygen molecule to an electron?` — 后半句省略 "the mass ratio of"，原书原样，照录。
+
+---
+
+## ④ 表外写法（建议登记 TERMINOLOGY）
+
+1. **化学式**：`CaF₂`、`CaCO₃`、`Ca(OH)₂`（图 7-10 图题）首次出现；用 `$"CaF"_2$` 等真文字数学录入（裸 `$CaF_2$` 会报 unknown variable，已实测）。
+2. **省略号带空格**：Boyle 引文与 Gamow 书名用 `. . .`（三点分写），照录；Typst 文本层输出正确。
+3. **`¼` 分数**：题 3 `$1/4$-kg masses`，与前半批次 `$1/2$` 风格一致。
+4. **乘号**：题 15/16 尺寸用 `$times$`（16 cm × 8.0 cm × 5.0 cm）。
+5. **FURTHER READING 条目**：作者全大写、书名斜体、出版年后接冒号加丛书名，照录；与 ch02 相同结构（ch02 用 `=== FURTHER READING` 三级标题）。
+6. **习题编号**：FOR HOME, DESK, AND LAB 内 26 题用 `+` 自动编号（1–26），与原书题号一致；题 8 的人名 _A_、_B_、_C_ 与题 19 的 _Note_: 斜体照录；带 `*` 题用 `#short-problem("7-2"/"7-3"/"7-4"/"7-8")`（共 6 处：题 1、2、6、9、10、25）。
+
+---
+
+## ⑤ 单章编译结果
+
+- 命令：`typst compile build/agents/cont-ch07/main.typ build/agents/cont-ch07/out.pdf --root . --font-path fonts --ignore-system-fonts`
+- 结果：**无错误、无警告**（COMPILE_OK；stderr 为空，退出码 0）。
+- 版式：20 页（模板 front matter 4 页 + 正文 16 页）；节号自动为 `7-7`、`7-8`，与原件一致；FOR HOME, DESK, AND LAB 用 `#sidebar`（26 题编号 1–26 完整）；FURTHER READING 三级标题不编号。
+- 已导出 `--ppi 80`（c-5..c-20）与 `--ppi 150`（hi-12..hi-20）PNG，与扫描 p.115–124 逐段核对：文字、表值（表 3/4、题 7 引力表、题 16 数据表、Table for Problem 20）、题号、图题、FURTHER READING 条目均一致；`pdftotext` 文本层抽查（`Sceptical Chymist`、`near-hundred`、`muriatic`、`mixt bodies`、`1.001906`、`Table for Problem 20`、`PHYLIS`、`Ca(OH)2`、`mean by elements . . . certain`）全部命中。
+
+---
+
+## ⑥ 障碍与注意事项
+
+1. **Git Bash 间歇性崩溃**依旧（`add_item … errno 1`，退出码 -1073741819），原样重试即成功，未影响结果。
+2. **clip.py 首版坐标越界**：p.117 图题初裁时 y 超过页高 830 pt 报 `Invalid bandwriter header`，改小 y 后正常；复核时注意页面为 659×830 pt。
+3. **跨图句的图位与页界**：图 7-7、7-11 所在页的正文末句在原书里跨页延续（p.117→118、p.120→121），数字版已把断词拼回、合为一段并用行内页界注释；todofig 相应置于该段之后（初稿曾把 todofig 7-11 插在断句中间，已改为段后并加注释说明原位）。
+4. 没有缺组件：`todofig`、`sidebar`、`short-problem`、`table` 均够用；本段无脚注、无 FOR HOME 之外的栏目、无带 `#answers` 的内容（short problems 答案在书末，非本批次范围）。
+
+---
+
+## ⑦ 本段之外未录入的页
+
+- **无**：ch07 全章 p.105–p.124 已录完（前半批次 p.105–114 + 本批次 p.115–124）。
+- 后续遗留仅为插图批次：本章 `#todofig` 共 13 处（前半 8 处 + 本批 5 处），待插图批次替换为 CeTZ 图或灰度裁剪位图。
