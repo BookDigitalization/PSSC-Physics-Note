@@ -12,6 +12,8 @@
 
 ## Typst / orange-book
 
+- **负指数必须加括号**：`$10^-11$` 在 Typst 0.15.1 会把负号单独排成上标（渲染成 `10⁻ 11`，正文基线跟着数字 11），必须写 `$10^(-11)$`。已全库统一替换并以此为新写法。
+- 数字与单位串之间的空格会被吞：`$1.5 "m/sec"^2$` 渲染成 `1.5m/sec²`，需在数字后加 `thin` 空格（ch05 已用）。
 - `//` 行注释会吃掉同一行后面的 `]`；注释另起一行，或改用 `/* */`。
 - 页界注释写在行内：`……measurement and/* p.9 */ calculation……`；单独一行的注释会让前后换行变成多余空格。
 - 行内公式里有分式时行框不会自动撑高 → `#show math.equation.where(block: false): set text(top-edge: "bounds", bottom-edge: "bounds")`，不要只调 `leading`。

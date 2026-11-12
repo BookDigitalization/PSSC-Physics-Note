@@ -1,5 +1,5 @@
 // ch06 — Motion in Space (p.82–104)
-// 已录入 p.82–99；p.100–104（章末 Problems）留待后续批次。
+// 已录入 p.82–104（含章末 FOR HOME, DESK, AND LAB 与 FURTHER READING）。
 // 章首页大字装饰逐字为 "Motion in space"（Motion 大写、in / space 小写；
 // 第 3/4/7 章首页同类作 "Space and its measures" / "Functions and scaling" /
 // "Mass and the elements"）。原书目录页作 "Motion in Space"、页眉作全大写
@@ -14,7 +14,7 @@
 = Motion in Space
 
 // #include 的文件有独立作用域，需在此导入所用组件（不改动 main.typ / common/）。
-#import "/common/series.typ": fig, todofig
+#import "/common/series.typ": fig, todofig, sidebar, short-problem
 #import "/books/pssc-physics-2e/figures/ch06-figures.typ": *
 
 // p.82
@@ -341,6 +341,130 @@ It is quite possible to think of real motions in which the speed is constant and
 
 == The Description of Motion; Frames of Reference
 
-We have studied vectors largely in order to describe motion, to describe the successive positions of an object in space and how fast it moves through them. The graceful motions of a waltz can be described fully, if somewhat dully, as a sequence of positions of the hands, the feet, and the rest of the bodies of the dancers, an appropriate position for each instant of time. In fact,
+We have studied vectors largely in order to describe motion, to describe the successive positions of an object in space and how fast it moves through them. The graceful motions of a waltz can be described fully, if somewhat dully, as a sequence of positions of the hands, the feet, and the rest of the bodies of the dancers, an appropriate position for each instant of time. In fact,/* p.100 */ dancing to music implies a manner of time measurement. For each note, there is a correct figure of the dance; and to each note, a proper instant of time.
 
-// p.100 起由下一批次续录（本批次止于 p.99 末行 "In fact,"）。
+The simplest and most fundamental motion is the motion of a single object, whose parts we do not find it necessary to distinguish, either because we cannot observe them or because they remain fixed relative to one another. A planet, such as Jupiter, moves in the sky. We can represent its position at each instant of time by a vector which we imagine drawn from the earth to the planet Jupiter. An airplane drones on its course toward some destination; its positions can also be represented by vectors (Fig. 6-32). Neither the planet nor the airplane is a tiny point; and, if we wish to know what happens within them, we would need much more information than is given by these position vectors. But for many of the needs of astronomy or of navigation, it is sufficient to think of each as a point at the tip of a vector. As the planet or airplane moves, the vector moves, changing in magnitude and direction.
+
+// FIG 6-32: 线条图（飞机与三条位置矢量）、印刷页 p.100 右栏上；图中标注：present position、future position、past position、P、$\arrow(bold(R))_1$（past 方向）、$\arrow(bold(R))_2$（present 方向）、$\arrow(bold(R))_3$（future 方向）；原书图注全文：6-32 The positions of an airplane with respect to a point may be shown by position vectors giving distance and direction.
+// 图来源：待插图批次重绘（本批次只占位）
+#todofig("6-32")[The positions of an airplane with respect to a point may be shown by position vectors giving distance and direction.]
+
+In each of our examples the position vector extends from some identifiable point called the origin to the moving object, from the earth to Jupiter, from the control tower to the airplane. Furthermore, motion is always measured with respect to some frame of reference, and so are positions. The airplane's motion is described with respect to the earth's surface, for example, and so is the motion of the falling balls in Fig. 6-18.
+
+The motion of the airplane with respect to another airplane may be very different from its motion with respect to the ground. The motion of the thrown ball in Fig. 6-18 is just motion with a constant velocity with respect to the other ball falling on the left of the figure. The motion of Jupiter with respect to the sun is simpler than its motion with respect to the earth. To the driver of a moving car a raindrop falling vertically with respect to the earth rushes almost horizontally toward him. Motion is described differently depending on the frame of reference with respect to which we give the description.
+
+In general, we wish to view motion in such a way as to make it appear simple. We therefore place ourselves mentally in a frame of reference in which the motions are easy to describe, and draw the position vectors locating the object from the most convenient point. Another example will show what we mean. Suppose we stand on the earth again and look at the motion of a point on the edge of a slowly moving wheel of a car. The point moves through the curve illustrated in Fig. 6-33, a complicated curve known as a cycloid. A position vector from us/* p.101 */ as origin to a point on the wheel performs an extremely complicated motion. But a point on the earth is not always the most convenient origin for position vectors. We are far better off if we get in the car and hang out of the window to look at the wheel. The point on the wheel then moves steadily around a circle, and the motion of the position vector looks far simpler.
+
+// FIG 6-33: 照片（长曝光：滚动车轮轮缘一点的光迹形成摆线，轮心另一点的光迹为直线）、印刷页 p.100 底部通栏；原书图注全文：6-33 Path of a point on the rim of a rolling wheel. This curve, a cycloid, shows the path as it appears to an observer standing alongside. One small light was mounted on the rim of a wheel, and another light at the center. The camera shutter was held open while the wheel rolled.
+// 图来源：待插图批次裁剪或判定
+#todofig("6-33")[Path of a point on the rim of a rolling wheel. This curve, a cycloid, shows the path as it appears to an observer standing alongside. One small light was mounted on the rim of a wheel, and another light at the center. The camera shutter was held open while the wheel rolled.]
+
+In describing motion we try to put the origin in the most convenient place even though we are sometimes physically unable to go there. The motions of the planets, for example, look very complicated when we describe them with position vectors whose origin is in the earth. Copernicus pointed out that the planetary motions are much simpler to describe when we assume that the sun is the center of the solar system, and move the origin of the position vectors to the sun. Ever since Copernicus pointed out the importance of placing the origin in a convenient place, the proper choice of origin has been an important technique used by physicists to describe motion in simple terms.
+
+== Kinematics and Dynamics
+
+What we have been discussing is the branch of physics called _kinematics_ (after the Greek word _kinema_, meaning "motion"). It is that part of our subject which treats of the description of motion, without taking into account what it is that moves or what causes the motion. The science of mechanics, indeed much of physics, is dominated by the study of motion; but that study is complete only when we extend it to what is called _dynamics_ (after the Greek word _dynamis_, meaning "power"). In dynamics one discusses the causes of motion, what is moving, and how its nature affects the motion. In our study of kinematics, we needed to measure only positions and times; in dynamics, the pushes and pulls which cause and resist and determine motions must be taken into account as well.
+
+Motion can be simple or complex. The method of physics is to analyze first the simpler cases, to extract what we can from them, and to go forward to more and more complicated cases. It would be a mistake to think that a quick elementary study of physics can explain/* p.102 */ the breaking of the surf on a shore, the path of a jet plane in the sky, or the intricate rhythms of a diesel engine. But these motions and many more can be handled by pursuing the same methods of analysis that we have outlined here in simple cases. When, instead of a single separate object like a pebble or a car, a whole fluid like air or water is in motion, even the kinematics may become difficult. The eddies behind a spinning propeller and a flying baseball (Fig. 6-34) are complex indeed. Their study is a specialized kind of unraveling, requiring enormous "bookkeeping" operations to keep track of every small bit of the moving air. Powerful mathematical methods are needed, but the basic ideas used in solving such problems flow out of the discussion we have given; the underlying laws are not different. One may well be wary, though, of too simple an explanation of what is obviously kinematically complex. You cannot design airplanes or understand the weather without checking theories with experiments or without interpreting experimental results in terms of theories. We must go back and forth between theory and the experimental study of the real complex motions. Nevertheless, great progress has been and will be made with such a process. Nowhere in the whole domain of the motions of the natural world, here on earth or in the skies, in our large-scale machines or in our means of transport, have we yet found any case to which the analysis of mechanics does not apply. Where the kinematics is hard, progress is slow; where the kinematics is less demanding, progress is fast. In this course, where we are trying to learn fundamentals, we do not want to produce the false impression that there are no complex cases of interest; there are, especially in technology. In engineering and technology, the aim is to get something done for people to use; in a science such as physics, the aim is to understand and hence to predict and to control. In physics we seek out the simple and examine it, even if it is costly and difficult to attain. In engineering the orderly methods developed in this research are painstakingly and often brilliantly applied to more and more complex cases, which have clear usefulness for men. The complicated, trial-and-error extension always rests on the foundation of the simple and the well understood.
+
+// FIG 6-34: 照片（上下两幅半色调：上＝快速旋转的球把气流带走（棒球曲线球）；下＝4080 rpm 螺旋桨后的涡流）、印刷页 p.101 右栏（两幅叠置，占满整栏高）；原书图注全文：6-34 (Above) The motion imparted to air particles by a rapidly spinning ball, such as a pitcher throws for a curve, is an example of a very complex form of motion. (Below) Eddies formed behind a propeller spinning at 4080 rpm. This is another example of a highly complex motion. (Courtesy: F. N. M. Brown.)
+// 图来源：待插图批次裁剪
+#todofig("6-34")[(Above) The motion imparted to air particles by a rapidly spinning ball, such as a pitcher throws for a curve, is an example of a very complex form of motion. (Below) Eddies formed behind a propeller spinning at 4080 rpm. This is another example of a highly complex motion. (Courtesy: F. N. M. Brown.)]
+
+== The Speed of Light
+
+We have pointed out earlier that from everyday experiences we can develop a wide extension or extrapolation. This is the kind of thing we have just been doing, basing our study of motion on the ideas of space and time we have built up from experience. But if such schemes are pushed too far, they may go wrong. They need to be tested. For fifty years now, we have been finding that our usual notions of space and time, extremely reliable for most of the motions that we notice daily, do not work for extremely fast motions. For speeds which begin to be of the order of magnitude of that of light, the kinematics we have just discussed begins to go wrong. It turns out that the speed scale cannot be extended indefinitely; if you add velocities that are too big, you reach a region where the rules of addition go wrong. There arises a natural limit to speed, which cannot be surpassed. This universal speed limit is the speed of light in free space, which is known to be very close to $3 times 10^8 "m/sec"$. The speed of the fastest rockets does not exceed about $2 times 10^4 "m/sec"$. Speeds up to $10^5 "m/sec"$ span the whole range of speeds of every large object in the solar system, from planets and meteors to the engineering devices of man. Only small particles, electrons and their kin, move appreciably faster. These closely approach the speed of light. For their study, the ideas of relativity kinematics are needed. But for everything else—solar-system astronomy, engineering, or any large-scale laboratory physics, the kinematics we have studied, that of Newton, is accurate enough. This whole topic is an example of how you can begin with familiar ideas, which hold well over a wide range, and reform them entirely when you reach another order of magnitude. The fact that familiar ideas may be modified to fit extreme conditions does not end their meaning and usefulness in the domain for which they were originally built up and in which they have been amply tested. Newtonian kinematics is a good approximation to relativity kinematics whenever the speeds are small compared with the speed of light.
+
+// p.103
+#sidebar[
+  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+
+  + #short-problem("6-2")[You may walk the following distances, one after another, in any order you choose: (a) go 3 meters due east; (b) go 2 meters due north; (c) go 3 meters due west. What is the farthest you can be from your starting point at the end of your walk? (Section 2.)]
+
+  + Show that the sum and difference of two perpendicular vectors of equal lengths are also perpendicular and of the same length.
+
+  + A man follows this route: From his house he travels four blocks east, three blocks north, three blocks east, six blocks south, three blocks west, three blocks south, two blocks east, two blocks south, eight blocks west, six blocks north, and two blocks east. How far and in what direction will he be from home?
+
+  + Suppose you have three sticks 4.00, 5.00, and 6.00 ft long which can be joined by connecting the ends at a $90 degree$ angle. \
+    #h(1em)\(a) What is the largest displacement possible between the unconnected ends of the sticks? \
+    #h(1em)\(b) Displacement vectors can be added in any order and the result is the same. Why do you get different lengths between the ends of the sticks in this problem when you change the order of the sticks?
+
+  + #short-problem("6-3")[What is the difference between (5)(6 km/hr, west) and (5 hr)(6 km/hr, west)? (Section 3.)]
+
+  + (a) Find the result of adding a vector 2 cm east to one 3 cm northwest. \
+    #h(1em)\(b) Find the result of adding a vector 8 cm east to one 12 cm northwest. \
+    #h(1em)\(c) Compare the results of parts (a) and (b), and state a theorem about adding a pair of vectors which are multiples of another pair. Can you prove the theorem in general?
+
+  + #short-problem("6-4")[If you are in a free balloon being carried along by the wind at a constant velocity, and you hold a lightweight cloth flag in your hand, which way will the flag wave? (Section 4.)]
+
+  + Suppose an airplane flies in a circle of circumference 10 miles at a constant speed of 100 mph. \
+    #h(1em)\(a) What is the change in velocity in one fourth of a revolution? \
+    #h(1em)\(b) What is the change in velocity in one half of a revolution?
+
+  + An airplane maintains a heading of due south at an airspeed of 540 mi/hr. It is flying through a jet stream which is moving east at 250 mi/hr. \
+    #h(1em)\(a) In what direction is the plane moving with respect to the ground? \
+    #h(1em)\(b) What is the plane's speed with respect to the ground? \
+    #h(1em)\(c) What distance over the ground does the plane travel in 15 min?
+
+  + An airplane is flying toward a destination 200 miles due east of its starting point, and the wind is from the northwest at 30 mi/hr. The pilot wishes to make the trip in 40 min. \
+    #h(1em)\(a) What should be the heading? \
+    #h(1em)\(b) At what airspeed should he fly?
+
+  + A steamer is traveling directly south at 25 km/hr in an area where the wind is from the southwest at 18 km/hr. What is the angle from true north of the smoke trail from the stack?
+
+  + A man rows a boat "across" a river at 4.0 mi/hr (i.e., the boat is always kept headed at right angles to the stream). The river is flowing at 6.0 mi/hr and is 0.20 mi across. \
+    #h(1em)\(a) In what direction does his boat actually go relative to the shore? \
+    #h(1em)\(b) How long does it take him to cross the river? \
+    #h(1em)\(c) How far is his landing point downstream from his starting point? \
+    #h(1em)\(d) How long would it take him to cross the river if there were no current?
+
+  + #short-problem("6-5")[If north and east are selected as perpendicular reference directions, what are the components of a velocity vector of magnitude 100 mi/hr and direction $30 degree$ west of south? (Section 5.)]
+
+  + #short-problem("6-5")[If the $x$ and $y$ axes are perpendicular reference directions, what is the component in the $y$ direction of a vector of length 2 in the $x$ direction? (Section 5.)]
+
+  + What is the magnitude of a displacement whose components along the perpendicular $x$, $y$, and $z$ axes are respectively 4.00 m. 2.50 m, and 8.50 m?
+
+  + #short-problem("6-6")[Suppose you were told that Fig. 6-18 represented two balls thrown _upward_. In what way would Fig. 6-21 have to be changed in order to correspond to the motion of the right-hand ball? (Section 6.)]
+
+  + #short-problem("6-7")[Is motion at constant speed restricted to either a straight line or a circular path? (Section 7.)]
+
+  + #short-problem("6-7")[How can a motion with constant speed be an accelerated motion? (Section 7.)]
+
+  + An object moving in a circular path with a constant speed of 2.0 m/sec changes direction by $30 degree$ in 3.0 seconds. \
+    // p.104
+    #h(1em)\(a) What is its change in velocity? \
+    #h(1em)\(b) What is its average acceleration during the 3.0 seconds?
+
+  + A watch has a second hand 2.0 cm long. \
+    #h(1em)\(a) Compute the speed of the tip of the second hand. \
+    #h(1em)\(b) What is the velocity of the tip of the second hand at 0.0 seconds? at 15 seconds? \
+    #h(1em)\(c) Compute its change in velocity between 0.0 and 15 seconds. \
+    #h(1em)\(d) Compute its average vector acceleration between 0.0 and 15 seconds.
+
+  + #short-problem("6-8")[Describe the motion of a swing as it is seen from another swing exactly like it, when both swings started together in the same direction with the same push. (Section 8.)]
+
+  + #short-problem("6-8")[In Fig. 6-18, how does the left-hand ball appear to move, to a fly sitting on the other ball? (Section 8.)]
+
+  + A bug placed at the center of a phonograph turntable crawls at a constant speed directly toward a point on the edge of the turntable. Describe the motion of the bug as seen by you from above when the turntable has a speed of 16 revolutions per minute and it takes the bug 15 seconds to crawl from the center to the edge of the turntable.
+
+  + A plane flying north at 320 km/hr passes directly under another plane flying east at 260 km/hr. \
+    #h(1em)\(a) What is the horizontal component of the displacement of the second plane relative to the first 20 minutes after they pass each other? 50 minutes after they pass? \
+    #h(1em)\(b) What is the horizontal component of the velocity of the plane flying east relative to the plane flying north? \
+    #h(1em)\(c) Does the direction of this velocity vector (relative to the earth) change?
+
+  + An ocean liner is traveling at 18 km/hr. A passenger on deck walks toward the rear of the ship at a rate of 4.0 m/sec. After walking 30 meters he turns right and walks at the same rate to the rail, which is 12 meters from his turning point. \
+    #h(1em)\(a) What is his velocity relative to the water surface while walking to the rear? While walking toward the rail? \
+    #h(1em)\(b) Draw the displacement vectors relative to the water surface for his stroll. What was the total displacement from his starting point?
+]
+
+=== FURTHER READING
+
+These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
+
+GALILEO GALILEI, _Dialogues Concerning Two New Sciences_, translated by H. Crew and A. de Salvio. Macmillan, 1914. (Reprinted by Dover.) The section entitled "The Fourth Day."
+
+HOLTON, G., and ROLLER, D. H. D., _Foundations of Modern Physical Science._ Addison-Wesley, 1958. (Chapter 3)
+
+ROGERS, ERIC M., _Physics for the Inquiring Mind._ Princeton University Press, 1960. Many sample problems in vector math. (Chapter 2)
+
+_Vectors—A Programmed Text for Introductory Physics._ Appleton-Century-Crofts, 1962: Basic Systems. An excellent book for the student who wants additional explanation and practice in vector additions and subtractions.

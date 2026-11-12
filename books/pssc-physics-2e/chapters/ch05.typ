@@ -313,3 +313,324 @@ In general, the value of the average velocity depends on which time interval $De
 If, during $Delta t$, the instantaneous velocity is changing noticeably, it may differ at almost every moment from the average velocity for that interval. At some moments it may be greater, at other moments smaller, than the average velocity. Only when the tangent to the position-time curve is parallel to the average-velocity straight line are they the same. For example, on the last graph they are the same only at $t = 18$ sec. The instantaneous velocity can be thought of as the average velocity over a time interval so short that the changes in velocity occurring during that interval may be neglected.
 
 We have already studied the case in which the instantaneous velocity equals the average velocity at every moment: motion at constant velocity. In this case, no matter whether we choose a long or a short time interval, the average velocity will be the same; hence, the instantaneous velocity cannot be different. You can see this graphically from Fig. 5-18 by imagining the points $A'$ and $B'$ very close together.
+
+// p.71
+== Acceleration
+
+A driver might observe that his car can reach 50 mi/hr in 10 seconds starting "from a standstill." He would be talking about the _acceleration_ of his car, how fast its velocity changes. Let us suppose that Fig. 5-28 is the graph of the velocity versus time for the car. For simplicity we start with a straight-line graph; for a real car the graph might not be straight, but we shall consider more complicated graphs shortly. Figure 5-28 says that the car speeds up to 50 mi/hr in 10 seconds, or 5.0 mi/hr in each second. (We write this as 5.0 mi/hr/sec or 5.0 mi/hr-sec and read it "5.0 miles per hour per second.") The quantity 50 mi/hr in 10 seconds or 5.0 miles per hour per second is a measure of the _acceleration_.
+
+#todofig("5-28")[A velocity-time graph for an acceleration of 5.0 _mi/hr-sec_.]
+// FIG 5-28: 线条图、印刷页 p.71、图题全文：A velocity-time graph for an acceleration of 5.0 mi/hr-sec.（图题中 mi/hr-sec 为斜体）
+
+Figure 5-29 is the graph of the velocity versus time for another car. Notice that at "zero" time the car is going 10 mi/hr and that 30 seconds later it is going 55 mi/hr. The velocity has therefore increased 45 mi/hr in 30 seconds. The acceleration is therefore given by $a$ = 45 mi/hr in 30 seconds or $a$ = 1.5 mi/hr-sec.
+
+#todofig("5-29")[Graph of velocity vs. time for a car that is in motion at $t$ = 0. What is the car's acceleration?]
+// FIG 5-29: 线条图、印刷页 p.71、图题全文：Graph of velocity vs. time for a car that is in motion at t = 0. What is the car's acceleration?
+
+If we represent the quantities by symbols, we can use them in writing an algebraic expression for this calculation. Call the two times $t_1$ and $t_2$, and use $v_1$ and $v_2$ for the corresponding velocities at these two times. The acceleration is then given by the relation
+
+$ a = frac(v_2 - v_1, t_2 - t_1) = frac(Delta v, Delta t), $
+
+where we use the $Delta$ notation that was introduced in Section 5-5.
+
+There is a simple geometrical significance to this equation. Just as $Delta x \/ Delta t$ is the slope of the $x$ versus $t$ graph, so the right-hand side of this equation is the slope of the velocity versus time graph. So we can say that the acceleration is equal to the slope of the graph of $v$ versus $t$.
+
+If a graph of velocity vs. time is of the type shown in Fig. 5-30, we see that the car is slowing down. At the initial time $t = 0$, it is going 40 mi/hr. Fifty seconds later it is going 10 mi/hr. In this time interval, $Delta t = 50 "sec"$, the change in velocity is $Delta v = -30 "mi/hr"$. Thus,
+
+$ a = frac(-30 "mi/hr", 50 "sec") = -0.60 "mi/hr-sec". $
+
+#todofig("5-30")[Deceleration is shown by a negative slope on the velocity vs. time graph.]
+// FIG 5-30: 线条图、印刷页 p.71、图题全文：Deceleration is shown by a negative slope on the velocity vs. time graph.
+
+// p.72
+When $Delta v \/ Delta t$ has a minus sign, it means that the motion is backward, in the negative direction. What does a minus sign mean here for the acceleration? In this case the minus sign tells us that during the interval 0 to 67 sec, the car is moving in the positive direction but is slowing down; and from 67 sec to 80 sec it is moving in the negative direction and speeding up. In general, the minus sign means that the change in velocity $Delta v$ is in the negative direction. This happens either when an object which is moving in the positive direction along the $x$ coordinate line slows down, or when an object which is moving in the negative direction speeds up. Indeed, if an object is moving in the positive direction but has a negative acceleration, it will slow down, stop momentarily, and then go backward, retracing its path at an increasing pace.
+
+So far we have talked about constant acceleration---that is, about uniform changes of velocity. Let us now consider Fig. 5-31 (a), which shows another graph of velocity against time. What is the acceleration when 20 seconds have elapsed? In other words, what is the instantaneous acceleration at $t = 20$ seconds?
+
+We know that if we magnified the portion near $t = 20$ seconds sufficiently, it would appear to be straight. The slope of this straight segment would then be the acceleration. Furthermore, as we have seen, instead of magnifying we can draw a straight line tangent to the graph at $t = 20$ seconds, and we can find the slope of the curve by measuring the slope of this tangent line. In view of the definition of the slope, the _instantaneous acceleration_ at a time $t$ equals the slope of the graph of velocity versus time. In Fig. 5-31 (a), by choosing two points (1 and 2) on the tangent line we find the instantaneous acceleration to be
+
+$ a = frac(v_2 - v_1, t_2 - t_1) = frac(50 "m/sec" - 20 "m/sec", 30 "sec" - 10 "sec") = 1.5 thin "m/sec"^2 "at " t = 20 "sec". $
+
+The notation m/sec² means "meters per second per second." In Fig. 5-31 (b), the instantaneous acceleration is
+
+$ a = frac(20 "m/sec" - 50 "m/sec", 40 "sec" - 20 "sec") = -1.5 thin "m/sec"^2 "at " t = 30 "sec". $
+
+#todofig("5-31")[To find the instantaneous acceleration, find the slope of the tangent line at the point being considered. (a) Positive acceleration. (b) Negative acceleration.]
+// FIG 5-31: 线条图（(a)(b) 两幅上下排布）、印刷页 p.72、图题全文：To find the instantaneous acceleration, find the slope of the tangent line at the point being considered. (a) Positive acceleration. (b) Negative acceleration.
+
+We can also express the instantaneous acceleration in the language of Section 5-6 as
+
+$ a = lim_(Delta t -> 0) frac(Delta v, Delta t). $
+
+In addition to the instantaneous acceleration at each moment, we define the _average acceleration_ for any time interval $Delta t$ as
+
+$ a_"ave" = frac(Delta v, Delta t). $
+
+This tells us the overall change of $v$ in that particular time interval. The instantaneous acceleration at time $t$ is the average acceleration for a very short time interval which includes $t$. If the acceleration does not change as time goes on, the average acceleration and the instantaneous acceleration are equal at any time.
+
+// p.73
+== Useful Results for Motion with Constant Acceleration
+
+When the acceleration is constant, the methods that we have been developing enable us to express several useful relationships in the form of equations. Consider an object whose velocity increases uniformly with time as shown by the graph in Fig. 5-32. Let us see what happens during a certain time interval. At the beginning of this time interval the velocity is called $v_i$ (the subscript "i" means initial), and the corresponding time is called $t_i$. At the end of this time interval, the velocity is called $v_f$ (the subscript "f" means final), and the corresponding time is called $t_f$. Because the acceleration is constant, we have
+
+$ v_f - v_i = a (t_f - t_i) = a t, quad (1) $
+
+where $t$ is the time interval between the initial time $t_i$ and the final time $t_f$. To find the displacement during this interval we can compute the shaded area in Fig. 5-32. From the trapezoid formula (or by adding the "areas" of the rectangle and the triangle), we get
+
+$ d = frac(1,2)(v_f + v_i) t, quad (2) $
+
+a relationship between the displacement, the initial and final velocities, and the duration of the time interval.
+
+We can also find a relation between the speeds and the displacement for constant acceleration. Solving Equation (1) for $t$, we get
+
+$ t = frac(v_f - v_i, a). $
+
+Now, substituting this expression for $t$ in Equation (2), we get
+
+$ d = frac(1,2)(v_f + v_i) frac(v_f - v_i, a). $
+
+Finally, on carrying out the multiplication, we have
+
+$ 2 a d = v_f^2 - v_i^2 \
+  "or" quad quad v_f^2 = v_i^2 + 2 a d. quad (3) $
+
+Because of the squares on the $v_f$ and $v_i$, we lose our information about the directions (+ or $-$) of the velocities. Thus, we have only a relation between the squares of the speeds, the displacement, and the acceleration. However, it is often useful, and will even prove essential in our discussion of kinetic energy in Part III.
+
+Also, if we solve for the final velocity $v_f$ in Equation (1) and substitute it into Equation (2), we get a relation connecting the displacement, the acceleration, the time interval, and the initial velocity:
+
+$ d = v_i t + frac(1,2) a t^2. quad (4) $
+
+There is a simple meaning to the two terms on the right-hand side of Equation (4). The term $v_i t$ gives the displacement of the car if its velocity had stayed constant at $v_i$ during the time interval, while the second term gives the displacement the car would have if it had started from rest at the initial time. You can verify these statements by first setting $a = 0$, then $v_i$ equal to zero, in Equation (4).
+
+Some examples will show you the use of these equations. Suppose a sports car accelerates at a constant rate, changing its velocity in 6.0 seconds from +10 m/sec to +28 m/sec. What is the acceleration and how far does the car go in this time interval?
+
+We find its acceleration from Equation (1):
+
+$ a = frac(v_f - v_i, t_f - t_i) = frac(28 "m/sec" - 10 "m/sec", 6.0 "sec" - 0.0 "sec") = +3.0 thin "m/sec"^2. $
+
+#todofig("5-32")[The velocity vs. time graph of a motion with constant acceleration. The slope $(v_f - v_i) \/ (t_f - t_i)$ of the graph is the acceleration, and the area under the graph is the displacement.]
+// FIG 5-32: 线条图、印刷页 p.73、图题全文：The velocity vs. time graph of a motion with constant acceleration. The slope (v_f − v_i)/(t_f − t_i) of the graph is the acceleration, and the area under the graph is the displacement.
+
+// p.74
+We find the displacement from Equation (4):
+
+$ d = (10 "m/sec")(6.0 "sec") \
+  quad + frac(1,2)(3.0 thin "m/sec"^2)(36 thin "sec"^2) = +114 "m". $
+
+You can check this result for $d$ by using Equation (3). (Try it.)
+
+As another example, suppose a car starts from rest and accelerates at +2 mi/hr-sec for a distance of $1/9$ mi. How fast will it then be traveling and how long does it take to cover this distance?
+
+We have two units of time, hours and seconds. It is convenient to eliminate one in favor of the other. In the following calculations we choose to express all times in hours. For this purpose, we write
+
+$ a = +2 frac("mi", "sec") = +2 (frac(1 "mi", 1 "hr" times 1 "sec")). $
+
+Then we replace 1 sec by $1/3600$ hr; therefore,
+
+$ a = +2 (frac(1 "mi", 1 "hr" times frac(1,3600) "hr")) = +7200 thin "mi/hr"^2. $
+
+Now to find the final speed we use Equation (3), which becomes
+
+$ v_f^2 = 2 a d, "because" v_i = 0. $
+
+The result is
+
+$ v_f^2 = 2 (7200 frac("mi", "hr"^2)) (frac(1,9) "mi") = 1600 frac("mi"^2, "hr"^2) \
+  v_f = 40 "mi/hr". $
+
+The direction of $v_f$ will be the same as the direction of $a$, since the object started from rest. Thus, the final velocity is +40 mi/hr. We can find the time from Equation (1), which becomes $v_f = a t_f$, since $v_i$ and $t_i$ = 0. Therefore
+
+$ t_f = frac(+40 "mi/hr", +7200 thin "mi/hr"^2) = frac(1,180) "hr or" 20 "sec". $
+
+A word of caution is very necessary concerning the use of these equations. We stated at the beginning of this section that we were assuming that the acceleration is constant---these equations are correct _only_ for the case of constant acceleration. They are an abbreviated form---a summary---of the graphical methods we have developed for these cases. But when you have a case with variable acceleration, you must apply the more powerful graphical techniques.
+
+== Summary
+
+In this chapter we have been studying straight-line kinematics---the story of motion along a straight path and of the relationships between time and position in describing this motion. After carefully defining the position of the moving object and its changes of position by the displacement, we then investigated a simple example of motion in a single direction at constant velocity. The displacement was just the product of velocity and the time of travel in this case. We could not use this simple relation when the velocity was not constant, for we did not know in advance which of the various velocities to multiply by the time. However, we were able to show how the displacement could be obtained with the help of a graph of velocity versus time, such as that shown in Fig. 5-33. The shaded "area" in the figure shows the displacement occurring between the times $t_i$ and $t_f$.
+
+This graph can do more for us. By drawing a tangent to the graph at any particular time, such as $t$, we can determine the slope of the graph at this point. This quantity is the instantaneous acceleration---the rate at which the velocity is changing. Thus, the instantaneous acceleration at the time $t$ in Fig. 5-33 is
+
+$ a = lim_(Delta t -> 0) frac(Delta v, Delta t) = frac(v_2 - v_1, t_2 - t_1). $
+
+#todofig("5-33")[Uses of the velocity vs. time graph.]
+// FIG 5-33: 线条图、印刷页 p.74、图题全文：Uses of the velocity vs. time graph.
+
+// p.75
+When the curve is a straight line, as at the right of Fig. 5-33, the acceleration remains constant. Under such circumstances, it is very easy to compute the "area" under the graph, and we have been able to arrive at algebraic equations that tell the full story of motion at constant acceleration. The use of graphs is not limited to this simple case, however. They furnish a quite general way of studying motion.
+
+Another valuable graph is that of position versus time, such as is shown in Fig. 5-34. From this graph we can find the velocity as well as the displacement. The slope of this graph at any particular time is the value:
+
+$ v = lim_(Delta t -> 0) frac(Delta x, Delta t) = frac(x_2 - x_1, t_2 - t_1). $
+
+Although we have gone far in our study of motion, there are still questions we cannot answer. In the next chapter we shall get away from the restriction of motion along a straight line. We shall extend our ideas so that we can consider motion in all directions: up-down, north-south, east-west. We shall then be able to describe many of the real motions that we found in nature.
+
+#todofig("5-34")[Velocity can be determined from the position-time graph.]
+// FIG 5-34: 线条图、印刷页 p.75、图题全文：Velocity can be determined from the position-time graph.
+
+// p.76：整页仅含 Fig. 5-35、Fig. 5-36、Fig. 5-37 三幅图及图题（For Problem 5 / 7 / 8），无正文；三图占位已置于对应习题之后。
+// p.77
+#sidebar[
+  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+
+  + #short-problem("5-2")[What is the displacement of a car which travels at a steady velocity of 40 mi/hr (a) for 3 hr, (b) for $1/2$ hr? (Section 2.)]
+
+  + A Volkswagen and a Cadillac are driven on the same 80-mile trip. The Volkswagen travels at 50 mi/hr all the time. The Cadillac starts at the same time, driving at 60 mi/hr, but the driver stops for ten minutes after he has traveled for half an hour. \
+    #h(1em)\(a) Make a graph of velocity versus time for the two cars. \
+    #h(1em)\(b) Which car is the first to arrive at the destination?
+
+  + Data for a trip made in a car is given in the accompanying table:
+
+    #table(
+      columns: 3,
+      [Time Interval], [Duration of Interval (hr)], [Velocity (mi/hr)],
+      [1], [0.10], [20],
+      [2], [0.40], [60],
+      [3], [0.20], [20],
+    )
+
+    #h(1em)\(a) How far does the car go in the first interval? \
+    #h(1em)\(b) What is the displacement for the trip? \
+    #h(1em)\(c) Make a graph of velocity versus time for this trip. \
+    #h(1em)\(d) How long does it take the car to travel the first 14 miles? \
+    #h(1em)\(e) Indicate the area on your graph which corresponds to the first 14 miles of travel.
+
+  + The following experiment was done at Marineland to determine the speed of a porpoise. A movie camera was set up to photograph through a window in the side of the tank where the porpoise passed close by just before jumping.
+
+    One sequence of pictures showed the porpoise's snout entering the left side of one frame. Eight frames later his tail was in about the same position. The camera took pictures at the rate of 24 frames/sec. The length of the porpoise is known to be 1.9 meters. \
+    #h(1em)\(a) What was the speed of the animal? \
+    #h(1em)\(b) If instead of crossing the line of sight at right angles the porpoise had crossed it at an angle of 60°, what would the calculated value of the speed be?
+
+  + #short-problem("5-3")[Which graph in Fig. 5-35 is closest to the velocity versus time graph of a stone which is thrown straight up into the air at time $t = 0$ and returns to the earth at $t = t_f$? (Section 3.)]
+
+    // FIG 5-35: 线条图（(a)(b)(c) 三幅小图并排，各为 velocity-time 折线）、印刷页 p.76、图题全文：For Problem 5.
+    #todofig("5-35")[For Problem 5.]
+
+  + The accompanying data show the instantaneous velocity of a car at intervals of 1 second. Plot the velocity versus time, and use your graph to answer the following questions. \
+    #h(1em)\(a) How fast is the car going at 2.6 sec? At 4.8 sec? \
+    #h(1em)\(b) How far did the car travel between the two instants in part (a)?
+
+    #table(
+      columns: 2,
+      [Time (sec)], [Velocity (m/sec)],
+      [0.0], [10.0],
+      [1.0], [12.4],
+      [2.0], [14.8],
+      [3.0], [17.2],
+      [4.0], [19.6],
+      [5.0], [22.0],
+      [6.0], [24.4],
+    )
+
+  + A train speeds up according to the velocity-time graph shown in Fig. 5-36. How far does it travel in the first six minutes?
+
+    // FIG 5-36: 线条图（坐标图，速度趋近 70 mi/hr）、印刷页 p.76、图题全文：For Problem 7.
+    #todofig("5-36")[For Problem 7.]
+
+  + Car $A$ is stopped at a traffic light. The light turns green and $A$ starts up. Just as it does so, car $B$ passes it, going at a steady velocity. Their velocity-time curves are shown in Fig. 5-37. \
+    #h(1em)\(a) How long does it take car $A$ to be going as fast as car $B$? \
+    #h(1em)\(b) At that time, how much is car $B$ ahead of car $A$? \
+    #h(1em)\(c) Which car is ahead, and by how much, at the end of 0.010 hour? \
+    #h(1em)\(d) At what time does car $A$ catch up with car $B$? \
+    #h(1em)\(e) How far have they traveled from the traffic light by the time car $A$ catches up?
+
+    // FIG 5-37: 线条图（car A 加速曲线与 car B 水平线）、印刷页 p.76、图题全文：For Problem 8.
+    #todofig("5-37")[For Problem 8.]
+
+  + A car is traveling along a road at a steady velocity. It passes an unmarked police car parked beside the road. The police car accelerates, overtakes the speeding car, passes it, and signals it to a stop. Sketch a graph showing the velocities of the two cars plotted against time.
+
+  + #short-problem("5-4")[Does the graph of a car trip in Fig. 5-38 represent a real situation? Explain. (Section 4.)]
+
+    // FIG 5-38: 线条图（position-time 平行四边形状折线）、印刷页 p.77、图题全文：For Problem 10.
+    #todofig("5-38")[For Problem 10.]
+
+// p.78：整页仅含 Fig. 5-39、Fig. 5-40 两幅图及图题（For Problem 12 / 13），无正文；两图占位已置于对应习题之后。
+// p.79
+  + A man walks to the corner to mail a letter and comes back. Sketch graphs showing his velocity and position plotted against time.
+
+  + Find the slopes of the graphs in Fig. 5-39. State the units in each case.
+
+    // FIG 5-39: 线条图（(a)(b)(c)(d) 四幅小图）、印刷页 p.78、图题全文：For Problem 12.
+    #todofig("5-39")[For Problem 12.]
+
+  + The position-time graph of a car traveling along a road is shown in Fig. 5-40. Make a graph of its velocity versus time.
+
+    // FIG 5-40: 线条图（position-time 折线，0.50 hr 处变陡）、印刷页 p.78、图题全文：For Problem 13.
+    #todofig("5-40")[For Problem 13.]
+
+  + John rode his bicycle as fast as he could from his house to Tom's house. After a short time he rode back as fast as he could. Figure 5-41 shows a position-time graph of his trip. Plot the velocity-time graph of John's trip. From the information given and your graph, what would you give as a plausible description of the road between John's and Tom's houses?
+
+    // FIG 5-41: 线条图（position-time 曲线，峰值 5 miles）、印刷页 p.79、图题全文：For Problem 14.
+    #todofig("5-41")[For Problem 14.]
+
+  + #short-problem("5-6")[What is the average velocity over the first 90 sec in the graph of Fig. 5-25? (Section 6.)]
+
+  + The position-time graph of a car is shown in Fig. 5-42. \
+    #h(1em)\(a) At what time is the car going at the greatest velocity? \
+    #h(1em)\(b) How fast is it traveling at that time? \
+    #h(1em)\(c) How fast is the car going at 0.70 hour? \
+    #h(1em)\(d) What is the average velocity for the first 0.70 hour?
+
+    // FIG 5-42: 线条图（position-time 曲线，带网格）、印刷页 p.79、图题全文：For Problem 16.
+    #todofig("5-42")[For Problem 16.]
+
+// p.80
+  + A train travels 60 mi/hr for 0.52 hr, 30 mi/hr for the next 0.24 hr, and then 70 mi/hr for the next 0.71 hr. What is its average velocity for the trip?
+
+  + #short-problem("5-7")[In Fig. 5-30, is the velocity zero at any time on the graph? Is the acceleration zero at any time on the graph? (Section 7.)]
+
+  + A car driving along a highway slows down as it enters a small village. It is stopped by a traffic light in the center, goes on to the edge of the village, and speeds up again. Sketch graphs, one above the other, showing its velocity, its position, and its acceleration plotted against time.
+
+  + A car going at 20 mi/hr accelerates to 60 mi/hr in 6.0 seconds. What is the average acceleration?
+
+  + From the graph of velocity versus time for a car shown in Fig. 5-43, deduce the graph of acceleration versus time.
+
+    // FIG 5-43: 线条图（velocity-time 曲线，带网格）、印刷页 p.80、图题全文：For Problem 21.
+    #todofig("5-43")[For Problem 21.]
+
+  + Make a graph of position versus time for the car of Problem 21.
+
+  + #short-problem("5-8")[In what portion of the graph in Fig. 5-33 can you use the equations of Section 5-8? (Section 8.)]
+
+  + A bobsled has a constant acceleration of 2.0 m/sec² starting from rest. \
+    #h(1em)\(a) How fast is it going after 5.0 seconds? \
+    #h(1em)\(b) How far has it traveled in 5.0 seconds? \
+    #h(1em)\(c) What is its average velocity in the first 5.0 seconds? \
+    #h(1em)\(d) How far has it traveled by the time its velocity has reached 40 m/sec?
+
+  + A car, initially traveling at uniform velocity, accelerates at the rate of 1.0 m/sec² for a period of 12 seconds. If the car traveled 190 meters during this 12-second period, what was the velocity of the car when it started to accelerate?
+
+  + Assume that the express train mentioned at the very beginning of the chapter stops with uniform acceleration. \
+    #h(1em)\(a) How long does it take to stop? \
+    #h(1em)\(b) What is the acceleration during the braking? \
+    #h(1em)\(c) Plot the position of each train versus time on the same graph and from this find whether or not a collision takes place.
+
+  + A pedestrian is running at his maximum speed of 6.0 m/sec to catch a bus stopped by a traffic light. When he is 25 meters from the bus the light changes and the bus accelerates uniformly at 1.0 m/sec². By use of a graph find either (a) how far he has to run to catch the bus or (b) his frustration distance (closest approach).
+
+  + Figure 5-44 is a multiple-flash photograph of a moving ball taken at $1/30$ sec intervals. The ball is moving from left to right, and the zero point on the scale lines up with the right-hand edge of the ball's initial position. \
+    #h(1em)\(a) Plot a graph of position against time to describe this motion. \
+    #h(1em)\(b) From your graph in (a), construct a velocity-time graph. \
+    #h(1em)\(c) What does your velocity-time graph tell you about the acceleration of the moving ball?
+
+    // FIG 5-44: 照片（多次闪光摄影的滚球与标尺）、印刷页 p.80、图题全文：For Problem 28. The scale is measured in meters.
+    #todofig("5-44")[For Problem 28. The scale is measured in meters.]
+
+// p.81
+  + A rocket which placed a satellite in orbit attained a velocity of $2.90 times 10^4$ km/hr in 2.05 minutes. \
+    #h(1em)\(a) What was the average acceleration in km/hr-sec? In m/sec²? \
+    #h(1em)\(b) If the rocket had enough fuel to maintain this same acceleration for an hour, what velocity would it have at the end of the hour if it started from rest? \
+    #h(1em)\(c) How far would it travel during this hour?
+]
+
+=== FURTHER READING
+
+These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
+
+COHEN, I. BERNARD, _The Birth of a New Physics_. Doubleday Anchor, 1960: Science Study Series. Aristotelian concepts of motion are contrasted with the inertial and accelerated motions of modern physics. (Chapters 2 and 5)
+
+GRIFFIN, DONALD R., _Echoes of Bats and Men_. Doubleday Anchor, 1959: Science Study Series. The problems that arise in measuring sound velocity and the ingenuity used in solving them should be illuminating to the student. (Chapter 3)
+
+HOLTON, G., and ROLLER, D. H. D., _Foundations of Modern Physical Science_. Addison-Wesley, 1958. A good parallel discussion. (Chapter 1)
+
+LITTLE, NOEL C., _Physics_. D. C. Heath, 1953. Sample problems are used to illustrate methods of solution in linear and accelerated motions. (Chapter 6)
+
+MICHELS, WALTER C., and PATTERSON, A. L., _Elements of Modern Physics_. Van Nostrand, 1951. A discussion of similar material. (Chapter 3)

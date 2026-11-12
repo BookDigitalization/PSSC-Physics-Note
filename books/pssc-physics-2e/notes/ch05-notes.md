@@ -159,3 +159,87 @@
 
 - 章 5 全章 p.54–p.81；至此已录 **p.54–p.70**。**p.71–p.81 共 11 页未录入**，留给下一批次，未跳页、未补写。
 - p.70 末句 "…by imagining the points A′ and B′ very close together." 为完整段落结束，无跨页断句，断点干净。
+
+---
+
+# Ch.5 续录报告（第 5 章续录员·后半，cont3-ch05）
+
+续录批次范围：印刷页 **p.71–p.81**（p.70 经与扫描核对断点无误，ch05.typ 末句 "…by imagining the points A′ and B′ very close together." 一致，未重写）。章 5 至此**全章录完（p.54–p.81）**。页码标记：`// p.71`、`// p.72`、`// p.73`、`// p.74`、`// p.75`、`// p.76`（整页仅图注释）、`// p.77`、`// p.78`（整页仅图注释）、`// p.79`、`// p.80`、`// p.81`，未估页；本批次所有印刷页边界都落在段/公式/图之间，无跨页断句，故无行内 `/* p.N */`。
+
+## ① 完成页范围 / 看图记录 / 改动文件
+
+- 已录入 p.71–p.81 共 11 页：`== Acceleration`（5-7）、`== Useful Results for Motion with Constant Acceleration`（5-8，含原书编号公式 (1)–(4)）、`== Summary`（5-9）、p.76 整页图（5-35/5-36/5-37）、`FOR HOME, DESK, AND LAB` 栏目（p.77–p.81，习题 1–29，其中 1、5、10、15、18、23 带星号）、`=== FURTHER READING`（5 条书目）。
+- **逐页看图**：`build/agents/cont3-ch05/pages/p0070.png…p0081.png`（`render-pages.py 70-81 --dpi 200`）**12 页整页图全部用 ViewImage 看过**（p.70 仅核对断点）；另用 `uv run python build/agents/cont3-ch05/zoom.py`（自写 clip 放大脚本）做 20 余次 420–500 dpi clip 放大，逐块 ViewImage 核对：p.71 全左栏与三幅图题、p.72 首段数字（67/80 sec）与两处行间公式、p.72 右栏 lim 公式与 a_ave、p.73 公式 (1)(2)(3) 的下标 i/f（含 (2) 中 **v_f + v_i 次序**）、图 5-32 图题、p.74 三个分数（1/9 mi、1/3600 hr、1/180 hr）、v_f²=2(7200)(1/9)=1600 一段、Summary 两段与 lim 公式、图 5-33 图题、p.75 公式前句 "is the value:"、p.77 习题 1–10 全文与两个表、p.79 习题 11–16、p.80 习题 17–28（含 **Problem 24 首词 "bobsled"**）、p.81 习题 29 指数（**2.90 × 10⁴** km/hr）与 FURTHER READING 五条书目。
+- 改动/新建文件：
+  - `books/pssc-physics-2e/chapters/ch05.typ`（仅在末尾续写，未动已有内容）
+  - `books/pssc-physics-2e/notes/ch05-notes.md`（本报告追加小节）
+  - `build/agents/cont3-ch05/` 下临时文件：`pages/p0070-81.png`、`zoom.py`、`z-*.png`、`main.typ`、`out.pdf`、`c-*.png`、`full-*.png`、`spacetest.typ/.pdf/.png`
+  - 未改 `common/`、`main.typ`、`CHAPTERS.md`、`REVISIONS.md`、`CHECKLIST.md`、`TERMINOLOGY.md`、其它章文件、`original/`；未执行 git；未写 `build/pssc-physics-2e.pdf`。
+
+## ② `#unclear` 与 `todofig` 清单
+
+- **`#unclear`：0 处**。11 页整页 + 全部放大块均看清，无凭 OCR/常识补写。
+- **`#todofig` 新增 17 处（5-28 … 5-44）**，均占位 + 紧邻 `// FIG` 注释：
+
+| 图号 | 印刷页 | 类型 | 备注 |
+|---|---|---|---|
+| 5-28 | p.71 | 线条图 | 图题中 mi/hr-sec 斜体（照录） |
+| 5-29 | p.71 | 线条图 | |
+| 5-30 | p.71 | 线条图 | |
+| 5-31 | p.72 | 线条图 | (a)(b) 两幅上下排布 |
+| 5-32 | p.73 | 线条图 | 图题含 $(v_f - v_i)\/(t_f - t_i)$ 数学 |
+| 5-33 | p.74 | 线条图 | |
+| 5-34 | p.75 | 线条图 | |
+| 5-35 | p.76 | 线条图 | (a)(b)(c) 三幅并排；For Problem 5 |
+| 5-36 | p.76 | 线条图 | For Problem 7 |
+| 5-37 | p.76 | 线条图 | For Problem 8 |
+| 5-38 | p.77 | 线条图 | For Problem 10 |
+| 5-39 | p.78 | 线条图 | (a)–(d) 四幅；For Problem 12 |
+| 5-40 | p.78 | 线条图 | For Problem 13 |
+| 5-41 | p.79 | 线条图 | For Problem 14 |
+| 5-42 | p.79 | 线条图 | 带网格；For Problem 16 |
+| 5-43 | p.80 | 线条图 | 带网格；For Problem 21 |
+| 5-44 | p.80 | **照片** | 多次闪光摄影滚球；For Problem 28. The scale is measured in meters. |
+
+- p.76、p.78 为整页图页（无正文），页界以注释行登记（沿用 p.67 先例）；三/两幅图占位置于对应引用习题之后（sidebar 内、缩进 4 空格，参照 ch02）。
+- 习题 3、6 的数据表逐格录入为 Typst 原生 `#table`（Time Interval/Duration/Velocity 与 Time/Velocity 两表，数值均已放大核对）。
+
+## ③ 疑似原书错误 / 不严密处（一律照录，未改）
+
+- **p.72 "during the interval 0 to 67 sec … from 67 sec to 80 sec"**：指 Fig. 5-30（v₀=40 mi/hr、a=−0.60 mi/hr-sec，理论过零点 66.7≈67 sec），但图 5-30 横轴刻度只到 60 多秒且未标 67/80；数字与物理自洽，**照录**，留插图批次核对图轴。
+- **p.77 Problem 8(b) "At that time, how much is car B ahead of car A?"**：行文略松（"At that time" 或应为 "By that time"），原书如此，照录。
+- 未发现确凿原书错误。
+
+> 放大核对纠正的**我方误读**（已按扫描定稿）：p.81 题 29 指数为 **10⁴**（整页 200 dpi 曾疑为 10⁵；500 dpi 放大确认为 4，且 2.90×10⁴ km/hr≈8.1 km/s 与卫星轨道速度自洽）；p.74 距离为 **1/9 mi**（2×7200×(1/9)=1600 自洽）、时间为 **1/180 hr**（40/7200=1/180=20 sec 自洽）；p.80 题 24 首词 **"bobsled"**；p.77 题 9 "overtakes the speeding car**,** passes it"（有逗号）。
+
+## ④ 表外写法 / 处理决定
+
+1. **原书编号公式 (1)–(4)**：原书行间公式右侧有编号且正文按 "Equation (1)" 引用，属内容必须保留；模板编号已全局关闭且格式不符。处理：编号以 `quad (1)` 形式写在公式末尾（版面简化，编号与引用关系完整保留）。如需右对齐编号，留待整书统一处理。
+2. **Typst 数学坑（本批新发现）**：字符串单位后紧跟 `^2`（如 `1.5 "m/sec"^2`）时，前面数字与字符串之间的源码空格**不渲染**（"1.5m/sec²"）；已用 `thin` 显式补空（`1.5 thin "m/sec"^2`），共 7 处。另：字符串 `"at"` 后直接接变量会粘连（"att"），需把空格写进字符串（`"at "`）。建议登记 TERMINOLOGY/pitfalls。
+3. **跨栏连写**：p.75 "we shall get away / from the restriction…" 为同页左右栏接排，直接连写，无页界注。
+4. **FOR HOME, DESK, AND LAB**：整块用 `#sidebar`（标题 `#align(center)[#text(size: 1.15em, weight: "bold")[…]]`），条目 `+` 列表，子项 `#h(1em)\(a) … \`（全部照 ch02 口径）；带星号题用 `+ #short-problem("5-N")[…]`，节号按题末 "(Section N.)" 还原为 5-2/5-3/5-4/5-6/5-7/5-8。章末 Problems **没有**独立 "Problems" 标题，即属 FOR HOME 栏目，故未用 `#exercise("5")`。
+5. **FURTHER READING**：`=== FURTHER READING`（不编号），书目作者全大写正体、书名 `_…_` 斜体、出版信息标点照录（"Doubleday Anchor, 1960: Science Study Series." 逗号+冒号，与 ch02 一致）。
+6. **单位平方**：正文叙述中的 m/sec²、km/hr-sec 等用 Unicode ²（与批次一 "cm² or in.²" 口径一致）；行间公式内用 `"m/sec"^2` 数学上标。
+7. **习题中的分数**：1/2、1/30、1/9、1/3600 用行内数学 `$1/2$` 等；60° 用文本 `60°`。
+8. **断字还原**：Marine-land→Marineland、veloc-ities、instanta-neous、accelera-tion、con-stant、desti-nation、prob-lems、illuminat-ing、Doub-le(day)、Double-day 等均拼回完整词。
+
+## ⑤ 单章编译与核对结果
+
+- `build/agents/cont3-ch05/main.typ` 按任务给定三行 + `#include` 建立。
+- 编译：`typst compile build/agents/cont3-ch05/main.typ build/agents/cont3-ch05/out.pdf --root . --font-path fonts --ignore-system-fonts` → **无错误、无警告**（stdout/stderr 均空，exit 0）。
+- 导出 PNG：正文共 23 页（c-5…c-27），新内容 c-19 尾部–c-27 **全部 ViewImage 逐段核对**：§5-7/5-8/5-9 标题、公式 (1)–(4) 及编号、+114 m、1/9 mi、1/3600 hr、7200 mi/hr²、1600 mi²/hr²、1/180 hr or 20 sec、lim 公式、两个习题数据表、题 29 的 2.90×10⁴、FURTHER READING 书目斜体均正确渲染；17 个占位框与图题齐全。
+- **修正一处渲染问题**（导出核对时发现）：数字与 `"unit"^2` 之间空格被吞（见 ④-2），已加 `thin` 并重编译复验（hi-res 裁剪确认 "1.5 m/sec²"、"+7200 mi/hr²"（含分母内）间距正确）。
+- 模板已知限制照旧：页眉节号 `5.7`（点号）、章标题 `5. Motion Along a Straight-Line Path`。
+
+## ⑥ 障碍 / 未决
+
+- PyMuPDF 渲染时反复输出 `MuPDF error: syntax error: unknown keyword: 'Qq'`（原 PDF 内容流瑕疵，与 cont-ch05 批次相同），不影响渲染结果。
+- Git Bash 偶发 fork 失败（`add_item … errno 1`），重试即成功。
+- Typst 数学空格行为（④-2）为本批新踩坑，未登记进 common（无权限），请主会话决定是否收入 pitfalls/TERMINOLOGY。
+- 本批次不重绘插图：17 幅图仅占位；图 5-44 为照片，插图批次应裁剪位图，其余为线条图。
+- p.76/p.78 三幅习题用图（5-35–5-37、5-39、5-40）与 5-41–5-43 图中刻度未录入源码，留插图批次。
+
+## ⑦ 本段之外未录入的页
+
+- **无**。章 5 全章 p.54–p.81 已全部录完（批次一 p.54–59、批次二 p.60–70、本批 p.71–81）。
+- 其它章、彩色图版插页、书末 Appendix / Index / Answers to Short Problems 不在本批次范围。

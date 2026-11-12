@@ -215,3 +215,90 @@
 ## ⑦ 本段之外未录入的页
 
 - **本章剩余：p.100–p.104**（章末 Problems，含 short problems 与答案区对应的题号），下一批次续录；本批止于 p.99 末行 `In fact,`（原书句未完，句子在 p.100 继续）。
+
+---
+
+# ch06 续录报告（收尾）— Motion in Space（p.100–104）
+
+录入员：第 6 章续录员（收尾）｜范围：印刷页 p.100–p.104（共 5 页，接续 p.88–99 批次），本章至此录完。
+
+## ① 完成页范围、逐页看图情况、改动文件
+
+**完成页范围：p.100–p.104 全 5 页，未跳页、未越过 p.104。** p.100 从上批断句 `In fact,` 处行内接上（`In fact,/* p.100 */ dancing to music implies…`）。
+
+逐页确实用 `ViewImage` 看过图（200 dpi 整页 + 350–700 dpi 局部放大），页码取自源码 `// p.N` / `/* p.N */` 标记：
+
+| 印刷页 | 页界标记 | 看过的图 | 放大核对部位 |
+|---|---|---|---|
+| p.100 | `/* p.100 */`（行内，段中） | `pages/p0100.png` | `p100_L1`/`p100_L2`（左栏全文）、`p100_R1`（图 6-32 图内标注 R₁/R₂/R₃ 与图题）、`p100_R2`（右栏全文） |
+| p.101 | `/* p.101 */`（行内，段中） | `pages/p0101.png` | `p101_L1`/`p101_L2`/`p101_L3`（左栏两段 + §6-9 标题 + 正文）、`p101_head`（节标题逐字）、`p101_cap`/`p101_cap2`（图 6-34 图题逐行、4080 rpm、出处 F. N. M. Brown） |
+| p.102 | `/* p.102 */`（行内，段中） | `pages/p0102.png` | `p102_L1`–`p102_L4`（左栏四段）、`p102_speed`/`p102_speed2`（三个 10 的幂：10⁸/10⁴/10⁵）、`p102_R1`/`p102_R2`/`p102_R3`（§6-10 全文与结尾） |
+| p.103 | `// p.103` | `pages/p0103.png` | `p103_L1`/`p103_L2`/`p103_L3`（FOR HOME 标题、第 1–9 题）、`p103_R1`/`p103_R2`/`p103_R3`（第 9(b)–24 题）、`p103_q15`（第 15 题末行标点） |
+| p.104 | `// p.104`（sidebar 内，第 19 题 (a) 之前） | `pages/p0104.png` | `p104_top`（两栏首行对照）、`p104_L1`（第 20–23 题）、`p104_L2`（第 24 题）、`p104_q20d`（average **vector** acceleration）、`p104_R1`（第 25 题）、`p104_FR`/`p104_FR2`（FURTHER READING 全文与末行） |
+
+页眉页脚（`100 Chapter 6 · MOTION IN SPACE`、`6-9 · KINEMATICS AND DYNAMICS 101`、`FOR HOME, DESK, AND LAB 103`）按 TERMINOLOGY「页眉混入正文删除」不录入。
+
+**改动/新建文件（仅限允许范围）**：
+- `books/pssc-physics-2e/chapters/ch06.typ`：删去 `// p.100 起由下一批次续录…` 注释；从 `In fact,` 处续写 p.100–104；顶部注释改为「已录入 p.82–104」；import 行补 `sidebar, short-problem`（`#include` 独立作用域所需）。
+- `books/pssc-physics-2e/notes/ch06-notes.md`（追加本节）
+- `build/agents/cont2-ch06/` 下临时文件：`pages/`、`clip.py`、`main.typ`、`out.pdf`、`c-1..29.png`、若干 350–700 dpi 局部 PNG
+
+未改：`common/`、`main.typ`、`CHAPTERS.md`、`REVISIONS.md`、`CHECKLIST.md`、`TERMINOLOGY.md`、其它章文件、`original/`；未执行 git。
+
+## ② #unclear 与 todofig 清单
+
+**`#unclear`：0 处。** 5 页正文、数字、单位、图题在整页 + 局部放大下均可辨认，未凭 OCR 或常识补写。
+
+**`todofig`：3 处**（本批全部插图，按任务要求只占位、不重绘）：
+
+| 图号 | 页码 | 类型 | 位置与依据 |
+|---|---|---|---|
+| 6-32 | p.100 右栏上 | 线条图（飞机 + 三条位置矢量） | 紧随「…represented by vectors (Fig. 6-32).」段；标注 present position / future position / past position / P / R⃗₁（past）/ R⃗₂（present，竖直）/ R⃗₃（future）；依据 `p100_R1.png` |
+| 6-33 | p.100 底部通栏 | 照片（长曝光光迹） | 紧随「…curve illustrated in Fig. 6-33…」段；轮缘光点画出摆线、轮心光点为直线；依据 `pages/p0100.png`、`p100_L2.png` |
+| 6-34 | p.101 右栏 | 照片（两幅半色调叠置） | 紧随 §6-9 正文段（该段在 p.102 引 `(Fig. 6-34)`）；上＝旋转球带走气流，下＝4080 rpm 螺旋桨涡流；出处 `(Courtesy: F. N. M. Brown.)` 照录；依据 `p101_cap.png`、`p101_cap2.png` |
+
+每处上方均有 `// FIG 6-N: 类型、印刷页、图题全文 + 图内标注` 注释，并注明「待插图批次重绘/裁剪」；图题已去掉 `6-N` 编号前缀（`#todofig` 自动加 `Fig. 6-N`）。
+
+## ③ 疑似原书错误／存疑处（一律照录）
+
+| 页码 | 原文 | 疑点与处理 |
+|---|---|---|
+| p.103 | 第 15 题：`axes are respectively 4.00 m. 2.50 m, and 8.50 m?` | `4.00 m` 后是**句点**而非逗号（`p103_q15.png` 700 dpi 确认两处标点不同）。疑为原书误排，照录，未改。 |
+| p.104 | 右栏首行 `(c) Does the direction of this velocity vector (relative to the earth) change?` | **归属存疑**：版面顺序上它紧接上一栏末尾第 24 题 (b)（本页两栏等高、显系章末平衡栏，断栏正好落在此行），故按版面顺序并入第 24 题作 (c)；但语义上「this velocity vector」也可能指第 19 题（圆周运动物体 2.0 m/sec 的速度）——第 19 题的 (a)(b) 恰在本页左栏顶端。两种读法都读得通，**原书未见题号可判**，未凭推测拆分，按印刷顺序录入并在本表登记。 |
+| p.103 | 第 1 题 `(Section 2.)` 左括号后有一个空档 | 系两端对齐的字距，非字符，按 `(Section 2.)` 录入。 |
+| p.104 | 第 20 题 (d) `average vector acceleration` | 初读易误作 `velocity`；`p104_q20d.png` 600 dpi 确认是 `vector`，无错。 |
+
+`(Section N.)` 的 N 是**章内节序**（2→6-2、3→6-3、4→6-4、5→6-5、6→6-6、7→6-7、8→6-8），已据此写 `#short-problem("6-N")`；正文他处引节用 `Section 6-1` 写法（p.90 已有），两种写法并存，均照原书。
+
+## ④ 表外写法（本批新用，未改 common/）
+
+1. **章末习题并入 sidebar**：原书 p.103 只有 `FOR HOME, DESK, AND LAB` 栏目标题，25 道题全在该栏目下，**无独立 `Problems` 标题**，故按 ch02 做法整体放进 `#sidebar[…]`，用 `+` 自动编号（1–25 连续），未用 `#exercise`。
+2. **带 `*` 的题**：`#short-problem("6-N")[…]` 内嵌在对应编号项里（1、5、7、13、14、16、17、18、21、22 共 10 题；书末 ANSWERS 应覆盖这些题，本批未核答案区）。渲染为编号后跟 `*`，与 ch02 一致。
+3. **`FURTHER READING`**：用 `=== FURTHER READING`（与 ch01–ch04 同），三条书目各一段；原书作者名为**小型大写**，按 ch02 既有做法录为全大写（`GALILEO GALILEI`、`HOLTON, G., and ROLLER, D. H. D.`、`ROGERS, ERIC M.`），书名用 `_…_`，末条书名前的长划线用 `—`（`_Vectors—A Programmed Text for Introductory Physics._`）。
+4. **指数与单位**：`$3 times 10^8 "m/sec"$`、`$2 times 10^4 "m/sec"$`、`$10^5 "m/sec"$`（单位放数学内，与 ch06 前文 `$9.8 "m/sec"^2$` 的口径一致）；角度 `$90 degree$`、`$30 degree$`。
+5. **引用图号**：`Fig. 6-32/6-33/6-34/6-18/6-21` 照原书用连字符；正文 `Fig. 6-33` 与 `Fig. 6–33` 两种字形同页并存（原书排字为短横），统一写 `6-33`。
+
+## ⑤ 单章编译结果
+
+- `build/agents/cont2-ch06/main.typ`：
+  ```
+  #import "/common/series.typ": *
+  #show: series
+  #counter(heading).update(5)
+  #include "/books/pssc-physics-2e/chapters/ch06.typ"
+  ```
+- 命令：`typst compile build/agents/cont2-ch06/main.typ build/agents/cont2-ch06/out.pdf --root . --font-path fonts --ignore-system-fonts`
+- **退出码 0，stdout/stderr 全空——无错误、无警告。** 成书 29 页；本批新增内容落在 PDF 第 25–29 页（`c-25`…`c-29.png`）。
+- 逐段核对：对 `c-25`…`c-29.png` 与原书 p.100–104 对照（文字、数字、单位、图题、题号），并用 PyMuPDF 文本层复核关键串：`In fact, dancing to music`、`happens within them`、`hangs out of the window`、`Copernicus pointed out`、`treats of the description of motion`、`bookkeeping`、`trial-and-error`、`very close to 3 × 108 m/sec`、`2 × 104`、`105 m/sec`、`4080 rpm`、`F. N. M. Brown`、`(5)(6 km/hr, west)`、`4.00 m. 2.50 m`、`average vector acceleration`、`320 km/hr`、`4.0 m/sec`、`FURTHER READING` 等，全部命中。**不核对版面。**
+- 题号 1–25 连续、无跳号（sidebar 的 `+` 列表跨 3 页自动续号）。
+
+## ⑥ 障碍
+
+1. Git Bash 偶发 `fatal error - add_item … errno 1` 崩溃、个别 clip 调用被 SIGTERM；重试即恢复，未影响文件。
+2. 无组件缺口：`#sidebar`、`#short-problem` 已在 `series.typ` 实现，仅在章文件 import 行补提（`#include` 不继承 `main.typ` 的 `*`）。
+3. p.104 右栏首行 `(c)` 的归题只能按版面顺序判定（见 ③），如需按语义改挂第 19 题，请负责人裁定后一次性调整。
+
+## ⑦ 本段之外未录入的页
+
+- **本章（Ch. 6 Motion in Space）p.82–104 已全部录完**，无遗漏页。
+- 第 7 章（p.105 起）及其它章不在本批范围；书末 ANSWERS TO SHORT PROBLEMS 与本章 10 道带 `*` 题的答案核对未做（不在本批任务内）。
