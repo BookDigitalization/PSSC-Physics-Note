@@ -17,7 +17,7 @@ PSSC 这本书图极多：线条示意图、坐标图、光路图、波形图、
 ## 三、取坐标
 
 - 渲染页面：`uv run python scripts/render-pages.py "original/Physics, 2nd Edition (PSSC (Physical Science Study Commitee)).pdf" 9-13 --dpi 200 --grid 100 --out build/pages/<代号>`；网格图 `*-grid.png` 上标的是**真实像素坐标**，按数字读，不要凭显示缩小的图估。
-- 单幅图读坐标用 `scripts/crop-view.py`（若已实现），`--dpi` 与整页渲染一致；放大看文字用 `--grid 0`。
+- 单幅图读坐标：用 PyMuPDF 按 clip 区域放大渲染（经 `uv run`），dpi 与整页渲染一致；网格数字就是整页坐标，不用换算。
 - 页面尺寸：原 PDF 页 659×830 pt，200 dpi 下约 1831×2308 px；换算写在脚本里，别手算。
 - 原图是印刷品，不必描到像素级一致，**但拓扑、比例、标注位置要对**：点的相对位置、交点、平行／垂直、虚实线、箭头方向、字母位置。原图里量不出的关系按物理含义画（如抛物线画成对称），不要照抄印刷歪斜。
 
