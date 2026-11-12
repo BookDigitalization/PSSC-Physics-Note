@@ -1,0 +1,22 @@
+# 原书扫描件与成书 PDF 一律不入库（只提交源码）
+*.pdf
+original/
+build/
+fonts/
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 本机环境（SSH 别名、代理设置）与助手本地记忆，不入库
+CLAUDE.local.md
+.workbuddy/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.swp
+
+# 说明：figures/ 下裁剪重制的插图 PNG 不在忽略列表，正常入库
