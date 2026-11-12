@@ -307,7 +307,7 @@ Even more, it is by the study of systems built on many unusual scales that physi
 
 It is hard to resist pointing out how much the scale of man’s own size affects the way he sees the world. It has been largely the task of physics to try to form a picture of the world which does not depend upon the way we happen to be built. But it is hard to get rid of these effects of our own scale. We can build big roads and bridges which are long and thin, but are essentially not three-dimensional, complex structures. The very biggest things we can make which have some roundness, which are fully three-dimensional, are buildings and great ships. These lack a good deal of being a thousand times larger than men in their linear dimensions.
 
-Nor can we, as yet, build anything complex like a watch or a radio tube which is scaled down to $10^-3$ of our own length. In this range of magnitudes lies all our engineering. Physics goes much beyond, outward to the galaxies and inward to the nucleus of the atom. The extension of our engineering technology to the very small and to the really giant belongs to the future. Power plants a mile high, or radio circuits built into a pinhead, would represent enormous new possibilities for technology. They may come, but for the foreseeable future the human scale will fix the physical nature of most of our endeavors.
+Nor can we, as yet, build anything complex like a watch or a radio tube which is scaled down to $10^(-3)$ of our own length. In this range of magnitudes lies all our engineering. Physics goes much beyond, outward to the galaxies and inward to the nucleus of the atom. The extension of our engineering technology to the very small and to the really giant belongs to the future. Power plants a mile high, or radio circuits built into a pinhead, would represent enormous new possibilities for technology. They may come, but for the foreseeable future the human scale will fix the physical nature of most of our endeavors.
 
 Even within our present technology our scaling arguments are important. If we design a new large object on the basis of a small one, we are warned that new effects too small to detect on our scale may enter and even become the most important things to consider. We cannot just scale up and down blindly, geometrically; but by scaling in the light of physical reasoning we can sometimes foresee what changes will occur. In this way we can employ scaling in intelligent airplane design, for example, and not arrive at a jet transport that looks like a bee—and won’t fly.
 
@@ -365,13 +365,13 @@ Even within our present technology our scaling arguments are important. If we de
     columns: (auto, auto, auto, auto),
     align: center,
     [TEMP. \ ($degree C.$)], [PRESSURE \ (_atmospheres_)], [TEMP. \ ($degree C.$)], [PRESSURE \ (_atmospheres_)],
-    [0], [$6.05 times 10^-3$], [70], [$3.12 times 10^-1$],
-    [10], [$1.21 times 10^-2$], [80], [$4.67 times 10^-1$],
-    [20], [$2.30 times 10^-2$], [90], [$6.92 times 10^-1$],
-    [30], [$4.20 times 10^-2$], [100], [1.00],
-    [40], [$7.30 times 10^-2$], [110], [1.43],
-    [50], [$1.22 times 10^-1$], [120], [1.96],
-    [60], [$1.97 times 10^-1$], [130], [2.67],
+    [0], [$6.05 times 10^(-3)$], [70], [$3.12 times 10^(-1)$],
+    [10], [$1.21 times 10^(-2)$], [80], [$4.67 times 10^(-1)$],
+    [20], [$2.30 times 10^(-2)$], [90], [$6.92 times 10^(-1)$],
+    [30], [$4.20 times 10^(-2)$], [100], [1.00],
+    [40], [$7.30 times 10^(-2)$], [110], [1.43],
+    [50], [$1.22 times 10^(-1)$], [120], [1.96],
+    [60], [$1.97 times 10^(-1)$], [130], [2.67],
   )
 
   (b) Notice that your graph does not present the data for low pressures clearly. Make a special plot for temperatures up to 60°. What do you observe?
@@ -390,7 +390,7 @@ Even within our present technology our scaling arguments are important. If we de
 
   17\. If you start at any time with a given amount of polonium, one-half of it will remain at the end of 138 days. With this information, make a graph from which you can predict how much of a sample of radioactive polonium you have today will remain after any number of days up to a year. About what percent of a given sample of polonium will remain after one year?
 
-  18\. Consider a one-celled animal which reproduces by binary fission (one cell divides and becomes two) on an average of every 30 minutes when food and other conditions are right. Assume that each cell reaches a diameter of about $10^-5$ meter before it divides.
+  18\. Consider a one-celled animal which reproduces by binary fission (one cell divides and becomes two) on an average of every 30 minutes when food and other conditions are right. Assume that each cell reaches a diameter of about $10^(-5)$ meter before it divides.
 
   (a) Make a graph of the total population as a function of time, starting with one individual.
 

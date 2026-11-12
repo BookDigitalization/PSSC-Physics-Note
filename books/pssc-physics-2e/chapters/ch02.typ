@@ -130,20 +130,20 @@ Time measurement gives rise to what appear to be two different questions: "How l
 
 The span of time since the first animals came to live on dry land includes something like 12,000,000,000,000,000 seconds. The time it takes a light ray to pass through a windowpane is about 1/100,000,000,000 part of a second. Such numbers are impossibly clumsy to learn or to use. But since we must be prepared to use large and small numbers, large and small counts, throughout physics, we must find a way to handle them.
 
-There is an easy, compact way. Any number can be written as the product of a number between one and ten and a number which is a power of ten. For example, we can write 769 as $7.69 times 100$; and 0.0043 is $4.3 times 1 / 1000$. The number at the beginning of this section is 1.2 × 10,000,000,000,000,000. We shall usually write our numbers this way, but in order to avoid writing zeros till our hands hurt, we shall use an abbreviation. Instead of 100 we write $10^2$; in place of $1 / 1000$, which equals $1 / 10^3$, we write $10^-3$, and in place of the long one we write $1.2 times 10^16$. The exponent, at the upper right of the 10, tells how many zeros in the power of ten, and we use the minus sign to say that we deal with thousandths instead of with thousands.
+There is an easy, compact way. Any number can be written as the product of a number between one and ten and a number which is a power of ten. For example, we can write 769 as $7.69 times 100$; and 0.0043 is $4.3 times 1 / 1000$. The number at the beginning of this section is 1.2 × 10,000,000,000,000,000. We shall usually write our numbers this way, but in order to avoid writing zeros till our hands hurt, we shall use an abbreviation. Instead of 100 we write $10^2$; in place of $1 / 1000$, which equals $1 / 10^3$, we write $10^(-3)$, and in place of the long one we write $1.2 times 10^16$. The exponent, at the upper right of the 10, tells how many zeros in the power of ten, and we use the minus sign to say that we deal with thousandths instead of with thousands.
 
 A few more examples should make the system clear:
 
 $ 3270 &= 3.27 times 10^3 \
-  "0.124" &= 1.24 times 10^-1 \
+  "0.124" &= 1.24 times 10^(-1) \
   "652,000" &= 6.52 times 10^5 $
 
-We also have a standard way of reading these numbers: "Three point two seven times ten to the third," "one point two four times ten to the minus one," "six point five two times ten to the fifth," etc. The big _plus_ powers of ten indicate huge numbers and the big _minus_ powers of ten indicate tiny numbers. The time since land animals came into being is then about $10^16$ seconds; the time for light to penetrate a windowpane is $10^-11$ second. Scientists make frequent use of this notation, as it offers a convenient method of communication. You should get used to it very early in your work.
+We also have a standard way of reading these numbers: "Three point two seven times ten to the third," "one point two four times ten to the minus one," "six point five two times ten to the fifth," etc. The big _plus_ powers of ten indicate huge numbers and the big _minus_ powers of ten indicate tiny numbers. The time since land animals came into being is then about $10^16$ seconds; the time for light to penetrate a windowpane is $10^(-11)$ second. Scientists make frequent use of this notation, as it offers a convenient method of communication. You should get used to it very early in your work.
 
-Now, multiplying and dividing the powers of ten is easy. You simply add or subtract the exponents. For example, the time required for light to pass through ten thousand thicknesses of glass would be the time to pass through one pane ($10^-11$ sec) multiplied by the number of panes ($10^4$), or
+Now, multiplying and dividing the powers of ten is easy. You simply add or subtract the exponents. For example, the time required for light to pass through ten thousand thicknesses of glass would be the time to pass through one pane ($10^(-11)$ sec) multiplied by the number of panes ($10^4$), or
 
-$ t &= 10^-11 "sec" times 10^4 \
-    &= 10^((-11+4)) "sec" = 10^-7 "sec". $
+$ t &= 10^(-11) "sec" times 10^4 \
+    &= 10^((-11+4)) "sec" = 10^(-7) "sec". $
 
 Positive and negative exponents will be freely used in this book. If the methods for handling/* p.16 */ them are unfamiliar to you, practice on Problems 25-31 at the end of this chapter. You can make up more problems yourself.
 
@@ -157,13 +157,13 @@ If we divide the first of these numbers into the second, we have
 
 $ (3.25 times 10^4) / (1.72 times 10^2) &= 3.25 / 1.72 times 10^4 / 10^2 = 1.89 times 10^2. $
 
-As another example, $1.36 times 10^3$ multiplied by $2.00 times 10^-5$ is
+As another example, $1.36 times 10^3$ multiplied by $2.00 times 10^(-5)$ is
 
-$ 1.36 times 2.00 times 10^3 times 10^-5 = 2.72 times 10^-2, $
+$ 1.36 times 2.00 times 10^3 times 10^(-5) = 2.72 times 10^(-2), $
 
 and similarly
 
-$ (1.36 times 10^3) / (2.00 times 10^-5) = 0.68 times 10^8 = 6.8 times 10^7. $
+$ (1.36 times 10^3) / (2.00 times 10^(-5)) = 0.68 times 10^8 = 6.8 times 10^7. $
 
 This way of writing numbers is very convenient for multiplication and division, but be careful with addition and subtraction. Suppose you want to add
 
@@ -182,11 +182,11 @@ $ 0.12 times 10^3 + 5.63 times 10^3 \
 
 Notice that when you add two numbers, the answer is always close to the number with the larger power of ten. For example, $10^11 + 10^2$ is very nearly $10^11$ and not at all close to $10^13$!
 
-This way of writing numbers makes it easy to determine what is called the _order of magnitude_. The order of magnitude is the power of ten closest to the number. This is, of course, an approximate statement about the number. It serves to put you "in the right ballpark." So we can say that the order of magnitude of 137 is $10^2$; that is, 137 is closer to 100 than it is to 1,000. Similarly, the order of magnitude of 0.00262 is $10^-3$; that is, 0.00262 is closer to $10^-3$ than it is to $10^-2$ or $10^-4$. Estimating by rounding off to orders of magnitude is one of the most helpful ways to begin any computation in physics. Sometimes it is good enough for the entire purpose you have in mind. In our work we shall use this technique frequently; and you should become familiar with it now. However, we do not always use power-of-ten notation. For example, to write the speed of a plane as 455 mi/hr, or the time for a certain trip as 0.2 hr, is often more convenient than $4.55 times 10^2$ mi/hr and $2 times 10^-1$ hr. The choice of what notation to use is a matter of convenience.
+This way of writing numbers makes it easy to determine what is called the _order of magnitude_. The order of magnitude is the power of ten closest to the number. This is, of course, an approximate statement about the number. It serves to put you "in the right ballpark." So we can say that the order of magnitude of 137 is $10^2$; that is, 137 is closer to 100 than it is to 1,000. Similarly, the order of magnitude of 0.00262 is $10^(-3)$; that is, 0.00262 is closer to $10^(-3)$ than it is to $10^(-2)$ or $10^(-4)$. Estimating by rounding off to orders of magnitude is one of the most helpful ways to begin any computation in physics. Sometimes it is good enough for the entire purpose you have in mind. In our work we shall use this technique frequently; and you should become familiar with it now. However, we do not always use power-of-ten notation. For example, to write the speed of a plane as 455 mi/hr, or the time for a certain trip as 0.2 hr, is often more convenient than $4.55 times 10^2$ mi/hr and $2 times 10^(-1)$ hr. The choice of what notation to use is a matter of convenience.
 
 Table 1 gives us the order of magnitude of the time duration of many things. Many of these intervals are somewhat variable—the human life span or the time for light to cross different rooms, for example. Consequently, it would not make sense to specify them precisely. Giving their orders of magnitude as we have done in the table is appropriate. Furthermore, the table shows an enormous range of time intervals, the longest a billion billion seconds and the shortest less than a billionth of a billionth of a second. To compare such widely different intervals it is convenient to compare orders of magnitude. For example, we see from the table that a day is eight orders of magnitude greater than (that is, $10^8$ times as long as) the time for a fly to make one wing-beat.
 
-Notice that our own personal experience of time covers about ten orders of magnitude, from about $10^-1$ second, the smallest interval we can comprehend directly, to some $10^8$ seconds, our life span. Another two orders of magnitude to $10^11$ seconds includes all we can learn from history, which is only a few hundred generations old. Beyond that, we must devise special indirect methods to fix times. For example, from the kind of fossils we find in a geological formation we can learn something about the age of the formation, and from the order in which fossil-bearing rock was laid down we learn about the evolutionary sequence. To go back/* p.17 */ still further we must build intricate instruments and learn to interpret their readings. In this manner, for example, we can measure the age of the earth by methods that depend upon the laws of radioactivity. See, for example, the book by Patrick Hurley mentioned in the reading references at the end of the chapter.
+Notice that our own personal experience of time covers about ten orders of magnitude, from about $10^(-1)$ second, the smallest interval we can comprehend directly, to some $10^8$ seconds, our life span. Another two orders of magnitude to $10^11$ seconds includes all we can learn from history, which is only a few hundred generations old. Beyond that, we must devise special indirect methods to fix times. For example, from the kind of fossils we find in a geological formation we can learn something about the age of the formation, and from the order in which fossil-bearing rock was laid down we learn about the evolutionary sequence. To go back/* p.17 */ still further we must build intricate instruments and learn to interpret their readings. In this manner, for example, we can measure the age of the earth by methods that depend upon the laws of radioactivity. See, for example, the book by Patrick Hurley mentioned in the reading references at the end of the chapter.
 
 #pagebreak(weak: true)
 #align(center)[
@@ -225,33 +225,33 @@ Notice that our own personal experience of time covers about ten orders of magni
   [$10^2$], [One minute],
   [$10^1$], [],
   [$10^0$], [Time between heartbeats (1 second)],
-  [$10^-1$], [Time for bullet (.30 caliber) to cover the length of a football field (300 ft)],
-  [$10^-2$], [Time for electric fan to complete one turn],
-  [$10^-3$], [Time for fly to beat its wings once \ Time that a fired bullet is in the barrel of a rifle],
-  [$10^-4$], [Time for one vibration of the highest-pitched audible sound],
-  [$10^-5$], [Time during which firecracker is exploding],
-  [$10^-6$], [Time for high-speed bullet to cross a letter of type],
-  [$10^-7$], [Time for electron beam to go from source to screen in TV tube],
-  [$10^-8$], [Time for light to cross a room],
-  [$10^-9$], [Time during which an atom emits visible light],
-  [$10^-10$], [],
-  [$10^-11$], [Time for light to penetrate windowpane],
-  [$10^-12$], [Time for air molecule to spin once],
-  [$10^-13$], [],
-  [$10^-14$], [],
-  [$10^-15$], [Time for electron to revolve around proton in hydrogen atom],
-  [$10^-16$], [],
-  [$10^-17$], [],
-  [$10^-18$], [],
-  [$10^-19$], [],
-  [$10^-20$], [Time for innermost electron to revolve around nucleus in heaviest atom],
-  [$10^-21$], [],
-  [$10^-22$], [],
-  [$10^-23$], [Time for light to cross the nucleus],
+  [$10^(-1)$], [Time for bullet (.30 caliber) to cover the length of a football field (300 ft)],
+  [$10^(-2)$], [Time for electric fan to complete one turn],
+  [$10^(-3)$], [Time for fly to beat its wings once \ Time that a fired bullet is in the barrel of a rifle],
+  [$10^(-4)$], [Time for one vibration of the highest-pitched audible sound],
+  [$10^(-5)$], [Time during which firecracker is exploding],
+  [$10^(-6)$], [Time for high-speed bullet to cross a letter of type],
+  [$10^(-7)$], [Time for electron beam to go from source to screen in TV tube],
+  [$10^(-8)$], [Time for light to cross a room],
+  [$10^(-9)$], [Time during which an atom emits visible light],
+  [$10^(-10)$], [],
+  [$10^(-11)$], [Time for light to penetrate windowpane],
+  [$10^(-12)$], [Time for air molecule to spin once],
+  [$10^(-13)$], [],
+  [$10^(-14)$], [],
+  [$10^(-15)$], [Time for electron to revolve around proton in hydrogen atom],
+  [$10^(-16)$], [],
+  [$10^(-17)$], [],
+  [$10^(-18)$], [],
+  [$10^(-19)$], [],
+  [$10^(-20)$], [Time for innermost electron to revolve around nucleus in heaviest atom],
+  [$10^(-21)$], [],
+  [$10^(-22)$], [],
+  [$10^(-23)$], [Time for light to cross the nucleus],
   table.hline(stroke: 0.8pt),
 )
 
-For very short times, below direct perception, about three or four orders of magnitude to $10^-5$ second cover the ordinary motions and changes of the fastest-moving things men can make, even explosions. For still smaller orders of magnitude, we can use the much more responsive electrons as the "parts" of a clock and go to/* p.18 */ time intervals as short as $10^-10$ second. Below that, all the way down to the shortest time intervals which are of physical interest—more than ten orders of magnitude beyond the reach even of electronics—we are in the realm of the atom. Here indirect arguments alone give us the time intervals that enable us to conjecture about what is going on in these tiny and swiftly changing parts of the world around us. To tell how all these time intervals are detected, and how the world appears when regarded not with our senses alone, but with instruments which allow us to split seconds—these are among the main goals of this book.
+For very short times, below direct perception, about three or four orders of magnitude to $10^(-5)$ second cover the ordinary motions and changes of the fastest-moving things men can make, even explosions. For still smaller orders of magnitude, we can use the much more responsive electrons as the "parts" of a clock and go to/* p.18 */ time intervals as short as $10^(-10)$ second. Below that, all the way down to the shortest time intervals which are of physical interest—more than ten orders of magnitude beyond the reach even of electronics—we are in the realm of the atom. Here indirect arguments alone give us the time intervals that enable us to conjecture about what is going on in these tiny and swiftly changing parts of the world around us. To tell how all these time intervals are detected, and how the world appears when regarded not with our senses alone, but with instruments which allow us to split seconds—these are among the main goals of this book.
 
 We have not stopped in either direction in measuring time. We continue to press outward from our senses, both to the very slow and to the incredibly quick. And as we do, we learn more and more about the world.
 
@@ -357,7 +357,7 @@ There are many cases in physics, however, where time does seem to have an inevit
   + Suppose that there are $1.9 times 10^8$ people living in the United States and that $7.5 times 10^6$ of these people live in New York City. How many live in the rest of the country?
 
   + (a) A man's heart beats, on the average, 72 times a minute. Estimate the order of magnitude of the number of times his heart beats during his lifetime, if he lives 70 years. \
-    /* p.21 */ #h(1em)\(b) The basic time unit for an atomic nucleus (something like its "heartbeat") is of the order of $10^-22$ sec. How many nuclear "heartbeats" are in the "lifetime" of a radioactive nucleus which lasts only one billionth of a second?
+    /* p.21 */ #h(1em)\(b) The basic time unit for an atomic nucleus (something like its "heartbeat") is of the order of $10^(-22)$ sec. How many nuclear "heartbeats" are in the "lifetime" of a radioactive nucleus which lasts only one billionth of a second?
 
   + #short-problem("2-8")[In which direction is the wrench moving in Fig. 22-17? How do you know which pictures came first in the sequence of pictures in Fig. 2-5? (Section 8.)]
 ]
