@@ -4,7 +4,7 @@ PSSC 这本书图极多：线条示意图、坐标图、光路图、波形图、
 
 ## 一、录入前先读
 
-1. `CLAUDE.md`（"工作流程""质量要求"）、`common/TERMINOLOGY.md`、`common/series.typ` 的组件（`fig`、`plate`、`plainfig`、`px-canvas`、`unclear`、`sidebar`）。
+1. `CLAUDE.md`（"工作流程""质量要求"）、`common/TERMINOLOGY.md`、`common/series.typ` 的组件（`fig`、`plate`、`todofig`、`plainfig`、`unclear`、`sidebar`）。`px-canvas` 尚未实现，接入 CeTZ 前不要调用。
 2. 版式参考：`books/pssc-physics-2e/main.typ` 与已有章文件。**数字版是单栏现代教材版式**，不要按原书双栏给图定尺寸。
 
 ## 二、判断：重绘还是保留位图
@@ -24,7 +24,8 @@ PSSC 这本书图极多：线条示意图、坐标图、光路图、波形图、
 ## 四、画
 
 - 每幅图一个文件 `figures/fig2-1.typ`（按图号），导出 `fig-2-1(width: …)`；同页几幅小图可放同一文件。文件头注释写：图号、原书印刷页码、读坐标时的 dpi。
-- `#px-canvas(w, h, origin: …, width: …, (p, u) => { import cetz.draw: *; … })`：坐标直接用原书页面像素坐标（y 向下），`origin` 取图左下角的页面坐标。
+- `#px-canvas(w, h, origin: …, width: …, (p, u) => { import cetz.draw: *; … })`：**尚未实现**，坐标设计是直接用原书页面像素坐标（y 向下），`origin` 取图左下角的页面坐标。插图批次统一 cetz 版本后由主会话接入 `common/series.typ`，届时再开放给章文件使用。
+- 正文录入批次先用 `#todofig("2-1")[原书图题照录]` 占位并登记图号／页码／类型；`fig`/`plate` 必须保持 `numbering: none, outlined: false`，否则模板的插图目录会编译报错。
 - 章文件里 `#fig("2-1", fig-2-1())[Caption]`；**第一个参数写原书图号，与自动编号不一致会编译报错**。彩色图版用 `#plate("18-A", ...)`；习题里无编号小图用 `#plainfig(...)`。
 - CeTZ 陷阱：自己的变量／参数不要叫 `fill`、`stroke`、`line`、`circle`、`arc`、`content`、`group`（会遮住 `cetz.draw` 同名函数）；点线样式别叫 `dot`（遮住数学里的 `dot`）。
 - 图里看不清的刻度值、数字：用 `#unclear[猜测]`；在 CeTZ 画布里黄底要自己画 `box(fill: rgb("#ffe58f"), …)`，并在源码写 TODO、提交说明列页码，**不得凭常识补**。

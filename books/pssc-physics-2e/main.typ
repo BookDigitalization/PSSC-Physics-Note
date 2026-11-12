@@ -4,10 +4,18 @@
 
 #show: series
 
-// front matter 与目录由 orange-book 生成。
-// Part 分隔页与章文件按录入进度逐章加入，例如：
-//   #part[Part I — The Universe]
-//   #include "/books/pssc-physics-2e/chapters/ch02.typ"
-// back matter（Appendix / Index / Answers to Short Problems）放 back-matter/ 下，
-// 整书拼好后再加入，这些一级标题不编号，照原书写全称。
+// 第一批（2026-11-12）：Part I 的 ch01–ch06 开头页段。
+// 各章文件自带 `#import "/common/series.typ": *`（#include 不继承外层 import）。
+#part("Part I — The Universe")
+
 #include "/books/pssc-physics-2e/chapters/ch01.typ"
+#include "/books/pssc-physics-2e/chapters/ch02.typ"
+#include "/books/pssc-physics-2e/chapters/ch03.typ"
+#include "/books/pssc-physics-2e/chapters/ch04.typ"
+#include "/books/pssc-physics-2e/chapters/ch05.typ"
+#include "/books/pssc-physics-2e/chapters/ch06.typ"
+
+// 后续批次：ch07–ch10、#part("Part II — Optics and Waves")、ch11–ch18、
+// #part("Part III — Mechanics")、ch19–ch25、#part("Part IV — Electricity and Atomic Structure")、
+// ch26–ch34，最后 back matter（Appendix / Index / Answers to Short Problems）。
+// back matter 的一级标题不编号，照原书写全称。

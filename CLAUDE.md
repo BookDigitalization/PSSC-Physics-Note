@@ -81,14 +81,17 @@ build/                     编译产物（不入库）
   按印刷页码渲染到 `build/pages/p0009.png…`（默认 150 dpi）。
 - 插图：线条图／示意图／坐标图／受力图／刻度一律用 **CeTZ**（`@preview/cetz`）矢量重绘，图中文字必须是真文字；照片、半色调写实插图（书中大量高速摄影等）用原扫描裁剪 + 去底色／二值化 PNG，放 `figures/`，源码注释记录来源印刷页与图号。彩色图版插页（18-A…18-G）同样保留为位图。**不要用自动描摹（vtracer 等）把位图转 SVG**。
 - 量坐标：`uv run python scripts/render-pages.py … --dpi 200 --grid 100` 输出带真实坐标网格的页面图，按网格数字读坐标，不要凭缩放显示估。
-- 共用组件（`common/series.typ` 尚未建立，以下是接口约定，实现时以本节为准）：
-  - `= 章名`（章号自动），`== 节名`（自动编号 `2-3`），`=== 小标题`（不编号、不进书签）。
-  - `#fig("2-1", image(...))[Caption]`：编号插图，第一参数写原书图号，与自动编号不一致时编译报错；彩色图版用 `#plate("18-A", ...)`。
+- 共用组件（已在 `common/series.typ` 实现并编译验证）：
+  - `#part("Part I — The Universe")`：模板的 Part 分隔页函数（由 `series.typ` re-export），只在 `main.typ` 里用，每 Part 一次；章文件里不写 Part。
+  - `= 章名`（章号自动），`== 节名`（`series.typ` 已把模板默认的 `2.3` 覆盖成原书的 `2-3`），`=== 小标题`（不编号）。
+  - `#fig("2-1", 图)[Caption]`：编号插图，第一参数写原书图号；彩色图版用 `#plate("18-A", 图)[Caption]`。两者都设了 `numbering: none, outlined: false`——模板的插图目录要求 figure 有 numbering，不能去掉 `outlined: false`，否则编译报错。
+  - `#todofig("2-1")[Caption]`：**插图待重绘占位**，保留原书图号与图题，`just todo` 会列为遗留；专门的插图批次再换成 CeTZ 图或裁剪位图。
   - `#plainfig((图, [（第 4 题）]), …)`：不编号小图，可多幅并排。
-  - `#px-canvas(w, h, origin: …, width: …, (p, u) => { import cetz.draw: *; … })`：CeTZ 画布，坐标直接用原书页面像素坐标（y 向下）；一幅图一个文件 `figures/fig2-1.typ`，导出 `fig-2-1(width: …)`。
-  - `#exercise("2")[+ …]`：章末习题，自动加标签；`#short-problem("2-3")[…]`：带 `*` 的 short problem；`#answers("2-3")[+ …]`：书末答案，引用不存在的题时编译报错。
-  - `#sidebar[…]`：彩色栏目框（承载 FOR HOME, DESK, AND LAB 等）；`#unclear[猜测]`：识别不清的字黄底标出；`#dnote[…]`：数字版注（脚注）。
-  - `main.typ` 分区：front matter → tableofcontents → 4 个 Part → 各章 → back matter → Appendix／Index／Answers to Short Problems（这几部分一级标题不编号，照原书写全称）。
+  - `#px-canvas(...)`：**尚未实现**（本机已缓存 cetz 0.4.2 / 0.5.3，插图批次统一版本后接入）；在此之前不要凭空调用。
+  - `#exercise("2")[+ …]`：章末习题；`#short-problem("2-3")[…]`：带 `*` 的 short problem；`#answers("2-3")[+ …]`：书末答案。
+  - `#sidebar[…]`：彩色栏目框（FOR HOME, DESK, AND LAB 等）；`#unclear[猜测]`：识别不清的字黄底标出；`#dnote[…]`：数字版注（脚注）。
+  - `main.typ` 分区：模板 front matter／Contents → `#part(...)` + `#include` 各章 → back matter → Appendix／Index／Answers to Short Problems（这几部分一级标题不编号，照原书写全称）。
+- **已知模板限制（不要为此改章文件）**：orange-book 的目录／Part 小目录把层级编号硬编码为 `1.1` 形式，正文节号按原书是 `1-1`；模板还默认给行间公式编号 `(1.1)`，`series.typ` 已关闭。整书通读阶段再决定是否自定义目录。
 
 ## 工作流程（每次处理一段内容）
 

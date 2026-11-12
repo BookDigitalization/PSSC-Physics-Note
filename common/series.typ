@@ -1,12 +1,17 @@
 // 全项目共用样式：orange-book 彩色现代教材模板 + 自定义组件。
 // 各书 main.typ 用 `#import "/common/series.typ": *` 后 `#show: series`，
 // 不得直接 import 模板，也不得在章文件里硬编码颜色。
-#import "@preview/orange-book:0.7.1": book
+// part / chapter 由本模块 re-export，main.typ 直接用 `#part("...")`。
+#import "@preview/orange-book:0.7.1": book, part, chapter
 
 // 配色集中在此。
 #let main-color = rgb("#E8622C")
 #let accent-color = rgb("#1F6F8B")
 #let note-color = rgb("#FFE58F")
+
+// 原书节号是 `2-3`，模板默认编号是 `2.3`。
+// 带 heading.where(level: 2) 的 show-set 比模板内部的通用 set 更具体，故能覆盖。
+#let section-numbering = (..nums) => numbering("1-1", ..nums.pos())
 
 #let series(doc) = {
   show: book.with(
@@ -18,23 +23,52 @@
     supplement-chapter: "Chapter",
     supplement-part: "Part",
     part-style: 0,
+    outline-depth: 2,
     lowercase-references: false,
     copyright: [
       Unofficial digital reset of PSSC Physics, Second Edition (D. C. Heath and Company, 1965).
       Not an official edition of the original publisher.
     ],
   )
+  // 原书行间公式无编号；模板默认给 block equation 编号 (1.1)，在此关闭。
+  // `=== 小标题` 不编号（模板默认会生成 1.2.1）。
+  show heading.where(level: 2): set heading(numbering: section-numbering)
+  show heading.where(level: 3): set heading(numbering: none, outlined: false)
+  show heading.where(level: 4): set heading(numbering: none, outlined: false)
+  show math.equation.where(block: true): set math.equation(numbering: none)
   doc
 }
 
+// 注意：orange-book 总会生成插图目录，且目录项假设 figure 有 numbering。
+// 本项目图号照原书（Fig. 2-1），故 numbering: none，并必须 outlined: false，
+// 否则模板的 my-outline-sec 会在 prefix() 上报错。
+
 // 编号插图；no 写原书图号（如 "2-1"）。
 #let fig(no, body, caption) = {
-  figure(body, caption: caption, supplement: [Fig. #no], numbering: none)
+  figure(body, caption: caption, supplement: [Fig. #no], numbering: none, outlined: false)
 }
 
 // 彩色图版插页（18-A … 18-G），不占原书印刷页码。
 #let plate(no, body, caption) = {
-  figure(body, caption: caption, supplement: [Plate #no], numbering: none)
+  figure(body, caption: caption, supplement: [Plate #no], numbering: none, outlined: false)
+}
+
+// 插图待重绘占位：保留原书图号与图题，供专门的插图批次替换。
+// 章文件里写 `#todofig("2-1")[Caption]`；just todo 会把 todofig 列为遗留项。
+#let todofig(no, caption) = {
+  figure(
+    block(
+      fill: note-color.lighten(55%),
+      width: 100%,
+      inset: 12pt,
+      radius: 3pt,
+      stroke: 1pt + accent-color,
+    )[#text(fill: accent-color, weight: "bold")[Fig. #no] — illustration pending redraw],
+    caption: caption,
+    supplement: [Fig. #no],
+    numbering: none,
+    outlined: false,
+  )
 }
 
 // 不编号的小图，可多幅并排：#plainfig((图, [(第 4 题)]), …)
@@ -82,5 +116,6 @@
   footnote[数字版注：#body]
 }
 
-// px-canvas（CeTZ 像素坐标画布）在首次重绘插图时接入 cetz 后实现。
+// px-canvas（CeTZ 像素坐标画布）在插图批次接入 cetz 后实现。
+// 本机已缓存 @preview/cetz:0.4.2 与 0.5.3；统一版本后再开放给章文件使用。
 // 接口：#px-canvas(w, h, origin: …, width: …, (p, u) => { import cetz.draw: *; … })

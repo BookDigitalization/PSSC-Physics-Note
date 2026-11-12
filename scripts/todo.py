@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PATTERNS = (
     (re.compile(r"#unclear\["), "unclear"),
     (re.compile(r"\bTODO\b"), "TODO"),
+    (re.compile(r"#todofig\("), "todofig（插图待重绘）"),
 )
 
 
