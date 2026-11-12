@@ -1,5 +1,6 @@
 = Space and Its Measures
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/ch03-figures.typ": *
 
 // p.22
 We began the last chapter by describing time as "one of the basic notions of science," and went on to speak at some length about time. Perhaps you noticed that we were unable to confine the discussion to time and time alone. We were speaking also of positions and distances, of motion, of matter.
@@ -52,7 +53,8 @@ One way to measure a distance by triangulation is illustrated in Fig. 3-1. We wi
 
 As you can see in the figure, the triangles $T A C$ and $E D C$ are similar because they have two pairs of equal angles, the right angles $T A C$ and $E D C$ and the vertical angles $T C A$ and $E C D$. Therefore the corresponding sides are in the same ratio.
 
-#todofig("3-1")[Measuring a distance by triangulation.]
+// 图来源：CeTZ 重绘 / 扫描 p.24
+#fig("3-1", fig-3-1())[Measuring a distance by triangulation.]
 // FIG 3-1: 线条图（虚线三角测量示意图，标注 T、A、B、C、D、E）、印刷页 p.24、图题全文「3-1 Measuring a distance by triangulation.」
 
 In particular,
@@ -80,17 +82,21 @@ Unlike the extremely distant stars, a nearby star will appear to move relative t
 // 原书脚注（p.25），以 * 标记，照录：
 \* This apparent shift of one object with respect to another is called parallax. Only when two objects are both extremely far away or both at the same position do they show no parallax. Only then is there no shifting with respect to each other when we move.
 
-#todofig("3-2")[When we have measured the length of a base line and know the direction of an object from each end of the base line, we can find the distance to the object.]
+// 图来源：CeTZ 重绘 / 扫描 p.25
+#fig("3-2", fig-3-2())[When we have measured the length of a base line and know the direction of an object from each end of the base line, we can find the distance to the object.]
 // FIG 3-2: 线条图（基线示意图，图内标注 far object、direction 1、direction 2、base line）、印刷页 p.25、图题全文「3-2 When we have measured the length of a base line and know the direction of an object from each end of the base line, we can find the distance to the object.」
 
-#todofig("3-3")[In these photographs the two positions of the camera were 30 feet apart. The skyscraper in the center, 2.5 miles away, is in the same position in each picture. Note the apparent shift of the other objects.]
+// 图来源：扫描裁剪 p.25
+#fig("3-3", image("/books/pssc-physics-2e/figures/fig3-3.png", width: 100%))[In these photographs the two positions of the camera were 30 feet apart. The skyscraper in the center, 2.5 miles away, is in the same position in each picture. Note the apparent shift of the other objects.]
 // FIG 3-3: 照片（上下两幅城市/公路视差照片）、印刷页 p.25、图题全文「3-3 In these photographs the two positions of the camera were 30 feet apart. The skyscraper in the center, 2.5 miles away, is in the same position in each picture. Note the apparent shift of the other objects.」
 
 // p.26
-#todofig("3-4")[Finding the distance to a near star by geometry. The triangles in the figure are similar, therefore $ frac(d, b) = frac(l, s) quad "or" quad d = b times frac(l, s) . $]
+// 图来源：CeTZ 重绘 / 扫描 p.26
+#fig("3-4", fig-3-4())[Finding the distance to a near star by geometry. The triangles in the figure are similar, therefore $ frac(d, b) = frac(l, s) quad "or" quad d = b times frac(l, s) . $]
 // FIG 3-4: 线条图（几何示意图，图内标注 to far star、near star、distance to near star、d、b、base line-diameter of earth's orbit、length of path of light in camera、l、s、camera、image of far star、image of near star）、印刷页 p.26、图题全文「3-4 Finding the distance to a near star by geometry. The triangles in the figure are similar, therefore d/b = l/s or d = b × l/s.」
 
-#todofig("3-5")[The shift in position of a near star (Barnard's Star) with respect to the very distant "fixed" stars. Three pictures were made at six-month intervals with the 24-in. telescope at Swarthmore's Sproul Observatory. In this illustration, the pictures have been superimposed. The images of the two very distant fixed stars in the upper right coincide, while the three images of Barnard's Star (lower left) show a horizontal and vertical separation representing two motions of the star. One, indicated by the vertical separation of the three images, is the star's own "proper motion" in a straight line with respect to the fixed stars. The other, the horizontal displacement, is the apparent shift of the star's position as viewed from the two extremes of the earth's orbit. Notice that it goes to the right and then back to the left in successive six-month intervals. It is this displacement that enables us to calculate the distance to the star. The actual shift in the original photo was about 0.03 mm, giving a distance of about $6 times 10^13$ km.]
+// 图来源：扫描裁剪 p.26
+#fig("3-5", image("/books/pssc-physics-2e/figures/fig3-5.png", width: 100%))[The shift in position of a near star (Barnard's Star) with respect to the very distant "fixed" stars. Three pictures were made at six-month intervals with the 24-in. telescope at Swarthmore's Sproul Observatory. In this illustration, the pictures have been superimposed. The images of the two very distant fixed stars in the upper right coincide, while the three images of Barnard's Star (lower left) show a horizontal and vertical separation representing two motions of the star. One, indicated by the vertical separation of the three images, is the star's own "proper motion" in a straight line with respect to the fixed stars. The other, the horizontal displacement, is the apparent shift of the star's position as viewed from the two extremes of the earth's orbit. Notice that it goes to the right and then back to the left in successive six-month intervals. It is this displacement that enables us to calculate the distance to the star. The actual shift in the original photo was about 0.03 mm, giving a distance of about $6 times 10^13$ km.]
 // FIG 3-5: 照片（Barnard's Star 天文底片三图叠印）、印刷页 p.26、图题全文「3-5 The shift in position of a near star (Barnard's Star) … giving a distance of about 6 × 10^13 km.」
 
 In Fig. 3-4 we see a simplified version of how an astronomer can fix the distance to a nearby star using the diameter of the earth's orbit as a base line. In order to get the fundamental idea, we assume that the astronomer is lucky: at one moment he finds the nearby star directly lined up with a distant star. The astronomer then waits for half a year until the earth is at the other end of the base line. Then he takes a picture, pointing his camera at the far star so as to get the same direction again. Because the earth has moved, the two stars are no longer in line/* p.27 */ and, consequently, he obtains two separate images on his photographic plate. Because the direction to the distant star is the same, the separation of the images on the photographic plate, $s$, is related to the diameter of the earth's orbit, $b$, in just the same way that the length of the path of light in the camera, $l$, is related to the distance to the nearby star, $d$, in Fig. 3-4. You can see this from the similar triangles in the figure. Of course, if no distant star ever lines up with the nearby star (Fig. 3-5), the job is a little bit harder, but the method is essentially the same.
@@ -99,10 +105,12 @@ To make things clear in Fig. 3-4, we have imagined a near "star" whose distance 
 
 The planets are close enough so that even a small telescope will show most of them as round discs (Fig. 3-6). This is clearly what you would expect if they are really globes whose sizes are of the same order of magnitude as our earth.
 
-#todofig("3-6a")[Jupiter and its brightest moons. As we go to distances beyond the earth it is necessary to use telescopes to extend our senses. The planet Jupiter is visible to the unaided eye, but looks like a bright star. Have you ever noticed in viewing it that it doesn't seem to twinkle as much as a star? The illustration shows the planet as photographed at three different times with a small telescope. The four satellites that show up are the ones discovered by Galileo and are often referred to as the Galilean moons. (Courtesy: Yerkes Observatory.)]
+// 图来源：扫描裁剪 p.27
+#fig("3-6a", image("/books/pssc-physics-2e/figures/fig3-6a.png", width: 100%))[Jupiter and its brightest moons. As we go to distances beyond the earth it is necessary to use telescopes to extend our senses. The planet Jupiter is visible to the unaided eye, but looks like a bright star. Have you ever noticed in viewing it that it doesn't seem to twinkle as much as a star? The illustration shows the planet as photographed at three different times with a small telescope. The four satellites that show up are the ones discovered by Galileo and are often referred to as the Galilean moons. (Courtesy: Yerkes Observatory.)]
 // FIG 3-6a: 照片（三幅木星与伽利略卫星天文照片，图内标注日期 August 27, 1916 / Sept. 4, 1916 及时刻 12h 50m UT、15h 33m UT，罗马数字 I–IV）、印刷页 p.27、图题全文「3-6a Jupiter and its brightest moons. As we go to distances beyond the earth it is necessary to use telescopes to extend our senses. The planet Jupiter is visible to the unaided eye, but looks like a bright star. Have you ever noticed in viewing it that it doesn't seem to twinkle as much as a star? The illustration shows the planet as photographed at three different times with a small telescope. The four satellites that show up are the ones discovered by Galileo and are often referred to as the Galilean moons. (Courtesy: Yerkes Observatory.)」
 
-#todofig("3-6b")[Here we see Jupiter as photographed through Palomar's 200-in. telescope. Note how much detail is visible. The large, dark region is known as "the Red Spot." Bands of clouds cover the surface of the planet; one of the Galilean moons (named Ganymede) is visible, and even the shadow of this moon can be clearly seen. Jupiter has a diameter of the order of $10^8$ m and is at a distance of the order of $10^12$ m from the earth.]
+// 图来源：扫描裁剪 p.27
+#fig("3-6b", image("/books/pssc-physics-2e/figures/fig3-6b.png", width: 100%))[Here we see Jupiter as photographed through Palomar's 200-in. telescope. Note how much detail is visible. The large, dark region is known as "the Red Spot." Bands of clouds cover the surface of the planet; one of the Galilean moons (named Ganymede) is visible, and even the shadow of this moon can be clearly seen. Jupiter has a diameter of the order of $10^8$ m and is at a distance of the order of $10^12$ m from the earth.]
 // FIG 3-6b: 照片（Palomar 200-in. 望远镜拍摄的木星）、印刷页 p.27、图题全文「3-6b Here we see Jupiter as photographed through Palomar's 200-in. telescope. Note how much detail is visible. The large, dark region is known as "the Red Spot." Bands of clouds cover the surface of the planet; one of the Galilean moons (named Ganymede) is visible, and even the shadow of this moon can be clearly seen. Jupiter has a diameter of the order of 10^8 m and is at a distance of the order of 10^12 m from the earth.」
 
 But not even the Palomar telescope shows up any such clear discs for the stars. They are too far away. Astronomers have special means of measuring the sizes of stars. For the present we want to stress that we have a consistent picture. The stars are very far away, and hence they show no parallax, no disc. Closer to us they would be so many glowing suns.

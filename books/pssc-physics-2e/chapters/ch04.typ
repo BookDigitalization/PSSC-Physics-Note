@@ -2,6 +2,7 @@
 
 // #include 的章文件是独立作用域，不继承 main.typ 的 import；组件须在此显式引入。
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/ch04-figures.typ": *
 
 // p.40
 VERY OFTEN in physical science we are interested in measuring values for one physical property as we change the value of some other property by known amounts. For example, in the laboratory experiment with the bell timers we might wish to measure the time of vibration of the clapper for various loads attached to the clapper. We should then have a collection of measurements relating these two properties and probably, for neatness at least, we should want to collect these measurements into a table of data. A glance at the table allows us to find the value of one of these quantities for any value of the other quantity which appears in the table. However, suppose we wish to know the values for a case that does not appear in the table. Then it is necessary to make some estimates between the values that do appear, with a resulting uncertainty in the correctness of our estimate; or we could return to the physical system and collect additional data, which may be very inconvenient.
@@ -47,7 +48,8 @@ The constant $k$ is called the *proportionality constant*. In our example of iro
 
 $ frac(W, V) = k quad "or" quad W = k V. $
 
-#todofig("4-1")[Graphic representation of a direct proportion. If the weight of 1 ft³ of iron were less, would the graph be steeper? or less steep?]
+#fig("4-1", fig-4-1())[Graphic representation of a direct proportion. If the weight of 1 ft³ of iron were less, would the graph be steeper? or less steep?]
+// 图来源：CeTZ 重绘 p.41
 // FIG 4-1: 线条图（坐标图）、印刷页 p.41、图题全文：Graphic representation of a direct proportion. If the weight of 1 ft³ of iron were less, would the graph be steeper? or less steep? 图中标注：纵轴 Weight (lb.)，刻度 300 / 600 / 900 / 1200 / 1500；横轴 Volume (ft³)，刻度 1 / 2 / 3 / 4；点为 (1, 440)、(2, 880)、(3, 1320) 的直线。
 
 // p.42
@@ -69,7 +71,8 @@ All circles are similar figures: all have the same shape. They are just magnifie
 
 $ A prop L^2. $
 
-#todofig("4-2")[These two figures are similar; every linear dimension of the larger figure is the same multiple of the corresponding dimension of the smaller. In this case the dimensions of the larger figure are three times those of the smaller. You can check this by measuring corresponding squares.]
+#fig("4-2", fig-4-2())[These two figures are similar; every linear dimension of the larger figure is the same multiple of the corresponding dimension of the smaller. In this case the dimensions of the larger figure are three times those of the smaller. You can check this by measuring corresponding squares.]
+// 图来源：CeTZ 重绘 p.42
 // FIG 4-2: 线条图（带方格的两个相似图形）、印刷页 p.42、图题全文：These two figures are similar; every linear dimension of the larger figure is the same multiple of the corresponding dimension of the smaller. In this case the dimensions of the larger figure are three times those of the smaller. You can check this by measuring corresponding squares. 图中标注：小图与大图内均为方格，无数字刻度。
 
 Notice that it does not matter which linear measurement you take for $L$, as long as you use the corresponding measure for all the similar figures you are comparing. For example, for a square you could use the diagonal just as well as the side. When the side of one square is $n$ times as long as that of another, the diagonals are in the same ratio. And the area of the first square is $n^2$ times as large as that of the second. The same thing applies to the corresponding lengths in any two similar figures. (See Fig. 4-3.)
@@ -90,7 +93,8 @@ $ = n^3 V. $
 
 This is just a particular example of the general rule: the ratio of the volumes of similar solids is the cube of the ratio of their linear dimensions. Check this yourself for cubes or for some curious solid that you build. One good way is to make the figure of blocks or bricks, then find the ratio of the numbers of bricks you must use to make a similar solid with every linear dimension doubled. You will find that you use eight times—that is, $2^3$ times—the original number of bricks.
 
-#todofig("4-3")[Because these two figures are similar, the ratio of their areas is the same as the ratio of the squares of any two corresponding dimensions. Here, since $L'$ is twice $L$ ($M'$ is also twice $M$) the area of the larger figure is four times the area of the smaller.]
+#fig("4-3", fig-4-3())[Because these two figures are similar, the ratio of their areas is the same as the ratio of the squares of any two corresponding dimensions. Here, since $L'$ is twice $L$ ($M'$ is also twice $M$) the area of the larger figure is four times the area of the smaller.]
+// 图来源：CeTZ 重绘 p.43
 // FIG 4-3: 线条图（两个相似不规则图形）、印刷页 p.43、图题全文：Because these two figures are similar, the ratio of their areas is the same as the ratio of the squares of any two corresponding dimensions. Here, since L' is twice L (M' is also twice M) the area of the larger figure is four times the area of the smaller. 图中标注：小图标 L、M，大图标 L'、M'。
 
 For particular similar figures such as squares or circles, we can do more than show the proportionality of area and linear dimension: $A prop L^2$. We can write equations including the proportionality constant: $A = L^2$ for the square and $A = pi R^2$ for the circle. Just as we could represent the equation $W = k V$ by a graph, so we can represent these equations by graphs. The relation between length of edge and area for a square is shown in the table.
@@ -112,7 +116,8 @@ For particular similar figures such as squares or circles, we can do more than s
 
 In Fig. 4-4 we have used the values in this table to draw the graph of $A = L^2$.
 
-#todofig("4-4")[Graphic representation of the area of a square versus the length of a side. How can you use this graph to find the area of a square if you know the length of a side? How would you use it to find the length of a side, knowing the area?]
+#fig("4-4", fig-4-4())[Graphic representation of the area of a square versus the length of a side. How can you use this graph to find the area of a square if you know the length of a side? How would you use it to find the length of a side, knowing the area?]
+// 图来源：CeTZ 重绘 p.43
 // FIG 4-4: 线条图（坐标图）、印刷页 p.43、图题全文：Graphic representation of the area of a square versus the length of a side. How can you use this graph to find the area of a square if you know the length of a side? How would you use it to find the length of a side, knowing the area? 图中标注：纵轴 Area in (m²)，刻度 0 / 20 / 40 / 60 / 80 / 100；横轴 Length of Edge in Meters，刻度 0 / 2 / 4 / 6 / 8 / 10。
 
 Since the equation for the areas of any set of similar figures can always be written $A = k L^2$, we can use the graph of Fig. 4-4 for the relation of area and linear dimension for any set of similar figures. All we have to do is to change the vertical scale to account for the different values of $k$. For example, since $A = pi R^2$ for a circle, we can read the radius on the horizontal/* p.44 */ scale and the area on the vertical one by multiplying every vertical reading by $pi$.
@@ -135,7 +140,8 @@ We can make the same kind of graphical representation for the volumes of similar
 
 We have graphed these values in Fig. 4-5. Again we can use this figure for all sets of similar volumes by adjusting the vertical scale for the value of $k$ in $V = k L^3$. For example, if we read the radius of a sphere on the horizontal scale, the volume is $frac(4 pi, 3)$ times the number on the vertical scale.
 
-#todofig("4-5")[Graphic representation of the volume of a cube versus the length of its side.]
+#fig("4-5", fig-4-5())[Graphic representation of the volume of a cube versus the length of its side.]
+// 图来源：CeTZ 重绘 p.44
 // FIG 4-5: 线条图（坐标图）、印刷页 p.44、图题全文：Graphic representation of the volume of a cube versus the length of its side. 图中标注：纵轴 Volume (m³)，刻度 0 / 10 / 20 / 30 / 40 / 50 / 60 / 70；横轴 Length (m)，刻度 0 / 1 / 2 / 3 / 4。
 
 Relations in which one quantity is proportional to a power, like the square, cube, etc., of another occur often in physics. They are called power laws. In addition to first, second, and third power laws, such as $W = k V$, $A = k L^2$, $V = k L^3$, which we discussed here, we also find inverse-power laws, such as $I = frac(k, d^2)$—intensity of light is inversely proportional to the second power of the distance from the light source. We shall discuss the inverse-square relation in Section 4-3.
@@ -191,5 +197,6 @@ Note that relation (3) holds for a single source at distances $d'$ and $d$. It a
 
 $ frac(I_1, I_2) = frac(d_2^2, d_1^2). $
 
-#todofig("4-6")[The inverse-square relation. Light from a point (P) radiates in all directions. Since the light spreads out to cover four times the area at twice the distance, it follows that it can be only ¼ as intense. Thus, when the distance is doubled, the intensity decreases to ¼, or the intensity is inversely proportional to the square of the distance.]
+#fig("4-6", fig-4-6())[The inverse-square relation. Light from a point (P) radiates in all directions. Since the light spreads out to cover four times the area at twice the distance, it follows that it can be only ¼ as intense. Thus, when the distance is doubled, the intensity decreases to ¼, or the intensity is inversely proportional to the square of the distance.]
+// 图来源：CeTZ 重绘 p.45
 // FIG 4-6: 线条图（示意图，点光源锥形光束）、印刷页 p.45、图题全文：The inverse-square relation. Light from a point (P) radiates in all directions. Since the light spreads out to cover four times the area at twice the distance, it follows that it can be only ¼ as intense. Thus, when the distance is doubled, the intensity decreases to ¼, or the intensity is inversely proportional to the square of the distance. 图中标注：点 P，截面 4 m²、16 m²，距离 6 m、12 m。

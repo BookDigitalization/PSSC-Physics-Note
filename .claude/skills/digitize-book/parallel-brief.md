@@ -16,8 +16,9 @@
 - **`#include` 不继承 `main.typ` 的通配导入**：每个章文件开头必须自带 `#import "/common/series.typ": *`（可放在 `= 章名` 之后），否则报 `unknown variable: todofig`。第一批 6 个 agent 都踩过这个坑。
 - `#part(...)` 只在 `main.typ` 用，由主会话统一写，章文件不要写 Part。
 - 编号一律连字符 `-`：节 `2-3`、图 `Fig. 2-1`、图版 `18-A`。**不要写 `·`**。
-- **插图本批次不重绘**：遇到图一律写 `#todofig("2-1")[原书图题照录]` 占位，并在紧邻的注释里登记 `// FIG 2-1: 类型（照片／线条图／图版）、印刷页、图题全文`。图题里的 `(Courtesy: …)`、`(United Press Photo.)` 等出处必须照录。`just todo` 会列出所有 todofig。
-  已经做好图的可改用 `#fig("2-1", 图)[图题]`，但 `fig`/`plate` 必须保持 `outlined: false`（模板插图目录的限制）。**不要调用尚未实现的 `px-canvas`，不要自行 import cetz。**
+- **正文录入批次不重绘图**：遇到图一律写 `#todofig("2-1")[原书图题照录]` 占位，并在紧邻的注释里登记 `// FIG 2-1: 类型（照片／线条图／图版）、印刷页、图题全文`。图题里的 `(Courtesy: …)`、`(United Press Photo.)` 等出处必须照录。`just todo` 会列出所有 todofig。
+  **第一批 ch01–ch06 的 46 张图已在插图批次完成（2026-11-12）**：29 张 CeTZ 重绘、17 张灰度裁剪位图，做法见 `figures.md`；后续章仍按"占位 → 插图批次替换"推进。
+  正式写法：`#fig("2-1", fig-2-1())[图题]`（CeTZ）或 `#fig("2-1", image("/books/.../figures/fig2-1.png", width: 100%))[图题]`（照片）。`#fig` **自动输出 `Fig. 2-1` 前缀**，Caption 不要自带编号；组件内已设好 `outlined: false`，不要改。`fig-canvas` / `px-canvas` 已实现（cetz 0.4.2），CeTZ 图统一用 `common/series.typ` 的样式常量，不要另定颜色线宽。
 - 习题 `#exercise("2")[+ …]`；带 `*` 的 short problem `#short-problem("2-3")[…]`；书末答案 `#answers("2-3")[+ …]`。**只有 short problems 有答案**。
 - 栏目（FOR HOME, DESK, AND LAB 等）用 `#sidebar[…]`；看不清的字 `#unclear[猜测]`；数字版注 `#dnote[…]`。
 - 公式用 Typst 原生数学，单位写文本 `"cm/sec"`；不要按 SI 改写原书单位。常见坑：`(a+b)h/2` 会被解析成 `(a+b)·(h/2)`，要写 `((a+b)h)/2`；负分数 `-frac(1,2)`；`#h(…)` 后紧跟 `(` 会被当函数参数，写 `\(`。行间公式默认不编号（`series.typ` 已关闭模板编号）。

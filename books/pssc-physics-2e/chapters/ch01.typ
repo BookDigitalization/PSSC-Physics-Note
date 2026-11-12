@@ -22,18 +22,22 @@ More recently, around fifty years ago, the beginnings of the understanding of at
 
 So the subject grows. It is like a great building under construction, not a finished structure around which you have only to take a guided tour. Though some parts are pretty well complete, and both useful and beautiful, others are only half done. Still others are barely planned. New parts will be started and completed by the men and women of your generation, possibly by you or your classmates. Once in a while, a finished room in this structure known as physics is found unsafe, or no longer large enough for new discoveries, and the room is abandoned or rebuilt. But the great foundations are well laid and stand on pretty solid ground. These remain unchanged though changes go on above them. It is the intent of this book to let you see the plan of the building, to show you what the builders have done, to look at some of the parts they are working on now, and to notice occasionally where the design is still incomplete.
 
-#todofig("1-1")[An engraving of the laboratory of Michael Faraday at the Royal Institution in London about 100 years ago. In the lower right-hand corner is some of the apparatus he used in his work on electricity. (From “Life and Letters of Faraday,” by Dr. B. Jones, Longmans, Green.)]
-// FIG 1-1: 线条图（雕版版画／engraving）、印刷页 p.3、图题全文：An engraving of the laboratory of Michael Faraday at the Royal Institution in London about 100 years ago. In the lower right-hand corner is some of the apparatus he used in his work on electricity. (From “Life and Letters of Faraday,” by Dr. B. Jones, Longmans, Green.)
+#fig("1-1", image("/books/pssc-physics-2e/figures/fig1-1.png", width: 100%))[An engraving of the laboratory of Michael Faraday at the Royal Institution in London about 100 years ago. In the lower right-hand corner is some of the apparatus he used in his work on electricity. (From “Life and Letters of Faraday,” by Dr. B. Jones, Longmans, Green.)]
+// FIG 1-1: 写实雕版版画（engraving，按半色调位图处理，非线条示意图）、印刷页 p.3、图题全文：An engraving of the laboratory of Michael Faraday at the Royal Institution in London about 100 years ago. In the lower right-hand corner is some of the apparatus he used in his work on electricity. (From “Life and Letters of Faraday,” by Dr. B. Jones, Longmans, Green.)
+// 图来源：扫描裁剪 p.3
 
-#todofig("1-2")[A typical modern American physics laboratory. Compare it with Faraday’s lab shown in Fig. 1-1.]
+#fig("1-2", image("/books/pssc-physics-2e/figures/fig1-2.png", width: 100%))[A typical modern American physics laboratory. Compare it with Faraday’s lab shown in Fig. 1-1.]
 // FIG 1-2: 照片、印刷页 p.3、图题全文：A typical modern American physics laboratory. Compare it with Faraday’s lab shown in Fig. 1-1.
+// 图来源：扫描裁剪 p.3
 
 // p.4
-#todofig("1-3")[In 1896 the French physical chemist Henri Becquerel discovered radioactivity by exposing a photographic plate to a uranium salt. The photographic plate was wrapped in black paper, and crystals of uranium acetate were laid on top.]
+#fig("1-3", image("/books/pssc-physics-2e/figures/fig1-3.png", width: 100%))[In 1896 the French physical chemist Henri Becquerel discovered radioactivity by exposing a photographic plate to a uranium salt. The photographic plate was wrapped in black paper, and crystals of uranium acetate were laid on top.]
 // FIG 1-3: 照片、印刷页 p.4、图题全文：In 1896 the French physical chemist Henri Becquerel discovered radioactivity by exposing a photographic plate to a uranium salt. The photographic plate was wrapped in black paper, and crystals of uranium acetate were laid on top.
+// 图来源：扫描裁剪 p.4
 
-#todofig("1-4")[The resulting exposure, like the one reproduced here, could only result from some invisible yet penetrating emanations from the salt, since light was never permitted to strike the photographic plate. Here is an example of a simple means used to obtain an important fundamental result.]
+#fig("1-4", image("/books/pssc-physics-2e/figures/fig1-4.png", width: 100%))[The resulting exposure, like the one reproduced here, could only result from some invisible yet penetrating emanations from the salt, since light was never permitted to strike the photographic plate. Here is an example of a simple means used to obtain an important fundamental result.]
 // FIG 1-4: 照片、印刷页 p.4、图题全文：The resulting exposure, like the one reproduced here, could only result from some invisible yet penetrating emanations from the salt, since light was never permitted to strike the photographic plate. Here is an example of a simple means used to obtain an important fundamental result.
+// 图来源：扫描裁剪 p.4
 
 == The Tools of Physics
 
@@ -44,14 +48,17 @@ Sometimes the tools of physics may be simple. In 1896 Henri Becquerel discovered
 Sometimes the tools of physics may become wonderfully complex. The instrument-filled satellite and the space probe are tools of the physicist who seeks to understand the rain of particles falling upon the earth from outer space, or the properties of that space itself. The giant bevatron at Berkeley, California, (Fig. 1-5) and its accompanying liquid-hydrogen bubble chamber (Fig. 1-6) are the tools of the physicist interested in studying the properties of the tiny particles which somehow constitute the atom (Fig. 1-7).
 
 // p.5
-#todofig("1-5")[The bevatron at the University of California Lawrence Radiation Laboratory is an example of a large and complex tool. The man in the lower right gives an idea of the dimensions of this giant accelerator. The huge ring-shaped magnet weighs as much as a ship and requires as much power as a small town. This large tool is used in obtaining evidence of the behavior of particles too small to be seen with any device so far developed by man. (Courtesy: University of California Lawrence Radiation Laboratory.)]
+#fig("1-5", image("/books/pssc-physics-2e/figures/fig1-5.png", width: 100%))[The bevatron at the University of California Lawrence Radiation Laboratory is an example of a large and complex tool. The man in the lower right gives an idea of the dimensions of this giant accelerator. The huge ring-shaped magnet weighs as much as a ship and requires as much power as a small town. This large tool is used in obtaining evidence of the behavior of particles too small to be seen with any device so far developed by man. (Courtesy: University of California Lawrence Radiation Laboratory.)]
 // FIG 1-5: 照片、印刷页 p.5、图题全文：The bevatron at the University of California Lawrence Radiation Laboratory is an example of a large and complex tool. The man in the lower right gives an idea of the dimensions of this giant accelerator. The huge ring-shaped magnet weighs as much as a ship and requires as much power as a small town. This large tool is used in obtaining evidence of the behavior of particles too small to be seen with any device so far developed by man. (Courtesy: University of California Lawrence Radiation Laboratory.)
+// 图来源：扫描裁剪 p.5
 
-#todofig("1-6")[Here again is a very complex instrument to extend our senses. This liquid-hydrogen bubble chamber is used to make visible trails (Fig. 1-7) of the tiny subatomic particles coming from the bevatron (Fig. 1-5).]
+#fig("1-6", image("/books/pssc-physics-2e/figures/fig1-6.png", width: 100%))[Here again is a very complex instrument to extend our senses. This liquid-hydrogen bubble chamber is used to make visible trails (Fig. 1-7) of the tiny subatomic particles coming from the bevatron (Fig. 1-5).]
 // FIG 1-6: 照片、印刷页 p.5、图题全文：Here again is a very complex instrument to extend our senses. This liquid-hydrogen bubble chamber is used to make visible trails (Fig. 1-7) of the tiny subatomic particles coming from the bevatron (Fig. 1-5).
+// 图来源：扫描裁剪 p.5
 
-#todofig("1-7")[Even though the instruments used to produce this picture are wonderfully complex (Fig. 1-5 and 1-6), the final data appear on a photographic film in much the same way that Becquerel’s data appeared (Fig. 1-4).]
+#fig("1-7", image("/books/pssc-physics-2e/figures/fig1-7.png", width: 100%))[Even though the instruments used to produce this picture are wonderfully complex (Fig. 1-5 and 1-6), the final data appear on a photographic film in much the same way that Becquerel’s data appeared (Fig. 1-4).]
 // FIG 1-7: 照片、印刷页 p.5、图题全文：Even though the instruments used to produce this picture are wonderfully complex (Fig. 1-5 and 1-6), the final data appear on a photographic film in much the same way that Becquerel’s data appeared (Fig. 1-4).
+// 图来源：扫描裁剪 p.5
 
 // p.6
 == The People of Physics

@@ -1,6 +1,7 @@
 = Motion Along a Straight-Line Path
 
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/ch05-figures.typ": *
 
 #show math.equation.where(block: false): set text(top-edge: "bounds", bottom-edge: "bounds")
 
@@ -17,20 +18,23 @@ The first step in the study of motion is to describe the position of a moving ob
 
 Similarly, if you wish to describe the position of a point on a line that you have drawn, you must specify some origin and state a distance and direction from that origin. But this time the direction cannot be given as east or west, for the line may not run that way. You might try "right and left," but how would someone standing on the other side of the line interpret these directions? To get a description of direction along the line about which we can all agree, we shall call the line on one side of the origin positive, on the other side negative; we can then specify position on the line by a positive or negative number which gives both the distance (in some convenient units) and the direction of that point from the origin. We shall refer to such a number (with its sign and units) as the coordinate of the point. If we call the line the $x$ coordinate line, we shall label these coordinates as $x_1$, $x_2$, $x_3$, etc. (Fig. 5-1).
 
-#todofig("5-1")[The $x$ coordinate line.]
+#fig("5-1", fig-5-1())[The $x$ coordinate line.]
 // FIG 5-1: 线条图、印刷页 p.55、图题全文：The x coordinate line.
+// 图来源：CeTZ 重绘 p.55
 
 To describe the motion of an object along the coordinate line, it is often convenient to make a graph of position against time. In such graphs, we usually plot the time along the horizontal axis and the position along the vertical axis. Figure 5-2 is an example of such a graph. There are many qualitative features about the motion which you can learn immediately from the graph.
 
-#todofig("5-2")[A position-time graph for motion along the $x$ coordinate line.]
+#fig("5-2", fig-5-2())[A position-time graph for motion along the $x$ coordinate line.]
 // FIG 5-2: 线条图、印刷页 p.55、图题全文：A position-time graph for motion along the x coordinate line.
+// 图来源：CeTZ 重绘 p.55
 
 The object was at position $x = 1.0 "cm"$ at the time chosen as zero time. We are not given anything about its previous history. Between $t = 0$ and $t = 1.5 "sec"$, we see that the object is moving toward the point $x = 2.0 "cm"$ and arrives there at $t = 1.5 "sec"$. Then it reverses its direction of motion and heads toward smaller numbers on the line. At $t = 2.5 "sec"$ the object reaches the point $x = 0.5 "cm"$ and there it remains at rest until $t = 3.5 "sec"$. Finally it moves on, passes the origin at $t = 4.2 "sec"$, and goes to $x = -1.0 "cm"$. There the graph stops and our information ends.
 
 We shall often want to refer to the change of position in our study of motion and we shall give it a special name, the _displacement_. If an object moves from position $x_1$ to position $x_2$ the displacement $d$ is given by $x_2 - x_1$. Displacement can be either positive or negative (positive when $x_2$ is greater than $x_1$, negative when $x_2$ is less than $x_1$). As Fig. 5-3 shows, whether the displacement $d$ is positive or negative depends only on the direction of the change of position; it does not depend on which side of the origin of the $x$ coordinate line the displacement takes place. The arrows in the figure show the direction of the displacements. The displacements $d_2$ and $d_3$ are in the positive direc/* p.56 */tion; they are positive in value and are exactly equivalent. The displacements in the negative direction, $d_1$ and $d_4$, are negative in value and exactly equivalent.
 
-#todofig("5-3")[The sign of the displacement does not depend on where the displacement takes place, but only on its direction.]
+#fig("5-3", fig-5-3())[The sign of the displacement does not depend on where the displacement takes place, but only on its direction.]
 // FIG 5-3: 线条图、印刷页 p.56、图题全文：The sign of the displacement does not depend on where the displacement takes place, but only on its direction.
+// 图来源：CeTZ 重绘 p.56
 
 == Velocity
 
@@ -49,8 +53,9 @@ $ v_1 = frac(-2 "cm", 0.4 "sec") = -5 "cm/sec", \
 
 It is often convenient to represent the velocity of a moving object as a function of time on a graph. Figure 5-4 (a) shows such a graph for an object moving at constant velocity. Figure 5-4 (b) is for a similar motion but in the opposite direction. We say that both of these motions occur at the same speed. _Speed_ designates only how fast the object is moving and takes no account of the direction. It is the reading on the speedometer of a car. It is just the magnitude of the velocity.
 
-#todofig("5-4")[The velocity of an object moving steadily is graphed as a horizontal line on a velocity-time graph: (a) motion in the direction of increasing positive coordinate values; (b) motion at the same speed but in the opposite direction.]
+#fig("5-4", fig-5-4())[The velocity of an object moving steadily is graphed as a horizontal line on a velocity-time graph: (a) motion in the direction of increasing positive coordinate values; (b) motion at the same speed but in the opposite direction.]
 // FIG 5-4: 线条图、印刷页 p.57、图题全文：The velocity of an object moving steadily is graphed as a horizontal line on a velocity-time graph: (a) motion in the direction of increasing positive coordinate values; (b) motion at the same speed but in the opposite direction.
+// 图来源：CeTZ 重绘 p.57
 
 Let us apply our graphical methods to a complicated motion. Suppose that the motion of a car along a straight road is represented by the data in Table 1. Within each interval of time $a$, $b$, $c$, $d$, and $e$, the car travels at constant velocity; however, these velocities are different for different intervals. To compute the displacement during the first time interval (0.10 hr long), we use the equation $d = v t$. The result is 3.0 miles. We can perform a similar calculation for/* p.57 */ each succeeding interval, and add the results to find that the total displacement is 53 miles. This motion is represented in Fig. 5-5. Actually, a real object could not move exactly according to this graph. Velocity cannot change in such sudden "jumps." However, a real car can make its changes of velocity relatively rapidly. In that case, the graph of its motion will look very much like Fig. 5-5. We shall ignore the impossibility of sudden jumps in this discussion, so that we can keep our graph simple.
 
@@ -69,8 +74,9 @@ Let us apply our graphical methods to a complicated motion. Suppose that the mot
   [$e$], [0.10 hr], [25 mi/hr], [2.5],
 )
 
-#todofig("5-5")[The motion of a car moving at different velocities during different time intervals. The displacement in any interval is measured by the area enclosed between the graph and the horizontal axis.]
+#fig("5-5", fig-5-5())[The motion of a car moving at different velocities during different time intervals. The displacement in any interval is measured by the area enclosed between the graph and the horizontal axis.]
 // FIG 5-5: 线条图、印刷页 p.57、图题全文：The motion of a car moving at different velocities during different time intervals. The displacement in any interval is measured by the area enclosed between the graph and the horizontal axis.
+// 图来源：CeTZ 重绘 p.57
 
 One great convenience of graphical presentation is that it enables us to see quickly when the car is going fast and when it is going slowly, in addition to indicating the direction of the motion. Thus, the higher positive velocities/* p.58 */ occur "high" on the graph of velocity versus time. Can the graph also tell us the displacement in each interval? The answer is "yes." Let us see how. During any one of the five intervals the position changes by an amount given by the equation $d = v t$. In any interval, the height of the graph tells us the velocity during the interval, and the horizontal length gives us the time. Thus $v$ times $t$ is the height times the base, or the "area" of the rectangle. This area is shaded for the first interval in Fig. 5-5. The units of these "areas" are different from the more common cm² or in.² because one side of the rectangle is measured in hours and the other is measured in mi/hr. The product in this case has units of $"hours" times "mi/hr" = "miles"$.
 
@@ -84,8 +90,9 @@ What if we have a velocity-time graph like that in Fig. 5-6, in which both posit
 
 $ d = (+10 "cm") + (-18 "cm") = -8 "cm". $
 
-#todofig("5-6")[A velocity-time graph with both positive and negative velocities.]
+#fig("5-6", fig-5-6())[A velocity-time graph with both positive and negative velocities.]
 // FIG 5-6: 线条图、印刷页 p.58、图题全文：A velocity-time graph with both positive and negative velocities.
+// 图来源：CeTZ 重绘 p.58
 
 We can summarize the motion as follows: the object moved 10 cm in the positive direction during the first 4 seconds and then reversed its direction of motion, traveling 18 cm in the negative direction during the next 6 seconds. It ended up displaced $-8 "cm"$ from its starting point.
 
@@ -97,10 +104,12 @@ We must be careful not to confuse the displacement during a time interval with t
 
 Now we shall use our graphical ideas to help analyze a more difficult problem. Figure 5-7 gives a graph of the velocity of a car versus elapsed time. Can we find the displacement of the car in the first 0.020 hr? We can try to multiply the velocity by the time, but we get into trouble, for we must now choose from a whole range of velocities. On the other hand, using the area under the graph, which worked as an alternate method for motion at constant velocity, might also serve here, allowing us to solve graphically a problem that presents difficulties when tackled algebraically.
 
-#todofig("5-7")[The velocity-time graph for a car which is changing velocity during part of its trip. Does the shaded area give the change of position during the time interval from 0.000 to 0.020 hour?]
+#fig("5-7", fig-5-7())[The velocity-time graph for a car which is changing velocity during part of its trip. Does the shaded area give the change of position during the time interval from 0.000 to 0.020 hour?]
 // FIG 5-7: 线条图、印刷页 p.59、图题全文：The velocity-time graph for a car which is changing velocity during part of its trip. Does the shaded area give the change of position during the time interval from 0.000 to 0.020 hour?
+// 图来源：CeTZ 重绘 p.59
 
 Using the area to find the displacement looks reasonable, because we can approximate the sloping graph of Fig. 5-7 closely by the "stepped graph" of Fig. 5-8. This graph represents the motion of an imaginary car which starts at the same position as the real car, but which has a velocity that changes by a series of steps. At the beginning of each step, its velocity is equal to the velocity of the real car. While the imaginary car's velocity remains constant, the velocity of the real car increases, so the real car gets farther and farther ahead of the imaginary car. At the end of the step the imaginary car's velocity suddenly increases to the value of the real car's velocity at that instant. The imaginary car can never catch up with the real car, however, because the real car is going faster at almost every instant. But if we make the steps much smaller and more frequent, the two cars will never differ much in velocity, and hence the real car will never get far ahead. Thus, the shaded area, which, as we know from Section 5-2, gives the displacement of the imaginary car during the time interval, will also very nearly give the displacement of the real car during that interval. And this shaded area, when we use many steps, is practically the shaded area under the graph of Fig. 5-7 for the real car. Thus, we see that the displacement of the real car is given by the area under its velocity-time graph.
 
-#todofig("5-8")[In this figure, an imaginary car changes its velocity abruptly in steps, never moving faster than the real car of Fig. 5-7. If the steps are frequent enough, the shaded area is almost equal to the shaded area of Fig. 5-7.]
+#fig("5-8", fig-5-8())[In this figure, an imaginary car changes its velocity abruptly in steps, never moving faster than the real car of Fig. 5-7. If the steps are frequent enough, the shaded area is almost equal to the shaded area of Fig. 5-7.]
 // FIG 5-8: 线条图、印刷页 p.59、图题全文：In this figure, an imaginary car changes its velocity abruptly in steps, never moving faster than the real car of Fig. 5-7. If the steps are frequent enough, the shaded area is almost equal to the shaded area of Fig. 5-7.
+// 图来源：CeTZ 重绘 p.59
