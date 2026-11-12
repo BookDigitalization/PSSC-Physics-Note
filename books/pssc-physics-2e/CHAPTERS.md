@@ -1,0 +1,81 @@
+# CHAPTERS — 原书结构与页码表
+
+> 数据来源：原书 PDF 自带的 47 条书签（2026-11-12 用 `uv run --with pymupdf python` 提取），
+> 印刷页码按 `scripts/render-pages.py` 的 `SEGMENTS` 换算。**书签标题是机器生成的，含大小写、
+> 双空格等错误，只用于定位；正式章标题、节标题一律以扫描章首页／目录页逐字看图为准。**
+
+- 印刷页 p.2–302 → PDF 页 = 印刷页 + 22；p.303–686 → PDF 页 = 印刷页 + 24。
+- PDF 325–326 是不占印刷页码的彩色图版插页（18-A … 18-G），夹在 p.302 与 p.303 之间，属第 18 章。
+- 印刷页 p.1 / 187 / 317 / 463 是 Part 扉页（对应 PDF 23 / 209 / 341 / 487）；上一章在前一页结束。
+- 前置页（PDF 1–21，罗马页码 i–xvii）用 `--raw` 按 PDF 页序渲染。
+
+## Part I — The Universe（扉页 p.1）
+
+| 章 | 标题（书签，待扫描核对） | 印刷页范围 | 页数 |
+|---|---|---|---|
+| 1 | An Introduction to Physics | p.2–6 | 5 |
+| 2 | Time and Measurement | p.7–21 | 15 |
+| 3 | Space and Its Measures | p.22–39 | 18 |
+| 4 | Functions and Scaling | p.40–53 | 14 |
+| 5 | Motion Along a Straight-Line Path | p.54–81 | 28 |
+| 6 | Motion in Space | p.82–104 | 23 |
+| 7 | Mass and the Elements | p.105–124 | 20 |
+| 8 | Atoms and Molecules | p.125–159 | 35 |
+| 9 | The Nature of a Gas | p.160–177 | 18 |
+| 10 | Measurement | p.178–186 | 9 |
+
+## Part II — Optics and Waves（扉页 p.187）
+
+| 章 | 标题（书签，待扫描核对） | 印刷页范围 | 页数 |
+|---|---|---|---|
+| 11 | How Light Behaves | p.188–199 | 12 |
+| 12 | Reflection and Images | p.200–219 | 20 |
+| 13 | Refraction | p.220–240 | 21 |
+| 14 | The Particle Model of Light | p.241–253 | 13 |
+| 15 | Introduction to Waves | p.254–267 | 14 |
+| 16 | Waves and Light | p.268–281 | 14 |
+| 17 | Interference | p.282–294 | 13 |
+| 18 | Light Waves | p.295–316 | 22（含图版 18-A…18-G） |
+
+## Part III — Mechanics（扉页 p.317）
+
+| 章 | 标题（书签，待扫描核对） | 印刷页范围 | 页数 |
+|---|---|---|---|
+| 19 | Newton's Law of Motion | p.318–334 | 17 |
+| 20 | Motion at the Earth's Surface | p.335–357 | 23 |
+| 21 | Universal Gravitation and the Solar System | p.358–377 | 20 |
+| 22 | Momentum and the Conservation of Momentum | p.378–401 | 24 |
+| 23 | Work and Kinetic Energy | p.402–421 | 20 |
+| 24 | Potential Energy | p.422–443 | 22 |
+| 25 | Heat, Molecular Motion, and Conservation of Energy | p.444–462 | 19 |
+
+## Part IV — Electricity and Atomic Structure（扉页 p.463）
+
+| 章 | 标题（书签，待扫描核对） | 印刷页范围 | 页数 |
+|---|---|---|---|
+| 26 | Some Qualitative Facts About Electricity | p.464–482 | 19 |
+| 27 | Coulomb's Law and the Elementary Electric Charge | p.483–505 | 23 |
+| 28 | Energy and Motion of Charges in Electric Fields | p.506–527 | 22 |
+| 29 | Electric Circuits | p.528–545 | 18 |
+| 30 | The Magnetic Field | p.546–571 | 26 |
+| 31 | Electromagnetic Induction and Electromagnetic Waves | p.572–593 | 22 |
+| 32 | Exploring the Atom | p.594–611 | 18 |
+| 33 | Photons and Matter Waves | p.612–637 | 26 |
+| 34 | Quantum Systems and the Structure of Atoms | p.638–662 | 25 |
+
+## 书末
+
+| 部分 | 印刷页范围 |
+|---|---|
+| Appendix（Table of Trigonometric Functions / Physical Constants and Conversion Factors / Table of the Elements） | p.663–668 |
+| Index | p.669–678 |
+| Answers to Short Problems（只覆盖带 `*` 的 short problems） | p.679–686 |
+
+## 分批录入进度
+
+| 批次 | 范围 | 状态 |
+|---|---|---|
+| 第一批（6 个并行子 agent） | ch01 p.2–6（全章）、ch02 p.7–12、ch03 p.22–27、ch04 p.40–45、ch05 p.54–59、ch06 p.82–87（共 35 印刷页） | **已完成并接入整书**，`just check` 通过；逐章明细见 `CHECKLIST.md` |
+| 后续批次 | 各章剩余页、ch07–ch34、图版插页 18-A…18-G、书末三部分、46 张插图重绘 | 未开始 |
+
+> 每批只录入指定印刷页段；未录入的页在 `CHECKLIST.md` 里明确登记，不得跳页补写。

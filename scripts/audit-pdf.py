@@ -15,6 +15,8 @@ import pymupdf
 # 允许的 OFL / Typst 内置字体族名（片段匹配）。
 ALLOWED = (
     "New Computer Modern",
+    "NewCMMath",  # New Computer Modern Math，OFL 1.1，Typst 公式默认字体
+    "NewCM",
     "Libertinus",
     "Noto Serif SC",
     "Noto Sans SC",
