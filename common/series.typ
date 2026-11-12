@@ -44,13 +44,27 @@
 // 否则模板的 my-outline-sec 会在 prefix() 上报错。
 
 // 编号插图；no 写原书图号（如 "2-1"）。
+// numbering: none 时模板不显示 supplement，所以图号写进 caption，统一成 "Fig. 2-1 图题"。
+// 章文件传入的 caption 不要再自带 "2-1 " 之类的编号前缀（原书图注里若有，录入时去掉并登记）。
 #let fig(no, body, caption) = {
-  figure(body, caption: caption, supplement: [Fig. #no], numbering: none, outlined: false)
+  figure(
+    body,
+    caption: [#text(weight: "bold")[Fig. #no]  #caption],
+    supplement: [Fig. #no],
+    numbering: none,
+    outlined: false,
+  )
 }
 
 // 彩色图版插页（18-A … 18-G），不占原书印刷页码。
 #let plate(no, body, caption) = {
-  figure(body, caption: caption, supplement: [Plate #no], numbering: none, outlined: false)
+  figure(
+    body,
+    caption: [#text(weight: "bold")[Plate #no]  #caption],
+    supplement: [Plate #no],
+    numbering: none,
+    outlined: false,
+  )
 }
 
 // 插图待重绘占位：保留原书图号与图题，供专门的插图批次替换。
@@ -116,6 +130,26 @@
   footnote[数字版注：#body]
 }
 
-// px-canvas（CeTZ 像素坐标画布）在插图批次接入 cetz 后实现。
-// 本机已缓存 @preview/cetz:0.4.2 与 0.5.3；统一版本后再开放给章文件使用。
-// 接口：#px-canvas(w, h, origin: …, width: …, (p, u) => { import cetz.draw: *; … })
+// ---- CeTZ 插图画布（插图批次启用，2026-11-12）----
+// 统一版本：@preview/cetz:0.4.2（本机已缓存，Typst 0.15.1 兼容）。
+// 图文件只 import 本模块导出的样式常量与 fig-canvas，不得另定颜色／线宽／字号。
+#import "@preview/cetz:0.4.2" as cetz
+
+#let fig-ink = black
+#let fig-stroke = 0.7pt
+#let fig-thin-stroke = 0.35pt
+#let fig-font-size = 8pt
+#let fig-label = (size: fig-font-size, fill: fig-ink)
+
+// 抽象坐标画布：x ∈ [0, w]，y ∈ [0, h]（y 向上，CeTZ 原生方向）。
+// width 可为 ratio（如 100%）或长度；画布按 width/w 自动缩放，图内文字仍是真文字。
+// 用法见 .claude/skills/digitize-book/figures.md。
+#let fig-canvas(w, h, width: 100%, body) = {
+  layout(size => {
+    let total = if type(width) == ratio { size.width * width } else { width }
+    cetz.canvas(length: total / w, body)
+  })
+}
+
+// 兼容旧称：px-canvas 现在等价于 fig-canvas（坐标改为抽象单位，不再要求量原书像素）。
+#let px-canvas = fig-canvas
