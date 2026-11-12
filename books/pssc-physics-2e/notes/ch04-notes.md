@@ -88,3 +88,75 @@
 
 - 本任务范围外但同属章 4：**p.46–p.53（共 8 页）未录入**，留后续批次。
 - 全书其它章节、彩色图版插页（18-A…18-G）、书末 Appendix/Index/Answers to Short Problems 均不属本任务范围，未录入。
+
+---
+
+# Ch.4 续录报告 — p.45 接续至 p.53（补完整章）
+
+录入员：第 4 章续录员。断点确认：ch04.typ 原止于 p.45 的 Fig. 4-6 图注；对照扫描 p.45 确认该页全部内容（右栏 `I₁/I₂ = d₂²/d₁²` 与图 4-6）此前已录完，续录从 **p.46 第 1 段**起，至 **p.53 章末**（FURTHER READING 末条），第 4 章至此录完。
+
+## ① 完成页范围 / 逐页看图 / 改动文件
+
+完成 p.46–p.53 全部 8 页（p.45 复核确认无遗漏），逐页均**确实看了扫描图**：
+
+| 印刷页 | 整页图（200 dpi） | 放大核对（450–600 dpi） |
+|---|---|---|
+| p.45 | p0045.png | （复核断点，未改动既有内容） |
+| p.46 | p0046.png | p46_lt / _lb / _rt / _rb（公式、斜体表格标题、α Centauri、图 4-7 标注） |
+| p.47 | p0047.png | p47_lt / _lb / _rt / _rb；p47_indeed…indeed3（600 dpi，"and indeed," 后逗号） |
+| p.48 | p0048.png | p48_head / _lb / _rm / _rt / _rb（节标题、Galileo 引文省略号、(12)²、1728） |
+| p.49 | p0049.png | p49_lt / _rt / _rm（Galileo 引文、(1/12)³、图 4-8a/4-8b/4-9 图题） |
+| p.50 | p0050.png | p50_lt / _lm / _lm2（600 dpi，"temperature, nature of skin"）/ _lb / _rm（strength = k(thickness)² 公式） |
+| p.51 | p0051.png | p51_lt / _lb / _rt（10⁻³ 确认，非 10⁻⁵）/ _rb |
+| p.52 | p0052.png | p52_lt / _lb / _rt / _rb（栏目题 1–16、星标位置、气压表全部指数） |
+| p.53 | p0053.png | p53_lt / _lb / _rt / _rb（题 17–26、FURTHER READING 三条书目） |
+
+改动文件：
+- `books/pssc-physics-2e/chapters/ch04.typ`（在既有内容末尾续写 p.46–53，未动既有内容）
+- `books/pssc-physics-2e/notes/ch04-notes.md`（本报告追加）
+- `build/agents/cont-ch04/` 下临时文件：`main.typ`、`pages/`、`zoom.py`、`p46_*…p53_*` 放大图、`out.pdf`、`c-5…c-19.png`
+- 未改：`common/`、`books/pssc-physics-2e/main.typ`、CHAPTERS.md、REVISIONS.md、CHECKLIST.md、TERMINOLOGY.md、别人的章文件、`original/`；未执行 git。
+
+## ② #unclear 与 todofig 清单
+
+**#unclear：无。** 所有文字、数字、指数、图题经放大确认清晰。
+
+**新增 todofig 占位（4 个，本批次不重绘）：**
+
+| 图号 | 类型 | 印刷页 | 依据 |
+|---|---|---|---|
+| Fig. 4-7 | 线条图（坐标曲线，灰底网格） | p.46 | 扫描 p.46 右栏下；纵轴 Intensity 0/1，横轴 Distance (m) 0–50，数据点 I₁、¼I₁、1/9 I₁、1/16 I₁、1/25 I₁ |
+| Fig. 4-8a | 照片（半色调） | p.49 | 扫描 p.49 左栏中；图上有刻度尺与手写 "4 inches" 括线 |
+| Fig. 4-8b | 照片（半色调） | p.49 | 扫描 p.49 左栏下 |
+| Fig. 4-9 | 雕版版画（Galileo 骨骼图） | p.49 | 扫描 p.49 右栏下 |
+
+图题全文与图内标注均写入 `#todofig` 与紧邻 `// FIG` 注释。已有的 6 个 `#fig(...)`（4-1…4-6）未动。
+
+## ③ 疑似原书错误 / 特殊写法（照录，附依据）
+
+- p.47（`== Interpolation and Extrapolation` 区）"…absolute zero, and indeed, no lower temperature can be produced."：600 dpi 确认 "indeed" 后是**逗号**（整页图易误读为句点）。
+- p.50（`/* p.50 */` 区）"keeping other factors, like the temperature, nature of skin, and so on, constant."：600 dpi 确认为 "temperature, nature of skin"——读起来稍怪（temperature 与 nature of skin 并列），**确为原书原文**，照录。
+- p.48 Galileo 引文省略号为**间隔三点** ". . ."（含句点后接省略号的 "size. . . ." 四点形式），照录。
+- p.50 行内 "(amount of water)/(original weight)" 为斜线分式写法，照录。
+- p.46 表格标题为**斜体** "_Intensity of a Lamp versus Distance from Lamp_"（与 p.41/43/44 三张小标题体例不同），斜体按 parallel-brief 用 `_…_`；**本续录批次全部原书斜体均用 `_…_`**（interpolation、Extrapolation、they、书名等），与既有批次 `*…*` 口径不同，属 TERMINOLOGY 待定项，未回改既有内容。
+- p.52/53 **FOR HOME, DESK, AND LAB 即本章习题节**（题 1–26），全章无单独的 "Problems — Chapter 4" 块，故**未用** `#exercise`；带 `*` 的题（1、2、5、6、7、10、12、13、19、26）按任务要求用 `#short-problem("4-N")[…]`（节号按题末 "(Section N.)" 对应 4-1…4-5），整栏目置于 `#sidebar[…]` 内。
+- `#short-problem` 组件固定在题前输出 `\*`，故星标呈现在题号之前（原书为 "1.*"）；题号写入组件 body（`1\. …`），内容无缺失，仅星号与题号顺序由组件决定，特此说明。
+
+## ④ 单章编译结果
+
+- `build/agents/cont-ch04/main.typ`（任务给定内容）：`#import "/common/series.typ": *` / `#show: series` / `#counter(heading).update(3)` / `#include ".../ch04.typ"`。
+- 命令：`typst compile build/agents/cont-ch04/main.typ build/agents/cont-ch04/out.pdf --root . --font-path fonts --ignore-system-fonts` → **EXIT=0，stdout/stderr 均空：无错误、无警告**（一次修复后通过：表格表头 `$atmospheres$` 被 Typst 当函数调用，改为斜体标记 `_atmospheres_`）。
+- 导出 PNG：`--ppi 80 --pages 5-20`（正文 c-5…c-19，共 15 页；c-10=p.45 起，c-12…c-19 对应 p.46…p.53）。逐页与原书 p.46–53 核对：文字、公式（16=I₁/I₂、d₂=√(16×(10 m)²)=40 m、V=4π/3 R³、strength=k(thickness)²、(1/12)²/(1/12)³、10¹¹/10⁵/10¹⁶、10⁻³、10⁻⁵、4.0×10³ kg、3.4×10²）、斜体表格与气压表 14 行指数、10 个星标位置、FURTHER READING 三条书目——内容完整、无重复、无缺失。
+
+## ⑤ 障碍 / 说明
+
+- `#atmospheres`（数学模式整词）被解析为函数调用导致编译错误；表头改用 `_atmospheres_` 斜体标记，`$degree C.$` 不受影响。
+- 首次续录遗漏 Fig. 4-9 占位（导出核对时发现），已补 `#todofig("4-9")` + `// FIG 4-9` 注释并重编译。
+- Git Bash 偶发 `*** fatal error - add_item …`（Cygwin 初始化崩溃），重试即恢复，与内容无关。
+- PyMuPDF 输出 `MuPDF error: unknown keyword: 'Qq'`（OCR 文字层无害警告），图片正常。
+- 页界行内标记：p.46→47 断在 "No/wonder"、p.47→48 断在 "to/admit"、p.50→51 断在 "must/be used."、p.52→53 断在 "5500/meters"（题 16 中，位于 sidebar 内容块内），均为 `/* p.N */` 行内且不断行。
+- 习题子项 (a)(b)(c) 以独立段落照录，未加缩进/未用 enum（组件无先例，版式由模板统一）；未编造答案——short problems 的答案属书末 Answers to Short Problems，不在本任务范围。
+
+## ⑥ 本段之外未录入的页
+
+- 第 4 章 **p.40–53 已录完**，本批次后无遗留。书末 Answers to Short Problems 中 4-1…4-5 的答案条目、其它章节、图版插页、Appendix/Index 不属本任务范围。
