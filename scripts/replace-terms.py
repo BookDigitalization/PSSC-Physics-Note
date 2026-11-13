@@ -1,8 +1,8 @@
 """按 tsv 批量替换章文件里的文字（先试运行，--apply 才写入）。
 
 一律经 uv 调用：
-  uv run python scripts/replace-terms.py --book pssc-physics-2e --map terms.tsv
-  uv run python scripts/replace-terms.py --book pssc-physics-2e --map terms.tsv --apply
+  uv run python scripts/replace-terms.py --book pssc-physics-2e-zh --map terms.tsv
+  uv run python scripts/replace-terms.py --book pssc-physics-2e-zh --map terms.tsv --apply
 
 terms.tsv 每行：旧词<TAB>新词；以 "re:" 开头的旧词按正则处理。
 跳过 // 与 /* */ 注释、跳过 Typst 标题行；替换前逐处检查命中数。
@@ -73,7 +73,7 @@ def replace_text(text: str, rules) -> tuple[str, list[str]]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--book", default="pssc-physics-2e")
+    ap.add_argument("--book", default="pssc-physics-2e-zh")
     ap.add_argument("--map", required=True)
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()

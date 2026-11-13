@@ -1,8 +1,8 @@
 """成书 PDF 自动检查：页数、书签、文本层、字体；可选生成缩略图。
 
 一律经 uv 调用：
-  uv run python scripts/audit-pdf.py build/pssc-physics-2e.pdf --sheets build/sheets
-  uv run python scripts/audit-pdf.py build/pssc-physics-2e.pdf --strict   # 有问题时退出码 1
+  uv run python scripts/audit-pdf.py build/pssc-physics-2e-zh.pdf --sheets build/sheets
+  uv run python scripts/audit-pdf.py build/pssc-physics-2e-zh.pdf --strict   # 有问题时退出码 1
 """
 from __future__ import annotations
 

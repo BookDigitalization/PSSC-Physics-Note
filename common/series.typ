@@ -15,19 +15,19 @@
 
 #let series(doc) = {
   show: book.with(
-    title: "Physics",
-    subtitle: "Second Edition — Physical Science Study Committee",
-    author: "Physical Science Study Committee",
-    lang: "en",
+    title: "物理学",
+    subtitle: "PSSC 物理（第二版）中文版",
+    author: "物理科学研究委员会（PSSC）",
+    lang: "zh",
     main-color: main-color,
-    supplement-chapter: "Chapter",
-    supplement-part: "Part",
+    supplement-chapter: "第",
+    supplement-part: "篇",
     part-style: 0,
     outline-depth: 2,
     lowercase-references: false,
     copyright: [
-      Unofficial digital reset of PSSC Physics, Second Edition (D. C. Heath and Company, 1965).
-      Not an official edition of the original publisher.
+      《物理学》（PSSC，第二版，D. C. Heath and Company，1965）的非官方中文翻译与数字重排版。
+      非原出版社的官方版本。
     ],
   )
   // 原书行间公式无编号；模板默认给 block equation 编号 (1.1)，在此关闭。
@@ -36,6 +36,10 @@
   show heading.where(level: 3): set heading(numbering: none, outlined: false)
   show heading.where(level: 4): set heading(numbering: none, outlined: false)
   show math.equation.where(block: true): set math.equation(numbering: none)
+  set text(font: ("Libertinus Serif", "Noto Serif SC"), lang: "zh", region: "cn")
+  show heading: set text(font: ("Libertinus Serif", "Noto Sans SC"))
+  show strong: set text(font: ("Libertinus Serif", "Noto Sans SC"))
+  show math.equation: set text(font: ("New Computer Modern Math", "Noto Serif SC"))
   doc
 }
 
@@ -49,8 +53,8 @@
 #let fig(no, body, caption) = {
   figure(
     body,
-    caption: [#text(weight: "bold")[Fig. #no]  #caption],
-    supplement: [Fig. #no],
+    caption: [#text(weight: "bold")[图 #no]  #caption],
+    supplement: [图 #no],
     numbering: none,
     outlined: false,
   )
@@ -60,8 +64,8 @@
 #let plate(no, body, caption) = {
   figure(
     body,
-    caption: [#text(weight: "bold")[Plate #no]  #caption],
-    supplement: [Plate #no],
+    caption: [#text(weight: "bold")[图版 #no]  #caption],
+    supplement: [图版 #no],
     numbering: none,
     outlined: false,
   )
@@ -77,9 +81,9 @@
       inset: 12pt,
       radius: 3pt,
       stroke: 1pt + accent-color,
-    )[#text(fill: accent-color, weight: "bold")[Fig. #no] — illustration pending redraw],
+    )[#text(fill: accent-color, weight: "bold")[图 #no] — 插图待重绘],
     caption: caption,
-    supplement: [Fig. #no],
+    supplement: [图 #no],
     numbering: none,
     outlined: false,
   )
@@ -97,7 +101,7 @@
 // 章末习题；带 * 的 short problem 用 short-problem，书末答案用 answers。
 #let exercise(chapter, body) = {
   block(fill: main-color.lighten(88%), inset: 10pt, radius: 3pt, width: 100%)[
-    *Problems — Chapter #chapter*
+    *习题 — 第 #chapter 章*
     #body
   ]
 }
@@ -110,7 +114,7 @@
 
 #let answers(section, body) = {
   block(inset: 8pt, width: 100%)[
-    *Answers to Short Problems — §#section*
+    *短题答案 — §#section*
     #body
   ]
 }

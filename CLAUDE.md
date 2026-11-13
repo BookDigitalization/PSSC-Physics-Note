@@ -1,4 +1,13 @@
-# PSSC Physics（第二版）数字化项目
+# PSSC Physics（第二版）中文版项目
+
+> **2026-11-13 方向调整（项目负责人决定，优先于下文所有与之冲突的条款）**
+> - 本项目现在是**中文翻译版**：直接以原书扫描 PDF 为源，译成中文并用 Typst 重排；**不再制作英文数字版**。
+> - 英文半成品已归档：分支 `archive/en-draft`、tag `en-draft-final`（含 ch01–ch24 录入稿与笔记）；主线只保留中文版 `books/pssc-physics-2e-zh/`。
+> - 译法：术语用**现行中文物理术语**；翻译**重视保留原书风味**（叙述语气、设问、例子，不改写成现代教科书腔，不删节）。版式仍为现代教材风格（orange-book）。
+> - 因此下文凡写"正文为英文、照原书拼写／不现代化、英文数字重排版、`pssc-physics-2e`"之处，均指**原书内容的来源与忠实度要求**；中文版的用词规则以 `common/TERMINOLOGY-zh.md` 为准（旧 `TERMINOLOGY.md` 仅作英文版历史参考）。图号、节号、公式、数据、单位数值仍须忠实原书；图、图版、习题等标签已中文化（`图 2-1`、`图版 18-A`，连字符不变）。
+> - 计划见 `books/pssc-physics-2e-zh/PLAN.md`。字体：`fonts/` 为指向 `../Self-Learning-Series-of-Mathematics-Physics-and-Chemistry/fonts` 的符号链接（Noto Serif/Sans SC、LXGW WenKai，OFL），不入库。
+> - 版权依据（项目负责人确认）：原书材料已开放使用，中文翻译同样在开放范围内；发布仍须标明"非官方中文翻译与数字重排版"。
+
 
 ## 目标
 
@@ -31,7 +40,7 @@
 
 ```
 original/                  原书扫描 PDF（只读，不入库、永不发布）
-books/pssc-physics-2e/     本书唯一分册目录
+books/pssc-physics-2e-zh/     本书唯一分册目录
   main.typ                 主文件：orange-book show 规则、front matter、目录、#include 各章
   chapters/ch01.typ … ch34.typ   每章一个文件（34 章）
   figures/                 插图：CeTZ 源码（.typ）或清理后的位图
@@ -72,7 +81,7 @@ build/                     编译产物（不入库）
 ## 技术栈
 
 - **Typst 0.15.1** + `@preview/orange-book:0.7.1`。模板在 `common/series.typ` 中封装为 `series` 函数（内部 `#import "@preview/orange-book:0.7.1": book` + `#show: book.with(...)`，参数 `title`、`subtitle`、`author`、`lang: "en"`、`main-color`、`supplement-part`、`supplement-chapter`、`part-style`、`copyright` 等以模板 0.7.1 为准）；各书 `main.typ` 用 `#import "/common/series.typ": *` 后 `#show: series`，**不得直接 import 模板**。
-- 构建：`typst compile books/pssc-physics-2e/main.typ build/pssc-physics-2e.pdf --root . --font-path fonts --ignore-system-fonts`；写作时用 `typst watch`。
+- 构建：`typst compile books/pssc-physics-2e-zh/main.typ build/pssc-physics-2e-zh.pdf --root . --font-path fonts --ignore-system-fonts`；写作时用 `typst watch`。
   导出某几页 PNG 核对：把输出改成 `"build/check-{p}.png"` 并加 `--pages 5-8 --ppi 150`。
 - 字体**只用开源免费字体**（OFL）：西文正文 `New Computer Modern`／`Libertinus Serif`，标题与强调用无衬线 OFL 字体，公式 New Computer Modern；中文数字版注如需中文用 `Noto Serif SC`。**禁止** Times New Roman、SimSun、Microsoft YaHei 等商业／系统字体。字体文件在 `fonts/`（不入库），编译必须带 `--font-path fonts --ignore-system-fonts`；字体选择集中在 `common/series.typ`。
 - 公式必须是真正的 Typst 数学（`$ v = s / t $`），不能是图片；单位写成 `"cm/sec"` 文本。
@@ -88,7 +97,7 @@ build/                     编译产物（不入库）
   - `#todofig("2-1")[Caption]`：**插图待重绘占位**，保留原书图号与图题，`just todo` 会列为遗留；专门的插图批次再换成 CeTZ 图或裁剪位图。
   - `#plainfig((图, [（第 4 题）]), …)`：不编号小图，可多幅并排。
   - `#fig-canvas(w, h, width: 100%, body)`：**已实现**（`common/series.typ` 封装 cetz 0.4.2）。抽象坐标 `x ∈ [0,w]`、`y ∈ [0,h]`（y 向上），画布按 `width/w` 自动缩放。配套统一样式常量 `fig-ink`、`fig-stroke`、`fig-thin-stroke`、`fig-font-size`；`px-canvas` 是它的别名。用法见 `.claude/skills/digitize-book/figures.md`。
-  - 插图批次按章组织：每章一个 `figures/chNN-figures.typ`（内含该章所有 CeTZ 图的 `fig-N-M()` 导出函数），照片另存 `figures/figN-M.png`；章文件顶部 `#import "/books/pssc-physics-2e/figures/chNN-figures.typ": *`。
+  - 插图批次按章组织：每章一个 `figures/chNN-figures.typ`（内含该章所有 CeTZ 图的 `fig-N-M()` 导出函数），照片另存 `figures/figN-M.png`；章文件顶部 `#import "/books/pssc-physics-2e-zh/figures/chNN-figures.typ": *`。
   - `#exercise("2")[+ …]`：章末习题；`#short-problem("2-3")[…]`：带 `*` 的 short problem；`#answers("2-3")[+ …]`：书末答案。
   - `#sidebar[…]`：彩色栏目框（FOR HOME, DESK, AND LAB 等）；`#unclear[猜测]`：识别不清的字黄底标出；`#dnote[…]`：数字版注（脚注）。
   - `main.typ` 分区：模板 front matter／Contents → `#part(...)` + `#include` 各章 → back matter → Appendix／Index／Answers to Short Problems（这几部分一级标题不编号，照原书写全称）。
@@ -108,7 +117,7 @@ build/                     编译产物（不入库）
 ## 质量要求
 
 - 忠实原文第一：不改写、不删节、不擅自"纠正"原书说法；改动只限已登记的项目：
-  - 明显印刷错误／原书错误：经项目负责人确认后可改，源码加 `// 原书作 xxx` 注释，并登记 `books/pssc-physics-2e/REVISIONS.md`；
+  - 明显印刷错误／原书错误：经项目负责人确认后可改，源码加 `// 原书作 xxx` 注释，并登记 `books/pssc-physics-2e-zh/REVISIONS.md`；
   - OCR 伪影、断字还原、用词／符号／单位：以 `common/TERMINOLOGY.md` 为准（逐条登记"替换／加注／照录／待定"）。表里没有的一律照原书，不得自行现代化；发现新词条先加进该表，确认后再改源码。
   - 改动顺序：**先登记（TERMINOLOGY.md／REVISIONS.md），再改源码**。数字版注只能用脚注并标明"数字版注"。
 - 公式必须是真正的 Typst 数学，不能是图片。
@@ -122,12 +131,12 @@ build/                     编译产物（不入库）
 - 仍须标明"**非官方数字重排版**"（避免读者误认为是原出版社的官方版本）：封面与 Release 说明都要写清这一点。原书扫描件本身仍不发布（项目约定，非版权原因）。
 - 成书 PDF 由 GitHub Actions 编译并作为 **GitHub Release 附件**发布，PDF 本身不进 git。
 - 发版工作流（初始化阶段待实现）：`.github/workflows/release.yml`；Release 说明模板：`.github/release-notes.md`（含上一条的身份说明，不得删除）。
-- tag 格式：`<分册>-v<版本>`，例如 `pssc-physics-2e-v0.1.0`。
+- tag 格式：`<分册>-v<版本>`，例如 `pssc-physics-2e-zh-v0.1.0`。
 - 发版前：
   1. `just check` 无错误、无警告；`just todo` 里没有遗留的 `#unclear` 和 TODO；
-  2. `books/pssc-physics-2e/REVISIONS.md`、`common/TERMINOLOGY.md` 已更新，与源码一致；
+  2. `books/pssc-physics-2e-zh/REVISIONS.md`、`common/TERMINOLOGY.md` 已更新，与源码一致；
   3. 工作区干净，所有改动已提交。
-- 步骤：`just tag 0.1.0`（检查并在本地打 tag，不推送）→ 项目负责人确认 → `git push origin pssc-physics-2e-v0.1.0`。**推送 tag、公开 Release 仍需项目负责人明确同意（发布审批，与版权无关），不得自行 push。**
+- 步骤：`just tag 0.1.0`（检查并在本地打 tag，不推送）→ 项目负责人确认 → `git push origin pssc-physics-2e-zh-v0.1.0`。**推送 tag、公开 Release 仍需项目负责人明确同意（发布审批，与版权无关），不得自行 push。**
 - 工作流产出：`<分册>-v<版本>.pdf`、`.pdf.sha256`、`-REVISIONS.md`；构建时检查页数、书签、文本层。
 
 ## 不要做的事
