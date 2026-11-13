@@ -2,7 +2,7 @@
 
 一律经 uv 调用：
   uv run python scripts/crop-figure.py "original/...pdf" --page 9 \
-      --rect 120,300,1700,900 --dpi 200 --out books/pssc-physics-2e/figures/fig2-1.png
+      --rect 120,300,1700,900 --dpi 200 --out books/pssc-physics-2e-zh/figures/fig2-1.png
 
 --rect 是整页像素坐标 (x0,y0,x1,y1)，按 --dpi 计，与
   uv run python scripts/render-pages.py ... --dpi 200 --grid 100

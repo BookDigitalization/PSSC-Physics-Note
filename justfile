@@ -1,7 +1,7 @@
 # PSSC Physics 数字版构建配方
 # 所有 Python 调用一律 uv run；禁止裸 python / pip
 
-book := "pssc-physics-2e"
+book := "pssc-physics-2e-zh"
 pdf  := "original/Physics, 2nd Edition (PSSC (Physical Science Study Commitee)).pdf"
 out  := "build/" + book + ".pdf"
 
