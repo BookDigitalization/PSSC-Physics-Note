@@ -33,3 +33,7 @@
 - git 提示 "LF will be replaced by CRLF" 是无害警告。
 - 并行 agent 都不要编译（共用 `build/` 会冲突）；子 agent 的页码与结论要抽查，从源码标记取。
 - 提交说明里不要出现弯引号（PowerShell 会当成引号），用文件 + `git commit -F`。
+- **Git Bash 偶发 `add_item` 崩溃**：并行 agent 用 `uv run` 批量渲染整页时 Git Bash 会话偶发崩溃（第六批 ch16/ch17/ch19/ch20 均遇到）；改用 PowerShell 跑同一条 `uv run` / `typst compile` 即可，文件不受影响。
+- **MuPDF `unknown keyword: 'Qq'` 警告**：扫描 PDF 内容流里有杂物，渲染时打印该警告但图像与编译均正常，可忽略。
+- **ViewImage 同路径去重**：对同一路径重复看图可能被去重而不返回新结果；需要重看时换一个新的 clip 文件名。
+- **`#table` 单元格里斜体用 `#emph[...]`**：ch19 表注写 `_[...]_` 会渲染出字面方括号（表格内容模式下记号解析不同），改用 `#emph[...]` 正常。
