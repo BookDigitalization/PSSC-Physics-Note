@@ -108,7 +108,7 @@
 - 自建 clip 脚本运行时 MuPDF 打印 `syntax error: unknown keyword: 'Qq'`（扫描 PDF 内容流中的杂物；`render-pages.py` 内已用 `mupdf_display_errors(False)` 抑制）。**不影响 PNG 生成与编译**，所有放大图正常输出。
 - 彩色图版位图按要求本批不处理，仅查看图题；未调用 `crop-figure.py`，未写任何 `figures/` 文件。
 
-## ⑧ 停点（下一批从这里接续）
+## ⑧ 停点（前半批记录；已由第 ⑨ 节「续录批次（p.306–316）」取代，不再有效）
 
 - 本批结束于 **p.305 右栏、节 18-8 Resolution** 倒数段落的**未完句**：
 
@@ -116,3 +116,103 @@
 
 - **下一批从 p.306 的第一句接续这句**（即以 "When the hole is so small, or …" 的后半开头，续完该句），不要另起新段、不要重复前面的文字。ch18.typ 末尾已写 `//` 注释标明停止点。
 - 下一批还需处理：p.306 起的 **Fig. 18-14 (a)/(b)** 占位、节 18-8 余下内容、p.306–316 的其余节／栏目（FOR HOME, DESK, AND LAB）／带 `*` 的 short problems／章末 Problems，以及图版 18-E…18-H 的引用（若正文出现）。
+
+## ⑨ 续录批次（p.306–316）—— 收尾
+
+> 录入员：第 18 章续录员（收尾）。**本批取代第 ⑧ 节停点**：ch18.typ 末尾原有的 `// 本批停止点：…`／`// Fig. 18-14 (a)/(b) …` 两行注释已删除，未完句已在 p.306 续完。第 ⑧ 节仅作前半批历史记录保留，不再有效。
+
+### ① 完成页范围
+
+- 完成：**印刷页 p.306–314 的全部正文**（节 18-8 余下、18-9、18-10、18-11、18-12、FOR HOME, DESK, AND LAB 题 1–31、FURTHER READING 6 条）。
+- **p.315 为空白页、p.316 为 "part III" 扉页**（下一 Part 的分隔页）。按 `CLAUDE.md`／`parallel-brief.md`，`#part(...)` 只在 `main.typ` 用、章文件不写 Part，故二者均不录入章文件；p.316 也非本章正文。
+- 续句处理：在 `When the hole is so small, or` 后以行内 `/* p.306 */` 紧接 `the sources are so close …`，**不另起新段、不重复前文**。跨页断句 7 处（`/* p.306 */`–`/* p.310 */`、`/* p.313 */`、`/* p.314 */`）用行内标记，段落间用 `// p.311`、`// p.312`。
+- 改动文件：`books/pssc-physics-2e/chapters/ch18.typ`（续录 p.306–314）、`books/pssc-physics-2e/notes/ch18-notes.md`（本小节、第 ⑧ 节标题注）、`build/agents/cont-ch18b/` 下临时文件（`main.typ`、`clips.py`、`clips2.py`、`clips3.py`、`pages/`、`clips/`、`c-5.png … c-20.png`、`hi-16.png`、`out.pdf`）。**未改其它任何文件，未执行 git 操作。**
+- 新增 4 个节标题（自动编号 18-9 … 18-12）与 `=== FURTHER READING`；章标题与 `#import` 未动，p.295–305 已有正文未重写。
+
+### ② 逐页看图清单
+
+渲染（Git Bash 下 `uv run` 正常，未出现 `add_item` 崩溃）：
+`uv run python scripts/render-pages.py "original/…pdf" 305-316 --dpi 200 --out build/agents/cont-ch18b/pages`
+另渲染 `--raw 324-325`（彩色图版 PDF 325–326）、`--grid 100` 网格页 7 张、3 轮 clip 400dpi 放大（`clips.py` 25 张 + `clips2.py` 16 张 + `clips3.py` 5 张，共 46 张）。**12 页整页图 p0305…p0316 全部用 ViewImage 逐页看过**：
+
+| 印刷页 | PDF 页 | 整页图 | 备注 |
+|---|---|---|---|
+| p.305 | 329 | ✔ | 只核断点：右栏末未完句 "When the hole is so small, or" |
+| p.306 | 330 | ✔ | 续句、Fig. 18-14 (a)/(b) 图注、节 18-8 余下、跨左右栏段 |
+| p.307 | 331 | ✔ | Fig. 18-15、节 18-9、图版 18-E/18-F/18-G 引用 |
+| p.308 | 332 | ✔ | Fig. 18-16/18-17、`6 times 10^(-7)`／`10^(-8)` meter、em dash、引号 |
+| p.309 | 333 | ✔ | 分数段、脚注、Fig. 18-18/18-19、节 18-10 |
+| p.310 | 334 | ✔ | Fig. 18-20/18-21、节 18-11、图版 18-H 引用 |
+| p.311 | 335 | ✔ | 节 18-12 Conclusion（含 "dead spots" 段） |
+| p.312 | 336 | ✔ | FOR HOME, DESK, AND LAB 题 1–13、Fig. 18-22 |
+| p.313 | 337 | ✔ | Fig. 18-23、题 14–28(b) |
+| p.314 | 338 | ✔ | 题 28(c)(d)–31、FURTHER READING 6 条 |
+| p.315 | 339 | ✔ | 空白页，无内容 |
+| p.316 | 340 | ✔ | "part III" 扉页，非本章正文 |
+
+- 彩色图版：另用 `--raw 324-325` 渲染 PDF 325–326 并逐页看图题（18-A … 18-H）。
+- 页码偏移：脚本 `SEGMENTS` 自动处理（p.305→PDF 329，+24），正文页未用 `--raw`。
+
+### ③ `#unclear` 与 `#todofig` 清单
+
+**`#unclear`：无。** 全部正文、公式、数字、图注、人名经 200dpi 整页 + 400dpi 放大确认，未留猜测。
+
+**新增编号 `todofig` 10 张**（各配 `// FIG N-M:` 注释：类型、印刷页、图题全文）：18-14、18-15、18-16、18-17、18-18、18-19、18-20、18-21、18-22、18-23。
+- **Fig. 18-14 (a)/(b)**：p.306 上部横跨双栏，前半批正文已引用（"In Fig. 18-14 (a)/(b)…"）、图在本批补占位；图注以 `(a) … (b) … (See Fig. 18-15.)` 全文照录。
+- **Fig. 18-15** 图注扫描左缘被裁（显示 "-15"），按序列还原为 18-15，已在 `// FIG` 注释注明；出处 `(Courtesy: Francis Sears, "Principles of Physics, III," Addison-Wesley Publishing Co.)` 照录。
+- Fig. 18-22（"For Problem 6."）、Fig. 18-23（"For Problem 12. The light rays pass obliquely through a single slit."）按 ch17 先例放在对应题的 `+` 列表项内，以保证题号 1–31 连续。
+
+**新增彩色图版 `todofig` 4 个**（18-E、18-F、18-G、18-H），`// FIG` 注释统一注明「彩色图版，PDF 325–326，不占印刷页码，留插图批次」，图题按图版页逐字照录：
+
+| 图版 | 首次引用 | 图题全文 |
+|---|---|---|
+| 18-E | p.307 "(Fig. 18-E opposite page 302)" | Interference seen in white light reflected by a thin soap film. The film fills a circular aperture. The picture was taken shortly after the film had drained enough so that the upper region is less than λ/4 thick for all wavelengths of visible light. |
+| 18-F | p.307 "(Fig. 18-F opposite page 302)"（p.308、题 27 再引） | Bright interference seen in red light reflected from the same soap film. Top: at almost the same time that Fig. 18-E was photographed. Below: at a later time. Because the film has drained more, the dark region extends farther down at the top. |
+| 18-G | p.307 "(Fig. 18-G opposite page 303)"（题 23/26/28 再引） | An interference pattern produced when light of one spectral color is reflected from the two sides of an air wedge made by separating two pieces of plate glass by a thin sheet inserted at the left end. |
+| 18-H | p.310 "Fig. 18-H"（题 10 再引） | Formation of a white light diffraction pattern from the diffraction patterns of the spectral colors. |
+
+- 图版 18-A…18-D 前半批已占位，未动。
+- 图版页说明文字（PDF 326 的 "HOW A COLORED DIFFRACTION PATTERN IS FORMED BY WHITE LIGHT" 及整段说明）属插页说明、非印刷页正文，按前半批口径不录入，仅留插图批次。
+
+**其它组件**：`#sidebar` 1 个（FOR HOME, DESK, AND LAB，题 1–31 全部并入；章末无独立 Problems 标题，故**未用** `#exercise`）；`#short-problem` 10 个（题 1、7、9、10、13、19、23、24、25、26，参数按 `(Section N.)` 写 `18-1`／`18-3`／`18-4`／`18-5`／`18-6`／`18-8`／`18-9`×4）；p.309 原书脚注 `* Clearly, the wavelength we are using is the wavelength in the soap film.` 用 `#footnote(numbering: "*")` 呈现，`*` 标记已核对。
+
+### ④ 疑似原书错误
+
+**未发现原书印刷错误。** 记录 3 处曾疑似、经 400dpi 放大排除者：
+
+1. p.309 左栏 "Beam No. 2 … has a longer path than beam No. 2 reflected from the top surface"：200dpi 整页目视曾误读为重复 "No. 2"（疑原书错），400dpi 放大确认原书为 **"than the beam reflected from the top surface"**（无 "No. 2"），照录，非错误。
+2. p.311 右栏 "Nearly, this same note may be clearly audible"：200dpi 整页目视疑为 "Nearly"，400dpi 放大确认原书为 **"Nearby"**，照录。
+3. p.311 "You may have noticed …" 段引号：200dpi 整页目视疑整段带引号，400dpi 放大确认仅 "dead spots" 带引号、段落首尾无引号，照录。
+
+另：p.310 左栏 "There is no reflection when the film is 1/2 λ thick"、右栏 "at the thickness 1/4 λ … travels an extra distance 1/2 λ"、Fig. 18-21 图注 "when the film is λ/2 thick. The extra distance traveled by b is λ." 均经 400dpi 放大逐字确认，无分数误植。
+
+### ⑤ 表外写法／新发现（登记供主会话，未改 TERMINOLOGY／REVISIONS）
+
+- 破折号：原书 em dash（"wedges—air between plate glass, for instance—show"、"spectrum—yellow or red"）用 Typst `---` 呈现；图号连字符按项目规则写 `-`（原书 "Fig. 18-17 through 18-21" 印作长划）。
+- 斜体：`_resolution_`（p.306）、`_maxima_`（题 5）、FURTHER READING 书名 `_…_`，沿用前半批 `_…_` 口径（TERMINOLOGY 待定表未统一前不批量替换）。
+- 分数一律 Typst 数学 `$1/2 lambda$`、`$3/2 lambda$`、`$lambda/4$`、`$lambda/2$`、`$3/4 c$`、`$1/10$` 等；负指数 `$6 times 10^(-7)$`、`$10^(-8)$`、`$3 times 10^(-9)$` 括号形式。已核对渲染无 `1/(2λ)` 误排（hi-16.png + PDF 文本层）。
+- 断字还原：p.310 左栏末 "unre-" + 右栏首 "flected" → "unreflected"（排版还原）。
+- 原书 `(Section N.)` 标注照录在题目文字内；`#short-problem` 参数按章-节补成 `18-N`（与 ch02/ch06/ch17 口径一致）。
+- 数字照原书：`.02 cm`、`.01 cm`、`.01-cm slit`（无前导 0）、`0.32 cm`、`5400 angstroms`、`5600 A`、`6100 A`、`0.09 mm`、`3 × 10⁻⁹ sec`。题 7 指数经放大确认为 **10⁻⁹**（非 10⁻⁸）。
+- FURTHER READING 人名逐字核对：FINK/LUTYENS、MAGIE（"See especially Thomas Young."）、MURCHIE、VAN BERGEIJK/PIERCE/DAVID, JR.、WEISSKOPF、WIGHTMAN（"Chapters XII and XIV"）。
+- 彩色图版实际到 **18-H**（前半批 ⑤ 节已登记），本批正文引用 18-E…18-H 四个，全部占位。
+
+### ⑥ 单章编译结果
+
+- `build/agents/cont-ch18b/main.typ`：`#import "/common/series.typ": *` / `#show: series` / `#counter(heading).update(17)` / `#include "…/chapters/ch18.typ"`。
+- `typst compile build/agents/cont-ch18b/main.typ build/agents/cont-ch18b/out.pdf --root . --font-path fonts --ignore-system-fonts`：**Exit 0，typst 无任何输出 → 无错误、无警告**。输出 20 页（front matter 4 + 正文 16）。
+- 导出 `c-5.png … c-20.png`（`--ppi 80`）16 张，另 `hi-16.png`（`--ppi 200`）复核分数。**全部用 ViewImage 逐段核对**：续句连贯无多余空格、节号 18-9…18-12、公式（负指数、`1/2 λ` 系列、`λ/4`、`3/4 c`、脚注 `*`）、Fig. 18-14…18-23 及图版 18-E…18-H 占位图题、题号 1–31 连续、`*` 与 `(Section N.)`、FURTHER READING 6 条、斜体与破折号；无文字重叠／截断／异常空白。
+- 已知模板限制（目录／页眉硬编码 `18.2` 形式）未处理，按 `parallel-brief.md` 不动章文件与 `common/`。
+
+### ⑦ 障碍
+
+无实质障碍。说明：
+- Git Bash 跑 `uv run` 未出现 `add_item` 崩溃，无需改用 PowerShell。
+- 彩色图版本批不处理，仅查看图题；未调用 `crop-figure.py`，未写任何 `figures/` 文件。
+- p.315 空白、p.316 为 Part III 扉页，均非本章正文，未录入（`#part` 由 `main.typ` 统一处理）。
+
+### ⑧ 停点
+
+- **第 18 章 Light Waves 全章 p.295–316 已录完**（p.315 空白、p.316 为下一 Part 扉页，不录入）。第 ⑧ 节（前半批）停点已被本批取代，ch18.typ 中过时注释已删除。
+- 遗留（留插图批次，非录入范围）：编号插图 18-1…18-23 共 23 张、彩色图版 18-A…18-H 共 8 张的重绘／裁剪。
+- 后续批次：整书通读、CHECKLIST／REVISIONS 登记、发版（不由本批处理）。
