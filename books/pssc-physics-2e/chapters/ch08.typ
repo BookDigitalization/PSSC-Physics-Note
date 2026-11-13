@@ -420,4 +420,322 @@ If crystals were as rare as the fine specimens in the museum cases, or the cut g
 // 图来源：待插图批次（扫描裁剪 p.145）
 #todofig("8-11")[Crystals of sodium bromate. Similar, well-formed crystals may be grown in a few days' time in your basement or refrigerator. These are regular tetrahedrons grown on seed crystals tied to a length of string.]
 
-Small crystals are common. The microscope will show the crystallinity of salt or sugar or baking soda. More than that, every piece of metal, like almost every mineral substance down to the clay and sand of the soil, is simply a compacted mass of tiny crystals, whose regularities can be disclosed by the right sort of examination. In a sheet of aluminum the
+Small crystals are common. The microscope will show the crystallinity of salt or sugar or baking soda. More than that, every piece of metal, like almost every mineral substance down to the clay and sand of the soil, is simply a compacted mass of tiny crystals, whose regularities can be disclosed by the right sort of examination. In a sheet of aluminum the /* p.146 */ crystal structure can be brought out by treating with acid. The acid corrodes the various faces of the aluminum crystals at different rates. The resulting texture is visible in reflected light, and the crystals can be seen, distorted into long fibrous blocks by the rolling out of the sheet in the mill which reduced it from a thick ingot. If we heat a sheet of aluminum and allow it to remain very hot for some time, it will recrystallize into a jumble again, but now the slowly grown crystals are larger and clear to see. The beautiful patterns they make are displayed in Fig. 8-12. Under the microscope similar crystal patterns may be revealed by etching any sample of metal (Fig. 8-13). Metals, then, are really crystals, like the mineral specimens.
+
+The symmetric natural crystals of quartz are large. They were grown slowly, and free from disturbing influences. The jumbled crystals of rock or of metals are not different, but have been forced to conform in their outlines to the neighboring crystals pressing in on all sides. The crystallinity is revealed in the local uniformities. Each little face maintains a kind of identity of its own.
+
+The crystal state is so widespread we cannot put off an effort to understand it. It is easiest to work with crystals large enough to see and to handle, but the results we shall cite hold for crystal grains too.
+
+// FIG 8-12: 照片（三幅铝板：左未处理、中冷轧后蚀刻显出晶化线、右加热近熔点后再蚀刻），印刷页 p.146 顶部通栏；原书图题全文：8-12 Crystals are hidden in many common substances. An aluminum plate (left) was treated with an etching solution to reveal lines of crystallization (center). This structure is the result of cold-rolling the aluminum stock, which stretches small crystal domains along the material. At the right is a similar sample that was heated to very near its melting point for a considerable length of time before etching. An intricate pattern of crystal domains can be seen to extend completely through the 3-mm thickness of the plate. The larger pattern segments are more than a centimeter in length. The etching process removes entire crystal filaments, leaving parallel crystal faces to reflect light. With some metals, the crystals will be large enough to be seen without aids; with others, the crystals must be viewed under a lens.
+// 图来源：待插图批次（扫描裁剪 p.146）
+#todofig("8-12")[Crystals are hidden in many common substances. An aluminum plate (left) was treated with an etching solution to reveal lines of crystallization (center). This structure is the result of cold-rolling the aluminum stock, which stretches small crystal domains along the material. At the right is a similar sample that was heated to very near its melting point for a considerable length of time before etching. An intricate pattern of crystal domains can be seen to extend completely through the 3-mm thickness of the plate. The larger pattern segments are more than a centimeter in length. The etching process removes entire crystal filaments, leaving parallel crystal faces to reflect light. With some metals, the crystals will be large enough to be seen without aids; with others, the crystals must be viewed under a lens.]
+
+// FIG 8-13: 照片（锌片上的扇形晶体群，放大 6.5X），印刷页 p.146 左栏；原书图题全文：8-13 A photograph (magnification 6.5X) of a piece of zinc. The fanlike group of crystals stands out clearly because, owing to the natural roughness of the specimen, it is on a plane slightly above the rest of the material. The basic crystalline form is not apparent in the darker regions because they are in different planes. This is but one possible illustration of the fact that metals do occur as crystals.
+// 图来源：待插图批次（扫描裁剪 p.146）
+#todofig("8-13")[A photograph (magnification 6.5X) of a piece of zinc. The fanlike group of crystals stands out clearly because, owing to the natural roughness of the specimen, it is on a plane slightly above the rest of the material. The basic crystalline form is not apparent in the darker regions because they are in different planes. This is but one possible illustration of the fact that metals do occur as crystals.]
+
+// p.147
+== The Geometry of Crystals
+
+The smooth faces of crystals vary a great deal in size and in shape. The true simplicity of crystals was pointed out by contemporaries of Newton, like his English rival, Robert Hooke, and the Danish physician Nicolaus Steno. The angles between corresponding faces on every crystal of a given substance are always the same. Different substances have, in general, different sets of angles. For any one substance the angles are always characteristic. Of course, if you knock a chunk out of a crystal, you will not recognize the crystal faces on the irregular chunk. Microscopic measurements, however, show little characteristic angles between the many little faces along the break. Something internal fixes these angles.
+
+Press the edge of a razor blade against the face of a soft crystal. There are some directions along which the crystal splits easily, displaying a smooth plane on each of the two new surfaces. Such planes of easy cleavage bear relative directions which again are characteristic of the substance. Mica is a good example. It splits into thin, smooth sheets. Even the hard diamond is usually split along such a cleavage plane by a single blow at an early stage of working it into a gem.
+
+Today we have a theory for crystal structure. Two French crystallographers of the last decades of the eighteenth century put it forward in somewhat different forms. Suppose a crystal to be a uniform stack of identical little blocks. These need not be shaped like bricks, with rectangular corners. They may have one of the shapes into which the crystal can be easily cleaved. For the familiar mineral crystal calcite, called Iceland spar for the region where it was first found, these cleavage shapes are rhombic (Fig. 8-14). From such "bricks" any shape can be built, its faces being either plane or stepped, but if the bricks are small enough, the steps will be too small to be seen. Any shape can be approximated by piling up these natural bricks, but wherever a plane face exists, it must bear one of a small number of angles to some other recognizable plane face. How plane faces large enough to be directly visible form out of so many tiny subunits is, of course, far from obvious. The little subunits must somehow tend to fill in gaps and irregularities in the process of slow crystal growth. But once the plane face is found, its relation to other such faces depends upon the nature of the units.
+
+Moreover, not all angles are possible in such a structure. To see why, look at Fig. 8-15, reproduced from the drawing made by Rene Haüy and published in Paris in 1784. The face of the crystal is always made up of steps. The angles are determined by the number of blocks making up the "tread," compared with the number forming the "riser." On this model, therefore, the crystal angles should show a law of multiple proportions: for example, one riser unit, two riser units, or three riser units combining with a particular number of tread units to determine three possible angles. When we measure the angles on actual crystals, where of course the steps are not visible, we do find these multiple proportions in the riser-to-tread ratios.
+
+Such whole-number ratios, concealed in the more complicated geometry of angles, are convincing clues. The analogy to chemical reactions is close. There the atoms combine into molecules, with mass proportions which bear simple whole-number ratios. In crystals, the little units build up a crystal; the angles defined by the crystal faces bear relations which imply the same repetitive construction. Atoms are /* p.148 */ measured by their masses; the crystal faces, by their relations in space. Taking the two together, it is hard to doubt that the atoms pack together in space to form the building blocks out of which the crystals of solid matter are so elegantly constructed.
+
+// FIG 8-14: 照片（冰洲石菱面体晶体，示解理面），印刷页 p.147 右上；原书图题全文：8-14 Rhombohedral crystals of Iceland spar, a transparent variety of calcite, showing the planes of cleavage. (Courtesy: Ward's Natural Science Establishment.)
+// 图来源：待插图批次（扫描裁剪 p.147）
+#todofig("8-14")[Rhombohedral crystals of Iceland spar, a transparent variety of calcite, showing the planes of cleavage. (Courtesy: Ward's Natural Science Establishment.)]
+
+// （p.148 首段已上接至 p.147 段末，行内 /* p.148 */ 在那里）
+
+We know the size and the shapes of the building blocks well today. We have therefore modified somewhat the idea of Haüy. The building blocks are not little smooth-faced bricks, as he thought. Instead, they are the more or less complicated shapes of the atoms or molecules of the crystalline substance. But they pile up, by their mutual attractions, into a uniform form, just like the virus particles of Fig. 8-2, which form a tiny crystal with its symmetry and its face angles easily visible. With less complex crystals, the units of which may be single atoms as in diamond, or groups of atoms as in salt, or molecules of modest size as in sugar, the story is the same. The geometrical grouping of the individual atoms determines the shape of the visible crystals. (See Fig. 8-16.)
+
+// FIG 8-15: 线条图（Haüy 晶体结构阶梯图，标注 E、c'、b'、d'、c'' 等），印刷页 p.148 左上；原书图题全文：8-15 Haüy's diagram of crystal structure. Small identical geometric forms can be stacked to make a model of any crystal. This is possible because the only angles that occur in crystals are those that can be formed with whole blocks. In this diagram, we go two blocks over and up one for each step. For another crystal face, we may go three over and up one, or four over and up one. However, we never go pi over and up one, or use any other such irrational combination. (From F. S. Taylor, "A Short History of Science and Scientific Thought," W. W. Norton.)
+// 图来源：待插图批次（扫描裁剪 p.148）
+#todofig("8-15")[Haüy's diagram of crystal structure. Small identical geometric forms can be stacked to make a model of any crystal. This is possible because the only angles that occur in crystals are those that can be formed with whole blocks. In this diagram, we go two blocks over and up one for each step. For another crystal face, we may go three over and up one, or four over and up one. However, we never go $pi$ over and up one, or use any other such irrational combination. (From F. S. Taylor, "A Short History of Science and Scientific Thought," W. W. Norton.)]
+
+== Order and Disorder
+
+A crystal is a collection of fundamental atomic or molecular units arranged in a pattern which is repeated regularly in space. These repeated spatial units are called the unit cells of the crystal lattice.
+
+Somewhere the crystal has boundaries. Near them the internal conditions are a little different, for they lack layers of neighboring cells to surround them. So the surfaces of solid matter differ from its interior. Even in the interior, the assembly is not likely to be perfect. Sometimes a stray atom will be included in the lattice. In other places, a hole will be found; the needed atom is missing. Entire lines and planes will be missing here and there. At such points the lattice adjusts and conforms to what is present.
+
+We can even see why the law of constant chemical composition does not apply to all substances. In brass, a substance formed by melting copper with zinc, the zinc atoms can fit into the same lattice frame as the copper, for they are quite similar in size and in the attractions they have for their neighbors. Although a less similar metal atom, say iron, could not be squeezed in without bulging and distorting the lattice, the zinc and copper atoms can fit more or less at random into the crystal. A sample of brass can have more or fewer copper atoms per zinc atom, depending on how it was prepared. Consequently, the law of constant chemical composition does not apply. As we remarked earlier in the chapter, alloys like brass frequently have variable composition.
+
+Some apparently solid substances do not show such a regular ordering. The forces which tend to produce the regular order of molecules are too weak to enforce it during the complicated processes in which the atoms group to form the solid. These substances are called /* p.149 */ amorphous. Lampblack is an example. Another common class is represented by glass. Unlike ice or any crystal, glass does not melt at a well-defined temperature. Instead it first softens, then flows. Some plastics, many parts of living matter, and a few other substances like tars fall into this class. The atoms of glass form a pattern rather like a distorted crystal. Plastics and similar substances are made of long molecules which tangle like a plate of spaghetti. These materials are sometimes regarded as not being solid. Even hard glasses will flow, like tar, though only very slowly, over decades. But a swift blow will shatter both glass and tar.
+
+Liquids, like water, motor oil, or syrup, flow even more easily. Yet it is known from X-ray study that neighboring molecules of these liquids are arranged in a crystallike order. Here, however, the order is local, extending over only a few atoms or molecules before it is lost. The liquid state is less fully understood than are the orderly crystals of the solid state of matter.
+
+We can now begin to understand the differences between soot (lampblack), graphite, and diamond. In each substance the same atoms are found, but are arranged differently in space. Soot is the excess of carbon particles left when a substance is burned. In the residue, there are large and frequent spaces, and the tiny bits of carbon have no set shape or orientation. On the average, the carbon atoms are far apart; groups which are closely tied together contain few carbon atoms, and the weak structure is not ordered over any long distance even on the atomic scale of size.
+
+Graphite, on the other hand, turns out to be a highly ordered array of carbon atoms lying in loosely coupled sheets (Fig. 8-17). Within the sheets the atoms lie in a close-spaced regular array, and each sheet stays together and in order despite considerable pushing. These sheets are farther apart than the atoms within a layer; and the forces tying layers together are weaker than those tying atoms together in one layer. It is difficult to push one layer through another, but it is easy to slide one layer over another or even /* p.150 */ of another. Graphite, therefore, feels (and is) slippery, and we use it to lubricate locks. It is also used in pencils because the black graphite slips easily onto paper. To feel the difference between lampblack and graphite, don't use the graphite in a "lead" pencil; it is mixed with too much clay. You can get reasonably pure graphite at hardware stores. Because of its industrial importance, pure lampblack is also easily available.
+
+// FIG 8-16: 线条图（二维六角砖"晶体" (a)(b)，向量 A、B，边界 1–5，edge 方向 2A+B 等），印刷页 p.149 顶部通栏；原书图题全文：The shape of crystals is determined by the relative placement of the crystal units. In (a) we see a two-dimensional "crystal" made of hexagonal tiles. The figure shows how identical small unit "cells" fit together, forming definite angles between the boundary edges 1, 2, 3, 4, and 5 of the large crystal. Depending on the nature of the units they can fit together only at certain definite distances and directions from each other. The vectors A and B are the displacements between corresponding points in neighboring building blocks in the crystal. All the characteristic edge directions are made of some small whole number of A plus some small whole number of B. Edge 1 is in the direction 2A + B, edge 2 is in direction B, 3 in direction A + B, 4, A, 5, A ± 2B. In (b) unit cells of different shapes will give the same angle between the boundary edges if the displacement vectors A and B between corresponding parts of neighboring cells are the same.
+// 原书此图图题无 "8-16" 编号前缀；据 p.148 正文 "(See Fig. 8-16.)" 与现成裁剪件命名判为 Fig. 8-16，编号由组件输出。图中 A、B 原带矢量箭头（全书矢量记号待定，此处用斜体）。
+// 图来源：待插图批次（扫描裁剪 p.149）
+#todofig("8-16")[The shape of crystals is determined by the relative placement of the crystal units. In (a) we see a two-dimensional "crystal" made of hexagonal tiles. The figure shows how identical small unit "cells" fit together, forming definite angles between the boundary edges 1, 2, 3, 4, and 5 of the large crystal. Depending on the nature of the units they can fit together only at certain definite distances and directions from each other. The vectors $A$ and $B$ are the displacements between corresponding points in neighboring building blocks in the crystal. All the characteristic edge directions are made of some small whole number of $A$ plus some small whole number of $B$. Edge 1 is in the direction $2 A + B$, edge 2 is in direction $B$, 3 in direction $A + B$, 4, $A$, 5, $A plus.minus 2 B$. In (b) unit cells of different shapes will give the same angle between the boundary edges if the displacement vectors $A$ and $B$ between corresponding parts of neighboring cells are the same.]
+
+// （p.150 首段已上接至 p.149 段末，行内 /* p.150 */ 在那里）
+
+A sample of diamond is more expensive, but small diamonds are more common than most people imagine. They are used as the hard cutting, grinding, or bearing surfaces in many industrial processes. They form the needle tips of some phonograph pickups. While graphite is approximately a collection of two-dimensional lattices tied together loosely in the third dimension, diamond is a close-packed three-dimensional lattice of carbon atoms (Fig. 8-17). While we can collect soot over a burning match and turn it into graphite quite easily under sufficient pressure and heat, we can produce only small diamonds, and these with difficulty. Over the immense span of geologic time, however, nature has occasionally provided the proper conditions to form both graphite and large diamonds.
+
+We make graphite and diamonds by reproducing the conditions under which we believe these materials were made in nature. Our success is evidence for the accuracy of our ideas about the origin of these substances.
+
+// FIG 8-17: 模型照片两幅（上：金刚石密堆积结构；下：石墨层状结构及晶胞示意），印刷页 p.150 顶部通栏；原书图题全文：8-17 Above is the structure of diamond, the hardest substance known to man. At right we see the structure of graphite. Both of these substances consist of the same element, carbon. In diamond, the atoms are closely packed. In graphite, the atoms occur in spaced layers. From this we can see why graphite is useful as a lubricant—the layers can slide over one another easily. We would not expect this effect in the case of the diamond. The structures do not answer all questions, however. For instance, there is nothing in the structural pattern of graphite to indicate why it is dark in color or why pure diamond is water-clear and brilliant. The layers of carbon atoms in graphite are spaced 2 or 3 angstrom units apart. (From Linus Pauling, "General Chemistry," 2nd Ed. Copyright 1949, 1950, 1953, W. H. Freeman & Co.)
+// 图来源：待插图批次（扫描裁剪 p.150）
+#todofig("8-17")[Above is the structure of diamond, the hardest substance known to man. At right we see the structure of graphite. Both of these substances consist of the same element, carbon. In diamond, the atoms are closely packed. In graphite, the atoms occur in spaced layers. From this we can see why graphite is useful as a lubricant—the layers can slide over one another easily. We would not expect this effect in the case of the diamond. The structures do not answer all questions, however. For instance, there is nothing in the structural pattern of graphite to indicate why it is dark in color or why pure diamond is water-clear and brilliant. The layers of carbon atoms in graphite are spaced 2 or 3 angstrom units apart. (From Linus Pauling, "General Chemistry," 2nd Ed. Copyright 1949, 1950, 1953, W. H. Freeman & Co.)]
+
+== A Brief Summary
+
+It is possible to draw a fairly good analogy between printing and the atomic picture of matter. In printing, the "elements" are the twenty-six letters, with the space and the punctuation marks. Every printed character is an "atom," and each atom belongs to just one of the elements. All the atoms of an element are very much alike, but not necessarily identical. A capital _A_ and a lowercase _a_ may be regarded as "isotopes" of the first element. Some methods of analysis—say reading out loud—would not find any difference between them, just as chemists can hardly manage to separate isotopes. Molecules of every size are found; /* p.151 */ words, sentences, even books, all spelled of letters in a particular and proper order. Crystals go a bit beyond the analogy, but it is not hard to imagine how it might be extended.
+
+In a way, the chemist and the physicist have faced matter somewhat as though it were an extraordinary cryptogram, a coded message in print. They have cracked the code, cracked it so well that we can begin to use it ourselves. With more and deeper understanding of the rules of the atomic grammar, and of its logic, we shall be able to produce unheard-of combinations of elements to make drugs or fibers of a wholly new kind. Even now, we undertake the task of forming new elements and of modifying familiar substances like metals into new forms of enormous strength or hardness. The properties of these substances are the most stringent test of our understanding: we make them to order, and they will not turn out as we expected unless we have the right code.
+
+We conclude this chapter with an essay. Our concentration on understanding the basic structure of matter—on seeking evidence for atoms, on determining their sizes—has shut us off from an awareness of the wider possibilities of the study of matter which the chemist knows so well. We cannot leave this fascinating subject without allowing you at least a glimpse of this great domain of modern chemistry.
+
+=== An Essay
+
+*The Structure and Properties of Molecules: A Distant View of Chemistry*
+
+So far we have discussed atoms, molecules, and crystalline aggregates of these tiny units. But our interest has been somewhat narrow: we have pressed hard to find proof for the atomic nature of matter, and tried to make it sure by estimating the size of atoms. We know that atoms, too, have a structure, but we have been picturing little spheres or small clumps of them as our units. In the marvelous crystalline world obvious in a jeweler's window or hidden in the kitchen pots and pans, we took up the ordered arrangements of great crowds of atoms or of simple molecules. This is the viewpoint of a physicist.
+
+But the chemist too is justly proud of his knowledge of atoms and molecules. Though the two sciences differ in tradition and technique, they merge into one in the domain of molecules. The differences still color their interests: the chemist knows and manages many examples, even complex ones; he aims at the variety and interconversions of molecules. The physicist knows few molecules, but those he wishes to analyze down to their very depths. It was, in fact, the chemists of a century ago who first came to know of atoms in a workmanlike way, long before they could measure their size or judge their inner nature. This is not a course in chemistry, yet we cannot avoid placing here in this long section a simplified and hasty account of what the chemist has learned, for everyone who studies physics must know something of how far the chemist has taken the study of molecules. This section is not like the rest of this volume: here we shall be swift, we shall omit many important lines of evidence, we shall be incomplete and often not even convincing. For our plan is to look from a distance into the great domain which belongs to another science. If you have studied some chemistry, there will be little /* p.152 */ new here for you, but simply a reminder of what parts seem to us to belong in the picture. If you have not studied chemistry, you cannot really make up for that by reading a few pages. Yet we hope you can find here, not the full arguments, but a kind of physicist's pencil sketch of the chemist's finely printed and richly colored map of the molecular world.
+
+The chemist's skill and joy is in understanding molecules well enough to take them apart and put them together again. Simple ones, like $"H"_2 "O"$ or $"CO"_2$ (the carbon dioxide in the gas we exhale), are written in the primer of his science, but his range is far wider. We have used stearic acid to form a tallowy monolayer. The formula for stearic acid is a more complex one than those we commonly see. It may be written as $"C"_18 "H"_36 "O"_2$. Common table sugar is written as $"C"_12 "H"_22 "O"_11$.
+
+In the English language the same letters, in different proportions, spell different words, as you can see in _too_, _toot_, _to_, _tot_. Molecular "spelling" follows similar rules. Properties as different as those of sugar and of tallow arise from the differences between molecules all built of three kinds of atoms—C, H, and O. The molecules differ because the proportions of C, H, and O are different.
+
+In addition, molecules may differ even when they contain the same proportions of the same elements. Just as the same letters in different order can spell different words—_arch_ and _char_, for example—so molecules can differ if the same atoms are put together in different three-dimensional patterns. The molecular clump has a definite geometrical shape. Not only the number of atoms and their kind determine the properties of a substance, but even differences in the arrangements of atoms in space are important. Learning the structure of molecules is one of the main goals of the chemist.
+
+One example out of very many known cases will illustrate the differences in structure and in properties that can exist when we have not only the same proportions but exactly the same numbers of atoms in different molecules. It is supplied us by two molecules in which C, H, and O combine according to the formula $"C"_2 "H"_6 "O"$, ethyl alcohol and dimethyl ether. They are shown in Fig. 8-18. Some people drink the first, but the second is universally considered poisonous to drink. (It is not even used as an anesthetic; that is a different ether.) Ethyl alcohol melts at −117°C and boils at +78.5°C, while dimethyl ether melts at −138.5°C and boils at −24°C. (Here °C stands for degrees on the Celsius or centigrade scale of temperature, which is discussed in Chapter 9. Recall that zero Celsius is the freezing temperature, and 100°C is the boiling temperature of water.)
+
+// FIG 8-18: 线条图（乙醇与二甲醚分子结构式两幅，标注 ethyl alcohol / dimethyl ether），印刷页 p.152 底部通栏；原书图题全文：8-18 Ethyl alcohol and dimethyl ether molecules have the same nine atoms in the same proportions, but are different compounds with different properties. Such pairs are called "isomers."
+// 图来源：待插图批次（扫描裁剪 p.152）
+#todofig("8-18")[Ethyl alcohol and dimethyl ether molecules have the same nine atoms in the same proportions, but are different compounds with different properties. Such pairs are called "isomers."]
+
+// p.153
+=== Organic Molecules
+
+The chemistry of the compounds of carbon is often called organic chemistry, because such compounds were known long ago as products of living organisms. For more than a century carbon compounds have been made in the laboratory in enormous variety. The history of the chemistry of organic compounds can boast of ingenious reasoning which beats any detective story.
+
+Analysis into atoms, which we have discussed, is the final result of chemical analysis. But the intermediate steps are just as important for unraveling molecular structure. The chemists found that they could prepare thousands of compounds of carbon, which had once been thought to be exclusively products of life. They found many examples of compounds with the same atomic proportions, the same atomic formula, that still have quite distinctly different properties. Such different compounds can all be broken down into the same elements. However, if the analyst proceeds carefully, he will not break down his compound all at once, but will go step by step. The kind of product he obtains at each intermediate step will depend on the specific compound he begins with. Similarly, compounds with the same atomic formula are distinguished by the way in which they can be synthesized. The different compounds can be synthesized only by quite a different series of steps. Consequently, chemists inferred that atoms appear in molecules in certain definite groups and can be split off in similar groups. Finally, they decided that these groups must represent actual arrangements in space. In this way they mapped out many molecules, some even in their full three-dimensional shapes, without knowing any way to determine the size of a single atom or molecule.
+
+It became possible to write out molecular formulas in ways which more and more closely suggested the molecular structure in space, such as these for stearic acid:
+
+#align(center)[
+  #table(
+    columns: (auto, auto),
+    align: center + horizon,
+    inset: (x: 30pt, y: 6pt),
+    stroke: none,
+    [$ "C"_18 "H"_36 "O"_2 $], [$ "CH"_3 ("CH"_2)_16 "COOH" $],
+    [#text(weight: "bold", size: 9pt)[molecular formula]], [#text(weight: "bold", size: 9pt)[formula showing atomic grouping]],
+  )
+]
+
+or by the "stretched" formula, which follows.
+
+// FIG （原书无编号）: 线条图（硬脂酸的 "stretched formula" 结构式：H—C—C—…—C—C 长链，上下列 H，末端 C 双键 O、单键 O—H），印刷页 p.153 中部通栏；图下标签全文：stretched formula。
+// 原书此图无 8-N 图号，按"不编造图号"原则不插入 todofig；TODO（插图批次）：p.153 stretched formula 结构式待补。
+#align(center)[#text(weight: "bold")[stretched formula]]
+
+Nowadays chemists make small three-dimensional models showing how atoms fit together, and they find great order, but by no means any monotony, in the result. A conventional model of the stearic acid molecule is shown in Fig. 8-19. The atoms are represented as balls of definite size. X-ray evidence, for example, indicates that the spacing of atoms in molecules tends to be characteristic of just which atoms are present, and what neighbors they have. Although there are small deviations in actual spacing, balls of definite size make a good model.
+
+It is not too hard to believe that the plastic or wooden model of a molecule is not any more like the molecule itself than the model of a Spanish galleon is like the real ship. The scale is of course vastly different, and the model is static while the real thing moves, as a whole, and internally. The parts of the model are solid /* p.154 */ and featureless; the real one has internal structure of a special kind. The geometry alone is correct. The wonderful result is that the chemist has found that real atoms, like the small balls of his models, do hang together in particular shapes with definite distances between their centers, and with specific directions at which they are attached to special neighbors. With these facts he can go a great way toward predicting what molecules he can make, how he can make them, and what chemical, optical, and mechanical properties his molecules will have in large samples.
+
+// FIG 8-19: 模型照片（下方硬脂酸长链球棍模型、上方乙酸分子模型；图中标注 CH3(CH2)16COOH 与 CH3COOH），印刷页 p.154 顶部通栏；原书图题全文：8-19 Models of the structure of molecules of stearic acid (bottom) and acetic acid. In the left-hand end of the stearic acid, a carbon atom (black) is surrounded by three H atoms (white). Extending to the right from this CH3 group is a chain of 16 CH2 groups—carbon atoms surrounded by two H atoms apiece. At the right, the chain ends in a COOH group. (The oxygens in the model are gray.) Acetic acid has the same two end groups linked together directly.
+// 图来源：待插图批次（扫描裁剪 p.154）
+#todofig("8-19")[Models of the structure of molecules of stearic acid (bottom) and acetic acid. In the left-hand end of the stearic acid, a carbon atom (black) is surrounded by three H atoms (white). Extending to the right from this $"CH"_3$ group is a chain of 16 $"CH"_2$ groups—carbon atoms surrounded by two H atoms apiece. At the right, the chain ends in a $"COOH"$ group. (The oxygens in the model are gray.) Acetic acid has the same two end groups linked together directly.]
+
+For about a century, organic chemists studied manifold analyses and syntheses without any important aid from physicists. Physicists could not then point out the many paths now known to the direct study of molecular structure. Today, the purely chemical method (drawing inferences from the chemical reactions among molecules) and the physical ones (using X rays and electron beams to demonstrate the actual geometry of the molecule) are fused. In this domain of science, chemists and physicists are hard to tell apart. With their combined techniques, estimates of the spacing of atoms can be made as precise as three significant figures. As a result, we know the actual spatial arrangement of some molecules more accurately than we can build models like those of Fig. 8-20. Again the story is an extraordinary tale of creative thought, of inspired conjecture, and of hard, painstaking testing of ideas.
+
+In some cases, when he knows the structure of the molecules, the chemist can understand their properties. In stearic acid, for example, he recognizes the group $"COOH"$ on one end as carrying an acid property; it is highly soluble in water. The other long portion, a chain of seventeen carbon atoms, each bearing two hydrogens, plus one final hydrogen terminating the molecule at the other end, he recognizes as a relative of the main constituents of paraffin wax. The acid end is attracted by water molecules; the waxy end is repelled. He is therefore quite prepared to see the stearic acid form a monolayer on water. In the monolayer, all the molecules are standing on end, each with its acid head buried in the water surface and its waxy tail protruding a couple of dozen angstroms out into the air. More detailed studies show that the long chain of atoms in each molecule /* p.155 */ actually is joined to the neighboring chains. As a result of this coupling each chain stands tilted with respect to the water surface as we mentioned before. This sort of understanding is the aim of the chemist for each of the substances he can study. He still has much to do. He cannot yet tell us very clearly why a muscle fiber contracts, or how cell extracts can ferment sugar. But the answers to more and more such questions come month by month.
+
+// FIG 8-20: 模型照片（左：水分子 H2O；右：氧分子 O2），印刷页 p.155 顶部；原书图题全文：8-20 Models of two small molecules: water (left), and oxygen. The scale of all these models is such that the diameter of an "H atom" represents about 1.6 × 10^(-10) m. The colors are of course chosen arbitrarily.
+// 图来源：待插图批次（扫描裁剪 p.155）
+#todofig("8-20")[Models of two small molecules: water (left), and oxygen. The scale of all these models is such that the diameter of an "H atom" represents about $1.6 times 10^(-10)$ m. The colors are of course chosen arbitrarily.]
+
+=== The Chemistry of Life
+
+The chemistry of life is the most complex and, for us who are living beings, the most interesting chemistry. In the last decade or so, real progress has been made in understanding and even in mapping out the structure of the complex substances of which our bodies are made. Fats and sugar are not very simple, but for the analyst of biochemical molecular structure they are warming-up exercises compared to substances like the simple protein insulin, the powerful drug which controls diabetes; or albumen, the material of egg white; or the serum of blood. For such substances, a model of a molecule does not show just a repetition of a lot of carbon atoms, each with two hydrogen side arms. Like many other molecules, these proteins are built of groups of atoms, groups which exist separately as well as in combination. The groups themselves are moderately complex combinations of a dozen or so atoms, and a dozen or two different groups are put together. When the groups join to make a protein, they string out into a long helix (Fig. 8-21), a coil perhaps thousands of turns long. Along the helix the order of the groups must follow a certain complex sequence, just as the words in a book must be properly arranged to make sense. In the very simple protein insulin, the first one ever analyzed (by Sanger and his co-workers at Cambridge University, England, in the first ten years after World War II), the helix is made of two parallel strings of groups, each a couple of dozen groups long. Let one or two of these be misplaced, and the powerful action of insulin on living cells is lost.
+
+The formula for $"CO"_2$ is a few letters long; that for stearic acid, something more like a long word; for insulin, something closer to a long sentence. For the wonderful molecules of the nucleus of the cell, those we believe carry the inherited traits that make one cell or one animal or one person differ from another, the formulas would fill a big book. Each such molecular "book" is no more than the recipe for the full inheritance of a living being.
+
+Here is one of the most exciting branches of science today: the frontier beyond /* p.156 */ which physics, chemistry, and biology meet; the problem of the structure and the function of the molecular patterns of living things. For the men and women who have these interests this is a happy time in history. Earlier, the tools which made this kind of subtle study possible had still to be forged. Today, the puzzle remains to be solved. But in this generation or the next, this problem seems likely to find its solution. But if the history of science is a valid guide, there will always be another puzzle, equally fascinating and challenging, awaiting the proper combinations of interests, tools, and ingenuity.
+
+// FIG 8-21a: 照片（一段长蛋白质分子的球棍模型，约半米高），印刷页 p.156 左栏；原书图题全文：8-21a The model shows a small section of a long protein molecule. In this model, almost a half-meter tall, the light-colored hemispheres represent hydrogen atoms, which in reality are about an angstrom in diameter (10^(-10) m).
+// 图来源：待插图批次（扫描裁剪 p.156）
+#todofig("8-21a")[The model shows a small section of a long protein molecule. In this model, almost a half-meter tall, the light-colored hemispheres represent hydrogen atoms, which in reality are about an angstrom in diameter ($10^(-10)$ m).]
+
+// FIG 8-21b: 线条图（蛋白质分子片段的"骨架"螺旋结构，标注 C、N、O、R、H），印刷页 p.156 右栏；原书图题全文：8-21b The "skeleton" of a protein molecule segment like that of Fig. 8-21(a). The diagram shows the relative sizes, positions, and bondings of the atoms that make up a complicated protein molecule. The symbols C, N, and O represent atoms of carbon, nitrogen, and oxygen, while the small unlabelled circles represent hydrogen atoms which bond the structure into its helical shape. The symbol R represents other attached structures. In which direction does this helix wind? (Courtesy: Linus Pauling and R. B. Corey.)
+// 图来源：待插图批次（扫描裁剪 p.156）
+#todofig("8-21b")[The "skeleton" of a protein molecule segment like that of Fig. 8-21(a). The diagram shows the relative sizes, positions, and bondings of the atoms that make up a complicated protein molecule. The symbols C, N, and O represent atoms of carbon, nitrogen, and oxygen, while the small unlabelled circles represent hydrogen atoms which bond the structure into its helical shape. The symbol R represents other attached structures. In which direction does this helix wind? (Courtesy: Linus Pauling and R. B. Corey.)]
+
+// p.157
+#sidebar[
+  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+
+  + Figure 8-2 shows a crystal of necrosis virus protein magnified about $8 times 10^4$ times. Measure the diameters of several individual protein molecules and find the volume of one molecule. Use the known radius of a carbon atom, about $10^(-10)$ m, to find the order of magnitude of the number of atoms in the virus molecule.
+
+  + Why are you sure that there are more than 200 atoms in a spoonful of water? Use the evidence of your senses, not some numbers or sizes someone else tells you.
+
+  + #short-problem("8-2")[Suppose that in repeating the stearic acid experiment you used an eyedropper which gave you about 25 drops per $"cm"^3$, instead of 50. What part of your data would you expect to be different from the data in your text? Show that you would still get the same result for the thickness. (Section 2.)]
+
+  + A student performs an experiment with monolayers. He mixes 5.0 $"cm"^3$ of oleic acid with 95 $"cm"^3$ of alcohol. He dilutes 5.0 $"cm"^3$ of this solution with 50 $"cm"^3$ more of alcohol. \
+    #h(1em)\(a) What is the percent of oleic acid in the solution? \
+    #h(1em)\(b) What is the mass of oleic acid in 1.0 $"cm"^3$ of solution? The density of oleic acid is 0.90 $"gm/cm"^3$.
+
+    He now finds that 1.0 $"cm"^3$ of solution in his laboratory dropper gives 50 drops. One drop of the solution on a water surface forms a monolayer film with an average diameter of 32 cm after the alcohol has dissolved into the water. \
+    #h(1em)\(c) What is the mass of the oleic acid in the film? \
+    #h(1em)\(d) What is the volume of the film? \
+    #h(1em)\(e) What is the thickness of the film? \
+    #h(1em)\(f) Can the thickness be obtained if the density is not known?
+
+  + The natural unit of oleic acid (a molecule of it) has a cross-sectional area of about $4.6 times 10^(-19) "m"^2$ and a length of about $1.12 times 10^(-9)$ m. The density of oleic acid is 0.90 $"gm/cm"^3$. \
+    #h(1em)\(a) How many molecules are there in one milligram of oleic acid? \
+    #h(1em)\(b) What is the mass of one oleic acid molecule? \
+    #h(1em)\(c) This molecule is made of 54 atoms of different kinds. What is the average mass of these atoms? \
+    #h(1em)\(d) Give an upper limit for the mass of the lightest atom in oleic acid. (Make this limit as small as you can.)
+
+  + #short-problem("8-3")[How would you change Fig. 8-5 to make it the activity-versus-time graph of an element which has a half-life twice as long as that of polonium? (Section 3.)]
+
+  + In the description of scintillation counting it was stated that only one particle in every $10^9$ sent out from the source reaches a square screen $10^(-4)$ meters on an edge at a distance of one meter. Prove that this statement is true if the source radiates equally in all directions.
+
+  + From scintillation counting we know that about $3 times 10^18$ particles are emitted by a milligram of polonium in the course of complete decay. \
+    #h(1em)\(a) Assuming that one particle is given off by each atom, what is the mass of a polonium atom? \
+    #h(1em)\(b) Now, using the approximate density of polonium, 10 $"gm/cm"^3$, find the volume occupied by a polonium atom. Check with the number computed in Section 8-3.
+
+  + The rate of decay of a sample of radon gas is timed by counting its activity. On the first day, 0.1 milligram of radon emits $4.3 times 10^16$ particles. The following readings of percent of original activity were found for successive days:
+
+    #table(
+      columns: (auto, auto, auto, auto),
+      align: (center, center, center, center),
+      inset: (x: 8pt, y: 2pt),
+      stroke: none,
+      table.hline(stroke: 0.8pt),
+      table.header([*Days \ Elapsed*], [*Percent of \ Original Activity*], [*Days \ Elapsed*], [*Percent of \ Original Activity*]),
+      table.hline(stroke: 0.4pt),
+      [0], [100], [6], [34],
+      [1], [84], [7], [27],
+      [2], [70], [8], [24],
+      [3], [59], [9], [20],
+      [4], [49], [10], [17],
+      [5], [41], [], [],
+      table.hline(stroke: 0.8pt),
+    )
+
+    #h(1em)\(a) Plot the activity as a function of time. \
+    #h(1em)\(b) What fraction of the original quantity of gas would remain after twelve days have elapsed? \
+    #h(1em)\(c) What fraction of the radon changes in a day? \
+    #h(1em)\(d) How many days elapse before only half of the radon is left? \
+    #h(1em)\(e) What is the total number of particles that a 0.1-milligram sample of radon gives off? Compare this with the polonium count.
+
+    _Note:_ The total number can be obtained by using this geometric series:
+
+    $ 1 + f + f^2 + f^3 + dots.c = frac(1, 1 - f) $
+
+    Here $f$ is the ratio of the second day's activity to that of the first day. You can also approximate the total by using the area under the curve of activity vs. time.
+
+  + #short-problem("8-5")[If you had 26 grams of sodium and wanted to make 50 grams of sodium chloride, how many grams of chlorine would you need? (Section 5.)]
+
+// p.158
+  + In sodium hydroxide, the combining masses are 23 grams of sodium to 16 grams of oxygen and 1 gram of hydrogen. In water, as you know, there are 8 grams of oxygen to 1 gram of hydrogen. \
+    #h(1em)\(a) If water were HO, as Dalton believed, could sodium hydroxide be NaOH? \
+    #h(1em)\(b) What possible pairs of chemical formulas for water and sodium hydroxide are suggested by these combining masses?
+
+  + Dalton determined the ratios of the masses of carbon and oxygen in carbon monoxide to be as $3/4$, of hydrogen and oxygen in water as $1/8$, and of carbon and hydrogen in the compound methane as $3/1$. Without firm knowledge to the contrary, he assumed water molecules to contain only one hydrogen atom for each atom of oxygen, and he asserted correctly the $1/1$ ratio of carbon and oxygen atoms in carbon monoxide. What is the ratio of numbers of carbon to hydrogen atoms in methane as determined by these ideas?
+
+  + #short-problem("8-7")[How many helium particles are there in 1.0 gram of helium gas? (Section 7.)]
+
+  + In an experiment with polonium, over a two-year period a total of $9 times 10^17$ disintegrations occur, as measured by counting the flashes. \
+    #h(1em)\(a) What was the original mass of polonium? \
+    #h(1em)\(b) What mass of helium will be formed?
+
+  + How could we find out that the molecule of oxygen gas has more than one oxygen atom in it?
+
+  + A 1.00-gm sample of a compound $"C"_x "H"_y "O"_z$ was analyzed and found to contain 0.52 gm of carbon, 0.13 gm of hydrogen, and 0.35 gm of oxygen. What would be the simplest formula which would indicate the relative quantities of atoms in this compound?
+
+  + Copper and chlorine combine in different proportions to form two compounds, No. 1 and No. 2, with relative masses of copper to chlorine 0.895 to 1 and 1.79 to 1 respectively. \
+    #h(1em)\(a) How does this example illustrate the law of multiple proportions? \
+    #h(1em)\(b) Which of the following pairs of formulas may be correct on the basis of the information given?
+
+    #table(
+      columns: (auto, auto, auto),
+      align: (center, center, center),
+      inset: (x: 10pt, y: 2pt),
+      stroke: none,
+      [*Compound 1*], [], [*Compound 2*],
+      [$ "Cu"_1 "Cl"_1 $], [and], [$ "Cu"_2 "Cl"_1 $],
+      [$ "Cu"_1 "Cl"_1 $], [and], [$ "Cu"_1 "Cl"_2 $],
+      [$ "Cu"_1 "Cl"_2 $], [and], [$ "Cu"_1 "Cl"_1 $],
+      [$ "Cu"_1 "Cl"_3 $], [and], [$ "Cu"_2 "Cl"_3 $],
+    )
+
+  + #short-problem("8-9")[How many liters of $"N"_2 "O"$ will you get from 10 liters of nitrogen and 5 liters of oxygen, if all the gases are at the same temperature and pressure? (Section 9.)]
+
+  + If the molecule of ammonia is $"NH"_3$, and we decompose the ammonia gas in a given volume at a given temperature and pressure, what will be the volumes of the resulting hydrogen and nitrogen gases at the same temperature and pressure?
+
+  + Nitric oxide ($"NO"$) will combine with oxygen from the air to form nitrogen dioxide ($"NO"_2$). \
+    #h(1em)\(a) Write the equation for this reaction. \
+    #h(1em)\(b) If one volume of $"NO"$ is consumed, what volume of $"O"_2$ is consumed? \
+    #h(1em)\(c) What volume of $"NO"_2$ is obtained at the same pressure and temperature?
+
+  + #short-problem("8-10")[If you found that 24 grams of carbon combined with 8 grams of hydrogen, what would be a possible formula for the compound formed? (Section 10.)]
+
+  + #short-problem("8-10")[If 163 grams of zinc oxide ($"ZnO"$) decomposes completely, how many grams of oxygen should be released? (Section 10.)]
+
+  + #short-problem("8-10")[How many grams are in one atomic mass unit? (Section 10.)]
+
+  + #short-problem("8-10")[How many atomic mass units are in one gram? (Section 10.)]
+
+  + The atomic masses of copper and chlorine are 63.5 amu and 35.5 amu. Which of the pairs of formulas in Problem 17 (b) are correct in the light of this information?
+
+  + Copper, whose atomic mass is 63.54 amu, is known to consist of a mixture of two stable isotopes. If the one of these which constitutes approximately 30 percent of copper has an atomic mass of approximately 65 amu, what is the atomic mass of the other isotope to the nearest whole number of amu?
+
+  + #short-problem("8-11")[How many molecules are in 8.0 grams of oxygen? (Section 11.)]
+
+  + What would happen if you spilled $10^(-20)$ mole of marbles in the classroom?
+
+  + The number of disintegrations per second from 1 gm of radium is used as a unit of radioactive source strength. It is called a curie. Radium has an atomic mass of about $2 times 10^2$ amu and a half-life of about 2000 years. What is the order of magnitude of the number of disintegrations per second from a source of 1 curie?
+
+  + Considering that each atom in a metal occupies a small cubical volume, compare the linear dimensions of this cube for the metal with the lowest atomic mass, lithium (density 0.534 $"gm/cm"^3$, atomic mass 6.94 amu) and those of the /* p.159 */ cube for the naturally occurring metal with the highest atomic mass, uranium (density 18.7 $"gm/cm"^3$, atomic mass 238 amu).
+
+  + The density of lead is 11.34 $"gm/cm"^3$ and the mass of a lead atom is about 207 amu. Calculate the effective volume of each atom in this solid state.
+
+  + (a) What is the mass in grams of a mole of water? \
+    #h(1em)\(b) What is the volume of this mass of water? \
+    #h(1em)\(c) Find the volume occupied by one water molecule. \
+    #h(1em)\(d) The atom of oxygen in this molecule occupies about half of the volume. What is the approximate diameter of an oxygen atom?
+
+  + You can make a two-dimensional model of a simple crystal, using discs like checkers. Lay them flat on the table so that each touches the edge of the one next to it, using a ruler to keep them in a straight line. If you let the checkers represent symmetrical atoms, two crystal forms are possible in which each atom inside the crystal is in contact with a group of evenly spaced atoms. \
+    #h(1em)\(a) With how many atoms is each internal atom in contact for each of these crystal forms? \
+    #h(1em)\(b) What is the angle between the natural crystal faces for each?
+]
+
+=== FURTHER READING
+
+These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
+
+DAMPIER, WILLIAM C. and MARGARET, _Readings in the Literature of Science_. Harper, 1959: Torchbooks. Appropriate selections from the writings of Lucretius, Paracelsus, Lavoisier, Dalton, Gay-Lussac, Avogadro, Thomson, Aston, Moseley, Rutherford, and Mendeléeff, with comments by the authors.
+
+DUBOS, RENÉ, _Pasteur and Modern Science_. Doubleday Anchor, 1960: Science Study Series.
+
+HOLDEN, ALAN, and SINGER, PHYLIS, _Crystals and Crystal Growing_. Doubleday Anchor, 1959: Science Study Series. Explores the reasons for orderliness in crystalline solids, serves the student as a recipe book for growing a variety of crystals, and provides open-ended problems.
+
+HUGHES, DONALD J., _The Neutron Story_. Doubleday Anchor, 1959: Science Study Series. (Chapters 2, 5, and 6)
+
+HURLEY, PATRICK M., _How Old Is the Earth?_ Doubleday Anchor, 1959: Science Study Series. Mathematical treatment of the exponential law and the analysis of isotopes go beyond our text and have the advantage of a specialized viewpoint and specific examples. (Chapter 4)
+
+JAFFE, BERNARD, _Crucibles: The Story of Chemistry_. Premier Books, 1957. Biographical sketches.
+
+NASH, LEONARD K., _Harvard Case Histories in Experimental Science_. Harvard University Press, 1950. (Case 4, "The Atomic-Molecular Theory")
+
+ROMER, ALFRED, _The Restless Atom_. Doubleday Anchor, 1960: Science Study Series.
+
+WEISSKOPF, VICTOR F., _Knowledge and Wonder_. Doubleday Anchor, 1963: Science Study Series.
+

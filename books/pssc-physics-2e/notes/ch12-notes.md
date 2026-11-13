@@ -49,3 +49,82 @@
 
 - **p.211–219**（12-9 节起，含 FOR HOME, DESK, AND LAB、Problems、带 * short problems、FURTHER READING）未录入，留给后续批次。
 - 注意：p.210 末句 "The heart of the Hale telescope at Mt. Palomar is a parabolic mirror 5 meters in diameter." 之后 p.211 很可能还有同段后续文字（本批未看 p.211，未录入），后续批次衔接时请从 p.211 开头核对。
+
+## 续录批次（p.211–219，第五批）
+
+> 本节由主会话在第五批正文录入完成后补写，用于纠正旧版第 ⑦ 节与现状的矛盾。页码均取自 `chapters/ch12.typ` 的 `// p.N`／`/* p.N */` 标记；逐页清单依据 `build/agents/cont-ch12/` 下的页面 PNG 文件名如实列出，并由本补写员用 ViewImage 抽查确认。旧正文保持 append-only，未删改。
+
+### 1. 完成页范围与断点衔接
+
+- 续录批次 `cont-ch12` 完成 **p.211–219**（9 个印刷页）；`ch12.typ` 现止于 p.219（章末 `=== FURTHER READING` 四条书目：GRIFFIN、JENKINS & WHITE、LITTLE、MINNAERT）。
+- 全章 **p.200–219（20 个印刷页）已全部录完**：旧批 `new-ch12a` 录 p.200–210（见本文件前半），本续录批次补 p.211–219，两批合并为完整一章。
+- 断点：旧批止于 p.210 末句 "The heart of the Hale telescope at Mt. Palomar is a parabolic mirror 5 meters in diameter."（`ch12.typ:181`）；续录以 `// p.211`（`ch12.typ:183`）另起段落衔接。
+- 续录段页界标记齐全：`// p.211`(:183)、`// p.212`(:193)、`/* p.213 */`(:211)、`// p.214`(:223)、`/* p.215 */`(:253)、`/* p.216 */`(:262)、`// p.217`(:274)、`// p.218`(:313)、`/* p.219 */`(:345)。
+- 改动文件：仅在 `chapters/ch12.typ` 末尾续写；本笔记（本节追加）。未改任何其它 `chapters/*.typ`、CHECKLIST／CHAPTERS／REVISIONS／main.typ，未 git 提交。`verify.pdf` 写入 `build/agents/cont-ch12/`。
+
+### 2. 逐页看图清单（p.210 断点核对 + p.211…p.219）
+
+依据 `build/agents/cont-ch12/pages/` 下页面 PNG 文件名列出（10 张整页渲染图）：
+
+| 印刷页 | 页面 PNG | 要点 |
+|---|---|---|
+| p.210 | `p0210.png` | 断点核对页（旧批末页）：Fig. 12-18/12-19/12-20、末句 "The heart of the Hale telescope…" |
+| p.211 | `p0211.png` | 续录首屏：§12-8 续、Fig. 12-21 Hale 望远镜照片 |
+| p.212 | `p0212.png` | §12-9 Images and Illusions、Fig. 12-22 |
+| p.213 | `p0213.png` | Fig. 12-23、12-24 与像大小／位置公式 |
+| p.214 | `p0214.png` | 相似三角形推导、Fig. 12-25 |
+| p.215 | `p0215.png` | Fig. 12-26、12-27、§Real and Virtual Images |
+| p.216 | `p0216.png` | Fig. 12-28 |
+| p.217 | `p0217.png` | FOR HOME, DESK, AND LAB 起始、Fig. 12-29/12-30 |
+| p.218 | `p0218.png` | 第 12–13 题、Fig. 12-31/12-32 |
+| p.219 | `p0219.png` | 全章末页：第 22–30 题、FURTHER READING |
+
+- 同目录另有覆盖 p.211–p.219 的 `z-*.png` 局部放大裁剪图（如 `z-p211-1022*.png`、`z-p211-rightcol.png`、`z-p212-sub*.png`、`z-p213-eq/frac/sub.png`、`z-p214-*.png`、`z-p215-cap*.png`、`z-p217-*.png`、`z-p218-*.png`、`z-p219-*.png`）、`c-5.png…c-19.png` 单章编译导出核对图（15 张）、`main.typ`、`out.pdf`／`recheck.pdf`。
+- 本补写员用 ViewImage 抽查确认 **p.210**、**p.211**、**p.219** 三页，与 `ch12.typ` 内容一致；其余页以 build 产物文件名为据如实列出，未逐页重看，亦不代该批 agent 断言逐页看图的过程细节。
+
+### 3. 本批新增 #todofig 清单与 #unclear 统计
+
+统计方式：Grep `ch12.typ` 的 `#todofig\(`，全章共 **33 处**；以 `// p.211`(:183) 为界按源码行号区分已录段与本批新增。
+
+**本批新增（p.211–219，行 189–323）：12 处**（均带 `// FIG` 注释：类型／印刷页／图题全文）：
+
+| 图号 | 印刷页 | 类型／图题要点 |
+|---|---|---|
+| 12-21 | p.211 | 照片：Hale 望远镜（箭头指向主镜） |
+| 12-22 | p.212 | 照片：抛物面镜成的实像灯泡（厘米刻度尺） |
+| 12-23 | p.213 | 线条图：双光线定像的位置与大小 |
+| 12-24 | p.213 | 线条图：相似三角形求像物大小比 |
+| 12-25 | p.214 | 线条图：另一组相似三角形（$S_i/f$） |
+| 12-26 | p.215 | 线条图：球面镜与抛物面镜关系（C、F） |
+| 12-27 | p.215 | 素描：凹面镜成放大虚像 |
+| 12-28 | p.216 | 线条图：凹面镜虚像的双光线光路 |
+| 12-29 | p.217 | 线条图：For Problem 5 |
+| 12-30 | p.217 | 线条图：For Problem 6 |
+| 12-31 | p.218 | 线条图：For Problem 12（后视镜） |
+| 12-32 | p.218 | 线条图：The periscope of Problem 13 |
+
+- **已录段（p.200–210，行 10–179）：21 处** —— `12-1`…`12-20`（`12-7` 拆 `12-7a`／`12-7b` 两个占位）。
+- **全章累计 33 处**（`12-1`…`12-32`，含 12-7a/12-7b），编号连续，全部留给插图批次。
+- 注：旧第 ② 节写「todofig 20 个」，以本次 Grep 为准实为 **21 处**（12-7a／12-7b 各一）；差异在此注明，旧正文不改。
+- **`#unclear`：本批新增 0、全章 0**（Grep `#unclear|#dnote` 全章无匹配）；**数字版注 `#dnote`：全章 0**。
+
+### 4. 疑似原书错误／存疑照录
+
+- Grep `// FIG`、`#unclear`、数字版注：本批续录段（p.211–219）的 `// FIG` 均为常规「类型／页码／图题全文」登记，无 `#unclear`、无 `#dnote`、无「疑似原书错误／存疑」注释 → **本批：无**。
+- 全章唯一的疑似原书错误登记在旧段 p.201（`ch12.typ:20`：`// 原书图号印作 "2-3"（应为 12-3，疑似原书漏印 1，见 notes 报告）`），已在旧第 ③ 节记录；p.209 "see also the end of Section 12-9" 照录亦见旧第 ③ 节。本批未新增。
+
+### 5. 单章编译结果
+
+- 命令（本补写员亲自跑一次）：
+  `typst compile build/agents/cont-ch12/main.typ build/agents/cont-ch12/verify.pdf --root . --font-path fonts --ignore-system-fonts`
+- `build/agents/cont-ch12/main.typ`：`#counter(heading).update(11)` + `#include ch12.typ`（章号 12，与旧批一致）。
+- 结果：**EXIT=0，stderr 为空 —— 无错误、无警告**；输出 `verify.pdf` 共 **19 页**（模板 front matter 4 页 + 正文 15 页；页数经 `uv run python` + PyMuPDF 统计）。
+- 产物写入 `build/agents/cont-ch12/verify.pdf`；目录内原有 `out.pdf`、`recheck.pdf` 为前次编译产物，未改动。
+
+### 6. 旧第 ⑦ 节「未录入」表述已被取代；p.210 末句预警的处理
+
+- **取代声明**：旧第 ⑦ 节「p.211–219 未录入，留给后续批次」，以及旧第 ① 节标题「前半：p.200–210」／首行「p.211–219 留给后续批次」的表述，已由本续录批次（第五批 `cont-ch12`：p.211–219 录入完成、全章 p.200–219 录完）**取代而失效**。按 append-only 约定，旧正文一律保留、不删改，仅以本节追加说明；自此 `notes/` 与 `chapters/` 状态一致。
+- **p.210 末句预警的处理**：旧第 ⑦ 节预警「p.210 末句…之后 p.211 很可能还有同段后续文字（本批未看 p.211），衔接时请从 p.211 开头核对」。续录时经本补写员 ViewImage 抽查 p.210、p.211 扫描页核对：
+  1. p.210 右栏末句 "The heart of the Hale telescope at Mt. Palomar is a parabolic mirror 5 meters in diameter." 本身即该段**完整结尾**；
+  2. p.211 左栏开头为**另起的新段落** "A metal framework which supports the parabolic mirror is mounted on axles and bearings…"（§12-8 Astronomical Telescopes 续，紧接 Fig. 12-21），并非该末句所属段落的后续文字；
+  3. 据此 `ch12.typ` 保留旧末句不动（:181），以独立 `// p.211`（:183）另起段落衔接，**未使用行内 `/* p.211 */` 断句拼接，也没有遗漏同段文字**；预警所担心的「同段后续文字」经看图确认不成立。续录段内其它跨栏／跨页断句（如 `/* p.213 */`、`/* p.215 */`、`/* p.216 */`、`/* p.219 */`）按项目约定用行内注释合并在各自印刷页范围内，与 p.210→p.211 的段落边界无关。
