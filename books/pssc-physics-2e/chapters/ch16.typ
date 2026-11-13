@@ -203,6 +203,117 @@ Briefly then, from our discussion in this chapter, light can be described as wav
   + Describe the wave motion that results when you dip your finger into the center of a circular tank of water. What would be the motion under ideal conditions?
 
   + Suppose we place a barrier in a ripple tank in the shape of an ellipse as in Fig. 16-22. When a circular pulse is generated at point $A$, it reflects from the barrier and converges at point $B$. \
-    #h(1em)\(a) From this experiment what can you say about the geometry of an ellipse? (Hint: consider tiny segments of the circular pulse originat-/* p.279 */
+    #h(1em)\(a) From this experiment what can you say about the geometry of an ellipse? (Hint: consider tiny segments of the circular pulse originating/* p.279 */ from $A$ and see how the ellipse must be shaped so that all segments reach $B$ at the same time.) \
+    #h(1em)\(b) What will happen if we generate a pulse at point $B$? \
+    #h(1em)\(c) Will such a convergence also happen when you dip your finger in at some point other than $A$ or $B$?
+
+    // FIG 16-22: 照片（椭圆挡板内圆形脉冲由 A 发出、会聚于 B；椭圆环、手指与波前，标注 A、B），印刷页 p.279 左栏；原书图注全文：6-22 Reflection from an elliptical barrier. A pulse has been generated at A and is photographed as it converges on B.（图注编号首位 1 缺失，原书作 6-22）
+    #todofig("16-22")[Reflection from an elliptical barrier. A pulse has been generated at $A$ and is photographed as it converges on $B$.]
+
+  + A circular pulse generated at the focus of a parabolic reflector is reflected as a straight pulse. What does this tell you about the geometric properties of a parabola? (Hint: consider tiny segments of the circular pulse originating at the focal point and see what must be the shape of the parabola to produce a straight pulse.)
+
+  + In Fig. 16-23, a straight pulse approaches a right-angled barrier at an angle of $45°$. \
+    #h(1em)\(a) How does it reflect? \
+    #h(1em)\(b) What happens if the wave is incident at some other angle?
+
+    // FIG 16-23: 线条图（直角挡板 barrier、45° 角、入射箭头与虚线法线），印刷页 p.279 左栏；原书图注全文：16-23 A straight pulse approaching a right-angled barrier.
+    #todofig("16-23")[A straight pulse approaching a right-angled barrier.]
+
+  + #short-problem("16-4")[A machine gun fires 10 rounds per second. The speed of the bullets is 850 m/sec. \
+    #h(1em)\(a) What is the distance in the air between the flying bullets? \
+    #h(1em)\(b) What happens to the distance between the bullets if you step up the rate of fire? (Section 4.)]
+
+  + #short-problem("16-4")[If a wave generator produces 12 pulses in 3 seconds, what is (a) its period? (b) its frequency? (Section 4.)]
+
+  + #short-problem("16-4")[Would you increase or decrease the frequency of the generator in a ripple tank in order to produce waves of greater wavelength? (Section 4.)]
+
+  + \(a) In a ripple tank, when one pulse is sent every $1/10$ sec, we find that $lambda$ is 3 cm. What is the speed of propagation? \
+    #h(1em)\(b) In the same medium we send two pulses, the second one $1/2$ sec after the first. How far apart are they?
+
+  + Assume you are looking at a periodic wave of frequency $f = 4$ per sec through a two-slit stroboscope. What do you expect to see if you rotate the stroboscope with a frequency of 1, 2, and 4 revolutions per sec?
+
+  + A point source in the ripple tank produces circular periodic waves. By using a stroboscope to stop the motion, we measure the difference in radius between the first and sixth circular crests and find it to be 10 cm. \
+    #h(1em)\(a) What is the wavelength? \
+    #h(1em)\(b) Why did we not calculate the wavelength by using the radius, say, of the fifth pulse only? \
+    #h(1em)\(c) Why do we use this method of measurement rather than take the difference between neighboring crests?
+
+  + Circular waves are produced in the ripple tank by drops of water which fall at a constant rate. The wavelength is observed to be 1.2 cm. The experiment is repeated with the source moving at a uniform rate from one end of the tank to the other, along the center line. An observer near the end of the tank toward which the source is moving measures the wavelength and finds it to be 0.8 cm. \
+    #h(1em)\(a) What is the ratio of the wave velocity to the source velocity? \
+    #h(1em)\(b) What wavelength would an observer at the starting point measure after the source has moved some distance away from him?
+
+  + #short-problem("16-5")[In Fig. 16-13, where is the boundary between the area of deep and shallow water? (Section 5.)]
+
+  + #short-problem("16-5")[What is the index of refraction in passing from the deep to the shallow water in Fig. 16-13? (Section 5.)]
+
+// p.280
+
+    // FIG 16-24: 照片（直波在水深渐浅一侧弯曲：左侧水平条纹，右侧向边缘弯曲），印刷页 p.280 左栏；原书图注全文：16-24 Curving of a straight wave when the water becomes more and more shallow from one side to the other.
+    #todofig("16-24")[Curving of a straight wave when the water becomes more and more shallow from one side to the other.]
+
+  + Measure the index of refraction in Fig. 16-14 by the method you used in the previous problem, and by finding the ratio of the sines of the appropriate angles. Compare the results.
+
+  + #short-problem("16-5")[If the frequency changed when periodic waves went from deep to shallow water, would a stroboscope be able to stop all of the waves at one time? (Section 5.)]
+
+  + A ripple-tank wave passes from a shallow to a deep section with an incident angle of $45°$ and a refracted angle of $60°$. \
+    #h(1em)\(a) What is the ratio of speeds in the two sections? \
+    #h(1em)\(b) If the wave speed is 25 cm per second in the deep section, what is it in the shallow one?
+
+  + \(a) A tire on an automobile wheel has a circumference of 7.0 feet. When the wheel is turning 200 times per minute, what is the speed of the automobile in feet per min? \
+    #h(1em)\(b) A light wave whose frequency is $6.0 times 10^14$ per sec is passed through a liquid. Within the liquid the wavelength is measured and found to be $3.0 times 10^(-5)$ centimeters. What is the speed of light in this liquid? \
+    #h(1em)\(c) What is the wavelength in vacuum (from which the frequency was calculated)? \
+    #h(1em)\(d) What is the index of refraction of the liquid for light of this frequency?
+
+  + The ripple tank is arranged so that the water gradually becomes shallow from one side to the other. Because of this, on one side of the tank the speed of a wave crest is different from that on the other side. As a result, straight waves become curved (Fig. 16-24). In the picture the pulses are moving toward the top of the page. \
+    #h(1em)\(a) Which is the shallow side? \
+    #h(1em)\(b) Does a similar phenomenon occur with light? Be prepared to discuss this in class.
+
+  + Water waves traveling in the deep section of a ripple tank at 34 cm/sec meet a shallow part at an angle of $60°$. In the shallow part all waves travel at 24 cm/sec. When the frequency is increased slightly, the waves are found to travel at 32 cm/sec in the deep section. \
+    #h(1em)\(a) Compute the angle of refraction for each case. \
+    #h(1em)\(b) Considering the ripple-tank conditions, is it easier to measure the two speeds and find their difference directly, or to measure it indirectly by the angular difference found in (a)? \
+    #h(1em)\(c) How can we detect small differences in the speed of light?
+
+  + We set up the ripple tank as shown in Fig. 16-25 and generate a periodic straight wave. The resulting wave pattern is shown in the photograph in Fig. 16-26. \
+    #h(1em)\(a) Explain what is taking place. \
+    #h(1em)\(b) Of what optical arrangement is this a model?
+
+    // FIG 16-25: 线条图（波纹槽布置：上、下 (deep)，中间椭圆 (shallow)，左右 barrier，底部 straight wave generator，小圆点），印刷页 p.280 右栏；原书图注全文：16-25 The ripple-tank arrangement used in making the picture in Fig. 16-26. The oval region between the barriers has shallow water, while water in the rest of the tank is deep.
+    #todofig("16-25")[The ripple-tank arrangement used in making the picture in Fig. 16-26. The oval region between the barriers has shallow water, while water in the rest of the tank is deep.]
+
+// p.281
+
+    // FIG 16-26: 照片（周期波通过椭圆浅水区形成的波图，上、下各一黑点标记），印刷页 p.281 左栏；原书图注全文：6-26 The wave pattern with periodic waves and an arrangement as in Fig. 16-25.（图注编号首位 1 缺失，仅存一条细竖线，原书作 6-26）
+    #todofig("16-26")[The wave pattern with periodic waves and an arrangement as in Fig. 16-25.]
+
+  + In Fig. 16-27 we see a photograph taken under the same conditions as those in Problem 25 except that here the waves have a shorter wavelength. \
+    #h(1em)\(a) How do the two photographs differ? \
+    #h(1em)\(b) What can you conclude from this difference?
+
+  + Suppose the oval region in Fig. 16-25 is deep and the surrounding region is shallow. \
+    #h(1em)\(a) What will happen to the straight waves? \
+    #h(1em)\(b) Of what optical arrangement is this a model?
+
+  + How do we know that the wavelength of light must be very much less than a centimeter?
+
+  + Imagine our eyes were sensitive only to light of wavelength 0.1 mm. How would this affect our ability to see? Could you thread a needle?
+
+  + If sound is a wave phenomenon, how would you explain the common experience of hearing sounds from around corners?
+
+  + Sound waves in air usually travel at about 330 meters per second. Audible sounds have a frequency range of about 30 to 15,000 cycles per second. What is the range of wavelengths of these sound waves?
+
+    // FIG 16-27: 照片（与图 16-26 相同装置但波长更短的波图），印刷页 p.281 右栏；原书图注全文：16-27 The same wave pattern as in Fig. 16-26 but with a shorter wavelength.
+    #todofig("16-27")[The same wave pattern as in Fig. 16-26 but with a shorter wavelength.]
 ]
-// 第 7 题在原书 p.279 续完，由后续批次录入；上面的 /* p.279 */ 是本批次的停止点。
+
+=== FURTHER READING
+
+These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
+
+ANDRADE, E. N. DA C., _An Approach to Modern Physics._ Doubleday Anchor, 1956. For more information about sound and how well it conforms to the wave model. (Chapter III)
+
+BENADE, ARTHUR H., _Horns, Strings and Harmony._ Doubleday Anchor, 1960: Science Study Series. An excellent general reference for the student interested in the physics of sound and musical instruments. (Chapters 2 and 4)
+
+BONNER, FRANCIS T., and PHILLIPS, MELBA, _Principles of Physical Science._ Addison-Wesley, 1957. (Chapter 16)
+
+JAFFE, BERNARD, _Michelson and the Speed of Light._ Doubleday Anchor, 1960: Science Study Series. (Chapters 4, 5, 8, and 11)
+
+MICHELS, WALTER C., and PATTERSON, A. L., _Elements of Modern Physics._ Van Nostrand, 1951. (Pages 223-228)

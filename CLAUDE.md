@@ -56,7 +56,7 @@ build/                     编译产物（不入库）
 - **页码映射（按印刷页码，不要估）**：
   - PDF 1–21：前置页（封面、版权页、Preface、The Development of This Book、Contents，罗马页码 i–xvii）；PDF 22 空白，PDF 23 为 Part I 扉页（原书 p.1，不印页码）。
   - PDF 24–324：**印刷页 = PDF 页 − 22**（p.2–302）。
-  - PDF 325–326：**彩色图版插页（18-A … 18-G），不占印刷页码**，位于原书 p.302 与 p.303 之间。
+  - PDF 325–326：**彩色图版插页（18-A … 18-H），不占印刷页码**，位于原书 p.302 与 p.303 之间。
   - PDF 327–710：**印刷页 = PDF 页 − 24**（p.303–686）。
   - PDF 711–715：末尾空白／封底。
   - 映射已写进 `scripts/render-pages.py` 的 `SEGMENTS` 常量（含 `PLATES` 图版页），由脚本按印刷页码自动换算；`--raw` 按 PDF 页序（0 起计）用于前置页与图版插页。
@@ -79,7 +79,7 @@ build/                     编译产物（不入库）
 - Python 3.13 + PyMuPDF（`import pymupdf`）渲染原书页，**一律 `uv run`**：
   `uv run python scripts/render-pages.py "original/Physics, 2nd Edition (PSSC (Physical Science Study Commitee)).pdf" 9-13`
   按印刷页码渲染到 `build/pages/p0009.png…`（默认 150 dpi）。
-- 插图：线条图／示意图／坐标图／受力图／刻度一律用 **CeTZ**（固定 `@preview/cetz:0.4.2`）矢量重绘，图中文字必须是真文字；照片、半色调写实插图、雕版版画（书中大量高速摄影等）用 `scripts/crop-figure.py` 按网格坐标从扫描页裁剪为**灰度 PNG**（保留层次，不做二值化），放 `figures/`，源码注释记录来源印刷页与图号。彩色图版插页（18-A…18-G）同样保留为位图。**不要用自动描摹（vtracer 等）把位图转 SVG**。
+- 插图：线条图／示意图／坐标图／受力图／刻度一律用 **CeTZ**（固定 `@preview/cetz:0.4.2`）矢量重绘，图中文字必须是真文字；照片、半色调写实插图、雕版版画（书中大量高速摄影等）用 `scripts/crop-figure.py` 按网格坐标从扫描页裁剪为**灰度 PNG**（保留层次，不做二值化），放 `figures/`，源码注释记录来源印刷页与图号。彩色图版插页（18-A…18-H）同样保留为位图。**不要用自动描摹（vtracer 等）把位图转 SVG**。
 - 量坐标：`uv run python scripts/render-pages.py … --dpi 200 --grid 100` 输出带真实坐标网格的页面图，按网格数字读坐标，不要凭缩放显示估。
 - 共用组件（已在 `common/series.typ` 实现并编译验证）：
   - `#part("Part I — The Universe")`：模板的 Part 分隔页函数（由 `series.typ` re-export），只在 `main.typ` 里用，每 Part 一次；章文件里不写 Part。
