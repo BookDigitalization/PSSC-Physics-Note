@@ -24,9 +24,12 @@
 #include "/books/pssc-physics-2e/chapters/ch11.typ"
 #include "/books/pssc-physics-2e/chapters/ch12.typ"
 #include "/books/pssc-physics-2e/chapters/ch13.typ"
+#include "/books/pssc-physics-2e/chapters/ch14.typ"
+#include "/books/pssc-physics-2e/chapters/ch15.typ"
+#include "/books/pssc-physics-2e/chapters/ch16.typ"
 
-// 后续批次：ch08 p.146–159、ch12 p.211–219、ch13 p.231–240、
-// ch14–ch18（ch18 含图版 18-A…18-G）、
+// 后续批次：ch08 p.146–159、ch16 p.279–281（FOR HOME 第 7 题断在 "originat-"）、
+// ch17–ch18（ch18 含图版 18-A…18-G）、
 // #part("Part III — Mechanics")、ch19–ch25、#part("Part IV — Electricity and Atomic Structure")、
 // ch26–ch34，最后 back matter（Appendix / Index / Answers to Short Problems）。
 // back matter 的一级标题不编号，照原书写全称。

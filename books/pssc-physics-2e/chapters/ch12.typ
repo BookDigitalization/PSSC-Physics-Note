@@ -170,10 +170,7 @@ Let us start again with the light from a star hitting a parabolic mirror. Suppos
 // FIG 12-18: 线条图（星光与镜轴成角 α 入射抛物面镜，反射线聚于焦点附近小区域 I，标注 to star / axis / α / F / I），印刷页 p.210 右栏上部；原书图注全文：12-18 Formation of the image of a star that is not on the axis of the telescope.
 #todofig("12-18")[Formation of the image of a star that is not on the axis of the telescope.]
 
-We can find the approximate position of $I$ by tracing just two rays. These we choose so as to make the job of tracing as easy as possible. In particular we know that a ray through the principal focus will go out parallel to the axis. Also a ray that comes in parallel to the axis will go out through the focus. And finally a ray that hits the center of the symmetric mirror will leave it on the other side of the axis, going out on a symmetric path. Two of these rays will always allow us to find the image $I$. In Fig. 12-19 we locate $I$ by tracing the ray that comes in through $F$ (and therefore must go out parallel to the axis) and the ray that hits the mirror just at the center point. The image $I$ lies at approximately the same distance from the center of the mirror as $F$, but it is at the same angle on one side of the axis that the star is on the other. Consequently, the images of several stars as seen from the center of the mirror form the same pattern as the stars themselves do in the sky; they are just turned top for bottom and right for left. Also, a photograph taken on a photographic plate placed perpendicular to the axis at $F$
-
-// p.210 内容（右栏）继续：shows the spacing ...
-shows the spacing of the stars correctly (Fig. 12-20). The parabolic mirror therefore makes an astronomical telescope. It gathers light from the stars and concentrates it on nearby spots in positions corresponding to the positions of the stars on the celestial sphere. Nearly all modern large telescopes use parabolic mirrors.
+We can find the approximate position of $I$ by tracing just two rays. These we choose so as to make the job of tracing as easy as possible. In particular we know that a ray through the principal focus will go out parallel to the axis. Also a ray that comes in parallel to the axis will go out through the focus. And finally a ray that hits the center of the symmetric mirror will leave it on the other side of the axis, going out on a symmetric path. Two of these rays will always allow us to find the image $I$. In Fig. 12-19 we locate $I$ by tracing the ray that comes in through $F$ (and therefore must go out parallel to the axis) and the ray that hits the mirror just at the center point. The image $I$ lies at approximately the same distance from the center of the mirror as $F$, but it is at the same angle on one side of the axis that the star is on the other. Consequently, the images of several stars as seen from the center of the mirror form the same pattern as the stars themselves do in the sky; they are just turned top for bottom and right for left. Also, a photograph taken on a photographic plate placed perpendicular to the axis at $F$ shows the spacing of the stars correctly (Fig. 12-20). The parabolic mirror therefore makes an astronomical telescope. It gathers light from the stars and concentrates it on nearby spots in positions corresponding to the positions of the stars on the celestial sphere. Nearly all modern large telescopes use parabolic mirrors.
 
 // FIG 12-19: 线条图（图 12-18 的简化版：两条特殊光线定像点 I，标注 axis / α / F / I），印刷页 p.210 右栏中部；原书图注全文：12-19 Simplified version of Fig. 12-18, showing how to find the position of the image.
 #todofig("12-19")[Simplified version of Fig. 12-18, showing how to find the position of the image.]
@@ -182,3 +179,206 @@ shows the spacing of the stars correctly (Fig. 12-20). The parabolic mirror ther
 #todofig("12-20")[A sketch of stars as seen in the sky and photographed with a telescope. Try looking at the page upside down.]
 
 The heart of the Hale telescope at Mt. Palomar is a parabolic mirror 5 meters in diameter.
+
+// p.211
+A metal framework which supports the parabolic mirror is mounted on axles and bearings in such a way that it can be pointed at various spots in the heavens. Figure 12-21 shows the actual reflecting telescope and gives an idea of the mounting required. This mounting can be controlled so that it follows the apparent motion of a star from east to west while a picture is being taken. With such telescopes photographs of the sky are taken, and every detail of our predictions and of the more careful calculations that predict the extent of blurring is borne out.
+
+A photographic film, exposed for a long time, will gather more light and record a fainter image than can our eyes. It also gives a permanent record of the relative intensity and positions of star images. Large astronomical telescopes are seldom used to produce images directly visible to the eye, for the eye is too insensitive and unreliable as a recording instrument.
+
+// FIG 12-21: 照片（Hale 望远镜内部，箭头指向主镜），印刷页 p.211 下部通栏；原书图注全文：12-21 The Hale telescope at Mt. Palomar Observatory. The arrow (bottom, center) points to the mirror.
+#todofig("12-21")[The Hale telescope at Mt. Palomar Observatory. The arrow (bottom, center) points to the mirror.]
+
+Even with long exposure times, we need as much light as we can get to record images of faint stars and galaxies on a photographic plate; and so telescopes with large-diameter mirrors are used to increase the amount of light collected. The largest telescopes gather enough light so that, with very sensitive photographic plates and long exposure times, faint galaxies as far away as $10^(22) "km"$ have been recorded. The light-gathering power of large telescopes is even great enough so that the light from stars can be photographed through a spectroscope attached to the telescope. Thus we observe the characteristic spectra of the elements in stars and learn that they are made of the same elements we find in our own sun and on earth (Section 7-8).
+
+// p.212
+== Images and Illusions
+
+You can shoot bullets through the light bulb of Fig. 12-22 without marring its surface or causing the light to flicker. You can pass your hand right through the bulb without feeling a thing. It's the little lamp that isn't there. The light is there, all right; and it was perfectly visible to someone near the camera when the picture was taken. The ruler in the picture was there too, made of genuine wood. If your bullets hit it, it would splinter; your hand could not pass through it.
+
+The little bulb is an image, the image of an honest light bulb located well out of sight about 17 meters in front of the image. The image was formed by a parabolic mirror almost 2 meters behind the illusory bulb.
+
+Thus we see that parabolic mirrors do form images of extended nearby objects. Indeed, this experiment can tell us more. We know that the genuine light bulb stood upright on its base while its image was suspended in space upside down. If we change the distance to the light bulb, the image moves, and it changes size. When we move the genuine bulb toward the mirror, the image moves away from the mirror toward the incoming source. It also grows bigger.
+
+// FIG 12-22: 照片（抛物面镜成的实像：灯泡像旁立厘米刻度尺），印刷页 p.212 左栏下部；原书图注全文：12-22 Real image formed by a parabolic mirror. Notice the size measured on the centimeter scale.
+#todofig("12-22")[Real image formed by a parabolic mirror. Notice the size measured on the centimeter scale.]
+
+From a series of such experiments, using parabolic mirrors of different focal lengths and moving the source through a whole set of distances in front of each mirror, we can discover simple systematic relations between the distances and between the size of the image and of the object, as the source is usually called in this kind of work. To discover these relations from the results of such experiments without using the laws of reflection is possible, but it requires lots of experiment and a good guess about how to represent the results simply and accurately.
+
+On the other hand, once we know from experiment that images are actually formed, tracing a few rays in accord with the laws of reflection will lead us to the relations between object and image with very little work. A few checks with experimental results will then show that the laws of reflection are not leading us astray, and we can predict confidently what will happen with any parabolic mirror and an object at any distance in front of it.
+
+Suppose that an object is located in front of a parabolic mirror a distance $S_o$ beyond the principal focus (Fig. 12-23). The height of the object above the axis is $H_o$. Let us consider the light coming from the top of the object that hits the mirror. In particular follow the two rays drawn in the figure. One represents light passing through the focus, $F$, to the mirror and back out parallel to the axis. The other starts parallel to the axis and therefore must be reflected through the focus. Where they intersect after reflection must be the place where the light comes together again to form the image of the top of the object. These two rays are all we need, because any other reflected rays from the top of the object will pass through a very small region of space surrounding the intersection of the two rays we chose. We found the same thing was true for light coming from a star when the incident light was not entirely parallel to the mirror axis.
+
+We see an image of the top of the object because the light moving along various paths is sent through an image point and diverges from there to our eye or camera just as if a small version of the object were located there. The intersection of the two rays tells not only how far away from $F$ the image of the top is, but also determines the length $H_i$ of the whole image as/* p.213 */ it extends down from the axis. Anytime we want to draw such a two-ray picture to scale, we can find out what the laws of reflection predict about the image. For example, consider the first experiment we discussed in this section. We used the following setup to obtain the photograph in Fig. 12-22. The genuine light bulb was placed 17.50 m in front of the principal focus of the mirror. The focal length of the mirror, determined by using parallel light from the sun, was 1.75 m. So the distance between source and mirror was 19.25 m. The image is seen 0.175 m in front of the focal point or 1.92 m from the mirror. Furthermore, an ordinary large electric light bulb 19 cm high was the source; and the image, as measured on the centimeter scale beside it, is only 1.9 cm high as well as upside down. Tracing our two rays on a scale drawing of this setup shows that the image should lie 17.5 cm, or 0.175 m, in front of $F$, and that it should be only $1/10$ as tall as the object, in agreement with the experimental facts. With similar drawings you can predict the size and position of the image for other arrangements of object and mirror, or for mirrors of different focal length.
+
+// FIG 12-23: 线条图（双光线定像的位置与大小：H_o、axis、F、H_i、S_i、f、S_o），印刷页 p.213 顶部通栏；原书图注全文：12-23 Finding the size and location of an image of an object at finite distance. The image is located by tracing two rays.
+#todofig("12-23")[Finding the size and location of an image of an object at finite distance. The image is located by tracing two rays.]
+
+The geometry of these two-ray drawings is so simple that it hardly seems necessary to go further in specifying the relations. But it is a nuisance to draw diagrams all the time, and the simplicity of the geometry suggests that we can express our results in extremely simple forms for numerical computation. Let's start with the relation of image to object size. In Fig. 12-24 we have left out everything but the ray from the top of the object going through the principal focus. Because this ray is reflected parallel to the axis and passes through the image, the "top" of the image must lie the same distance away from the axis as the reflected portion of this ray. Therefore, $H_i$ has the same height as the perpendicular from $F$ to the reflected ray. Now we can get the ratio of $H_i$ and $H_o$ immediately from the shaded similar triangles. Because $f$ and $S_o$ are the bases and $H_i$ and $H_o$ the corresponding altitudes, we get
+
+$ H_i/H_o = f/S_o. $
+
+// FIG 12-24: 线条图（相似三角形求像物大小比：H_i、H_o、axis、F、S_o、f，斜线阴影三角形），印刷页 p.213 右栏下部；原书图注全文：12-24 Finding the ratio of image size to object size by similar triangles. The ray from the top of the object through the principal focus is used to relate the ratio of the sizes to the ratio of the focal length and object distance.
+#todofig("12-24")[Finding the ratio of image size to object size by similar triangles. The ray from the top of the object through the principal focus is used to relate the ratio of the sizes to the ratio of the focal length and object distance.]
+
+// p.214
+In fact, the base of the little triangle is a bit shorter than $f$ because of the curvature of the mirror; but, as long as the object isn't too big, the ray will cut the axis at a small angle; and the point where it hits the mirror will be almost exactly the distance $f$ away from the principal focus.
+
+In this excellent approximation, then, to determine the ratio of image size to object size all we need to know is the ratio of focal length to the distance of the object from the principal focus. Using the example of Fig. 12-22 with $f = 1.75 "m"$ and $S_o = 17.5 "m"$, we get
+
+$ H_i/H_o = 1.75/17.5 = 1/10. $
+
+In the experiment it was also $1/10$.
+
+Now let's see what additional information we can obtain from the ray which comes in parallel to the axis and is reflected through the principal focus. We can use it to construct the shaded similar triangles in Fig. 12-25. From these triangles we find
+
+$ H_i/H_o = S_i/f $
+
+again with a small error because in place of $f$ we should use $f$ minus the small distance pointed out in the figure. When this relation is combined with $H_i/H_o = f/S_o$, we get $S_i/f = f/S_o$
+
+#align(center)[$"or" quad S_i S_o = f^2. $]
+
+The distances of image and object from the focus are in inverse proportion. As the object comes toward the mirror, the image must move out so that the product $S_o S_i$ stays equal to $f^2$. This, of course, is just what we found when we moved the light bulb at the beginning of this section. Originally $S_o$ was 17.5 m and $S_i$ was 0.175 m, giving the product $S_o S_i = (17.5)(0.175) = (1.75)^2$, which is the square of the focal length. You should work out what $S_o$ and $S_i$ were after we moved the light 8.75 m closer to the mirror. Use the new $S_o$ and the equation $S_i = f^2/S_o$ to find $S_i$. Experimentally the illusory little bulb moves 0.175 m and doubles in height. Does your calculation agree?
+
+// FIG 12-25: 线条图（过焦点平行轴光线构成的相似三角形：H_o、H_i、F、small distance、S_i、f），印刷页 p.214 左栏下部；原书图注全文：12-25 Finding another relation between image and object size. The ray from the top of the object parallel to the axis is used to relate the ratio of the sizes to the ratio of focal length and image distance.
+#todofig("12-25")[Finding another relation between image and object size. The ray from the top of the object parallel to the axis is used to relate the ratio of the sizes to the ratio of focal length and image distance.]
+
+Using $S_i = f^2/S_o$ and $H_i = f/S_o H_o$, we can quickly predict the positions and sizes of images in any parabolic mirror.
+
+One example of the application of $S_o S_i = f^2$ is too attractive to resist. Let us ask: at what distance from the principal focus must the object be placed so that the image will be at the same place? That is, when are $S_o$ and $S_i$ equal? Clearly the answer is: when both $S_o$ and $S_i$ are equal to $f$; that is, when object and image are both located at a distance $2f$ from the central point of the mirror surface. Furthermore, image and object are the same size, for
+
+$ H_i = f/S_o H_o quad "gives" quad H_i = H_o. $
+
+When the object not only is located on the axis at the point a distance $f$ in front of the focal point, but also is very small, the mirror will then reflect the light back into the small region surrounding the object itself. The idea that light striking a parabolic mirror can bounce back where it came from might be surprising. As we saw when we discussed the searchlight, a spherical mirror will bounce light coming from the point at the center of the sphere right back to that point. Apparently, the effective portion of a parabolic mirror must closely resemble a portion of a sphere. In particular, a parabolic mirror of focal length $f$ must be almost the same as a section of a sphere of radius $2f$.
+
+The relation is shown in Fig. 12-26 where a circle with center $C$ and a parabola with focus at $F$ are both drawn through the central point on the mirror surface. It is only far from the axis that we find appreciable difference as the sphere closes around in front and the parabo/* p.215 */loid opens up. As long as we use only the central portion, we can just as well use a spherical mirror in place of a parabolic one. In fact, because it is usually cheaper to build part of a sphere than part of a paraboloid, we often use spherical mirrors of radius $2f$ when we want to obtain a mirror of focal length $f$.
+
+// FIG 12-26: 线条图（球与抛物面关系：C、F、两段 f，曲线标 sphere 与 paraboloid），印刷页 p.215 左栏上部；原书图注全文：12-26 The relation of spherical and parabolic mirrors. The common principal focus is at F, and the center of the sphere is at C.
+#todofig("12-26")[The relation of spherical and parabolic mirrors. The common principal focus is at F, and the center of the sphere is at C.]
+
+== Real and Virtual Images
+
+The illusory light bulb of Section 12-9 is a real image. The pencils of light that we see really converge to it and diverge from it to our eyes. It is thus distinguished from the virtual image seen in a plane mirror. There may be no light passing through a virtual image, but the light is sure to pass through a real image, and a photograph can be made by putting the film at the image as we noted in the case of the astronomical telescope. It would hardly help to put a film behind a plane mirror at an image position.
+
+By studying parabolic mirrors (or their approximate spherical equivalents), we can learn a bit about the circumstances in which mirrors form real images and those in which the images are virtual. The clue is provided by our pre/* p.216 */vious conclusions. From the relation $S_i = f^2/S_o$, we find that as we bring the object nearer to the focal point, the image runs away. When $S_o$ gets very small, $S_i$, the image distance, becomes huge; and as the object passes through the principal focus, the real image disappears at infinite distance in front of the mirror.
+
+If we continue to move the object closer to the mirror, we are not surprised to find a virtual image approaching from far behind the mirror and reaching the surface when the object does. After all, a small-enough section of the mirror is hard to tell from a plane; and when the object is close, only a small section of the mirror reflects light from the object to us. The small effective section of the mirror then acts like a plane mirror and forms a virtual image. (See Fig. 12-27.)
+
+// FIG 12-27: 素描示意图（凹面镜成放大虚像：object、image、两小段镜面的反射标注，左下角眼睛素描），印刷页 p.215 底部通栏；原书图注全文：12-27 The formation of a virtual image in a concave mirror. The rays entering the eye from a point on the object are reflected by a very small section of the mirror, which can be treated approximately as a piece of plane mirror. Two such small sections are indicated. Note that they are oriented slightly differently. These differences in orientation result in a magnified virtual image.
+#todofig("12-27")[The formation of a virtual image in a concave mirror. The rays entering the eye from a point on the object are reflected by a very small section of the mirror, which can be treated approximately as a piece of plane mirror. Two such small sections are indicated. Note that they are oriented slightly differently. These differences in orientation result in a magnified virtual image.]
+
+A two-ray diagram (Fig. 12-28) now makes it easy to see that whenever the object is between the focus and the mirror we get a virtual image. We use the same two rays---the principal rays, they are called---the one parallel to the axis, which must reflect through the focus, and the one coming from the focus to the mirror and then going out parallel to the axis. As Fig. 12-28 shows, after reflection these rays appear to come from an intersection behind the mirror, and the image is always magnified compared to the object. Ray tracing will work out the details just as before; and if you want to check experimentally, the inside of a shiny metal bowl or even a large spoon will do almost as well as a shaving mirror. An accurate sphere or parabola will help to get accurate measurements, but won't change the nature of your observations.
+
+// FIG 12-28: 线条图（凹面镜虚像的双光线光路：H_o、F、S_o、f、H_i、axis of revolution、S_i），印刷页 p.216 中部通栏；原书图注全文：12-28 Formation of a virtual image in a concave mirror. The object lies between the principal focus F and the mirror. The principal rays are used to find the expected location of the image.
+#todofig("12-28")[Formation of a virtual image in a concave mirror. The object lies between the principal focus F and the mirror. The principal rays are used to find the expected location of the image.]
+
+// p.217
+#sidebar[
+  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+
+  + #short-problem("12-1")[In Fig. 12-2, is it possible to place the screen in such a way as to obtain the penumbra without the umbra? (Section 1.)]
+
+  + Figure 12-2 shows how a fuzzy shadow is produced. How could you produce a sharper shadow of the same obstacle?
+
+  + We sometimes see total eclipses of the sun by the moon, and sometimes annular eclipses. In the latter, a ring of light from the sun is seen around the edge of the moon. \
+    #h(1em)\(a) By drawing a diagram of the earth, moon, and sun, explain why two different kinds of solar eclipses occur. Do the distances of the moon from the earth and of the earth from the sun remain the same? \
+    #h(1em)\(b) The moon is about a quarter of a million miles from the earth, and the sun is about 93 million miles away. If the moon has a diameter of two thousand miles, what is the approximate diameter of the sun?
+
+  + #short-problem("12-2")[In the upper photo of Fig. 12-3, what would happen to the cone of light if the source were moved farther away? (Section 2.)]
+
+  + #short-problem("12-3")[Two surveyors are determining the location of a tower by triangulation. One of them is fooled by a mirror, as shown in Fig. 12-29. Where will they locate the tower? (Section 3.)
+    // FIG 12-29: 线条图（两名测量员经平面镜看塔的光路折线，标 first surveyor、tower、second surveyor、mirror），印刷页 p.217 右栏上部；原书图注全文：12-29 For Problem 5.
+    #todofig("12-29")[For Problem 5.]]
+
+  + #short-problem("12-4")[In Fig. 12-30, which is the angle of incidence and which is the angle of reflection? (Section 4.)
+    // FIG 12-30: 线条图（入射线与镜面反射线，四角标 1、2、3、4，镜点处直角记号），印刷页 p.217 右栏中部；原书图注全文：12-30 For Problem 6.
+    #todofig("12-30")[For Problem 6.]]
+
+  + #short-problem("12-4")[How many different rays can strike a mirror at the same point and with the same angle of incidence? (Section 4.)]
+
+  + #short-problem("12-4")[For a given incident ray of light striking a mirror, how many possible reflected rays are there? (Section 4.)]
+
+  + If you can see the eyes of someone in a complicated system of mirrors, is it possible for him to see your eyes?
+
+  + In studying Brownian motion a pencil of light was used to amplify the twisting motion of a small mirror bombarded by air molecules (Fig. 9-14). When used in this way, to amplify small motions, a combination of light source and mirror is called an optical lever or amplifier. \
+    #h(1em)\(a) If the mirror twists through an angle of .06°, through what angle does the reflected pencil move? What fraction of 360° does this angle represent? \
+    #h(1em)\(b) If the distance from mirror to camera is 2 m, about how far does the reflected pencil move across the camera lens? \
+    #h(1em)\(c) What effect does the position of the light source have on the amplification?
+
+  + Place a plane mirror (one about 30-40 cm high is convenient) with its center approximately at eye level. Hold a meter stick vertically just in front of your face, with the middle of the stick at eye level; stand in front of and facing the mirror. \
+    #h(1em)\(a) Move toward and away from the mirror. Does your motion change the amount of the stick that you can see? \
+    #h(1em)\(b) Formulate a general rule connecting the length of the stick that can be seen with the height of the mirror. By making a ray diagram, show that this rule holds for all distances from the mirror. \
+    #h(1em)\(c) Clothing stores often have mirrors that extend all the way to the floor, designed to allow a customer to see his or her full length. Is it necessary for this purpose for the mirror to be as long as it is? \
+    #h(1em)\(d) If the shortest customer has eyes at a height of 5 ft. 0 in., what is the maximum allowable height of the bottom of the mirror from the floor if the customer's feet are to be visible?
+
+// p.218
+  + The rearview mirror of a car is so placed that its upper and lower edges are horizontal and its center is at the same level as the center of the rear window. The driver's eye is also at this level, and the line of sight from his eye to the center of the mirror makes an angle of 30° with the line joining the centers of the mirror and the window. (See Fig. 12-31.) The distance from his eye to the mirror is 2.0 ft., and that from the mirror to the window is 8.0 ft. What is the least width of the mirror that is needed if the entire width (3.0 ft.) of the rear window is to be seen?
+    // FIG 12-31: 线条图（后视镜题图：8'-0"、3'-0"、2'-0"、30°，标 mirror 与 window），印刷页 p.218 右栏上部；原书图注全文：12-31 For Problem 12.
+    #todofig("12-31")[For Problem 12.]
+
+  + A _periscope_ can be made by mounting two plane mirrors at the ends of a tube. (Fig. 12-32.) The mirrors face each other, are parallel, and each makes an angle of 45° with the axis of the tube. An eyehole is cut in the tube opposite the center of one mirror, and a larger hole is cut in the other end of the tube, opposite the other mirror. Suppose that the distance between the two mirrors is 4 ft. 0 in., and that you are using the periscope to look over a fence at a man 6 ft. 0 in. tall who is 50 ft. away. \
+    #h(1em)\(a) What is the smallest possible height of the hole in the top of the periscope? \
+    #h(1em)\(b) What is the smallest possible size of the top mirror? \
+    Hint: Draw rays from the man to the eye, and remember the properties of similar triangles.
+    // FIG 12-32: 线条图（潜望镜题图：管内两块 45° 镜，标 mirror、45°、4'-0"，左下眼睛），印刷页 p.218 右栏中部；原书图注全文：12-32 The periscope of Problem 13.
+    #todofig("12-32")[The periscope of Problem 13.]
+
+  + #short-problem("12-7")[Measure the focal length in millimeters on the drawing of the parabolic mirror in Fig. 12-17. (Section 7.)]
+
+  + #short-problem("12-7")[What would happen to the rays of light in Fig. 12-16 if a small plane mirror were placed at $F$ facing the mirror? (Section 7.)]
+
+  + #short-problem("12-8")[Why do we need to use only two rays in Fig. 12-19 to locate the image of the star? (Section 8.)]
+
+  + (a) What will happen if, in Fig. 12-23, the real light bulb is placed at the position where the real image was previously formed? \
+    #h(1em)\(b) Can you state a general rule about moving an object to the position of its real image?
+
+  + #short-problem("12-9")[In Fig. 12-23, if you put your eyes at the position of the letter $S_i$, could you see the image? (Section 9.)]
+
+  + A nail 4.0 cm high stands in front of a concave mirror at a distance of 15 cm from the principal focus. The focal length of the mirror is 20 cm. What is the size of the image?
+
+  + The image of a candle is 30 cm from the center of a concave mirror. The candle is 10 cm long and its image is 5.0 cm long. What is the focal length of the mirror?
+
+  + An arrow 6 cm in length is placed 1 cm above and parallel to the principal axis of a concave mirror with a focal length of 5 cm. The arrow points toward the mirror with its point 11 cm from the mirror. \
+    #h(1em)\(a) Before making a ray diagram, describe what you think the image will look like, and its position. \
+    #h(1em)\(b) Construct a full-scale ray diagram and locate the image. \
+    #h(1em)\(c) Describe what happens to the image as the tail of the arrow is raised to a position 3 cm above the axis, while the point of the arrow is kept in a fixed position. Show this final position of object and image on your ray diagram in another color. \
+    #h(1em)\(d) In what direction will the object arrow point when the image is parallel to the axis? \
+    #h(1em)/* p.219 */\(e) If the arrow were on the principal axis, and all dimensions the same, where would the image be located? Would the image be the same length as before?
+
+  + How large an image of the sun will be formed by the Palomar telescope, whose focal length is 18 m? The sun's diameter is about $1.4 times 10^9$ m, and it is $1.5 times 10^11$ m away.
+
+  + What is the focal length of a plane mirror?
+
+  + The distances of an object and its image in a concave mirror are often measured from the center of the mirror, instead of from the principal focus. We call these distances $D_o$ and $D_i$, respectively. We have $S_o = D_o - f$ and $S_i = D_i - f$ where $f$ is the focal length. Using these relations, show that from $S_o S_i = f^2$ follows
+
+  $ 1/D_o + 1/D_i = 1/f. $
+
+  + #short-problem("12-10")[Is a real image formed by a parabolic mirror ever larger than the actual object? (Section 10.)]
+
+  + #short-problem("12-10")[Is a virtual image formed by the parabolic mirror of Fig. 12-28 ever smaller than the actual object? (Section 10.)]
+
+  + In Section 12-9 the question is asked: At what distance from the principal focus must the object be placed so that the image will be at the same place? Show that this question has two answers and explain the second answer, which was not discussed in the chapter.
+
+  + Be prepared to discuss what happens to the image as the object is moved along the principal axis of a concave mirror from infinity to the mirror.
+
+  + Our discussion of curved mirrors has been limited to the inner, or concave, surface. The outer, or convex, surfaces of these curves will also produce images. Such mirrors are called convex mirrors and are often used as side mirrors on a car or as ornamental mirrors in a room. Using the laws of reflection and assuming the surface to be parabolic, demonstrate the following facts \
+    #h(1em)\(a) The area reflected to the eye by a convex circular mirror is larger than that reflected by a plane mirror of the same diameter in the same position. \
+    #h(1em)\(b) Light rays parallel to the axis reflect as though they were coming from a point behind the mirror. This is the principal focus of the mirror. It is called a virtual focus. Why? \
+    #h(1em)\(c) Rays starting from a fixed point on the axis are reflected in such a way that they seem to come from a point on the axis behind the mirror. The image is therefore virtual. \
+    #h(1em)\(d) The image formed is smaller than the object and is not inverted. \
+    #h(1em)\(e) As the object moves in from a great distance, the image moves toward the mirror. \
+    #h(1em)\(f) There is a limit to the distance of the image from the mirror---that is, this distance can never be greater than a certain value. What is this value? Try drawing ray diagrams.
+
+  + Compare Fig. 12-16, a paraboloid which reflects all rays parallel to its principal axis through its principal focus, with Fig. 12-26 and explain why all parallel rays striking the surface of the sphere would not reflect through $F$.
+]
+
+=== FURTHER READING
+
+These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
+
+GRIFFIN, DONALD R., _Echoes of Bats and Men._ Doubleday Anchor, 1959: Science Study Series.
+
+JENKINS, FRANCIS A., and WHITE, HARVEY E., _Fundamentals of Optics._ McGraw-Hill, 1957. Covers geometric optics on plane and spherical surfaces. (Chapters 2, 3, and 6)
+
+LITTLE, NOEL C., _Physics._ D. C. Heath, 1953. Treats lenses and mirrors with the Newton form of the lens equation. This is one of the few college texts that do. (Chapter 5)
+
+MINNAERT, M., _Light and Color in the Open Air._ Dover, 1954. A very handy reference explaining many light phenomena.

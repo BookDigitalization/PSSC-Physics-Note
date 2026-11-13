@@ -120,3 +120,76 @@
 
 - **p.146–159**（8-14 后半、FOR HOME, DESK, AND LAB、Problems、FURTHER READING）未录入，留给下一批次。
 - 停点：p.145 末行 "In a sheet of aluminum the"（p.146 起接续，跨页无断词）。
+
+> **【已被取代】** 上面第一批/第二批报告里「p.146–159 未录入，留给下一批次」及其停点说明，已由下面「续录批次（p.146–159）」完成并取代；ch08 全章（p.125–159）现已录入完毕。
+
+---
+
+# ch08 录入报告 — 续录批次（p.146–159，收尾）
+
+录入员：cont-ch08d（并行子 agent）
+范围：p.146–159，接第二批停点（p.145 末 "In a sheet of aluminum the"，跨页无断词），补完整章：8-14 后半、§8-15 The Geometry of Crystals、§8-16 Order and Disorder、§8-17 A Brief Summary、An Essay（含 Organic Molecules / The Chemistry of Life 两个小标题）、FOR HOME, DESK, AND LAB 题 1–33、FURTHER READING。
+
+## 1. 完成页范围与看图清单
+
+- 改动文件仅 3 处：`books/pssc-physics-2e/chapters/ch08.typ`（末尾续写，未重写已有内容）、`books/pssc-physics-2e/notes/ch08-notes.md`（本小节）、`build/agents/cont-ch08d/`（临时文件）。
+- 断句接合：`In a sheet of aluminum the /* p.146 */ crystal structure can be brought out by treating with acid.`——行内页界标记、不断行、跨页无断词，渲染核对为连续一句。
+- 逐页看图（`build/agents/cont-ch08b/pages/p0146.png…p0159.png`，200 dpi，现成图，**未重新渲染**）：**p.146、147、148、149、150、151、152、153、154、155、156、157、158、159 共 14 页全部看图**。
+- 现成高倍裁剪图 30 余张**全部直接用 ViewImage 看过**（p146-cap8-12/13、p148-cap8-15、p148-lattice/2/3、p149-cap8-16a/b/c/d、p150-cap8-17a/b、p152-formulas1/2、p154-cap8-19、p155-cap8-20、p156-cap8-21a/a2/b、p157-1/5/7-8/8/9、p158-12/13/14/16/17、p159-31/fr1/fr2/fr3），用于图注全文、小字、公式、题号、书目人名。
+- 另有 11 批疑点补裁（**仅在确有缺字/歧义时补**，均在 `build/agents/cont-ch08d/chk*.png`，脚本 `crop_check*.py`，一律 `uv run --with pillow python`）：核对 π、10⁻⁴、4.3×10¹⁶、2×10²、50 grams、30 percent、"featureless"、"plane face."、"of which"、温度负号、两个行间公式标签、题 17 表格下标、FURTHER READING 人名等。
+
+## 2. #unclear、todofig、存疑处
+
+- `#unclear`：**0 处**。所有字均经放大确认后录入，无凭常识补写。
+- `#todofig`：**11 处**——8-12、8-13、8-14、8-15、8-16、8-17、8-18、8-19、8-20、8-21a、8-21b。每处均附 `// FIG 8-N:` 注释（类型、印刷页、图题全文）与 `// 图来源：待插图批次（扫描裁剪 p.N）`。
+  - 8-16 图注原书**无 "8-16" 编号前缀**；据 p.148 正文 "(See Fig. 8-16.)" 与现成裁剪件命名判为 Fig. 8-16，编号由组件输出，注释已说明。图中 A、B 原带矢量箭头，因全书矢量记号待定，暂用斜体 `$A$`/`$B$`。
+- **p.153 一张无编号插图未插入 todofig**：硬脂酸 "stretched formula" 结构式（原书只有图下标签 "stretched formula"，无 8-N 图号）。按"不编造图号"原则，仅以 `// FIG （原书无编号）: …` 注释登记类型、印刷页、图下标签全文，并写 TODO 交插图批次；标签文字照录为居中粗体。此处明确列出，避免插图批次遗漏。
+- 存疑（均经放大确认后照录，不构成 unclear）：
+  - 图注 8-15 "we never go **π** over and up one"（放大确认是 π，非 √2 或数字 2）。
+  - p.152 "as you can see in *too, toot, to, tot*"（四词顺序经 p152-formulas1.png 确认）。
+  - 题 3 "What part of your **data** would you expect…"（整页图初读 result，放大确认 data）。
+  - 题 7 "square screen $10^(-4)$ meters on an edge"（初读 10⁻¹，放大确认 10⁻⁴，与 §8-3 "one-tenth millimeter" 一致）。
+  - 题 8 `$3 times 10^18$`、题 9 `4.3 × 10^16`、题 10 "**50** grams of sodium chloride"（初读 56）、题 14 `9 × 10^17`、题 25 "63.5 amu and 35.5 amu"、题 26 "**30 percent**… **65 amu**"（初读 65 percent）、题 29 `2 × 10^2 amu`（初读 10⁵）均放大确认。
+  - p.148 右栏 "the units **of which** may be single atoms…"（初漏 "of"，放大确认后修正）。
+  - p.154 右栏首词 "and **featureless**"（初读 fearless）、p.147 左栏末 "some other recognizable **plane face.**"（初读 plane of faces），均放大确认。
+  - 题 17 表格四行下标（Cu₁Cl₁/Cu₂Cl₁、Cu₁Cl₁/Cu₁Cl₂、Cu₁Cl₂/Cu₁Cl₁、Cu₁Cl₃/Cu₂Cl₃）放大确认。
+  - FURTHER READING 人名/标点：DUBOS RENÉ、SINGER PHYLIS、Lavoisier、Mendeléeff、"Harper, 1959: Torchbooks"（年份后冒号）均按 p159-fr1/2/3.png 照录。
+
+## 3. 疑似原书错误
+
+- 无确凿原书错误。以下句式特殊处放大确认扫描如此，照录未改写、未登记 REVISIONS（本 agent 无权改）：
+  - p.148 右栏 "With less complex crystals, the units of which may be single atoms as in diamond, or groups of atoms as in salt, or molecules of modest size as in sugar, the story is the same."（主语后接独立主谓，chk10-148-top.png 放大确认）。
+  - 图注 8-15 用 π 与 "irrational combination" 呼应，照录。
+  - 题 12 分数行 "to be as 3/4, of hydrogen and oxygen in water as 1/8, and of carbon and hydrogen in the compound methane as 3/1" 照录。
+  - 题 23 "(Section 10.)"、题 9 "(Section 3.)" 等括号句点照录。
+
+## 4. 新发现的表外写法（建议 TERMINOLOGY 登记）
+
+- 化学式：本批沿用第二批 notes 方向，全部写成**一个数学式、元素符号加引号保持正体**：`$"C"_18 "H"_36 "O"_2$`、`$"C"_12 "H"_22 "O"_11$`、`$"C"_2 "H"_6 "O"$`、`$"H"_2 "O"$`、`$"CO"_2$`、`$"NH"_3$`、`$"CH"_3$`、`$"Cu"_1 "Cl"_1$`、`$"C"_x "H"_y "O"_z$` 等。与第一批 `$H_2$O`（H 斜体）仍不完全一致，建议整章/整书统一化学式记法。
+- 单位上标用 Typst 数学：`$"cm"^3$`、`$"m"^2$`、`$"gm/cm"^3$`（沿用本章 Table 1–3 与 `"kg/m"^3` 写法）。
+- 负指数一律括号形式 `$10^(-N)$`（`$10^(-10)$`、`$10^(-4)$`、`$10^(-20)$`、`$1.6 times 10^(-10)$`）；正指数不加括号（`$8 times 10^4$`、`$2 times 10^2$`）。
+- 温度用文本 `−117°C`（U+2212 减号 + °），沿用已有 "0°C" 写法。
+- 页界：词边界处 `word /* p.N */ word`（两侧留空格）；同页跨栏断词直接还原（obvious、differences、however、cutting、industrial 等），不插页界标记。
+- 两处跨页句子为避免被 `#todofig` 块打断，把整段上接到前页段末（p.147→148 "Atoms are /* p.148 */ measured…"、p.149→150 "or even /* p.150 */ of another…"），使 todofig 落在段落边界；源码留 `// （p.N 首段已上接…）` 说明注释。
+- 分图号写法延续第一批：8-21a / 8-21b 各自独立 `#todofig`。
+- 栏目：原书无独立 Problems 标题，题 1–33 全部并入 `#sidebar`（参照 ch02.typ）；带 * 的 10 题用 `#short-problem("8-节号")`（3→8-2、6→8-3、10→8-5、13→8-7、18→8-9、21/22/23/24→8-10、27→8-11）；`=== FURTHER READING` 用三级标题，书目书名用 `_…_` 斜体。
+- 几何级数写 `$ 1 + f + f^2 + f^3 + dots.c = frac(1, 1 - f) $`；`A ± 2B` 写 `$A plus.minus 2 B$`。
+
+## 5. 单章编译结果
+
+- `build/agents/cont-ch08d/main.typ`（`#import "/common/series.typ": *`、`#show: series`、`#counter(heading).update(7)`、`#include "/books/pssc-physics-2e/chapters/ch08.typ"`）：
+  `typst compile … --root . --font-path fonts --ignore-system-fonts` — **无错误、无警告**（EXIT=0，无任何输出）。
+- 导出 `c-1.png…c-31.png`（`--ppi 80`，共 31 页；模板 front matter 占前 4 页），抽查 c-21～c-31 与原书 p.146–159 逐段核对：断句接合、§8-15/8-16/8-17 自动节号、8-12～8-21b 图题全文、An Essay 与两个小标题、两个行间化学式与标签、stretched formula 标签、题 9 表格与几何级数公式、题 17 化学式表格、题 1–33 编号与 10 个星号题、FURTHER READING 九条书目，均无截断、无重叠、无文字丢失。
+- 修正 "of which" 后重新编译 + 重新导出 PNG，仍 EXIT=0、无输出。
+
+## 6. 障碍
+
+- 无实质障碍。14 页整页图与 30 余张现成裁剪图直接复用，未重新渲染；仅对确有歧义的小字做 11 批补裁（均在 `build/agents/cont-ch08d/`）。
+- 现成裁剪件多为图注/题目局部，少数（FURTHER READING 人名、题 9/17 表格、p.154 首词、p.148 "of which"、p.150 左栏）需按整页图坐标再放大一次才确认；初读整页图的误读均以放大图为准修正（见第 2 节）。
+- 未运行 `git add/commit/push`；未改 `common/`、`main.typ`、其他章文件、`REVISIONS.md`、`CHECKLIST.md`、`TERMINOLOGY.md`、`original/`。
+
+## 7. 停点
+
+- **ch08 全章（p.125–159）录入完毕，本批无停点**。
+- 遗留（非本批范围，交专门批次）：11 处 `#todofig` 待重绘/裁剪；p.153 一张无编号 stretched formula 结构式待补（见第 2 节）；化学式记法、矢量记号、单位上标、强调写法等表外写法待整书统一（由主会话登记 TERMINOLOGY/REVISIONS）。
+
