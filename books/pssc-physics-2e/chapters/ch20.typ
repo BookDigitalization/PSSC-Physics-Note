@@ -316,10 +316,267 @@ $ arrow(bold(F)) = -k arrow(bold(x)). $
 // FIG 20-14: 线条示意图（弹簧振子与圆形转盘对照：水平弹簧两端固定、中间质量块；上方同心圆转盘，标注 V-8cm 等，虚线对应），印刷页 p.347 下部跨栏；图题全文：20-14 The to-and-fro motion of a mass on a spring can be matched by one component of the motion of a mass on a circular turntable. We must choose an appropriate radius for the turntable and turn it at the right speed.
 #todofig("20-14")[The to-and-fro motion of a mass on a spring can be matched by one component of the motion of a mass on a circular turntable. We must choose an appropriate radius for the turntable and turn it at the right speed.]
 
-// 本批次（前半）停点：录入至 p.347 为止，即 20-8 Simple Harmonic Motion 的
-// 行间公式 F = -k x 及 Fig. 20-13、Fig. 20-14 图题之后（p.347 右栏下/跨栏底）。
-// 下一批从 p.348 左栏第一句接续：
-// "Here k is a positive constant, and x is the displacement of the mass from the
-//  position of no distortion of the spring (chosen positive for stretch, negative
-//  for compression)."
-// （p.348–357 留给后续批次，本文件不写。）
+// p.348
+Here $k$ is a positive constant, and $arrow(bold(x))$ is the displacement of the mass from the position of no distortion of the spring (chosen positive for stretch, negative for compression). The minus sign in the equation indicates that $arrow(bold(F))$ is in the opposite direction from $arrow(bold(x))$; thus it is a restoring force which pulls the system back toward its equilibrium position.
+
+Linear restoring forces such as these always lead to similar to-and-fro motions, called _simple harmonic motion._ Let us examine this motion in some detail. If we were to use Newton's law directly to predict the motion, we would be confronted with a mathematically complicated problem; but the motion can be derived from circular motion, as we shall now show. Circular motion in a plane looks just like the simple harmonic to-and-fro motion if we examine it from the edge of the plane. To get an idea of the motion, move your thumb steadily around a horizontal circle level with your eye. The straight-line motion you see is simple harmonic motion, as we can tell by matching such a motion with the motion of a mass on a spring (Fig. 20-14).
+
+To study this motion, we once again return to the fundamental property of vectors which allows us to represent any motion in a plane as the combination of two independent motions in fixed directions at right angles to each other. We shall describe circular motion at constant speed in terms of these rectangular components. We shall then examine one of these components in detail and also find the force associated with the motion described by that component.
+
+Figure 20-15 shows a circle around which a body of mass $m$ is moving with constant speed; let us examine the horizontal component of this motion. In Fig. 20-16 we have drawn a right triangle with the position vector $arrow(bold(R))$ and its vector component $arrow(bold(x))$ in the horizontal direction. We have also drawn the similar right triangle with the centripetal force $arrow(bold(F))$ and its vector component $arrow(bold(F))_x$. From these similar triangles we see that the magnitudes of $arrow(bold(F))_x$ and $arrow(bold(x))$ are in the same ratio as those of $arrow(bold(F))$ and $arrow(bold(R))$ and that $arrow(bold(F))_x$ and $arrow(bold(x))$ point in opposite directions.
+
+// FIG 20-15: 坐标图（圆周运动：y-axis／x-axis、圆、位置矢量 R⃗、水平矢量分量 x⃗、圆周上质点 m），印刷页 p.348 右栏中部；图题全文：20-15 A mass m is moving around a circle at constant speed. This motion can be thought of as consisting of two components at right angles—a horizontal and a vertical component. We shall look closely at the horizontal x component.
+#todofig("20-15")[A mass $m$ is moving around a circle at constant speed. This motion can be thought of as consisting of two components at right angles—a horizontal and a vertical component. We shall look closely at the horizontal x component.]
+
+// FIG 20-16: 线条图（两个相似直角三角形：R⃗ 与其水平分量 x⃗；F⃗ = −(m4π²/T²)R⃗ 与其水平分量 F⃗_x），印刷页 p.348 右栏下部；图题全文：20-16 A right triangle is formed by the position vector R⃗ and its horizontal vector component x⃗. The centripetal force F⃗ and its horizontal component F⃗_x form another right triangle. The triangles are similar because the angle between R⃗ and x⃗ is equal to the angle between F⃗ and F⃗_x (since R⃗ is parallel to F⃗, and x⃗ is parallel to F⃗_x).
+#todofig("20-16")[A right triangle is formed by the position vector $arrow(bold(R))$ and its horizontal vector component $arrow(bold(x))$. The centripetal force $arrow(bold(F))$ and its horizontal component $arrow(bold(F))_x$ form another right triangle. The triangles are similar because the angle between $arrow(bold(R))$ and $arrow(bold(x))$ is equal to the angle between $arrow(bold(F))$ and $arrow(bold(F))_x$ (since $arrow(bold(R))$ is parallel to $arrow(bold(F))$, and $arrow(bold(x))$ is parallel to $arrow(bold(F))_x$).]
+
+Since $arrow(bold(F)) = - (m 4 pi^2 arrow(bold(R)))/(T^2)$ (see Section 20-5), the relation between $arrow(bold(x))$ and $arrow(bold(F))_x$ is therefore
+
+$ arrow(bold(F))_x = - (m 4 pi^2)/(T^2) arrow(bold(x)). $
+
+(This equation is simply the $x$ component of the equation $arrow(bold(F)) = - (m 4 pi^2 arrow(bold(R)))/(T^2)$.)
+
+Since the mass $m$ and the period $T$ are constant for any particular motion, $(m 4 pi^2)/(T^2)$ is a constant, and the equation can be more simply written
+
+$ arrow(bold(F))_x = -k arrow(bold(x)), $
+
+where the factor $k = m 4 pi^2 / T^2$ is the constant of proportionality between $arrow(bold(F))_x$ and $arrow(bold(x))$. This shows that the force $arrow(bold(F))_x = -k arrow(bold(x))$ is the force that/* p.349 */ produces the to-and-fro motion of $arrow(bold(x))$. Because the motion along the $x$ axis depends only on the force along the $x$ direction, any such force produces a motion exactly like the motion of point $N$ at the end of $arrow(bold(x))$ in Fig. 20-17 when the point $P$ in the figure goes steadily around the circle.
+
+// FIG 20-17: 坐标图（圆、x／y 轴、圆周上点 P、x 轴上点 N、位置矢量 R⃗、水平分量 x⃗），印刷页 p.349 左栏中部；图题全文：20-17 The mass at N was originally displaced from the origin by a distance R along the x axis. If it is acted on by a force such that F⃗ = −kx⃗, then it will move back and forth along the x axis; its motion will be the same as the x component of the motion of a point P moving uniformly in a circle of radius R.
+#todofig("20-17")[The mass at $N$ was originally displaced from the origin by a distance $R$ along the $x$ axis. If it is acted on by a force such that $arrow(bold(F)) = -k arrow(bold(x))$, then it will move back and forth along the $x$ axis; its motion will be the same as the x component of the motion of a point $P$ moving uniformly in a circle of radius $R$.]
+
+// FIG 20-18: 线条图（单摆：vertical 虚线、绳长 l、摆球 m、equilibrium position 虚线弧），印刷页 p.349 左栏下部；图题全文：20-18 A simple pendulum: a mass m on a string of length l moves along the arc of a circle.
+#todofig("20-18")[A simple pendulum: a mass $m$ on a string of length $l$ moves along the arc of a circle.]
+
+We have now linked up the $x$ component of circular motion with the motion of any mass $m$ when acted on by a restoring force $arrow(bold(F)) = -k arrow(bold(x))$ no matter what provides the force, and this link enables us to calculate the period. If we have a mass $m$ moving under a force $arrow(bold(F)) = -k arrow(bold(x))$, we can always imagine a suitable circular motion that will match the motion of $m$. The period of the actual motion of $m$ is the same as that of this matching circular motion.
+
+We can use our earlier discussion to find the relation between the force constant $k$ in $arrow(bold(F)) = -k arrow(bold(x))$ and the period in which the mass moves to and fro. The period depends only on the mass $m$ and on the force constant $k$. By rearranging $k = (m 4 pi^2)/(T^2)$, we find
+
+$ T = 2 pi sqrt(m/k). $
+
+This expression is reasonable. If the restoring force increases rapidly with distance (that is, if $k$ is large), the mass is pushed back and forth rapidly: $T$ becomes small. On the other hand, if the mass is large it responds more sluggishly to the force; and so the period is greater the larger the mass. One result of our reasoning may seem astonishing: the period does _not_ depend on the amplitude $R$ of the motion. This is a result you can easily check experimentally. Try it.
+
+A simple pendulum is just a body of mass $m$ on the end of a string of length $l$. (Fig. 20-18.) We shall describe the displacement of the mass from its equilibrium position by the vector $arrow(bold(s))$. The vector component of $arrow(bold(s))$ in the horizontal direction is $arrow(bold(d))$ (Fig. 20-19); this measures the horizontal displacement of $m$ from equilibrium.
+
+The motion of the mass $m$ is very nearly simple harmonic motion. To show this, we must show that there is a linear restoring force, a force which is proportional to the negative of the displacement. As we see in Fig. 20-20, the weight of the body $m arrow(bold(g))$ can be broken into rectangular components. One component, shown dotted in the figure, is taken along the string and simply keeps the string pulled tight; the other component is perpendicular to the string, points along the circular path, and shoves the mass back toward the equilibrium position. From the similar triangles of Fig. 20-20, the magnitude $F_s$ of this last component is given as
+
+// p.350
+// FIG 20-19: 线条图（单摆小位移：vertical 虚线、绳长 l、实际位移 s⃗、水平分量 d⃗、摆球 m、equilibrium position），印刷页 p.350 左栏上部；图题全文：20-19 When the mass is displaced only a little way from its equilibrium position, there is very little difference between the actual displacement s⃗ and the horizontal component of the displacement d⃗. Imagine that the displacement is much smaller than it is shown here, compared with the length of the string.
+#todofig("20-19")[When the mass is displaced only a little way from its equilibrium position, there is very little difference between the actual displacement $arrow(bold(s))$ and the horizontal component of the displacement $arrow(bold(d))$. Imagine that the displacement is much smaller than it is shown here, compared with the length of the string.]
+
+// FIG 20-20: 线条图（左右两个直角三角形：左为重力 m g⃗ 分解为沿绳虚线分量与垂直绳的 F⃗_s，右为绳长 l、水平位移 d、vertical 虚线），印刷页 p.350 左栏下部；图题全文：20-20 In the left-hand triangle the weight mg⃗ has been broken into components along the string (dashed line) and perpendicular to the string (F⃗_s). The other triangle shows the string of length l, the horizontal displacement d of the mass from the vertical, and the vertical center line. The two right triangles are similar, since F⃗_s is perpendicular to l and mg⃗ is perpendicular to d.
+#todofig("20-20")[In the left-hand triangle the weight $m arrow(bold(g))$ has been broken into components along the string (dashed line) and perpendicular to the string ($arrow(bold(F))_s$). The other triangle shows the string of length $l$, the horizontal displacement $d$ of the mass from the vertical, and the vertical center line. The two right triangles are similar, since $arrow(bold(F))_s$ is perpendicular to $l$ and $m arrow(bold(g))$ is perpendicular to $d$.]
+
+$ (F_s)/(m g) = d/l quad "or" quad F_s = (m g)/l d. $
+
+Now, as long as $d$ and $s$ are small compared with $l$, there is very little difference between the lengths of $d$ and $s$. Thus, we can write
+
+$ F_s = (m g)/l s. $
+
+Also, the direction of $arrow(bold(s))$ is very nearly perpendicular to the string if $s$ is small, or is very nearly parallel to $arrow(bold(F))_s$ but in the opposite direction. Therefore $arrow(bold(F))_s = - (m g)/l arrow(bold(s))$ and we do have a linear restoring force of the form $arrow(bold(F))_s = -k arrow(bold(s))$ necessary to give simple harmonic motion. From the proportionality constant, $k = (m g)/l$, we can find the period of the pendulum. We substitute this expression for $k$ into the equation for the period,
+
+$ T = 2 pi sqrt(m/k), quad "and find" quad T = 2 pi sqrt(l/g). $
+
+The period depends only on the length of the pendulum and the gravitational field strength. As always when the force is basically gravitational, the mass does not matter. The amplitude or size of the swing also does not matter as long as it is so small that $d$ and $s$ are closely the same. A pendulum of accurately known length and a good independent clock like the rotating earth can thus be used to measure $g$ accurately.
+
+== Experimental Frames of Reference
+
+Turn around. Apparently the room rotates the other way. The corner of the room goes around a circle; so does a marble on the table. But no force $(m v^2)/r$ on the marble is required to accelerate the marble while it moves in its apparently circular path. Under the action of no net force the marble is simply at rest when we describe it with respect to the room, but it appears to be accelerating when you describe its motion with respect to yourself.
+
+Suppose you are in a car that is accelerating in a straight line. You look out and see a ball flying through the air. It appears to curve violently in the horizontal plane, although you realize that it moves on a straight path over the ground.
+
+// p.351
+If you describe the motion of the ball with respect to the car, the ball undergoes an acceleration which does not correspond to any sensible forces.
+
+In Part I frames of reference were discussed in connection with the description of motion—that is, in connection with kinematics. The essential point made there is that any frame of reference can be used to describe a motion truly. So the sensible thing to do is to use the frame of reference that provides the _simplest_ description. In other words, we have complete freedom of choice and use this freedom to make life as easy as possible.
+
+But how about dynamics? Have we the same freedom? It is sad but true that here we no longer can use every reference frame and keep Newton's law of motion. Newton's law of motion is _not_ correct in all frames of reference. To give a dynamical description in some frames requires more complicated laws. How then do we select reference frames in which Newton's law of motion is correct? The answer is: from experimental observations. Remember how we were led to Galileo's principle of inertia and to the statement of Newton's law of motion; and remember that any conclusion which is drawn from experimental observation is true only within the accuracy of the measurements. Since we arrived at Newton's law of motion from laboratory experiments on the earth, we know that a frame of reference rigidly attached to the earth is a good one—at least within the accuracy of our measurements. On the other hand, an accelerating car is not a frame of reference in which Newton's laws hold.
+
+== Fictitious Forces in Accelerated Frames
+
+We are all aware of the strange forces which appear when motion is observed in some frames of reference. If we ride in a closed car at constant speed on a straight, smooth road, no forces act on us except those which act when we sit in a chair at rest. But when you drive around a curve, especially at high speed, you are conscious of a force: the door of the car pushes on your body. If you think of this experience in the frame of reference of the car, it appears to be a cause for concern. A force acts on you, but you do not move. You are likely to say that another force pushes you against the door and holds you there. This new centrifugal force acting away from the center of the curve just balances the force exerted by the door. In this way you may explain why you don't move with respect to the car. But here is a real dilemma: how can a change in the motion of a reference system (the car) actually create new forces? Is this centrifugal force real?
+
+To answer these questions we start by looking at a simple experiment. We take a Dry Ice puck, for example, hold it at rest on a flat, frictionless surface, and let it go. What happens? Exactly nothing. The puck stays at rest, and we conclude from this observation that no net force acts on it. In particular, no horizontal force acts on the ice puck.
+
+Now we perform the same experiment on a frictionless table located on a large, rotating merry-go-round. Our whole laboratory rotates uniformly with respect to the earth. Now what do we observe when we let the puck go? The puck does _not_ stay at rest but moves _relative to us_—that is, relative to the merry-go-round—in a curve of the sort seen in Fig. 20-21. It is called an involute. Now we are really in trouble! Here our observations show that, in the absence of forces, a body moves in an involute, not in a straight line with constant speed. What a contradiction of Galileo's principle of inertia! How can we properly reconcile our observations with Galileo's law? We might say: we are mistaken to think that no force acts on the puck; such a motion shows that there _is_ a complicated force.
+
+// FIG 20-21: 线条图／灰色底照片（一条 involute 渐开线曲线），印刷页 p.351 右栏上部；图题全文：20-21 If we release a puck on a frictionless table when we are in a room on a large merry-go-round, it seems to move on a curved path. Such a path is called an involute.
+#todofig("20-21")[If we release a puck on a frictionless table when we are in a room on a large merry-go-round, it seems to move on a curved path. Such a path is called an involute.]
+
+// p.352
+But what exerts this force? Nothing of which we are aware. So we are right back in the quandary from which we started.
+
+Now look at the whole situation from the standpoint of an observer on the ground. He sees us moving in a circle with constant speed. We are holding an ice puck which moves in the circle with us. When we let go of the puck, it moves in a straight line, tangent to the circle, at constant speed, as Galileo's principle says it must. The man on the ground understands our dilemma and points out to us that our troubles have come, not from a breakdown of the laws of dynamics, but from the fact that we made our observations in a rotating system of reference. This rotating system is an accelerated system, and we can solve all our problems by allowing for the motion of our rotating reference system.
+
+Now we know the cause of our trouble. The apparent violation of Galileo's principle and Newton's law of motion is due to the _acceleration_ of the rotating frame of reference relative to the ground.
+
+Thus if the observer on the merry-go-round holds the puck at rest relative to him, he finds that he must pull on it with a force which is constant in magnitude and directed inward toward a fixed point. He reasons that, since the puck is at rest (relative to him) there must be an equal and opposite force acting outward _on the puck._ This somewhat mysterious force he calls _centrifugal_ force. On the other hand, the observer on the ground sees that the puck is accelerated toward the center of the merry-go-round and that the rotating observer is applying the needed _centripetal_ force. The observer on the ground has no need for the centrifugal force.
+
+Now what about the force that we actually feel when we sit in a car going around a corner? This is the force from the door on us. This force is real enough; but it may be mysterious when we forget that we are moving around a curve. In the reference system of the earth everything is clear. The door of the car must exert a real _centripetal_ force on us to cause us to go around the corner instead of straight ahead. In this example the motion in the frame of reference where Newton's law holds is accelerated, and the forces producing the acceleration are real. The car, including the door and us, will not turn the corner unless it is pushed sideways by the road. The _centrifugal_ force, on the other hand, _is not_ real. If it were, the net force would be zero, and we would not go around the curve. The centrifugal force is a fiction, something we invent to make it appear that Newton's law of motion applies in the frame of reference of the car.
+
+We see that centrifugal force is really not a force in the sense of a push or a pull exerted by one object on another; rather it is a fictitious or "phony" force that we introduce to correct for the acceleration of our rotating frame of reference.
+
+Centrifugal force is a term which is widely used and poorly understood. If we use it at all, we must remember that it is a device used to make corrections for the dynamical description of motions in a rotating frame of reference. In a frame in which Newton's description is valid, it simply _does not_ exist.
+
+== Newton's Law and the Rotation of the Earth
+
+Now we have raised another problem. We know that the earth spins about its axis once a day relative to the sun or to the fixed stars. Are we in a rotating frame of reference, or are the sun and the fixed stars themselves rotating about the earth? In other words, is Newton's law "really" valid when we use the earth as the reference frame, or is it more accurate in some other frame of reference with respect to which the earth turns? If Newton's law really applies to some frame of reference other than the earth, we should be able to find out by noticing that to explain the observed motions of bodies with respect to the earth we must introduce fictitious forces like centrifugal force. These fictitious forces must be small or they would long since have been apparent in our experiments. Also, we expect them to be small if they correspond to the daily rotation of the earth. To force a mass $m$ to go around daily at the equator requires a centripetal force (Section 20-5)
+
+$ (4 pi^2 m R)/(T^2) = (3 times 10^(-2) "newton/kg") m $
+
+or about $1/300$ of the force of gravity. An experiment to make sure that $1/3$ percent of $m g$ is used to produce this motion must be more precise/* p.353 */ than the experiments we performed in establishing Newton's law of motion.
+
+The French physicist Foucault performed a famous experiment to demonstrate the fact that the earth rotates on its axis in a frame of reference where Newton's law holds. To perform this experiment we construct a pendulum by hanging a bob on a string, the top end of which is fastened to the ceiling. When set in motion, this pendulum will swing back and forth; and, if the amplitude of the motion is not too large, the bob will perform the simple harmonic motion which we have met in Section 20-8.
+
+To start such a bob in motion we might, for example, pull the bob aside from its equilibrium position and release it from rest. It will then oscillate in very nearly straight-line motion. If we are in a proper frame of reference for Newton's law, the motion of the pendulum should continue indefinitely in the plane containing the line of oscillation and the point of suspension of the pendulum (see Fig. 20-18). There is no component of force perpendicular to this plane, nor has the pendulum bob an initial velocity component perpendicular to the plane. Therefore Newton's law of motion predicts that, if such a pendulum starts swinging in this plane, it will continue to swing in the same plane indefinitely. This is what will happen in an inertial frame of reference, one in which Newton's law is valid.
+
+When we perform this experiment in the laboratory we find that a pendulum does pretty well; it seems to stay in the plane in which it started and obeys Newton's law of motion in fine shape. But if we wait long enough—hours instead of minutes—we find that slowly but inexorably the plane of the motion rotates relative to its initial orientation. In fact, if we performed this Foucault pendulum experiment at the North Pole we would find that in just 24 hours the plane in which the pendulum swings has rotated completely around through 360 degrees, as seen by us (Fig. 20-22). This provides the experimental evidence, obtained from an experiment done on the earth, that the earth is indeed in rotation and that frames of reference rigidly attached to it are rotating frames of reference. It also shows again how little we are likely to notice the effects of the earth's rotation in laboratory experiments. A pendulum with a period of one second oscillates about $10^5$ times in a day. If the frictional forces on such a pendulum were so small that it could really swing completely free in the inertial frame, the plane of oscillation would appear to us to rotate through an angle of about $10^(-3)$ degree in each swing at the North Pole.
+
+These experiments show that the earth is indeed a rotating frame of reference in which Newton's law is not exactly valid. But for all except the most precise experiments we may ignore effects of the earth's rotation. If we want to be as accurate as possible, however, we must use Newton's law in the frame of reference of the fixed stars rather than in that provided by the earth.
+
+// FIG 20-22: 线条图（北极上空的傅科摆，地球与摆动平面示意，箭头示地球自转），印刷页 p.353 右栏下部；图题全文：20-22 A Foucault pendulum at the North Pole. The pendulum swings in nearly straight-line motion while the earth rotates beneath it. To a man standing on the earth, the plane of the pendulum's motion would seem to rotate.
+#todofig("20-22")[A Foucault pendulum at the North Pole. The pendulum swings in nearly straight-line motion while the earth rotates beneath it. To a man standing on the earth, the plane of the pendulum's motion would seem to rotate.]
+
+// p.354
+#sidebar[
+  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+
+  + #short-problem("20-1")[If the gravitational force on an object is 49.0 newtons where the gravitational field is 9.80 nt/kg, what is the object's mass? (Section 1.)]
+
+  + #short-problem("20-1")[The gravitational field at the surface of the moon is one sixth of that at the surface of the earth. \
+    #h(1em)\(a) How much would a 70-kg man weigh on the moon? On the earth? \
+    #h(1em)\(b) What would be his mass on the earth? On the moon? (Section 1.)]
+
+  + Which two locations would you pick from Table 1 to investigate the change in $g$ with altitude?
+
+  + #short-problem("20-2")[What is the magnitude of the gravitational field of the earth at a point where the acceleration of gravity is 9.81 m/sec²? (Section 2.)]
+
+  + If different objects had different ratios of their inertial and gravitational masses, would they all accelerate at the same rate in the gravitational field of the earth? Explain.
+
+  + #short-problem("20-2")[In Fig. 20-2, how long would you make your scale in order to photograph the ball over 30 time intervals, if the ball started from rest at the beginning of the first interval? (Section 2.)]
+
+  + What is the acceleration of a falling 0.2-kg ball if the gravitational field is 9.80 nt/kg and the air resistance acting on the ball is 0.5 nt?
+
+  + A ball is thrown straight up with a velocity of 15 m/sec. \
+    #h(1em)\(a) How fast will it be going after 1.2 sec? \
+    #h(1em)\(b) How far above the ground will it be at that time? \
+    #h(1em)\(c) How fast will it be going after 2.3 sec? \
+    #h(1em)\(d) How far above the ground will it be at that time? \
+    #h(1em)\(e) What is the ball's acceleration at the top of its rise?
+
+  + A stone is dropped off a cliff of height $h$. At the same instant a ball is thrown straight up from the base of the cliff with initial velocity $v_i$. \
+    #h(1em)\(a) Assuming the ball is thrown hard enough, at what time $t$ will stone and ball meet? \
+    #h(1em)\(b) When they meet, is the ball still rising?
+
+  + Two 0.5-kg Dry Ice pucks on a flat table are tied together by a string. \
+    #h(1em)\(a) What is the total gravitational force on these pucks? \
+    #h(1em)\(b) At what rate will they speed up if pulled across the table by a horizontal force equal to the gravitational force found in (a)? \
+    #h(1em)\(c) If one puck remains on the table and the other hangs over the edge, what will be the acceleration of the pucks?
+
+  + An object of mass $m$ is moving on a frictionless inclined plane that makes an angle of 30 degrees with the horizontal. \
+    #h(1em)\(a) What is the net force on the object? \
+    #h(1em)\(b) What is its acceleration down the plane?
+
+  + A stone drops from the edge of a roof and is observed to pass by a window which is 2.0 meters high in 0.10 second. How far is the roof above the top of the window?
+
+  + #short-problem("20-3")[How can you tell that the horizontal component of velocity of the ball projected horizontally in Fig. 20-4 is constant and its vertical component is not? (Section 3.)]
+
+  + A baseball is thrown from center field to home plate. If the ball is in the air 3.00 seconds and we neglect air resistance, to what vertical height must it have risen?
+
+  + Plot the trajectory of an object that is thrown into the air with an initial velocity of 10 m/sec at an angle of 45 degrees with the horizontal.
+
+  + Show that the expression $v^2/R$ for centripetal acceleration has the units of acceleration.
+
+  + #short-problem("20-5")[What is the centripetal force needed to keep a 3.0-kg object moving in a circle of 2.0 m radius at a speed of 4.0 m/sec? (Section 5.)]
+
+  + #short-problem("20-5")[What is the effect on the speed and direction of motion of an object when a force acts on it in a direction perpendicular to its path? (Section 5.)]
+
+  + #short-problem("20-5")[What is the velocity of the puck in Fig. 20-10 when it is at the bottom of the photograph? (Section 5.)]
+
+  + #short-problem("20-5")[What is the acceleration of the puck in Fig. 20-10 when it is at the bottom of the photograph? (Section 5.)]
+
+  + How fast must a plane fly in a loop-the-loop of radius 1.00 km if the pilot experiences no force from either the seat or the safety belt when he is at the top of the loop? In such circumstances the pilot is often said to be "weightless."
+
+  + Some people speak of a pilot coming out of a power dive in a jet airplane as weighing several times his own weight. We sometimes say that the same pilot, falling free before opening his parachute, is weightless. \
+    #h(1em)\(a) Do these statements make sense in the light of our definition of weight as the force of gravity on an object? \
+    #h(1em)\(b) What is meant by "several times his own/* p.355 */ weight" and "weightless" above? Be prepared to discuss these questions in class.
+
+  + A string 5.0 m long of diameter 2.0 mm just supports a hanging ball without breaking. \
+    #h(1em)\(a) If the ball is set to swinging, the string will break. Why? \
+    #h(1em)\(b) What diameter string of the same material should be used if the ball travels 7.0 m/sec at the bottom of its swing?
+
+  + An electron (mass = $0.91 times 10^(-30)$ kg) under the action of a magnetic force moves in a circle of 2.0 cm radius at a speed of $3.0 times 10^6$ m/sec. At what speed will a proton (mass = $1.6 times 10^(-27)$ kg) move in a circle of the same radius if it is acted upon by the same force?
+
+  + A body moving with a speed $v$ is acted upon by a force that always acts perpendicular to the motion of the body but increases steadily in magnitude. \
+    #h(1em)\(a) Draw a sketch of the trajectory. \
+    #h(1em)\(b) Does the speed of the object increase, decrease, or remain unchanged?
+
+  + #short-problem("20-8")[How must the force on an object vary with the displacement if simple harmonic motion is to take place? (Section 8.)]
+
+  + #short-problem("20-8")[At what points on the circle in Fig. 20-17 will $P$ have the same velocity as $N$? (Section 8.)]
+
+  + #short-problem("20-8")[If the force constant of a spring is 8 newtons/meter, what suspended mass will give a period of 1 sec? (Section 8.)]
+
+  + #short-problem("20-8")[What must be the length of a simple pendulum if it is to have a period of one second? (Section 8.)]
+
+  + A block of mass $m$ rests on a horizontal platform. The platform is driven vertically in simple harmonic motion with an amplitude of 0.098 meter. When at the top of its path, the block just leaves the surface of the platform. (This means that at this point its acceleration is 9.8 m/sec² downward.) \
+    #h(1em)\(a) What is the period of the simple harmonic motion? \
+    #h(1em)\(b) When the block is at the bottom point of its path, what is its acceleration? \
+    #h(1em)\(c) What is the force exerted by the platform on the block at this bottom point?
+
+  + (a) What is the period of a pendulum consisting of a mass of 2.0 kg suspended on a light cord 2.4 meters long if $g$ = 9.8 newtons/kg? \
+    #h(1em)\(b) Notice that we can use a pendulum to measure $g$. If the period of this pendulum is 3.0 sec, what is $g$?
+
+  + A 2-kg ball is suspended from a spring. When disturbed in a vertical direction, the ball moves up and down in simple harmonic motion at a frequency of 4 cycles per second. \
+    #h(1em)\(a) What is the period of the motion? \
+    #h(1em)\(b) What is the upward force exerted on the ball by the spring when the ball is at the midpoint of its up-and-down path? \
+    #h(1em)\(c) How much did the spring stretch when the ball was first attached to its end (before the oscillatory motion was started)?
+
+  + A Dry Ice puck on a horizontal surface is attached to four identical springs as shown in Fig. 20-23. Points $A$ and $B$ are pinned when the puck is at rest in the midposition. The puck is displaced toward $A$ by an amount $d$ and then released. While it is oscillating between two springs with the amplitude $d$ and a period $T$, the pins $A$ and $B$ are removed as the puck passes through the midposition. This allows the puck to vibrate under the action of all four springs. \
+    #h(1em)\(a) What is the relation of the force constant $k'$ of two identical springs in series compared with the force constant $k$ of one of the springs? \
+    #h(1em)\(b) What is the new period of vibration? \
+    #h(1em)\(c) Has the speed at the midposition been changed? \
+    #h(1em)\(d) What is the new amplitude of the puck?
+
+    // FIG 20-23: 线条图（水平面上冰块 puck 与四根相同弹簧，左右固定墙，销 A、B 与位移 d），印刷页 p.355 下部跨栏；图题全文：20-23 For Problem 33.
+    #todofig("20-23")[For Problem 33.]
+
+// p.356
+  + A ball is thrown vertically upward with a velocity of 24 meters/sec from a railroad flatcar moving horizontally with a velocity of 4 meters/sec. Describe the path of the ball as seen by an observer (a) on the flatcar, and (b) by the observer on the ground nearby.
+
+  + While a bus is in motion along a level, straight road, we roll a marble from one side to the other across the floor of the bus. Its path is a straight line relative to the bus. Later we roll it again, and this time the path is a parabola which bends toward the front of the bus (concave toward the front of the bus). Describe the motion of the bus in each case. Be prepared to discuss in class.
+
+  + For some experiments in relative motion, a smooth, level table, shown in Fig. 20-24, is centered on a platform which rotates uniformly at a rate of one revolution in 12 seconds. Two perpendicular lines are drawn through the center of the table, intersecting a circle of 1.20-meter radius at the points $A'$, $C'$, $B'$, and $D'$. Two men, $H'$ and $I'$, sit on the platform at opposite ends of the line $A'C'$. A third man, $J$, is above the table so that he can observe the motion of a Dry Ice puck in a stationary frame of reference. He has four marks on the floor, forming two perpendicular reference lines $A C$ and $B D$ through the center of the table. (In the diagram, $B$ is behind the table.)/* p.357 */ \
+    #h(1em)\(a) $H'$ holds the puck in his hand at $A'$. What is its velocity in $J$'s frame of reference at the instant $A'$ crosses the line $A C$? \
+    #h(1em)\(b) As $H'$ passes $A$ he gives the puck a sudden push so that it travels along line $A C$ with a speed of 0.40 m/sec. Construct a vector diagram to show the velocity that $H'$ gave the puck in $J$'s frame of reference. \
+    #h(1em)\(c) Construct a diagram which shows the positions of the puck and of $A'$ at 1, 2, 3, 4, 5, and 6 seconds in $J$'s frame of reference. \
+    #h(1em)\(d) Make use of the diagram constructed for (c) to construct a diagram which will show the motion of the puck on the table, as seen by $H'$ and $I'$. (Hint: Construct this moving-frame diagram on tracing paper which can be laid over the diagram of the fixed-frame motion. Plot the position of the puck for each $15 degree$ rotation of the moving frame. These points can be connected to give a picture of the motion in the moving frame.)
+
+    // FIG 20-24: 线条图（旋转平台 ROTATING PLATFORM，上方观察者 J，平台桌旁两人 H′、I′，桌面圆轨迹标注 A′/B′/C′/D′，地面参考 A/C/B/D），印刷页 p.356 顶部跨栏；图题全文：20-24 For Problem 36.
+    #todofig("20-24")[For Problem 36.]
+
+  + With the same situation as in Problem 36: \
+    #h(1em)\(a) Suppose that $H'$ launches the puck as he passes $A$ so that $I'$ will catch the puck as he passes $D$. Construct a diagram which shows the motion of the puck in $J$'s frame of reference. What is the speed of the puck in this frame of reference? \
+    #h(1em)\(b) Make use of the diagram constructed for (a) to construct a diagram which will show the motion of the puck on the table as seen by $H'$ and $I'$. \
+    #h(1em)\(c) Construct a vector diagram to show the velocity that $H'$ gave the puck so that it could travel as in (a).
+
+  + With the same situation as in Problem 36: \
+    #h(1em)\(a) With what speed and in what direction can $H'$ launch the puck as he passes $A$ so that, as $J$ sees it, the puck remains at $A$? \
+    #h(1em)\(b) What is the motion of the puck as seen by $H'$ and $I'$? \
+    #h(1em)\(c) The puck has a mass of 0.50 kg. After $H'$ has let go of it, what force acts on it according to $J$? What force acts on it according to $H'$ and $I'$ to make it move as it does in their frame of reference?
+
+  + #short-problem("20-11")[A long-range gun is located in the Northern Hemisphere. You wish to hit a point due north of it. In what direction should you aim the gun? (Section 11.)]
+]
+
+=== FURTHER READING
+
+These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
+
+BONNER, FRANCIS T., and PHILLIPS, MELBA, _Principles of Physical Science._ Addison-Wesley, 1957. Combination of history and physics from Galileo to Newton. (Chapters 2 and 3)
+
+COHEN, I. BERNARD, _The Birth of a New Physics._ Doubleday Anchor, 1960: Science Study Series. (Chapters 1, 2, 4, 5, and 7)
+
+GAMOW, GEORGE, _Gravity._ Doubleday Anchor, 1962: Science Study Series. A very complete treatment of the subject. (Chapters 1, 2, 3, and 4)
+
+HOLTON, G., and ROLLER, D. H. D., _Foundations of Modern Physical Science._ Addison-Wesley, 1958. Projectile motion, circular and simple harmonic motion are described at length. (Chapters 3 and 5)

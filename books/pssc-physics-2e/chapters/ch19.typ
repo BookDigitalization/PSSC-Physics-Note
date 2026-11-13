@@ -1,6 +1,9 @@
 = Newton's Law of Motion
 #import "/common/series.typ": *
 
+// 续录批次 p.328 起出现原书脚注（原书以 * 编号）；全章脚注标记统一用 "*"（同 ch06/ch16）。
+#set footnote(numbering: "*")
+
 // ch19 — Newton's Law of Motion（Part III — Mechanics，印刷页 p.318–334）
 // 本批次录入前半 p.318–327；p.328–334 由后续批次接续。p.317 是 Part III 扉页，不录入。
 // 章首页 p.318 左半装饰大字逐字为 "chapter 19" / "Newton's law of motion"
@@ -218,6 +221,213 @@ The properties of inertial mass remind us of the properties of mass as measured 
 
 In terms of the measurements by which we determine them the gravitational mass and the inertial mass have no connection. To measure inertial mass we apply a force to an object and find its acceleration. Gravity is irrelevant. On the other hand, when we measure gravitational mass by using a balance in equilibrium under gravitational forces, we do not have any motion and we must have gravitational forces. Two measurements could hardly differ more completely. Nevertheless the properties of the gravitational mass are strikingly similar to those we have just found for inertial mass. The gravitational mass of one substance is proportional to the amount of the substance present. Gravitational masses of any substances add. Gravitational mass is conserved in chemical reactions.
 
-The additivity of masses of each kind and the conservation of each kind of mass in chemical reactions suggest that the gravitational and inertial mass may be proportional for any object. This proportionality can be tested by measuring the inertial and gravitational masses of many different objects of many different compositions. In fact, such experiments have been done/* p.328 */
-// 本批次停止点：p.327 右栏末 "In fact, such experiments have been done"（无句号），
-// 段落跨页；p.328–334 由后续批次接续，不要在本文件补写。
+The additivity of masses of each kind and the conservation of each kind of mass in chemical reactions suggest that the gravitational and inertial mass may be proportional for any object. This proportionality can be tested by measuring the inertial and gravitational masses of many different objects of many different compositions. In fact, such experiments have been done/* p.328 */ many times over. To within our best experimental accuracy, the inertial masses of all objects are proportional to their gravitational masses.
+
+The equivalence of inertial and gravitational mass—their experimentally revealed proportionality—makes it convenient to use the same standard of mass for both. The kilogram—that carefully protected cylinder of platinum alloy at Sèvres—is the standard unit of both gravitational and inertial mass. To find the inertial mass $m$ of an object in kilograms, we accelerate the object and accelerate a standard kilogram mass $m_s$ with the same force. Then we know that $m = F/a$ while $m_s = F/a_s$; therefore
+
+$ m / m_s = a_s / a. $
+
+Because $m_s = 1$ kg, the mass $m$ in kg is given by the ratio $a_s/a$. For example, if a certain force accelerates a kilogram mass at $1/2$ m/sec² and another object at 2 m/sec², the mass of the other object is $1/4$ kg.
+
+It is often difficult to establish the idealized conditions in which we can attach a particular force to an object and can be sure that no unknown forces influence the resultant motion. But we need not measure the inertial mass of every object in which we are interested in this direct way. Because of the apparent equivalence of inertial and gravitational mass, a measurement of gravitational mass tells us the inertial mass. We need not normally worry about the distinction between them, and we usually use the word "mass" alone to refer to either one.
+
+== Newton's Law: Dynamical Measurement of Force; Units
+
+The relation $F Delta t = m Delta v$ tells us how the change in velocity $Delta v$ is related to the inertial mass $m$, to the cause of motion $F$, and to the time $Delta t$ that the force acts. This relation embodies Newton's law of motion.#footnote[What we call Newton's law is often called his second law, and Galileo's principle of inertia, which is a special case of the general law, is sometimes called Newton's first law. The names of Newton's first and second laws don't change the content, but it may be important to know them so that you can understand what someone means when he says, "According to Newton's first law . . . ."]
+
+When we know the mass of an object, we can use Newton's law in either of two ways. We can predict the change in velocity of the object if we know the force $F$ and the time $Delta t$ that it acts; or we can determine the force by observing the change in velocity it imparts to the object. When we observe the acceleration of a body and thus determine the force acting on it, it is convenient to write Newton's law as
+
+$ F = m (Delta v)/(Delta t) $
+
+$ "or" quad F = m a, $
+
+showing explicitly that the force is proportional to the acceleration. In this form the cause of the motion is on one side of the equation and the inertial mass of the body and its motion are on the other.
+
+Suppose that we observe the same object in two different experiments. Perhaps we see that it speeds up three times as fast in the second experiment as in the first. We can then conclude that the force acting in the second experiment is three times as great as the force in the first experiment. In other words, we can use the acceleration $a = Delta v / Delta t$ of a given object as a measure of the force, just as we used it earlier to establish the equality of the forces exerted by two identical spring loops when they produced equal acceleration on the same object.
+
+We now have a dynamical method to determine both inertial masses and forces. We start with a kilogram mass. We use the force which accelerates it at the rate of 1 m/sec² as our unit of force. It is called a _newton_. To measure another mass we determine its acceleration when acted on by our 1-newton force. By definition its inertial mass is $F/a$; and in this case where the force is 1 newton, the mass in kilograms is $m = (1 "newton")/a$, where $a$ is expressed in meters/sec². In this way we have used one standard mass to give us a standard force. Then we have used the standard force and the relation $m = F/a$ to measure the masses of other objects that interest us.
+
+We can also use the same relation to find other forces. From $F = m a$ we can determine any force which acts on one of our known masses by measuring the acceleration it produces. The acceleration in meters/sec² times the mass in kg gives the force in newtons.
+
+// p.329
+== Forces That Change, and Newton's Law
+
+We have discussed Newton's law of motion under what appear to be rather special conditions. For simplicity, we have accelerated masses from rest using a constant force. Does the connection that we have found between force and acceleration hold equally well if we change the magnitude of the force while a body is in motion?
+
+Suppose we push some object, initially at rest, with a steady force for a definite time. It will gain speed as long as we push it. If we stop pushing, acceleration ceases; the body moves on at constant velocity. If we begin pushing again, we again get acceleration. Suppose we apply a force in the direction opposite to the motion. Then we expect the acceleration to be in the direction of the force. Because it is opposite to the motion, the object should slow down instead of speeding up. Experiments show that the rate of slowing down is indeed $F/m$, where $F$ is the force and $m$ the inertial mass.
+
+Whether a body is standing still or sailing through outer space at $10^5$ m/sec, a force will accelerate it: we always find $a = F/m$. We need not consider what velocity the body now has, nor what process produced this velocity. No matter what the past history or the present motion of a body, a given force applied along the line of motion will produce the same acceleration. The equation $F Delta t = m Delta v$ emphasizes that we can chop out any period of time, large or small, and during this $Delta t$ we will find a definite $Delta v$ depending only on the inertial mass and the applied constant force—no matter what comes before or after in the progress of the body.
+
+What we have said in this section is observed experimentally to extremely high accuracy. But when we observe masses moving at increasingly greater speeds, slight discrepancies between the observed behavior and Newton's law become apparent. By the time the speed has increased to $10^8$ m/sec, deviations of a few percent occur. The equation $F Delta t = m Delta v$ is no longer an adequate description. By extending the range of observations, we thus learn that Newton's law must be modified. It must be extended so that in its new form it makes slightly different statements about objects moving at high enough speeds. On the other hand, at lower speeds it must continue to say the same thing that we have stated here. Einstein and others have formulated the needed extension for ultrahigh speeds. This modification does not overthrow Newton's law: it includes and extends it.
+
+== How Forces Add; the Net Force
+
+So far we have studied the motion of an object acted on by a single force. What happens when two or more forces act on the same object? Recall, for example, the Dry Ice puck pulled by two identical loops yoked one next to the other. As we learned, with this arrangement the force on the puck is twice that of the single loop; and the acceleration that results is twice the acceleration imparted by one loop. The acceleration is proportional to the sum of the two individual forces.
+
+We can also make two identical loops, each stretched the same amount, pull in opposite directions (Fig. 19-11). Then no acceleration takes place. For example, if you and a friend pull equally hard on a book, but in opposite directions, the book does not accelerate. Because they are oppositely directed, the forces on the book add to zero. Apparently the net force, the force which changes the motion, is obtained by adding the forces in the same way that we added displacements or vectors in Part I. As far as their effect on the motion is concerned, two forces of equal magnitude and opposite direction just cancel, and one of them can be considered to be the negative of the other.
+
+// FIG 19-11: 频闪照片（Dry Ice puck 两侧弹簧环等大反向拉）、印刷页 p.329 右栏下部；图中标注 $arrow(bold(F))_1$（向左）、$arrow(bold(F))_2$（向右）；图题全文：19-11 Two forces, equal in magnitude but opposite in direction, are acting on a Dry Ice puck. The net force is zero, and the observed acceleration is zero.
+#todofig("19-11")[Two forces, equal in magnitude but opposite in direction, are acting on a Dry Ice puck. The net force is zero, and the observed acceleration is zero.]
+
+// p.330
+// FIG 19-12: 线条图（三条水平带箭头线段，示矢量位移式相加）、印刷页 p.330 左栏上部；图中标注 $arrow(bold(F))_1$（向左 1 newton）、$arrow(bold(F))_2$（向右 3 newtons）、$arrow(bold(F))$（合力向右 2 newtons）；图题全文：19-12 A force $arrow(bold(F))_2$ of 3 newtons is acting to the right, and a force $arrow(bold(F))_1$ of 1 newton is acting to the left. Adding them like displacements, we obtain the sum $arrow(bold(F))$ of 2 newtons acting to the right. This is the net force that appears in Newton's law.
+#todofig("19-12")[A force $arrow(bold(F))_2$ of 3 newtons is acting to the right, and a force $arrow(bold(F))_1$ of 1 newton is acting to the left. Adding them like displacements, we obtain the sum $arrow(bold(F))$ of 2 newtons acting to the right. This is the net force that appears in Newton's law.]
+
+// FIG 19-13: 照片（Dry Ice puck 受两个成角的等大拉力，沿虚线角平分线加速）、印刷页 p.330 左栏中部；图中标注 $arrow(bold(F))_1$、$arrow(bold(F))_2$ 与虚线；图题全文：19-13 Two forces of equal magnitude act at an angle to each other. The object accelerates along the dotted line bisecting the angle between the directions of the two forces. We conclude that the net force acted along this line.
+#todofig("19-13")[Two forces of equal magnitude act at an angle to each other. The object accelerates along the dotted line bisecting the angle between the directions of the two forces. We conclude that the net force acted along this line.]
+
+// FIG 19-14: 线条图（两力矢量加法，含虚线平行四边形）、印刷页 p.330 左栏下部；图中标注 $arrow(bold(F))_1$、$arrow(bold(F))_2$、$arrow(bold(F))$、$(arrow(bold(F))_2)$；图题全文：19-14 The vector addition of the two forces that are shown in Fig. 19-13. The sum is the net force which determines both direction and magnitude of the acceleration of a given mass.
+#todofig("19-14")[The vector addition of the two forces that are shown in Fig. 19-13. The sum is the net force which determines both direction and magnitude of the acceleration of a given mass.]
+
+In general, when we apply forces on an object in opposite directions, the acceleration of the object is found to be proportional to the sum of the forces taken with the direction included. When a force of 1 newton acts to the left, and a force of 3 newtons pulls to the right on a Dry Ice puck, the puck accelerates to the right in just the way it does when a single force of 2 newtons acts on it. The net force of 2 newtons is the sum of the individual forces taken as indicated in Fig. 19-12. Furthermore, when any number of individual forces act on an object, we find that Newton's law of motion holds and the observed acceleration arises from the net force.
+
+Two forces need not pull in the same or in opposite directions; they may be pulling at an angle to each other. What is then the direction and magnitude of the net force? Suppose we pull equally hard on an object with each of two identical loops, as in Fig. 19-13. We find that the object accelerates along the line bisecting the angle between the directions of the two forces, the line dotted in the figure. Apparently we have applied a net force along the dotted line. It is easy to jump to the conclusion that the net force is the vector sum of the two separate forces. Experiments show that this is indeed the case. The acceleration imparted by the two loops in Fig. 19-13 is given by $F = m a$, where $F$ is the magnitude of the vector that we obtain by treating the individual forces as vectors and adding them together to get the net force vector (Fig. 19-14). Also when the two forces are not equal or when there are more than two forces, the magnitude and direction of the net force is given by the vector sum of the individual forces. This net force determines the acceleration in accord with $a = F/m$.
+
+Let us sum up what we have learned so far. We started out by studying the acceleration of bodies from rest under the influence of a single force. This led us to Newton's law of motion. We then investigated what happens to a body which is already moving when a force acts on it in the direction of motion or opposite to it. We found that Newton's law still holds. We then asked what happens if several forces act on a body. Again, Newton's law holds as if a single force, the net force, acts on the body. The net force is the vector sum of all the forces.
+
+// p.331
+== The Vector Nature of Newton's Law
+
+Newton's law is even more general than we have yet indicated. So far we have applied a net force only along the direction of motion of an object or opposite to it. As a result of these net forces we change the speed of the object but not the direction of its motion. Forces, however, can be applied in other directions. We can shove a moving ball out of its course by pushing across its direction of motion. In general, then, we see that forces change the velocity vector describing the motion of an object either in magnitude or direction, or both. The force is itself a vector and Newton's law connects it with the rate of change of the vector velocity. We should write the law as
+
+$ arrow(bold(F)) Delta t = m Delta arrow(bold(v)) $
+
+$ "or" quad arrow(bold(F)) = m (Delta arrow(bold(v)))/(Delta t) = m arrow(bold(a)), $
+
+where $arrow(bold(a))$ is the vector acceleration. In the next chapter we shall see some of the evidence for the vector nature of Newton's law and discuss some of its implications.
+
+== Forces in Nature
+
+When we pull an object, we cannot usually be sure that the force we exert is the only force acting on the object (Fig. 19-15).
+
+// FIG 19-15: 线条画（两人隔一门框对拉）、印刷页 p.331 右栏上部；图中标注 $arrow(bold(F))_2$（向左）、$arrow(bold(F))_1$（向右）；图题全文：19-15 The force we exert may not be the only force that is acting.
+#todofig("19-15")[The force we exert may not be the only force that is acting.]
+
+Sometimes the origin of forces on an object is not immediately apparent, or forces may arise as a result of the motion of the object. For example, the wind pushing on the surface of a balloon can exert a force, and we must pull on the balloon in the opposite direction to prevent it from blowing away. Even if the air is still, when we move the balloon through it, the air gives rise to a force opposing the motion. When the balloon is in motion its acceleration is not given by the force we apply. It is given by the net force. If the net force is zero the acceleration is zero and the balloon moves at constant velocity.
+
+We can measure the force exerted by a steady wind going past the balloon by measuring the extension of a loop in a string holding the balloon still. This force increases with the speed of the wind. As we all know, when the wind blows faster, it blows harder. When we then pull the balloon through still air, we must subtract this force from the force we exert to get the net force that is responsible for the acceleration.
+
+Frictional forces become evident when we try to move an object along a surface. Unlike the retarding force which arises when we pull a balloon through the air, frictional forces are often nearly independent of the speed of the object. It was undoubtedly the common occurrence of friction that led the Greeks to conclude that force was needed to maintain a constant motion. The force needed is equal and opposite to the forces of friction and air resistance. The net force is zero.
+
+The idea of force as a cause of motion is valuable because it enables us to predict what motion will occur in a given situation. The same forces occur over and over again whenever the same situation arises. Some forces are independent of motion; for example, the force of gravitational attraction, the weight of a body. As we shall see in the next chapter, this force is the same, whether the body moves or stands still. If we know our geographical position, we know what gravitational force to expect, and we can make predictions about the motions of a falling object. Other forces depend on the relative motion of one body with respect to another. One of the essential jobs we face is to learn about the forces in nature. Then we can use the observed forces to make predictions about motion and to design mechanical apparatus.
+
+// p.332
+#sidebar[
+  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+
+  + #short-problem("19-1")[What is the difference between _kinematics_ and _dynamics_? (Section 1.)]
+
+  + #short-problem("19-2")[Was it necessary for Galileo to measure time in order to get the extrapolation which led him to the law of inertia? (Section 2.)]
+
+  + A ball is released from rest on the left-hand incline of Fig. 19-4 at a height of 10 cm above the lowest point. \
+    #h(1em) (a) If there is no friction, how high vertically will it rise on the right-hand incline? \
+    #h(1em) (b) If the right-hand incline rises 1 cm for every 10 cm of horizontal distance, how far will the ball travel horizontally on it? \
+    #h(1em) (c) If the incline rises only $1/2$ cm for every 10 cm of horizontal distance, how far will the ball go?
+
+  + #short-problem("19-2")[If you roll a putty ball around the inside of a bowl, it soon comes to rest in the center. A steel ball will orbit quite a few times before coming to rest in the center. What would be the "ideal" motion of a ball in a bowl? (Section 2.)]
+
+  + Why is it particularly dangerous to drive on an icy highway?
+
+  + #short-problem("19-2")[If a ball is rolling with a speed of 20 cm/sec and no force acts on it, what will be its speed after 5 sec? (Section 2.)]
+
+  + #short-problem("19-3")[In Table 1, what would you predict for the average velocity during the eighth time interval if the puck continued to be pulled by the stretched loop? (Section 3.)]
+
+  + #short-problem("19-3")[Suppose a Dry Ice puck increases its velocity so that it travels first at 10 cm/sec, at 12 cm/sec at the end of the next second, 14 cm/sec at the end of the second after that, and so on. What can you tell about the force acting on the puck? (Section 3.)]
+
+  + A body is pulled across a smooth horizontal surface by a spring loop that is kept stretched by a constant amount. It is found that the body is accelerated at 15 cm/sec². What will be the acceleration of the body if it is pulled by two loops, each just like the first loop, side by side and stretched by that same amount? (See Fig. 19-8.)
+
+  + An object sliding on a low-friction bearing is pulled with a constant force. In a time interval of 0.3 sec the speed changes from 0.2 m/sec to 0.4 m/sec. In a second trial, the object is pulled with another force. In the same length of time the speed now changes from 0.5 m/sec to 0.8 m/sec. \
+    #h(1em) (a) What is the ratio of the second force to the first? \
+    #h(1em) (b) If the body is pulled with the second force for 0.9 sec, what change in speed results? (Note that the forces are in the direction of motion.)
+
+  + A block is pulled along a horizontal surface by 2, 4, 6, and 8 parallel bands of rubber. All bands are alike and each is stretched the same length in each experiment. The graph (Fig. 19-16) shows the resulting accelerations plotted versus the number of bands. \
+    #h(1em) (a) What can you conclude from the fact that the plot yields a straight line? \
+    #h(1em) (b) What does the intercept of the graph with the horizontal axis measure? \
+    #h(1em) (c) Can you use the graph to predict the acceleration of the block produced by stretching one rubber band by the standard amount? \
+    #h(1em) (d) Suppose you repeat the experiment, changing only the surface on which the block is pulled. How will the new graph relate to the old one?
+
+    // FIG 19-16: 坐标图（纵轴 Acceleration (cm/sec²)，刻度 25/50/75；横轴 Number of Bands，刻度 0/2/4/6/8；直线）、印刷页 p.332 右栏中部；图题全文：19-16 For Problem 11.
+    #todofig("19-16")[For Problem 11.]
+
+  + #short-problem("19-4")[In Fig. 19-7, suppose the photograph represented a body moving from right to left. In which direction would the force be acting in this case? (Section 4.)]
+
+  + #short-problem("19-5")[A car can accelerate by 3 m/sec². What is its acceleration if it is towing another car like itself? (Section 5.)]
+
+  + /* p.333 */ Why is the flask in Fig. 19-10 closed? Be prepared to explain in class.
+
+  + Why do we make such careful distinctions between gravitational and inertial mass, rather than talking about one mass only, since they are equivalent?
+
+  + #short-problem("19-6")[Two objects are accelerated separately by the same force. Object _A_ accelerates at 20 cm/sec² and _B_ at 60 cm/sec². What is the ratio of (a) their inertial masses, (b) their gravitational masses? (Section 6.)]
+
+  + #short-problem("19-6")[A carton is balanced by two identical cans on a balance. A certain force accelerates the carton by 2 m/sec². How much will the same force accelerate one of the cans? (Section 6.)]
+
+  + #short-problem("19-7")[A body with a mass of 0.5 kg is accelerated at 4 m/sec². How large a force is acting? (Section 7.)]
+
+  + #short-problem("19-7")[A boy gives a 0.5-kg ball a speed of 6 m/sec from rest in 0.2 sec. What average force did he apply to the ball? (Section 7.)]
+
+  + A force of 5 newtons gives a mass $m_1$ an acceleration of 8 m/sec², and a mass $m_2$ an acceleration of 24 m/sec². What acceleration would it give the two when they are fastened together?
+
+  + The graph in Fig. 19-17 shows the velocity, along a straight line, of an object of mass 2 kg, as a function of time. Plot a graph of the force as a function of time.
+
+    // FIG 19-17: 坐标图（纵轴 Velocity (m/sec)，刻度 10/20/30/40/50；横轴 Time (seconds)，刻度 0/4/8/12/16/20）、印刷页 p.333 左栏下部；原书图注无编号前缀，图题全文：For Problem 21.
+    #todofig("19-17")[For Problem 21.]
+
+  + A block of mass 3.0 kg is moving along a smooth horizontal surface with a velocity $v_0$ at an instant of time $t = 0$. A force of 18 newtons is applied to this body opposite to the direction of its motion. The force slows the block down to half its original velocity while it moves 9.0 m. \
+    #h(1em) (a) How long does it take for this to occur? \
+    #h(1em) (b) What is $v_0$?
+
+  + Consider the two masses $m_1$ and $m_2$ in Fig. 19-18. At time $t = 0$, $m_1$ is at rest and $m_2$ is moving with velocity $v_0$. Is it possible to apply the same constant force (in magnitude and direction) for the same time to both masses to bring them to equal velocity at a given moment? Try to solve this problem by a qualitative argument and then check your conclusion by writing down the necessary equations. Consider all cases: $m_1 < m_2$, $m_1 = m_2$, $m_1 > m_2$.
+
+    // FIG 19-18: 示意图（上下两方块 $m_1$、$m_2$，箭头 $arrow(bold(v))_0$ 指向 $m_2$）、印刷页 p.333 右栏上部；图题全文：19-18 For Problem 23.
+    #todofig("19-18")[For Problem 23.]
+
+  + You observe an object covering distance in direct proportion to $t^3$, where $t$ is the time elapsed. \
+    #h(1em) (a) What conclusion might you draw about the acceleration? Is it constant? Increasing? Decreasing? Zero? \
+    #h(1em) (b) What might you conclude about the forces? Be prepared to discuss in class.
+
+  + #short-problem("19-9")[If several forces of different magnitudes and directions act on an object, in what direction will the object accelerate? (Section 9.)]
+
+  + #short-problem("19-9")[In Fig. 19-11, what would be the acceleration of the puck if its mass were 0.50 kg, $F_2 = 10$ nt, and $F_1 = 6$ nt? (Section 9.)]
+
+  + #short-problem("19-9")[In Fig. 19-13, suppose $F_1 = F_2 = 2.0$ nt. What would be the net force on the puck? (Section 9.)]
+
+  + A block of mass 8.0 kg, starting from rest, is pulled along a horizontal tabletop by a constant force of 2.0 newtons. It is found that this body moves a distance of 3.0 m in 6.0 sec. \
+    #h(1em) (a) What is the acceleration of the body? \
+    #h(1em) (b) What is the ratio of the applied force to the mass? \
+    #h(1em) (c) Since your answer to part (b) is not equal to that to part (a) (at least, it shouldn't be), what conclusions can you draw about this motion? Give numerical results, if possible.
+
+  + Two men wish to pull down a tree by means of a rope fastened near the top. If they use only one/* p.334 */ rope, the tree will come down on top of them. To prevent this, they tie two ropes 10.0 meters long to the same point and stand on the ground 10.0 meters apart when they pull. If each pulls with a force of 300 newtons, what is the force exerted by the ropes on the tree?
+
+  + Two men and a boy are pulling a boat along a canal. The two men pull with forces $arrow(bold(F))_1$ and $arrow(bold(F))_2$ whose magnitudes and directions are indicated in Fig. 19-19. Find the magnitude and direction of the smallest force which the boy could exert to keep the boat in the middle of the canal.
+
+    // FIG 19-19: 线条图（运河 canal 与船，两条绳拉力 F_1 = 400 Newtons、F_2 = 320 Newtons，夹角 60° 与 30°）、印刷页 p.334 右栏上部；图题全文：19-19 For Problem 30.
+    #todofig("19-19")[For Problem 30.]
+
+  + #short-problem("19-9")[You have to push with a force of 200 nt to slide a refrigerator across a floor at constant speed. What is the force of friction acting on the refrigerator? (Section 9.)]
+
+  + The retarding force of air resistance on a balloon is proportional to the square of the velocity. For a certain balloon, inflated a certain amount, this force is given in newtons by $F_R = .2 v^2$ where $v$ is the velocity in m/sec. The balloon and the air inside have a combined mass of 10 gm. \
+    #h(1em) (a) Draw graphs of the balloon's acceleration as a function of velocity when you pull it with a 1.8-newton force and with a 7.2-newton force. \
+    #h(1em) (b) What is the maximum velocity that the balloon will reach in each case? \
+    #h(1em) (c) If the mass were 5.0 gm, how would this affect the maximum velocity? \
+    #h(1em) (d) What do you think would be the effect on the maximum velocity if you inflated the balloon to a larger volume?
+
+  + Aristotle taught that a constant force was required to produce a constant velocity and from this he concluded that, in the absence of force, bodies would come to rest. \
+    #h(1em) (a) Name several situations where a constant force seems to produce a constant velocity. \
+    #h(1em) (b) How do you explain each of the situations in (a) in the light of Newton's law of motion?
+
+  + How would you define a unit of mass if people had placed a standard spring at Sèvres instead of a standard mass?
+]
+
+=== FURTHER READING
+
+These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
+
+COHEN, I. BERNARD, _The Birth of a New Physics_. Doubleday Anchor, 1960: Science Study Series. Develops logically and clearly the transition from the natural philosophy of Aristotle to the basic laws of physics discovered by Galileo and Newton.
+
+GALILEO GALILEI, _Dialogues Concerning Two New Sciences_, translated by H. Crew and A. de Salvio. Macmillan, 1914. (Reprinted by Dover.) (See section entitled "The Third Day.")
+
+GAMOW, GEORGE, _Gravity_. Doubleday Anchor, 1962: Science Study Series. (Chapters 1 and 2)
+
+KOESTLER, ARTHUR, _The Watershed_. Doubleday Anchor, 1960: Science Study Series. An intriguing biography of Johannes Kepler, including his ideas on gravity.
+
+MURCHIE, GUY, _Music of the Spheres_. Houghton Mifflin, 1960. A broad picture of the birth of physics from Galileo to Newton. Interesting and inspirational reading. (Chapter 10)
