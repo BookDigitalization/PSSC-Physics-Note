@@ -71,3 +71,67 @@
   "…we can only pause to remark that in the atomic domain the laws of relativity"
   p.624 由 "the laws of relativity" 之后的半句直接续写（建议先渲染 p.624 确认接续词，并在该处用行内 `/* p.624 */` 标页界）。当前文件末行即 p.623 内容结束，无悬挂页界标记。
 - p.623 内部的左右栏断句（"…becomes small | in comparison…"）已在本批接完，不涉及下一批。
+
+---
+
+## 续录批次（p.624–637）
+
+续录员批次：cont-ch33（2026-11-16）。接续 new-ch33a 停点，补全本章其余 14 页。
+
+### 1. 完成范围与逐页看图清单
+
+- 在 `chapters/ch33.typ` **末尾追加 p.624–637**（含章末 FOR HOME 栏目与 FURTHER READING），至此 ch33 全章 p.612–637 录完。
+- 渲染：`uv run python scripts/render-pages.py "original/Physics, 2nd Edition.pdf" 623-637 --dpi 200 --out build/agents/cont-ch33/pages`（PDF 647–661）；p.623 仅用于核断点。
+- **逐页看图清单（p.0623…p.0637 共 15 张整页图全部 ViewImage 看过）**：p.623（核断点）、p.624、p.625、p.626、p.627、p.628、p.629、p.630、p.631、p.632、p.633、p.634、p.635、p.636、p.637。
+- 局部放大（经 `uv run`，脚本在 `build/agents/cont-ch33/zoom*.py`）：p.624 图 33-10 图题（确认 "mica foil"）、p.625 右栏 X 射线措辞、p.626 λ=h/p、p.628 图 33-12 图题与 Dücker 德文出处、p.631 图 33-14c 数值、p.632 "one-millionth"、p.634 "The emptiest of vacuums…"、p.635 左栏三段、p.636 第15(e)与第16题、p.637 第23题与书目。
+
+### 2. 断点衔接
+
+- 跨页未完句按扫描续写：p.623 末 "…in the atomic domain the laws of relativity" + 行内 `/* p.624 */` + p.624 顶 "mechanics have been amply verified. Of course, they must agree with Newton's mechanics…"，**未断行、无重复空格**（编译 PNG c-14 已核对连续）。续文以 p.624 扫描为准，未凭记忆／notes 补写。
+- 其余跨页句均行内拼接：`/* p.626 */`（…was the | hard school…）、`/* p.627 */`（…helium atoms | were used…）、`/* p.632 */`（…in fact been | somewhat disturbed…）、`/* p.633 */`（…This wavelength is | large compared…）。段间用 `// p.N`。
+
+### 3. unclear / todofig 清单
+
+- **`#unclear`：无**（本批所有文字均可辨认；个别疑似原书笔误照录，见第 4 节）。
+- **新增 `#todofig` 10 处**（33-1…33-9 未动，新号从 33-10 续编），均带 `// FIG 33-N` 注释、图题全文照录：
+
+| 图号 | 类型 | 印刷页 |
+|---|---|---|
+| 33-10 | 照片＋矢量图（Compton 效应，云室照片／γ 与电子径迹／动量矢量） | p.624 顶部跨栏 |
+| 33-11 | 装置图＋曲线＋照片（edge 影子中的电子衍射 vs 可见光） | p.627 整页 |
+| 33-12 | 装置图＋照片（双棱镜：可见光／电子干涉条纹） | p.628 整页 |
+| 33-13a | 线条装置图（氦原子束晶体光栅干涉，sin θ=λ/d） | p.629 上 |
+| 33-13b | 线条装置图（高真空腔、掠入射、沿 AB 测强度） | p.629 下 |
+| 33-13c | 坐标图（LiF 晶体氦束衍射强度峰） | p.630 左上 |
+| 33-14a | 线条装置图（盐晶体中子反射闪光） | p.631 上 |
+| 33-14b | 线条示意图（层间反射路程差 2d sin θ=λ） | p.631 中 |
+| 33-14c | 装置图＋坐标图（中子计数 vs 掠射角 10.01°） | p.631 下 |
+| 33-15 | 照片（涟漪水槽：小障碍绕射／大障碍反射影区） | p.633 右栏 |
+
+### 4. 疑似原书错误／异常（均照录，未改）
+
+1. p.626 "These probabilities to follow from the associated wave properties of light." — "to follow" 语法略异，疑原书印刷风格，照录。
+2. p.630 "The results are good that we now use neutron interference patterns…" — "are good that" 疑原书如此，照录。
+3. p.632 "But we do not need to carry matter to extremes" — "carry matter to extremes" 疑原书如此，照录。
+4. p.632 "Subsequently we expect that the neutrons and protons in nuclei…" — "Subsequently" 疑原书如此（或为 Consequently），照录。
+5. p.634 "…the 'luminiferous' or light-bearing of aether" — "light-bearing of aether" 疑原书如此，照录。
+6. p.635 "…waving in and fro." — "in and fro" 疑原书如此（或为 to and fro），照录。
+7. p.636 题 12 子项编号跳过 (c)：(a)(b) 后接 (i)(ii)(iii) 再接 (d)，原书如此，照录。
+8. p.637 题 23(c) "What energy baseballs?" — 缺谓语，疑原书笔误，照录。
+9. **放大后确认、非原书错误（备忘）**：p.624 图题 "mica foil"（整页小字易误读为 "micol fall"）、p.628 图 33-12(b) "de Broglie wavelength of 0.0866 angstrom"、p.636 题 16(d) "10³ joules/m²-sec" — 均以 400–650 dpi 放大图为准录入。
+
+### 5. 单章编译
+
+- `typst compile build/agents/new-ch33a/main.typ build/agents/new-ch33a/out.pdf --root . --font-path fonts --ignore-system-fonts` → **无错误、无警告**，输出 25 页。
+- 导出 `--pages 5-25 --ppi 90` 的 c-5…c-25.png 逐段核对：跨页衔接（c-14）、Fig 33-10…33-15 占位框、各公式（hν=6.62×10⁻²⁸、λ=h/p、微菌 λ=6×10⁻³ A、(0.91×10⁻³⁰)(5.6×10⁶)=5.0×10⁻²⁴、2d sin θ=λ、10³ joules/m²-sec、θ=10.01°）、FOR HOME 侧栏题 1–25 与星号题、FURTHER READING 六条斜体书目，均渲染正常，无乱码／溢出／截断。
+
+### 6. 障碍
+
+- Git Bash 运行 `zoom3.py` 时再次 `add_item` 崩溃，按预案改用 PowerShell 完成，文件不受影响。
+- MuPDF "unknown keyword: 'Qq'" 警告照旧，可忽略。
+- 一度因题 20 方括号说明段落 `\[…]` 未转义闭合而报 "unexpected closing bracket"，改为 `\]` 后复编译通过。
+- 未改 `common/`、TERMINOLOGY／REVISIONS／CHECKLIST、其它章文件、`original/`；未 git。
+
+### 7. 全章状态
+
+- ch33 p.612–637 已全部录入：前批 p.612–623 + 本批 p.624–637，含全部章末栏目。本段之外本章无未录入页。

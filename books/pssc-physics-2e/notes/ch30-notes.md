@@ -68,3 +68,86 @@
 下一批从 **p.559** 接续。p.558 末句止于 §30-7 第三段中部：
 "The measurement of momentum by deflecting a beam of particles in a magnetic field is basically the same measurement that we made at the end of the last section. There we used the"
 → p.559 应从该句的后续文字（"…There we used the" 之后的宾语）接起。
+
+---
+
+# 续录批次（p.559–571）
+
+代号：cont-ch30。本批次接前半停点，续录 p.559–571，补全整章 p.546–571。断点衔接、逐页看图、清单与编译结果如下。
+
+## 1. 完成页范围与断点衔接
+
+- 完成页范围：**p.559–571**（p.558 仅用于核断点，未改其正文）。
+- 断点衔接：从 ch30.typ 末尾跨页未完句续起，用行内 `/* p.559 */` 拼接、不断行：
+  ```typst
+  The measurement of momentum by deflecting a beam of particles in a magnetic field is basically the same measurement that we made at the end of the last section. There we used the/* p.559 */ deflection of protons as an experimental check on the expression $F = q v B_perp$ for the magnetic force. Here we shall use the known magnetic force to find unknown masses.
+  ```
+  续文以 p.559 扫描为准，未凭记忆/notes/OCR 补写。源码末尾过时的「下一批接续」停点注释已由上节保留为历史记录，本批次正文从其后续写。
+
+## 2. 逐页看图清单（p.0558–0571 全部 ViewImage 查看）
+
+| 印刷页 | 内容 | 备注 |
+|---|---|---|
+| p.558 | 仅核断点 | 确认末句止于 "There we used the" |
+| p.559 | §30-7 续文、钠离子质谱算例、TABLE I | 表格 500 dpi 放大核对；图号 30-22 见 p.561 |
+| p.560 | §30-8 What Alpha Particles Are、§30-9 Magnetic Field Near a Long Straight Wire 起始 | "doubly charged helium ions" 经 500 dpi 确认 |
+| p.561 | Fig 30-22/30-23、§30-10 Circulation 起始 | 图号扫描字形近 "40-22/40-23"，按正文录作 30-22/30-23（见第 5 节） |
+| p.562 | Circulation 段落、Fig 30-24 | 环流($2 pi r B$)推导放大核对 |
+| p.563 | Fig 30-25…30-28、§30-11 起始、脚注 | |
+| p.564 | Fig 30-29、30-30a、螺线管推导 | |
+| p.565 | Fig 30-30b/c、磁常数 $K$ 推导与公式 | |
+| p.566 | $K$ 公式、章末 FOR HOME 栏目、习题 1–6 | |
+| p.567 | 习题 7–13、Fig 30-31/30-32 | Problem 7 末尾 "at the center, $O$?" 放大确认 |
+| p.568 | Fig 30-33、习题 14–24 | Problem 14/21 多处措辞与数值放大订正 |
+| p.569 | Fig 30-34/30-35/30-36、习题 24 续、25–32 | Problem 24(c) 跨页，行内 `/* p.569 */` |
+| p.570 | 习题 33–34、Fig 30-37、FURTHER READING | Problem 34(b) 电流方向放大订正 |
+| p.571 | 五幅科学家肖像与传记、出处说明 | 肖像无编号，按出现顺序编 30-38…30-42 |
+
+## 3. #unclear 清单
+
+- 无 `#unclear`。所有录入内容均经整页 + 局部 300–500 dpi 放大确认；看不清处不录、不凭常识补写。
+
+## 4. todofig 清单（新增 22 处，从 30-22 续编）
+
+30-22、30-23、30-24、30-25、30-26、30-27、30-28、30-29、30-30a、30-30b、30-30c、30-31、30-32、30-33、30-34、30-35、30-36、30-37、30-38、30-39、30-40、30-41、30-42。
+
+- 每处均带 `// FIG 30-N: 类型、印刷页、图题全文` 注释；图题中的斜体量（$v$、$E$、$B$、$I$、$K$、电流下标等）在 caption 里用 Typst 数学还原。
+- 30-38…30-42 为 p.571 五幅无编号科学家肖像（Faraday、Hertz、J. J. Thomson、Maxwell、Rutherford），原书仅以人名作图注，按出现顺序编号，caption 照录人名。
+- 30-30a/b/c 为同一图号的三个分图，原书 30-30c 图题无图号前缀，正文作 Fig. 30-30(c)。
+- TABLE I（p.559 同位素表）用 `#table` 重建：3 列、带表头、表注用 `#emph[...]` 斜体。
+
+## 5. 疑似原书错误 / 存疑表述
+
+- 无已确认的原书错误。
+- p.561 Fig 30-22/30-23 图号扫描字形近似 "40-22"/"40-23"，结合页眉 chapter 30、正文 "Fig. 30-22"/"Fig. 30-23" 与上下文，录作 30-22/30-23；已在 `// FIG 30-22` 注释中写明该字形差异，未改其它文件，不作为已确认错误。
+
+## 6. 关键转录订正（均经局部放大核对）
+
+- p.560：`doubly changed` → `doubly charged` helium ions。
+- p.566 Problem 1：`iron rings` → `iron filings`；Problem 4：`(Section 3).` → `(Section 3.)`；Problem 6：水平分量 `$arrow(bold(B))_e$`、比值 `$B/B_e = sqrt(3)$`、`in which direction`。
+- p.567 Problem 7：`at the center? (I)` → `at the center, $O$?`；Problem 12(c)：`to keep it tilting` → `to keep it from tilting`。
+- p.568 Problem 14：`using a small spring balance`、`the conductors can be kept`、`magnetic field in the air gap of the magnet`；Problem 21：`Find expressions for the radius and the period of the resulting circular motion`、`four times as great`、`$4.60 times 10^5$ electron volts`。
+- p.568–569 Problem 24：`These two ions form two spots`、`The face of the magnet is 3.0 cm by 1.5 cm and the center of the face is 10 cm from the screen`、`radius of the circular part of the path`、(c)(d) 均为 `"He"^(++)`；(c) 跨页加行内 `/* p.569 */`。
+- p.570 Problem 34(b)：`$I_2$ is into the paper while $I_1$ and $I_3$ are out`。
+- 删除 p.569 处重复的独立 `// p.569`，保留 short-problem 中的行内 `/* p.569 */`。
+
+## 7. 结构处理
+
+- p.566–570 为 `FOR HOME, DESK, AND LAB` 栏目（习题 1–34 跨 p.566–570，各页页眉均为该标题，章末无独立 Problems 标题），全部并入 `#sidebar`，未用 `#exercise("30")`。
+- 带 `*` 的题用 `#short-problem("节号")`。
+- p.570 有独立 `FURTHER READING` 小节（`=== FURTHER READING`），置于 sidebar 之后。
+
+## 8. 单章编译结果
+
+`build/agents/new-ch30a/main.typ`（counter 更新 29）+ 已补全的 ch30.typ：
+```
+typst compile build/agents/new-ch30a/main.typ build/agents/cont-ch30/out.pdf --root . --font-path fonts --ignore-system-fonts
+```
+**无错误、无警告**（exit 0）。导出 `c-{p}.png` 逐段核对：公式、TABLE I、sidebar 习题、todofig 占位、肖像占位均正常。
+
+## 9. 障碍
+
+- Git Bash `add_item` 崩溃：按预案改用 PowerShell 执行 `uv run` / `typst compile`，成功。
+- MuPDF `unknown keyword: 'Qq'` 警告：图像正常，按已知情况忽略。
+- Typst PNG 导出需给输出路径加引号并显式 `--format png`（否则分别报"无法推断格式"/"多页需页码模板"错误）；用单引号包裹 `c-{p}.png` 后正常。
+- 章末习题措辞/数值多处经 500 dpi 局部放大逐条订正（见第 6 节），控制裁剪轮次、优先把正文先行写入文件。

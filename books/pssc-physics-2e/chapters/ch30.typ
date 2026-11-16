@@ -201,7 +201,340 @@ To measure the masses of electrons and protons in Section 28-1, we used a known 
 
 We have another, older method of making very accurate mass measurement. Instead of measuring the speed $v$ of the particles we can find their momentum $m v$ by observing their deflection in a known magnetic field. If we know their kinetic energy and momentum, we can easily compute their mass. This is the method by which our most precise measurements of the masses of ions have been made in the past. It is particularly valuable for electrons because their high speeds make time-of-flight measurements difficult.
 
-The measurement of momentum by deflecting a beam of particles in a magnetic field is basically the same measurement that we made at the end of the last section. There we used the
+The measurement of momentum by deflecting a beam of particles in a magnetic field is basically the same measurement that we made at the end of the last section. There we used the/* p.559 */ deflection of protons as an experimental check on the expression $F = q v B_perp$ for the magnetic force. Here we shall use the known magnetic force to find unknown masses.
 
 // FIG 30-21: 线条图（简易质谱仪：左侧离子源与加速板（标 +、−、potential difference），中部磁铁 S 极，离子束弯成弧线打到右侧屏幕；虚直线标 beam with no field），印刷页 p.558 底部通栏；原书图题全文：30-21 A simple mass spectrograph. Ions are accelerated to a known kinetic energy by the electric field between the plates. In the magnetic field their path is bent into a circular arc. The ions strike a screen or photographic plate, and from the deflection we can calculate the radius of the arc.
 #todofig("30-21")[A simple mass spectrograph. Ions are accelerated to a known kinetic energy by the electric field between the plates. In the magnetic field their path is bent into a circular arc. The ions strike a screen or photographic plate, and from the deflection we can calculate the radius of the arc.]
+
+To use this method to measure ionic masses, we accelerate the ions of unknown mass through a known electrical potential difference, $V$ (Fig. 30-21). This tells us their kinetic energy: $1/2 m v^2 = q V$. Then we allow the ions to go perpendicularly into the known magnetic field and measure the radius of the circular arc on which they move. The required centripetal force $m v^2 / r$ is supplied by the magnetic deflecting force $q v B_perp = q v B$. Thus, $m v^2 / r = q v B$, and so we get $m v = q B r$. Consequently, by measuring the radius of the circular arc, we can evaluate the momentum of the particle.
+
+Let us take a specific example. We accelerate singly charged sodium ions through an electric potential difference of 90 volts. Any singly charged ion accelerated through 90 volts acquires $1.44 times 10^(-17)$ joule of kinetic energy. With this kinetic energy the sodium ions enter a uniform magnetic field of strength 0.100 newton/(amp-meter) at right angles to their direction of motion. Now we measure the radius of the arc through which they travel in the magnetic field, and we find that it is 0.066 meter. Since the ions are singly charged, each with $1.60 times 10^(-19)$ coulomb,
+
+$ q B r = (1.60 times 10^(-19) "coul") ((0.100 "newton")/("amp-m")) (0.066 "m") $
+
+$ = 1.05 times 10^(-21) "newton-sec." $
+
+This is the momentum of the ions. Now from the kinetic energy, $1/2 m v^2$, and the momentum $m v$, we can get both $m$ and $v$. The speed is easy:
+
+$ v = (2(1/2 m v^2))/(m v) = (2(1.44 times 10^(-17) "joule"))/(1.05 times 10^(-21) "newton-second") $
+
+$ = 2.74 times 10^4 "meters/second." $
+
+Finally, dividing this speed into the momentum, we get the mass of the ions:
+
+$ m = (m v)/v = (1.05 times 10^(-21))/(2.74 times 10^4) = 3.84 times 10^(-26) "kg." $
+
+This is the mass of sodium ion—good to within a percent. The mass of a sodium atom, which is made by adding one electron to the sodium ion, must be almost identical. So our value can be compared with the values obtained for the mass of sodium in other experiments. The accepted value for the mass of a sodium atom is $3.82 times 10^(-26)$ kg.
+
+The apparatus that we have diagrammed in Fig. 30-21 is known as a mass spectrograph, and the procedure of measuring masses with such apparatus is called mass spectroscopy. Our mass spectrograph is very crude. One that is made for high-precision measurements usually contains auxiliary devices to "focus" the particles on a small spot and to make sure that only particles in a very narrow range of velocities can enter the magnetic field. With a good spectrograph masses of ions can be determined to many significant figures.
+
+#align(center)[
+  #text(weight: "bold")[TABLE I] \
+  #emph[A few of the isotopes of some common elements. One atomic mass unit is $1/12$ of the atomic mass of the most common carbon isotope.]
+]
+#table(
+  columns: 3,
+  align: (left, center, center),
+  inset: (x: 6pt, y: 2.5pt),
+  stroke: none,
+  table.hline(stroke: 0.8pt),
+  table.header(
+    [*ELEMENT*],
+    [*MASSES OF THE \ ISOTOPES IN ATOMIC \ MASS UNITS*],
+    [*RELATIVE \ ABUNDANCE: \ PERCENT*],
+  ),
+  table.hline(stroke: 0.4pt),
+  [Hydrogen], [1.008], [99.98],
+  [], [2.014], [0.02],
+  [Lithium], [6.015], [7.42],
+  [], [7.016], [92.58],
+  [Carbon], [12.000 (standard)], [98.89],
+  [], [13.003], [1.11],
+  [Nitrogen], [14.003], [99.63],
+  [], [15.000], [0.37],
+  [Oxygen], [15.995], [99.76],
+  [], [16.999], [0.04],
+  [], [17.999], [0.20],
+  [Neon], [19.992], [90.92],
+  [], [20.994], [0.26],
+  [], [21.991], [8.82],
+  [Sodium], [22.999], [100],
+  [Magnesium], [23.985], [78.70],
+  [], [24.986], [10.13],
+  [], [25.983], [11.17],
+  [Chlorine], [34.969], [75.53],
+  [], [36.966], [24.47],
+  [Iron], [53.940], [5.82],
+  [], [55.935], [91.66],
+  [], [56.935], [2.19],
+  [], [57.933], [0.33],
+  [Silver], [106.905], [51.82],
+  [], [108.905], [48.18],
+  [Lead], [203.973], [1.5],
+  [], [205.975], [23.6],
+  [], [206.976], [22.6],
+  [], [207.977], [52.3],
+  table.hline(stroke: 0.8pt),
+)
+
+// p.560
+Ever since J. J. Thomson introduced mass spectroscopy about fifty years ago, it has been a powerful tool of atomic research. In particular, because mass spectrographs sort the ions by their individual masses, the masses of the isotopes of a single element were largely determined by mass spectrographic measurement. Although some evidence for the existence of isotopes among the heavy radioactive elements was pointed out in the first few years of this century, it was Thomson's measurement that clinched the idea and started the accumulation of systematic data on isotopes. By now we have accumulated so much information that a huge table would be needed to exhibit it. Only a small sample of the known masses of isotopes is shown in Table I.
+
+== What Alpha Particles Are
+
+In Chapter 32 we shall take a look at some of the evidence about structure of atoms accumulated by Rutherford and his co-workers in the first few decades of this century. Rutherford's chief experiments were done with alpha particles. We already know that Rutherford and Geiger determined that alpha particles carry two elementary charges (see Section 27-9). Now we shall describe the equivalent to those done by Rutherford and Robinson to determine the mass of the alpha particle. In one of these experiments we determine the momentum of an ion by measuring its deflection in a magnetic field. Because we have just described this kind of experiment in the last section, we only mention the result. When we do this experiment using polonium as the source of alpha particles, we find that their momentum is $m v = 1.06 times 10^(-19)$ kg-meter/sec.
+
+To obtain the mass of the alpha particle, we must measure its speed. We could make this measurement by stopping the alpha particles with a retarding electric potential difference, thus determining their kinetic energy. This would require a potential difference of a million volts or so. But we can get the speed more directly by applying an electric field across the motion of the alpha particles at the same time that we apply a magnetic one. We put on this electric field so that the electric force on the alpha particles is just opposite to the magnetic force. Then the net force on the moving particles is zero, and they move straight ahead, following the same path that they take in the absence of both fields (Fig. 30-22). The electric force on the particles is $q E$, and the magnetic force $q v B$; and when these forces balance, $q v B = q E$. The speed of the particles is therefore given by $v = E\/B$, and since we know both the magnetic and the electric field, we know the answer. For polonium alpha particles the measured speed is $v = 1.6 times 10^7$ meters per second. Consequently, the mass is
+
+$ m = (m v)/v = (1.06 times 10^(-19))/(1.6 times 10^7) = 6.6 times 10^(-27) "kg." $
+
+Within the experimental accuracy, this mass is almost exactly equal to the mass of a helium atom. It is thus natural to conclude that alpha particles are doubly charged helium ions. We can test this conclusion directly by placing a strong source of alpha particles in an evacuated glass tube. Such an experiment was done by Rutherford and Royds in 1908. After waiting for a sufficiently long time, they found a detectable amount of helium.
+
+We shall use our knowledge of what alpha particles are to explore the structure of atoms in Chapter 32.
+
+== Magnetic Field Near a Long Straight Wire
+
+When we were studying the electric field due to a stationary charge, one of the first questions we answered was how the field falls off with distance from the charge. We have not yet asked how the magnetic field of a steady current varies with distance from the current.
+
+In 1820 the French physicists Biot and Savart announced the results of the first quantitative investigation of a magnetic field produced by an electric current. This was the field near a long straight wire (Fig. 30-23). Near the middle of such a wire, the field arises almost entirely from the current nearby. The other parts of the current do not contribute much field because the magnetic effects decrease rapidly with distance. (You can check this by moving the other/* p.561 */ parts of the circuit.) The field lines form concentric circles around the wire [Fig. 30-5(b) and Fig. 30-7(a)]; and the strength $B$ of the field at a distance $r$ from the wire was found by Biot and Savart to be inversely proportional to $r$. We have seen earlier in this chapter that $B$ is directly proportional to $I$. Consequently,
+
+$ B_"st. wire" = K I/r. $
+
+As usual, the proportionality constant depends on the choice of units. We shall make an experimental measurement of this constant in Section 30-11.
+
+== Circulation
+
+An important general relation can be derived from the formula for the magnetic field of a straight-line current. If we multiply both sides of the expression $B = K I/r$ by $2 pi r$ we obtain
+
+$ 2 pi r B = 2 pi K I. $
+
+// FIG 30-22: 线条示意图（整页宽：左侧铅盒源发出 α 粒子束穿过 S 形磁铁与一对水平金属板打到右方屏幕；虚线标 beam 与 beam if B is only field；板上标 +、−），印刷页 p.561 顶部通栏；原书图号印作 30-22（扫描字形近 "40-22"，正文作 Fig. 30-22）；原书图题全文：30-22 Measuring the speed of alpha particles. With a pair of metal plates placed horizontally in the tube we can apply an electric force equal and opposite to the magnetic force. Then the particles are not deflected, and their speed is v = E/B. This figure is schematic. In a real experiment, we must change the dimensions to obtain known uniform electric and magnetic fields. Also, the apparatus is in a vacuum system to avoid scattering and energy loss by alpha particles hitting air molecules.
+#todofig("30-22")[Measuring the speed of alpha particles. With a pair of metal plates placed horizontally in the tube we can apply an electric force equal and opposite to the magnetic force. Then the particles are not deflected, and their speed is $v = E\/B$. This figure is schematic. In a real experiment, we must change the dimensions to obtain known uniform electric and magnetic fields. Also, the apparatus is in a vacuum system to avoid scattering and energy loss by alpha particles hitting air molecules.]
+
+// FIG 30-23: 线条图（电池经导线形成不规则回路，导线附近标 I 与磁场 B 矢量），印刷页 p.561 左栏下部；原书图题全文：30-23 The field near the middle of the wire (where the field is shown) is uninfluenced by the parts of the circuit which are far away. See Fig. 30-5(b) and (c) and 30-7(a).
+#todofig("30-23")[The field near the middle of the wire (where the field is shown) is uninfluenced by the parts of the circuit which are far away. See Fig. 30-5(b) and (c) and 30-7(a).]
+
+// p.562
+The left side, $2 pi r B$, is simply the strength of the field multiplied by the length of the closed circular path to which it is tangent. And since $B$ is inversely proportional to the radius of the circle, the product $2 pi r B$ is the same for all circles surrounding a straight-line current $I$. This product $2 pi r B$ is a special case of what is called the _circulation_ of $arrow(bold(B))$. More generally, we may take any closed path, a smooth circle or an irregular loop, such as shown in Fig. 30-24, multiply the length of each small, nearly straight segment of the path by the component of $arrow(bold(B))$ along that segment and sum these products for all segments; the result is the circulation of $arrow(bold(B))$ for the path loop.
+
+The importance of the idea of circulation is that for any loop the circulation depends only on the net current threading the loop. In Fig. 30-25, for example, the circulations in loop (1) and loop (2) are the same since the same current, $I$, threads both loops. The circulation of the adjacent loop (3), on the other hand, is zero even though it is in the magnetic field of $I$, since no current threads it.
+
+To see why this is so, consider first the counterclockwise solid line of path $a b c d$ of Fig. 30-26. The contributions to the circulation of $arrow(bold(B))$ come only from segments $b$ and $d$, since $arrow(bold(B))$ has no component along the radial segments $a$ and $c$. The length of the arc $b$ is proportional to its radius, and $B$ is inversely proportional to the radius, so that the contribution to the circulation, $b B$, depends only on the angle subtended by the arc. This is true for all arcs, of any radius, so that if one goes _around_ the current along the path $a b c d$ the total circulation is $2 pi K I$. Suppose, on the other hand, the loop is made along the path $a b c d$. The component of $arrow(bold(B))$ is opposite to the direction of the path along the short segment $d$ and the contribution from $d$ will cancel that from $a b c$; the total circulation of $arrow(bold(B))$ for the path $a b c d$ is therefore zero. Thus we see that, even though a loop may lie in a region of magnetic field, it will have a zero circulation if it is not threaded by a current.
+
+If the position of the loop with respect to the current threading it does not matter, and the circulation depends only on the current threading the loop, two currents $I$ and $I'$ passing through different points in the loop will produce a circulation proportional to $I + I'$. The circulation of $arrow(bold(B))$ depends only on the total current passing through the surface bounded by the loop. It need not even be a/* p.563 */ plane surface, and the loop itself need not be planar (Fig. 30-28). The currents need not even be confined to long, straight narrow filaments. The general theorem relating a property of the magnetic field to currents was the culmination of the thorough investigation by Ampère (1775–1836) on the magnetic effects of steady currents. It is called Ampère's circuital law, or the circulation theorem for magnetic fields.
+
+// FIG 30-24: 线条图（不规则闭合回路由多段小弧组成，每段标 Δl 与该段的 B 分量 B∥；内圈同心圆磁感线绕中心电流 I），印刷页 p.562 底部通栏；原书图题全文：30-24 The circulation around the irregular loop is the sum around the loop of the products of each tiny segment of length Δl times B∥, the component of B along the segment.
+#todofig("30-24")[The circulation around the irregular loop is the sum around the loop of the products of each tiny segment of length $Delta l$ times $B_parallel$, the component of $arrow(bold(B))$ along the segment.]
+
+// FIG 30-25: 线条图（三个闭合回路 (1)(2)(3) 绕同一电流 I；回路 (1)(2) 各穿过的电流为 I，(3) 不穿过电流），印刷页 p.563 左栏上部；原书图题全文：30-25 The circulation around loop (1) equals the circulation around loop (2), but the circulation around loop (3) is zero.
+#todofig("30-25")[The circulation around loop (1) equals the circulation around loop (2), but the circulation around loop (3) is zero.]
+
+// FIG 30-26: 线条图（电流垂直纸面向外（⊙ I），周围同心圆磁感线；两条闭合路径 a b c d 与 a b' c' d'，径向段 a、c 与圆弧 b、d），印刷页 p.563 左栏中部；原书图题全文：30-26 Circulation paths about a current-carrying wire that is perpendicular to the page. The direction of the current is out of the page and the direction of the magnetic field is therefore counterclockwise.
+#todofig("30-26")[Circulation paths about a current-carrying wire that is perpendicular to the page. The direction of the current is out of the page and the direction of the magnetic field is therefore counterclockwise.]
+
+// FIG 30-27: 线条图（不规则闭合回路内两处电流 I 与 I'，合环流正比于 I + I'），印刷页 p.563 右栏上部；原书图题全文：30-27 The circulation around the loop is proportional to I + I'.
+#todofig("30-27")[The circulation around the loop is proportional to $I + I'$.]
+
+// FIG 30-28: 照片三幅（三根竖直载流导线 I，周围画磁感线；示意环绕电流的曲面可取不同形状），印刷页 p.563 右栏中部；原书图题全文：30-28 The circulation of B depends only on the total current passing through the surface bounded by the loop. This is true even when the surface is not a plane surface; indeed, even the loop itself need not lie in a plane.
+#todofig("30-28")[The circulation of $arrow(bold(B))$ depends only on the total current passing through the surface bounded by the loop. This is true even when the surface is not a plane surface; indeed, even the loop itself need not lie in a plane.]
+
+== Uniform Magnetic Fields
+
+To get a magnetic field that does not change with time, all we have to do is keep the current constant that generates it.#footnote[What happens when magnetic fields change with time is taken up in the next chapter.] But how do we make a field that is uniform over a reasonable volume of space? From Chapter 27 you will remember that to make a uniform electric field in space we used two parallel, closely spaced metal plates carrying equal and opposite charges. With such an arrangement, the elec-/* p.564 */tric field was constant between the plates except near the edges.
+
+Does the analogous prescription work here? Does a large uniform sheet of current, like a large uniform sheet of charge in the electric case, give rise to a uniform magnetic field? It does. In fact, in the case of a magnetic field we can bend the plane current sheet into a cylinder and still get a uniform field inside. In practice, the current sheet is composed of one long wire wound closely and uniformly as a cylindrical coil. The field inside is along the axis of the coil [Fig. 30-5(e)] and uniform except near the ends.
+
+To find the magnetic field inside such a coil, or "solenoid" as it is often called, we can use the circulation theorem discussed in the last section. For our loop we take a rectangle with one side inside the coil and parallel to its axis where the field is $B$; the rectangle is completed outside the coil, where the field is very weak (Fig. 30-29). [Notice that in Fig. 30-5(e) the iron filings are not noticeably lined up in any direction just outside the coil, except very near the ends.] This side therefore does not contribute anything of significance to the circulation. Neither do the two short sides since the field lines are very nearly perpendicular to these segments, and only the component of field parallel to the path contributes to circulation. So, nearly the entire circulation comes from the length $l$ inside the coil. We conclude, therefore, that the circulation around the rectangle is just $B l$.
+
+Suppose the rectangle threads $n$ turns of wire. Then, from Ampère's theorem, the circulation of $arrow(bold(B))$ around the loop is $B l = 2 pi K n I$ and the field inside is $B = 2 pi K n I \/ l$. That is, it depends only on the number of windings per unit length of the coil $n\/l$ and on the current $I$. It does not depend on the length or diameter of the coil, as long as $n\/l$ is constant and the length of the coil is large compared with the diameter. If you displace the rectangle to the right or left (but stay away from the ends) the current it threads does not change, since the coil is uniformly wound. The same holds for a displacement of the rectangle forward or backward, up/* p.565 */ or down, as long as the segment stays inside the coil. So, according to Ampère's theorem, the circulation around the rectangle does not change. Figure 30-5(e) shows that the field lines inside the coil are everywhere parallel to the side $l$. Therefore, not only is the circulation constant, but also the field $B$ is constant inside the coil, except near the ends. If we put $N = n\/l$, the number of windings per unit length in the coil, the expression for the field inside the coil is $B = 2 pi N K I$.
+
+Now, to determine the value of $K$ in this experiment all we need to do is make a measurement of the uniform field in a long solenoid having $N$ windings per unit length and carrying a current $I$. We can do this with the "current balance" shown in Fig. 30-30(a). The end of the balance carrying a short, straight section of wire of length $l'$ is placed in the uniform field of the solenoid [Fig. 30-30(b) and (c)]. With a current $I'$ in the coil and $l'$ in the loop, different known masses $m$ are placed on the end of the/* p.566 */ balance outside the coil until balance is obtained. Then since $F = I' l' B_perp$, the field $B$ inside the coil is $m g \/ I' l'$. Equating this value for $B$ to the expression for $B$ we obtained using the circulation theorem, we have $m g \/ I' l' = 2 pi K N I$. This gives for the value of the constant
+
+$ K = (m g)/(2 pi N I I' l'). $
+
+When this experiment is carefully performed, the value of $K$ is found to be $2.00 times 10^(-7)$ nt/amp². We can now include the value of the constant in the equations for the circulation, the field about a long straight wire, and the field inside a long solenoid:
+
+$ "Circulation" = (4 pi times 10^(-7) "nt/amp"^2) I $
+
+$ B_"st. wire" = (2 times 10^(-7) "nt/amp"^2) I/r $
+
+$ B_"solenoid" = (4 pi times 10^(-7) "nt/amp"^2) N I. $
+
+Here $I$ must be measured in amperes and lengths in meters; then the field $B$ comes out in $"newtons"/("amp-m")$ as we expect. You may wonder why the proportionality constant, $K$, came out to be such a simple number as $2.00 times 10^(-7)$ nt/amp². The answer lies in the choice of units we made in Chapter 27 when we picked the ampere to be $6.25 times 10^18$ elementary charges per second. This made our unit for current agree with the "absolute ampere" which is usually determined by choosing $K$ to be _exactly_ $2 times 10^(-7)$ and doing an experiment similar to the one described here.
+
+Looking back at the contents of this and the previous chapters, you will realize that we have dealt so far with electric fields produced by electric charges at rest, and with magnetic fields produced by steady currents. Such fields are constant in time. In the next chapter we shall again turn to experiment to learn what happens when electric and magnetic fields vary with time.
+
+// FIG 30-29: 线条图（长螺线管纵剖面：上下两排线圈截面，外部与内部磁感线；虚线矩形回路一边在管内长 l，一边在管外），印刷页 p.564 顶部通栏；原书图题全文：30-29 To find the magnetic field inside a long solenoid, we take the circulation around a rectangle, one side of which is inside the coil and the other outside.
+#todofig("30-29")[To find the magnetic field inside a long solenoid, we take the circulation around a rectangle, one side of which is inside the coil and the other outside.]
+
+// FIG 30-30a: 照片（"current balance" 装置：矩形线圈架在支点上，一端为小方框电流元件，另一端挂砝码），印刷页 p.564 右栏下部；原书图题全文：30-30a One form of the "current balance" which can be used to determine absolute units for the magnetic field, B.
+#todofig("30-30a")[One form of the "current balance" which can be used to determine absolute units for the magnetic field, $B$.]
+
+// FIG 30-30b: 线条电路图（线圈经可变电阻、安培计接电流源；下方 "loop" 支路含短电流元件 l'、电流 I' 与可变电阻），印刷页 p.565 顶部通栏；原书该图题无图号前缀，正文作 Fig. 30-30(b)；原书图题全文：The far end of the current balance, carrying the short current element I'l', is in the center of the solenoid where the magnetic field is uniform. Short pieces of string of known mass are hung on the near end to balance the magnetic force on the current element.
+#todofig("30-30b")[The far end of the current balance, carrying the short current element $I' l'$, is in the center of the solenoid where the magnetic field is uniform. Short pieces of string of known mass are hung on the near end to balance the magnetic force on the current element.]
+
+// FIG 30-30c: 照片（实验电路连接：左为安培计，中为螺线管，导线与接线柱），印刷页 p.565 底部通栏；原书该图题无图号前缀，正文作 Fig. 30-30(c)；原书图题全文：The circuit connections for the experiment.
+#todofig("30-30c")[The circuit connections for the experiment.]
+
+// p.566 章末栏目：FOR HOME, DESK, AND LAB（习题 1–34 跨 p.566–570；p.567–570 页眉均为 FOR HOME, DESK, AND LAB，章末无独立 Problems 标题，习题全部并入本栏目）。
+#sidebar[
+  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+
+  + #short-problem("30-2")[If a long straight wire carrying a current were placed flat on a paper and iron filings were sprinkled on the paper, what would you expect the iron filings to do? (Section 2.)]
+
+  + #short-problem("30-2")[Do magnetic field lines have a beginning and ending? (Section 2.)]
+
+  + #short-problem("30-2")[What is the direction of the magnetic field produced by positive charges moving directly away from you? Negative charges moving toward you? (Section 2.)]
+
+  + #short-problem("30-3")[Two identical coils carry equal currents, have a common center, and are at right angles to each other. How does the magnitude of the field they produce compare with the magnitude of the field from just one of them? (Section 3.)]
+
+  + #short-problem("30-3")[How does the field produced by a current-carrying wire depend on the magnitude of the current? (Section 3.)]
+
+  + A horizontal uniform magnetic field $arrow(bold(B))$ is perpendicular to the horizontal component $arrow(bold(B))_e$ of the earth's magnetic field and points east. \
+    #h(1em)\(a) The ratio $B\/B_e = sqrt(3)$; in which direction will a compass needle point? \
+    _(Note: the compass needle rotates in a horizontal plane.)_ \
+    #h(1em)\(b) If the compass needle points northeast, what is the magnitude of $B$ now?
+
+  // p.567
+  + Two circular wire loops of equal radius are set up at right angles to each other with a common center (Fig. 30-31). If $I_1 = 3.0$ amperes and $I_2 = 4.0$ amperes, what is the direction of the magnetic field at the center, $O$?
+    // FIG 30-31: 线条图（两个互相垂直的等半径圆线圈共中心 O，各标电流 I₁、I₂ 与流向箭头），印刷页 p.567 左栏上部；原书图题全文：30-31 For Problem 7.
+    #todofig("30-31")[For Problem 7.]
+
+  + Suppose two loops are fixed at right angles and you can run a current in either direction through either loop. Neglecting the earth's field, how many different magnetic fields could you produce if a current of 2 amps flows whenever a loop is connected?
+
+  + #short-problem("30-4")[In what direction can an electric charge move through a magnetic field without having a force exerted on it? (Section 4.)]
+
+  + #short-problem("30-4")[Suppose a wire carries a current from left to right through a magnetic field whose direction is toward you. In what direction is the magnetic force on the wire? (Section 4.)]
+
+  + #short-problem("30-4")[What is the force on a wire 0.20 meter long, carrying a current of 3.0 amperes, which is placed within a uniform magnetic field of 5.0 newtons/amp-m at an angle of 45° to the field? (Section 4.)]
+
+  + The magnetic field inside a long solenoid is uniform and parallel to the axis of the solenoid. \
+    #h(1em)\(a) What is the force on a current-carrying wire inside the solenoid and parallel to the axis? \
+    #h(1em)\(b) What is the force on the wire shown in Fig. 30-32 which carries a current of 1.0 ampere, if the field $B$ in the solenoid is $1.0 times 10^(-2)$ newton/amp-m and the length $C D$ of the wire is 2 cm? \
+    #h(1em)\(c) How much mass $m$ should be placed on the other end of the balance to keep it from tilting? \
+    #h(1em)\(d) Describe how you could use this setup as an ammeter.
+    // FIG 30-32: 线条图（长螺线管纵剖面：左侧天平横杆一端挂质量 m，短导线段 C D 位于管内磁场 B 中，导线电流 I = 1 amp），印刷页 p.567 底部通栏；原书图题全文：30-32 For Problem 12.
+    #todofig("30-32")[For Problem 12.]
+
+  + \(a) Show that a square loop of wire carrying a current will always tend to align itself in a magnetic field so that the plane of the loop is perpendicular to the field. \
+    #h(1em)\(b) What do the magnetic forces tend to do to the loop in this position? _(Hint: draw a side view.)_
+
+  // p.568
+  + In the moving-coil ammeter of Fig. 30-16, the magnetic force on the coil is balanced by a torsion spring. An ammeter can also be constructed as shown in Fig. 30-33, using a small spring balance to measure the magnetic force on the coil. By adjustment of the position of the support, the conductors can be kept in the same position in the magnetic field for different currents. One such coil, 4.0 cm wide by 25 cm high, was constructed of 100 turns and weighed 2.4 newtons. The spring balance had a scale of 0 to 5 newtons. \
+    #h(1em)\(a) When supported in a magnetic field as shown, the spring balance changed from 2.4 to 2.7 newtons as the current was increased from 0 to 0.5 ampere. What is the maximum current that could be measured on this spring balance? \
+    #h(1em)\(b) What is the magnetic field in the air gap of the magnet?
+    // FIG 30-33: 线条图（弹簧秤悬挂矩形线圈置于马蹄形磁铁 N、S 极间，线圈经导线接电池与安培计 A、锯齿电阻），印刷页 p.568 左栏上部；原书图题全文：30-33 For Problem 14.
+    #todofig("30-33")[For Problem 14.]
+
+  + #short-problem("30-5")[How does the force that opposes the magnetic force in a moving-coil ammeter depend on the angle of rotation of the pointer on the ammeter's scale? (Section 5.)]
+
+  + #short-problem("30-5")[How could the direction of rotation of the coil in Fig. 30-17 be reversed? (Section 5.)]
+
+  + #short-problem("30-6")[What happens to the radius of the circle in Fig. 30-18(b) if the accelerating potential inside the electron gun is raised? (Section 6.)]
+
+  + #short-problem("30-6")[Upon what does the magnetic force on a moving electric charge depend? (Section 6.)]
+
+  + How do the momenta of a proton and an electron compare if both are moving perpendicular to the same magnetic field in circles of the same radius?
+
+  + Would it be easier for a mass spectrograph to separate the isotopes of light elements or heavy elements?
+
+  + A beam of protons of kinetic energy $E_k$ is injected into a region of uniform magnetic field $arrow(bold(B))$ at right angles to the direction of the beam. \
+    #h(1em)\(a) Find expressions for the radius and the period of the resulting circular motion in terms of the magnetic field strength. \
+    #h(1em)\(b) How would your answers to (a) be affected if the incident energy were four times as great? \
+    #h(1em)\(c) Protons of energy $4.60 times 10^5$ electron volts are injected into a proton synchrotron in which the magnetic field strength is $2.10 times 10^(-2)$ newton/amp-m. Calculate the period and the radius of the circular motion.
+
+  + #short-problem("30-7")[What is the kinetic energy of alpha particles accelerated by a potential difference of 180 volts? (Section 7.)]
+
+  + Charged particles are accelerated by a uniform electric field and then deflected by a magnetic field. What quantities must be measured to determine the mass of the particles from the experiment?
+
+  + When helium gas is fed into the apparatus shown in Fig. 30-21, mounted in a chamber from which the gas can be pumped to keep the pressure low, $"He"^+$ and $"He"^(++)$ ions are produced. These two ions form two spots on the screen below the position of the beam with no field. The face of the magnet is 3.0 cm by 1.5 cm and the center of the face is 10 cm from the screen. The strength of the magnetic field is $1.5 times 10^(-2)$ newton/amp-m. \
+    #h(1em)\(a) Compute the radius of the circular part of the path of each ion while it is in the magnetic field. \
+    #h(1em)\(b) Make a scale drawing and determine the position of each spot on the screen. \
+    #h(1em)\(c) What would be the path of a $"He"^(++)$ ion/* p.569 */ which gains one electron while in the electric field? Describe it qualitatively. \
+    #h(1em)\(d) What would be the path of a $"He"^(++)$ ion which gains one electron while in the magnetic field? Describe it qualitatively.
+
+  + #short-problem("30-10")[A wire carrying a current $I$ threads a square loop/* p.569 */ 2 cm on a side. What is the circulation around the square? (Express your answer in terms of $K$.) (Section 10.)]
+    // FIG 30-34: 线条图（矩形框内水平长直导线载流 I = 10 amps，导线穿过方框两次），印刷页 p.569 左栏上部；原书图题全文：30-34 For Problem 29.
+    #todofig("30-34")[For Problem 29.]
+
+  + A nearly uniform electric field is set up parallel to the surface of a glass-topped table by charging two large parallel, vertical metal plates. The plates are 0.50 m apart and the potential difference between them is 20 kV. A small Dry Ice puck with a total mass of 60 grams carries a copper-coated Ping-Pong ball which has a charge of $2.2 times 10^(-8)$ coulomb. \
+    #h(1em)\(a) What is the electric force on the ball when it is placed between the plates? \
+    #h(1em)\(b) What would be the shape of its path if it were given a brief push perpendicular to the field lines? \
+    #h(1em)\(c) Even in a restricted region, the largest magnetic field that can be obtained fairly easily is 0.50 newton/amp-m. If you projected the puck through such a field perpendicular to the field at a speed of one meter/second, what would be the magnetic force on the puck?
+
+  + A beam of singly charged ions moves into a region of space where there is a uniform electric field $E = 1.0 times 10^3$ newton per coulomb, and a uniform magnetic field $B = 2.0 times 10^(-2)$ newton/amp-m. The electric and magnetic fields are at right angles to each other and both are perpendicular to the beam so that the electric and magnetic forces on an ion oppose each other. What is the speed of those ions which move _undeflected_ through these crossed electric and magnetic fields?
+
+  + The undeflected ions of Problem 26 are passed through a slit and move into a region where there is a uniform magnetic field $B = 0.09$ newton/amp-m at right angles to their motion. If the ions are a mixture of the neon ions of mass 20 and 22 atomic mass units, how far apart will these ions land on a photographic plate after they have moved through a semicircle?
+
+  + #short-problem("30-10")[What is the circulation around the loop shown in Fig. 30-34? (Section 10.)]
+
+  + #short-problem("30-11")[What is the field in the center of a long solenoid having 10 turns/cm and carrying a current of 5 amp? (Section 11.)]
+
+  + Two very long straight parallel wires, one carrying 10 amperes and the other 20 amperes, are separated by a distance of 10 cm (Fig. 30-35). Find the magnitude and direction of $arrow(bold(B))$ at the points $P$, $Q$, and $R$ shown in the figure.
+    // FIG 30-35: 线条图（两条水平平行长直导线，上导线电流 I₁ = 10 amps 向右，下导线 I₂ = 20 amps 向右；竖直虚线穿过 P、Q、R，各段间距 5 cm），印刷页 p.569 右栏中部；原书图题全文：30-35 For Problem 31.
+    #todofig("30-35")[For Problem 31.]
+
+  + A long straight wire carrying a current $I = 100$ amperes is perpendicular to a uniform magnetic field $B = 1.0 times 10^(-3)$ newton/amp-m (Fig. 30-36). What is the strength and direction of the resultant $arrow(bold(B))$ field at the points $P$, $Q$, $R$, $S$ on a circle of radius 1 cm around the wire?
+    // FIG 30-36: 线条图（竖直向上的匀强磁场 B = 10⁻³ newton/amp-meter；中部水平长直导线载流 I = 100 amps 指向纸内，周围画圆形磁感线，圆上标 P、Q、R、S，半径 1 cm），印刷页 p.569 右栏下部；原书图题全文：30-36 For Problem 32.
+    #todofig("30-36")[For Problem 32.]
+
+  // p.570
+  + Suppose we have a beam of electrons moving at a speed $v = 3.00 times 10^6$ m/sec and carrying a current of 1.00 microampere. \
+    #h(1em)\(a) How many electrons per second pass a given point? \
+    #h(1em)\(b) How many electrons are in 1.00 meter of the beam? \
+    #h(1em)\(c) What magnetic field does the beam produce at a distance of 1.00 m distance? \
+    #h(1em)\(d) What is the total force on all the electrons in 1.00 m of the beam if it passes through a field of 0.10 newton/amp-m? \
+    #h(1em)\(e) What is the force on a single electron if you assume that each electron experiences the same force?
+
+  + Point $A$ is 2 cm from each of 3 currents $I_1$, $I_2$, and $I_3$, as shown in Fig. 30-37. All three currents are carried by long wires perpendicular to the paper. \
+    #h(1em)\(a) If $I_1 = I_2 = I_3 = 10$ amperes, and all three currents are directed out of the paper, what is the magnitude and direction of the magnetic field at $A$ due to the currents in the wires? \
+    #h(1em)\(b) If $I_1 = I_2 = I_3 = 10$ amperes, but $I_2$ is into the paper while $I_1$ and $I_3$ are out, what is the magnitude and direction of the magnetic field at $A$ due to the currents in the wires?
+    // FIG 30-37: 线条图（点 A 位于中心，三条电流 I₁、I₂、I₃ 分别在其正上方 2 cm、左方 2 cm、右方 2 cm，均垂直纸面），印刷页 p.570 左栏下部；原书图题全文：30-37 For Problem 34.
+    #todofig("30-37")[For Problem 34.]
+]
+
+=== FURTHER READING
+
+These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
+
+ANDRADE, E. N. DA C., _Rutherford and the Nature of the Atom_. Doubleday Anchor, 1964: Science Study Series.
+
+BITTER, FRANCIS, _Magnets—The Education of a Physicist_. Doubleday Anchor, 1959: Science Study Series. (Chapters 2, 3, and 5)
+
+BONDI, HERMANN, _The Universe at Large_. Doubleday Anchor, 1960: Science Study Series. Explains the effects of magnetic fields in space and in the earth's atmosphere and suggests the possible source of the earth's magnetism. (Chapters 8 and 12)
+
+MACDONALD, D. K. C., _Faraday, Maxwell and Kelvin_. Doubleday Anchor, 1964: Science Study Series.
+
+PIERCE, JOHN R., _Electrons and Waves_. Doubleday Anchor, 1964: Science Study Series. (Chapter 4)
+
+WEISSKOPF, VICTOR F., _Knowledge and Wonder_. Doubleday Anchor, 1963: Science Study Series. (Chapter 3)
+
+WILSON, ROBERT R., and LITTAUER, RAPHAEL, _Accelerators_. Doubleday Anchor, 1960: Science Study Series. (Chapters 5 and 6)
+
+// p.571 章末科学家肖像页：五幅无编号肖像，原书仅以人名作图注，按出现顺序编为 30-38…30-42；图题照录人名。
+// FIG 30-38: 照片（Michael Faraday 半身像，黑白半色调），印刷页 p.571 左上；原书图注全文：Michael Faraday.
+#todofig("30-38")[Michael Faraday]
+
+// FIG 30-39: 照片（Heinrich Hertz 侧面半身像，黑白半色调），印刷页 p.571 右上；原书图注全文：Heinrich Hertz.
+#todofig("30-39")[Heinrich Hertz]
+
+// FIG 30-40: 照片（J. J. Thomson 坐姿正面像，黑白半色调），印刷页 p.571 右中；原书图注全文：J. J. Thomson.
+#todofig("30-40")[J. J. Thomson]
+
+// FIG 30-41: 照片（James Clerk Maxwell 坐于仪器旁的半身像，黑白半色调），印刷页 p.571 左下；原书图注全文：James Clerk Maxwell.
+#todofig("30-41")[James Clerk Maxwell]
+
+// FIG 30-42: 照片（Ernest Rutherford 侧面像，黑白半色调），印刷页 p.571 右下；原书图注全文：Ernest Rutherford.
+#todofig("30-42")[Ernest Rutherford]
+
+Michael Faraday (1791–1867) was one of the great electrical pioneers. Among his discoveries were electromagnetic induction and the laws of electrolysis. He emphasized the significance of electric and magnetic fields.
+
+James Clerk Maxwell (1831–1879) built on the work of Faraday. He developed the formal electromagnetic theory. He introduced the idea that a changing electric flux produces a magnetic field equivalent to that produced by an electric current. His theory shows that electromagnetic waves should behave like light.
+
+Heinrich Hertz (1857–1894) established the existence of what are today called radio waves, seventeen years after they were predicted by Maxwell. He generated the waves with electrical oscillators and demonstrated their wave nature by forming standing waves.
+
+J. J. Thomson (1856–1940) contributed further to electromagnetic theory; for example, he introduced the concept of electromagnetic momentum. He established the existence of the electron and showed that it must be a particle with a negative electric charge and a mass very small compared to even the lightest atom. He pointed out that electrons are one of the building blocks of all atoms.
+
+The experiments done by Ernest Rutherford (1871–1937) and his students established the nature of alpha particles. He then used these particles to explore the structure of atoms, establishing the nuclear model.
+
+_(Pictures of Faraday, Maxwell and Thomson, courtesy British Information Services. Picture of Rutherford from British Scientists of the Twentieth Century, 1952, Routledge & Kegan Paul Limited. Picture of Hertz, courtesy Journal of Chemical Education.)_
