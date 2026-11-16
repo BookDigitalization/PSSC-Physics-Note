@@ -86,3 +86,105 @@
   之前为 "If we put this expression for p⃗₂′ into the preceding equation we get"。该公式以句点结束，**完整句边界**；ch22.typ 源码末尾已加停点注释。
 - **下一批从 p.391 接续**：p.391 顶部是 **Fig. 22-18 整幅跨双栏图**（单球 1 带 p⃗₁ 矢量；复合体 2a+2b 两球以轻弹簧相连；碰后 1′ 与 p⃗₂′）及其图注（首行为 "22-18 The single ball labeled No. 1 collides with body No. 2, which is made of two parts. Part 2b is attached to ball 2a by a light spring…"，本批只看了顶部裁剪用于确认停点，图注全文未录）。正文在图注下方接续 22-6 节（承接 "If we put this expression… we get [equation]" 之后）。下一批应先录 Fig. 22-18 图注与 p.391 其余内容。
 - **p.391–401 全部留给后续批次，本文件不写。**
+
+---
+
+# 第 22 章续录批次（收尾）报告 — p.391–401
+
+录入员：Ch.22 续录收尾（Momentum and the Conservation of Momentum，Part III）。日期：2026-11-16。
+
+## 1. 完成页范围与改动文件
+
+- 本批录入 **p.391–401，全章 p.378–401 至此录完**（p.378–390 为前两批已录，未重写）。
+- 改动文件（仅这些）：
+  - `books/pssc-physics-2e/chapters/ch22.typ`：末尾追加 p.391–401 全部内容；**删除源码末尾的过时停点注释**（"本批止于 p.390 末……p.391 起由后续批次续录"）。唯一一处对既有内容的改动是**渲染 bug 修正**（见第 8 节）：`arrow(bold(p))_(2a)'` → `arrow(bold(p))'_(2a)`（含前一批 p.390 的 4 处与本批 2 处，共 6 处），属记号渲染修正，非内容改动。
+  - `books/pssc-physics-2e/notes/ch22-notes.md`（本文件，追加本节）。
+  - `build/agents/cont-ch22b/` 临时文件：`crop.py`（pymupdf 裁剪脚本）、`jobs*.json`（10 份裁剪任务）、`pages/`（12 张 200dpi 整页 + 约 45 张 4–8 倍局部放大）、`out.pdf`、`c-5.png…c-22.png`、`t.typ`、`t*.png`（Typst 下标行为测试用例）、`z-*.png`（编译产物放大核对）。
+- 未修改其它文件；未执行 git 操作。
+
+## 2. 断点衔接与页界标记
+
+- 上批停点（p.390 末行间公式 $arrow(bold(p))_1 = arrow(bold(p))_1' + arrow(bold(p))'_(2a) + arrow(bold(p))'_(2b)$，完整句）与本批首段（"If we put this expression…" 公式）经 p.390 整页图核对吻合，无缝衔接。
+- p.391 顶部版式（按扫描判定）：**Fig. 22-18 整幅跨双栏图 + 图注一行 + 其下双栏正文**（22-6 续）。已按 `#todofig("22-18")[…]` 占位后接正文。
+- 页界标记：`/* p.392 */`（"two objects that/we have studied" 跨页续句）、`/* p.393 */`（"the mass of the ball is/included" 跨页断词，还原为 included）、题 12 内 `/* p.398 */`（句间断点，题 12 跨 p.397/398）、题 20 内 `/* p.399 */`（"He must/release" 跨页断词，还原为 release）、题 26 内 `/* p.400 */`（"a 1.0-kg/piece" 跨页续句）、`// p.401`（Fig. 22-27 图注注释处）。均不断行。
+- 双栏阅读顺序：先左栏后右栏；p.391 左栏末段（"By looking at the balls…"）与右栏首段按阅读顺序合并；p.392 左栏末段与右栏首段同。p.394、p.395 为整页插图页（无正文），图占位按引用位置置于 ROCKETS 栏目内，页界以注释标明。
+- 章末结构：p.397–401 为 FOR HOME, DESK, AND LAB（题 1–32，单个 `#sidebar`，带 * 题用 `#short-problem`）；p.401 右栏 FURTHER READING 用 `=== FURTHER READING`（与 ch21 口径一致）。
+
+## 3. 逐页看图清单
+
+| 印刷页 | 看图情况 |
+|---|---|
+| p.390 | 200dpi 整页（断点核对） |
+| p.391 | 200dpi 整页 + 图注行 5x + 左栏上部公式段 5x |
+| p.392 | 200dpi 整页 + 左栏上部 5x（F 下标）+ 右栏 supernova 段 5x 两张（½ 因子、Californium 句） |
+| p.393 | 200dpi 整页 + ROCKETS 标题/首段 5x + 两行间公式 5x + 左栏 4x + 右栏 4x |
+| p.394 | 200dpi 整页 + Fig. 22-19 图注 4x + Fig. 22-20a 图注 4x（两张）+ 纵轴标签 6x（两张） |
+| p.395 | 200dpi 整页 + 图注 4x + 图注左缘 6x + Key/纵轴 4x + 纵轴标签 6x |
+| p.396 | 200dpi 整页 + 左栏 4x + 右栏 4x + 脚注 5x + 下标 8x（m_t/m_o 两张）+ (9/10)^n 行 8x |
+| p.397 | 200dpi 整页 + 题 1–3 4x + 题 8–11 4x + 题 4–7 4x + Fig. 22-21 图内标注 3x + 图注左缘 5x |
+| p.398 | 200dpi 整页 + 题 12–15 4x + 题 17–18 4x + 题 19–20 4x + 题 16 4x |
+| p.399 | 200dpi 整页 + 题 20 续 4x + 题 24(b)–25 4x + 20(c) 标点 8x 两张 + 图注左缘 5x、图注 5x |
+| p.400 | 200dpi 整页 + 题 27 4x + 题 28 4x + 题 30–32 4x |
+| p.401 | 200dpi 整页 + 图与图注 4x + FURTHER READING 4x + 图注左缘 5x |
+
+OCR 文字层仅用于定位，未复制；未凭常识/记忆/OCR 补写。
+
+## 4. todofig / unclear 清单
+
+- **`#unclear`：无。** 全部文字、数字、公式、图题均经 4–8 倍放大确认。
+- **判断说明**：题 20(c) "his breathing time, $t_"B"$," 处标点在 8 倍下形近句点，但按句子结构（与句末 "t_T." 对照）判为逗号；低置信但唯一合理解读，特此记录。
+- **`#todofig`：本批新增 11 张（22-18、22-19、22-20a、22-20b、22-21、22-22、22-23、22-24、22-25、22-26、22-27）**，全部占位未重绘，紧邻均有 `// FIG 22-N: 类型、印刷页、图题全文` 注释。加上前两批 22-1…22-17，全章共 28 张待重绘。
+
+| 图号 | 类型 | 印刷页 | 备注 |
+|---|---|---|---|
+| 22-18 | 线条图（跨双栏，左右两半以竖线分隔） | p.391 顶部 | 球 1 带动量矢量 p⃗₁ 撞复合体（2a+2b 轻弹簧相连），右侧碰后情景 |
+| 22-19 | 线条插画（四个钟面 + 宇航员 + ghost） | p.394 上半页 | 图内标注 mass Δm thrown at this time、v_e t、(Δv)t |
+| 22-20a | 坐标图（纵轴 m/m₀，横轴 Speed v 至 5v_e） | p.394 下半页 | 图内标注 1/10 bursts、continuous ejection；纵轴标签为旋转的 m/m₀ |
+| 22-20b | 坐标图（放大起始段，Key 三种 burst） | p.395 | **原书图注编号印作 "20b"**（无 22- 前缀），据 p.394 "22-20a" 与正文引用还原 |
+| 22-21 | 线条图（两面板 (a)(b)：小车 + thread） | p.397 页底 | **原书图注无编号**（仅 "For Problem 11."），编号据正文引用 [Fig. 22-21 (a)]/[Fig. 22-21(b)] 还原；图内标注 impulse = 10 newton-seconds、m₁ = 2 kg、m₂ = ½ kg、v₁ = 20 cm/sec、v₂ = ? |
+| 22-22 | 线条图（两层轨道小车，0.87 m / 0.45 m） | p.398 页底 | |
+| 22-23 | 线条图（火箭橇 + 水槽 + scoop） | p.399 左栏上部 | **扫描左缘裁切使图号印作 "-23"**，据同页 "22-24" 与正文引用还原 |
+| 22-24 | 照片（multiple-flash，两球碰撞） | p.399 右栏 | |
+| 22-25 | 线条图（框架 + 1 kg/4 kg 质量 + putty 挡块） | p.400 右栏上部 | |
+| 22-26 | 线条图（平台 + 小车 + 三脚架相机） | p.400 右栏中部 | |
+| 22-27 | 坐标图（F-t 两矩形脉冲 F₁₋₂/F₂₋₁） | p.401 左栏上部 | **扫描左缘裁切使图号印作 "-27"**，据正文引用 Figure 22-27 还原 |
+
+- 原书图注编号前缀（"22-18 The single ball…"）按惯例由组件补出，caption 不自带编号；"20b"/"-23"/"-27" 异常前缀已在 FIG 注释中记录（同 ch15 "i-14"、ch23 "3-17" 口径）。
+- **新用组件/写法**：
+  - ROCKETS 特别栏目（p.393 下部 – p.396，原书为框线整宽栏目、中间夹三张整页插图页）用单个 `#sidebar`（居中加粗标题），Fig. 22-19/22-20a/22-20b 的 todofig 置于栏目内引用位置之后。
+  - FOR HOME, DESK, AND LAB（题 1–32）单个 `#sidebar`，`+` 列表 + `#short-problem`（节号 22-1/22-2/22-4/22-5/22-6/22-7），题图 todofig 置于引用题之后（ch02/ch13 口径）。
+  - 原书星号脚注（p.396 "mass left over.*"）用 `#footnote[...]`（与 ch06/ch08 一致；Typst 呈现为数字标号，内容照录）。
+  - 正体下标：$m_"t"$（当时总质量）、$m_"o"$（original，原始总质量）、$v_"e"$（exhaust）、$t_"B"$、$t_"T"$ 均按原书正体小写/大写字母用 `"…"` 形式。
+  - 非粗体矢量（ROCKETS 栏目内 v⃗）用 `arrow(v)`（原书此栏目矢量不作粗体）；题 12 与 22-7 节的粗体矢量沿用 `arrow(bold(...))`；题 32 的斜体 $F_(1-2)$、$F_(2-1)$（图中标注的量，非粗体）照原书。
+  - `<<`（题 20 的 m₀ ≪ M）、`3000°C`（文本）、行内斜线分式 $v \/ v_"e"$、$8/2$。
+
+## 5. 疑似原书错误 / 需留意处（均照录，未改）
+
+- **图注编号印制异常**（见上表）：p.395 "20b"、p.399 "-23"、p.401 "-27"；同页 p.399 的 "22-24" 却完整——更像原书排印/装裁问题而非扫描裁切，但无法判定，照录并注释。
+- p.397 题 11 图注无编号（"For Problem 11."），而正文引用 Fig. 22-21——原书如此。
+- p.392 "the light takes only a short period to die down"（非 lasts）——8x 确认。
+- p.400 题 30(b) "instead of having a uniform motion of the center of mass" 措辞略怪（现代英语多作 about），原书如此照录。
+- p.396 ROCKETS 栏目 m_t 与 m_o 两种下标并存（t=burst 时总质量、o=original 总质量），原书如此。
+- p.392 "falling off by the factor ½ every 55 nights (with the same half-life as the new radioactive element Californium)"——史实背景（Cf-254 超新星理论），照录。
+- **无数值性疑似原书错误。** 整页初读的几处数字误读已在放大核验中订正：题 20(d) 为 **v = 50 m/sec**（非 30）、题 22 为 **0.5 m/sec**（非 0.3）、p.392 为 "conserved; what"（分号）。
+
+## 6. 单章编译结果
+
+- 编译文件：`build/agents/new-ch22c/main.typ`（复用）；输出 `build/agents/cont-ch22b/out.pdf`，共 22 页（4 页前置 + 18 页正文）。
+- `typst compile … --root . --font-path fonts --ignore-system-fonts` → **无错误、无警告**（exit 0，无输出；含修复后复编译）。
+- 导出 PNG（110ppi，c-5…c-22）逐页核对：本批内容位于 c-14–c-22，已逐页目检——22-7 节编号（连字符）、22-18…22-27 占位框与图题、ROCKETS 与 FOR HOME 栏目框、行间/行内公式（矢量箭头、下标 1-2/2-1/2a/2b、½ 与 1/9 等分式、负指数 10^(-27)、10^(-4)）、题 1–32 编号与 * 号、页底脚注、FURTHER READING 斜体书名均渲染正确；无溢出、重叠、截断、异常空白。
+- **发现并修正 Typst 渲染坑（新登记候选）**：多字符括号组下标后跟撇号——`arrow(bold(p))_(2a)'` 会把括号渲染成下标字面字符（p⃗₍₂ₐ₎′）；改写为撇号在前 `arrow(bold(p))'_(2a)` 后正确（p⃗′₂ₐ）。经最小用例（t.typ）验证：`p_(2a)` 无撇号时不出现括号，问题仅在"括号组 + 随后撇号"组合。本批与前批受影响的 6 处已全部修正（前批 p.390 两处行间公式同受影响，其报告"渲染正确"的结论有误，此处一并更正）。建议登记 `pitfalls.md`。
+
+## 7. 障碍
+
+- Git Bash 在导出 PNG 时发生一次 `add_item` 崩溃（简报预警过），改用 PowerShell 执行同一 `uv run` 后正常；其余命令 Git Bash 正常。
+- MuPDF `unknown keyword: 'Qq'` 警告为扫描 PDF 内容流杂物，图像与编译均正常，可忽略。
+- Python 一律 `uv run`；只编译单章；未用裸 python/pip。
+
+## 8. 停点（本批为收尾批）
+
+- **全章 p.378–401 正文已录完**：22-1…22-7 节、ROCKETS 栏目、FOR HOME, DESK, AND LAB（题 1–32）、FURTHER READING。无遗留页。
+- 遗留事项（供后续批次）：
+  - 28 张 `#todofig`（22-1…22-17、22-18…22-20b、22-21…22-27）待插图批次重绘/裁剪；
+  - `#short-problem` 节号（22-1、22-2、22-4、22-5、22-6、22-7）需与书末 ANSWERS TO SHORT PROBLEMS 的答案编号核对（本批未查书末答案页）；
+  - 上节第 6 条的 Typst 下标坑建议登记 `pitfalls.md`（并行 agent 共用知识，本批按权限未改该文件）。

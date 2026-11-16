@@ -250,10 +250,267 @@ $ arrow(bold(p))_1 = arrow(bold(p))_1' + arrow(bold(p))_2'. $
 
 All we have said so far comes from considering the two bodies 1 and 2. Now let us take a closer look at body 2. It is made of the balls $2a$ and $2b$. We know from the last section that its center of mass momentum $arrow(bold(p))_2'$ is the sum of the momenta of the two balls of which it is made:
 
-$ arrow(bold(p))_2' = arrow(bold(p))_(2a)' + arrow(bold(p))_(2b)'. $
+$ arrow(bold(p))_2' = arrow(bold(p))'_(2a) + arrow(bold(p))'_(2b). $
 
 If we put this expression for $arrow(bold(p))_2'$ into the preceding equation we get
 
-$ arrow(bold(p))_1 = arrow(bold(p))_1' + arrow(bold(p))_(2a)' + arrow(bold(p))_(2b)'. $
+$ arrow(bold(p))_1 = arrow(bold(p))_1' + arrow(bold(p))'_(2a) + arrow(bold(p))'_(2b). $
 
-// 本批止于 p.390 末：上行间公式句点处，完整句边界。p.391 起由后续批次续录。
+// p.391
+// FIG 22-18: 线条图（跨双栏整幅，左右两半以竖线分隔：左半为单个球 1 带动量矢量 p⃗₁ 向右运动（球后画速度线）；右半为碰后情景：球 1′ 向右上方运动，复合体（球 2a 与 2b 以一段轻弹簧竖直相连）向左下方运动并带动量矢量 p⃗₂′），印刷页 p.391 顶部；原书图注全文：22-18 The single ball, body No. 1, collides with body No. 2, which is made of two parts, 2a and 2b, connected by a light spring.
+#todofig("22-18")[The single ball, body No. 1, collides with body No. 2, which is made of two parts, $2a$ and $2b$, connected by a light spring.]
+
+This reasoning shows that the total momentum is conserved for three bodies ($1$, $2a$, and $2b$) just as well as two—at least when two of the three bodies are tied together. But the fact that balls $2a$ and $2b$ were connected by a spring really does not matter; the spring never entered the reasoning at all. The center-of-mass momentum $arrow(bold(p))_2'$ of body 2 is constant and equal to $arrow(bold(p))'_(2a) + arrow(bold(p))'_(2b)$ no matter if there is a spring holding the balls together or not.
+
+The experiment we just analyzed is no different from some of the other experiments we have considered. Figure 22-9 is a picture of a moving body colliding with one at rest. If you take a close look at that picture you can see that after the collision the ball that was hit rotates in addition to moving along as a whole. The momentum that we measured for the struck ball in Fig. 22-9 was really the momentum of the center of mass of that ball. Just as we can think of the collision that we discussed in the last paragraph as a collision between three bodies rather than two, we could have called the collision in Section 22-3 a collision of three bodies by mentally dividing the struck ball into two halves; for instance, the half with the black mark on it and the one without. Because of the forces holding the two halves together, these two halves are two bodies interacting with each other. After all, what we call a body is our choice. We decide whether to call that collection of arms and legs a chair or to split it into eight bodies called arms, back, seat, and legs.
+
+By looking at the balls $1$, $2a$, and $2b$ above as a system of three bodies, we showed that when three bodies interact the total momentum stays the same. The conservation of momentum applies just as well to three bodies as it did to two. We can now see that the conservation of momentum does not depend on the number of bodies at all. If we have any system of pieces that interact only among themselves, any isolated system, we can divide it into any number of bodies we choose. The same kind of reasoning that we just went through will show us that the total momentum does not change and does not depend on what we decide to call a body. The conservation of momentum therefore applies to any isolated system. It appears to be a perfectly general law. All experience, with interactions of any sort and any number of bodies, bears out this powerful conclusion.
+
+== Forces of Interaction
+
+We can connect the conservation of momentum for two interacting bodies with the general law of conservation of momentum in another way. This line of reasoning involves the forces. We show that the forces in an interaction of two bodies are equal and opposite. Then we consider a number of bodies interacting and assume that the forces between every pair of bodies are still equal and opposite. With this assumption we find the total momentum of all the bodies is conserved.
+
+In every interaction between two objects that/* p.392 */ we have studied, momentum is conserved; what one mass loses the other gains: $Delta arrow(bold(p))_1 = - Delta arrow(bold(p))_2$. Furthermore if we indicate the force that $m_1$ exerts on $m_2$ by $arrow(bold(F))_(1-2)$ and the force that $m_2$ exerts on $m_1$ by $arrow(bold(F))_(2-1)$, then $Delta arrow(bold(p))_1 = arrow(bold(F))_(2-1) Delta t$ and $Delta arrow(bold(p))_2 = arrow(bold(F))_(1-2) Delta t$.
+
+The $Delta t$ must be the same for both masses suffering the collision. If I push you, you automatically push me back and I cannot push you for a longer time than you push me. Thus,
+
+$ Delta arrow(bold(p))_1 = - Delta arrow(bold(p))_2 $
+
+becomes
+
+$ arrow(bold(F))_(2-1) Delta t = - arrow(bold(F))_(1-2) Delta t, $
+
+and that now leads to
+
+$ arrow(bold(F))_(2-1) = - arrow(bold(F))_(1-2). $
+
+The idea that forces of interaction must be equal and opposite was stated by Newton (after his experiments on momentum conservation): "To every action there is always opposed an equal reaction, or the mutual reactions of two bodies upon each other are always equal and directed to contrary directions." This statement is often called his third law of motion, although you can see that it is a law about the forces in interactions and that the motions are inferred from it by applying Newton's law of motion to each body.
+
+Even before we studied momentum, we studied one force of interaction with some care. In the last chapter we saw that the gravitational attraction between two bodies applies equal forces to each of the bodies, and the forces are directed oppositely along the line between the centers. The pull of the sun on the earth is equal and opposite to the pull of the earth on the sun. The pull of the earth on the moon is opposite to the force of the moon on the earth, and so on. Later in this volume we shall often study what goes on when the forces are of this particularly simple kind. We shall call them Newtonian forces.
+
+Now let us trust Newton's third law to relate the forces between two bodies even when many bodies interact. Then we can use it to give an alternative demonstration of "universal" momentum conservation. We have a number of masses moving about in any way in an isolated system, exerting various forces one on another. Since all the forces occur in pairs with $arrow(bold(F))_(1-2) = - arrow(bold(F))_(2-1)$, their effects on the momenta of the bodies also occur in equal and opposite pairs. Therefore, while one body gains some momentum, another loses an equal and opposite amount. And in the whole isolated system there can be no net change of momentum.
+
+If Newton's third law is true, momentum conservation follows. But it is possible that momentum may be conserved for many bodies even if some of the forces are not Newtonian. In fact, as we shall see in Part IV, some forces are not Newtonian.
+
+Here is one example in which the forces are not obviously Newtonian. Every once in a while a tremendous bright light flares up somewhere out in space—a supernova. The light gets dimmer exponentially, falling off by the factor $1/2$ every 55 nights (with the same half-life as the new radioactive element Californium). Compared to the millions of years light takes to reach us from a supernova, the light takes only a short period to die down. The supernova has burned out long before the light gets here.
+
+When the light arrives here from a supernova, it gives us a slight shove. But nobody would think that we give the dead supernova a counter-shove at the same moment. If we think of forces of interaction between us and the supernova at the same moment, there is no reason to expect them to be equal and opposite.
+
+The conservation of momentum is all right, however. What we must do is to include the light as one of the bodies in our description of the universe. When the light was emitted, the star gave it a shove and was given a shove backward. Some of the light took off toward us carrying momentum; and when it arrived here millions of years later, the light shoved on us and we shoved on it, so that as the light was absorbed here its momentum was transferred to us.
+
+This description may not seem so farfetched if we return to the people sliding around the ice. This time we imagine them playing ball. The man throws the ball to the boy. When he throws it, he gives it momentum in one direction and he receives momentum in the opposite direction. Later on, when the boy catches the ball, the momentum is transferred from the ball to him. (Of course the mass of the ball is/* p.393 */ included with him after he catches it.) The changes in the momenta of the man and of the boy with the ball are equal and opposite. And the interaction between the man and the boy occurs with a time delay. The time delay is considerably shorter than that which occurs between the emission of light by a supernova and its absorption at the surface of the earth; nevertheless, it is an appreciable and measurable time delay. If we forget about the ball, the interaction between the man and the boy does not appear Newtonian; and momentum seems to be lost for a while, when the ball is in the air. But everything makes sense when we include the ball in the system; and in just the same way everything makes sense in the case of the earth and the supernova when we include the light.
+
+Looking at light as a ball thrown across from man to boy helps to make the time delay in the interaction less mysterious; and it gives a sense of assurance that momentum is still conserved in the overall interaction. The ball-throwing scheme is a "model" for the transfer of light—a model in which we can use Newtonian interactions. In fact, light is not a ball—balls do not appear when thrown and disappear when stopped, but light does. So we should not take the model too literally. When we study interactions with light, magnetic fields, etc. in Part IV, we could continue to devise models to keep our description Newtonian in appearance; but the models are apt to be too complicated and to look artificial. We usually drop them and just hold on to the overall conservation of momentum.
+
+By examining the emission and absorption of light (as we shall do to some extent in Part IV), we shall find that the idea that momentum is carried by light makes a consistent picture. We can, and indeed we must, extend the law of conservation of momentum beyond those interactions in which the momentum is solely carried by material objects. We must include the momentum traveling around in radiation. The inequality in the forces between earth and supernova occurs while momentum is moving in radiation. There are many other similar examples. The same sort of thing happens when radiation is emitted by one atom and absorbed by another. When the momentum in radiation is included, the conservation of momentum spans our universe.
+
+// p.393 下部起为整宽特别栏目 ROCKETS（框线、居中标题），正文延续至 p.396；其中 p.394 为整页插图页（Fig. 22-19 与 22-20a），p.395 为整页插图页（Fig. 22-20b）。
+#sidebar[
+  #align(center)[#text(size: 1.15em, weight: "bold")[ROCKETS]]
+
+  We can use the law of conservation of momentum to understand the motion of a rocket, and from this we can predict some of the requirements that have to be satisfied to put an earth satellite into orbit.
+
+  First, let us imagine a man in a space suit moving in interplanetary space. There is no net force on him, so his velocity is constant. His mass is $m$, and in his hand he holds a small object of mass $Delta m$, which is moving through space at the same velocity that he is (Fig. 22-19). Now the man throws away the small mass $Delta m$ with a velocity $arrow(v)_"e"$ with respect to his original motion. Its momentum changes by an amount $(Delta m) arrow(v)_"e"$. According to the principle of conservation of momentum, the velocity $arrow(v)$ of the man undergoes a change in magnitude $Delta v$ in the opposite direction, and his momentum will change by an amount $m Delta v$, just equal in magnitude to the momentum change $(Delta m) v_"e"$ of the small object. Therefore
+
+  $ m Delta v = (Delta m) v_"e" $
+
+  and the man's speed changes by
+
+  $ Delta v = (Delta m)/m v_"e". $
+
+  This man is much like a rocket ship: he changes his momentum by throwing out mass. If he wants to increase his speed toward the east, he throws out mass to the west.
+
+  In a rocket ship the mass thrown out is in the form of a stream of gas. The gas is shot out from the ship at a high exhaust velocity; and the momentum of the ship changes in the opposite direction. We must be careful to remember that $m$ is the mass of the ship _after_ the small mass $Delta m$ has been thrown out. It includes the fuel, the passengers, the casing—everything left on board.
+
+  // p.394：整页插图页，无正文；两图占位按引用位置置于栏目内。
+  // FIG 22-19: 线条插画（四幅场景，左侧四个钟面标 t、2t、3t、4t 刻度：第一、二幅宇航员匀速滑行，第三幅宇航员抛出小质量（标注 mass Δm thrown at this time）并画出"幽灵 ghost"以原速继续，第四幅人比 ghost 前进 (Δv)t、小质量落后 v_e t，底部标注 v_e t 与 (Δv)t 距离线），印刷页 p.394 上半页；原书图注全文：22-19 The successive positions of a man moving through outer space. He is shown at equal time intervals t. In the first two pictures he is moving with uniform velocity. In the third he throws away a small mass Δm, with a velocity v_e with respect to his original motion. In the next interval his ghost moves at the original speed, while he goes Δv = Δm/m v_e faster. He therefore ends up (Δv)t farther than the ghost. The small mass ends up v_e t behind the ghost.
+  #todofig("22-19")[The successive positions of a man moving through outer space. He is shown at equal time intervals $t$. In the first two pictures he is moving with uniform velocity. In the third he throws away a small mass $Delta m$, with a velocity $v_"e"$ with respect to his original motion. In the next interval his ghost moves at the original speed, while he goes $Delta v = (Delta m)/m v_"e"$ faster. He therefore ends up $(Delta v) t$ farther than the ghost. The small mass ends up $v_"e" t$ behind the ghost.]
+
+  // FIG 22-20a: 坐标图（纵轴 m/m₀ 刻度 0–1.0，横轴 Speed v 刻度 0、v_e、2v_e、3v_e、4v_e、5v_e；不相连圆点为分次抛出质量的数据，下方平滑指数曲线，图中标注 "1/10 bursts" 与 "continuous ejection"），印刷页 p.394 下半页右侧；原书图注全文：22-20a A rocket throws out mass to gain speed. The fraction of the original mass remaining is plotted as a function of the speed v attained. This speed v is given as a multiple of the exhaust velocity v_e. The unconnected dots show the relation of the mass and speed when we throw out bursts of 1/10 the mass then present. The smooth curve slightly below shows this relation when mass is thrown out continuously—this is the exponential.
+  #todofig("22-20a")[A rocket throws out mass to gain speed. The fraction of the original mass remaining is plotted as a function of the speed $v$ attained. This speed $v$ is given as a multiple of the exhaust velocity $v_"e"$. The unconnected dots show the relation of the mass and speed when we throw out bursts of $1/10$ the mass then present. The smooth curve slightly below shows this relation when mass is thrown out continuously—this is the exponential.]
+
+  // p.395：整页插图页，仅 Fig. 22-20b。扫描左缘裁切使图号印作 "20b"，据 p.394 的 "22-20a" 与正文引用 "Fig. 22-20 (b)" 还原。
+  // FIG 22-20b: 坐标图（Fig. 22-20(a) 起始段放大：纵轴 Fraction of mass remaining, m/m₀ 刻度 0.780–1.000，横轴 Speed v 刻度 0、1/9 v_e、2/9 v_e；Key 图例：⊙ 1/10 mass bursts、● 1/100 mass bursts、— 1/1000 mass bursts），印刷页 p.395 上部整幅；原书图注全文：20b The initial part of the graph of Fig. 22-20(a) shown on an expanded scale to indicate the differences between fuel ejection in bursts of 1/10 of the remaining mass, 1/100 of the remaining mass, and 1/1000 of the remaining mass. For the latter case, the points are so close together that they form a curve which is indistinguishable from the continuous ejection curve when plotted to this scale.
+  #todofig("22-20b")[The initial part of the graph of Fig. 22-20(a) shown on an expanded scale to indicate the differences between fuel ejection in bursts of $1/10$ of the remaining mass, $1/100$ of the remaining mass, and $1/1000$ of the remaining mass. For the latter case, the points are so close together that they form a curve which is indistinguishable from the continuous ejection curve when plotted to this scale.]
+
+  // p.396：栏目正文续。
+  Let us find out what happens to a rocket that ejects mass at a constant exhaust velocity $v_"e"$ with respect to the rocket. How will the mass of the rocket decrease as it picks up speed? To get an idea of the relation between decreasing rocket mass and increasing rocket speed, we shall pretend that the gas is ejected in bursts. For instance, we might make each burst just equal to $1/10$ of the total mass $m_"t"$ of the rocket at the time the burst is ejected. Then at each burst $1/10 m_"t"$ is shot out and $9/10 m_"t"$ continues forward faster. We see then that $Delta m = 1/10 m_"t"$ and $m = 9/10 m_"t"$. When we divide the first equation by the second we find
+
+  $ (Delta m)/m = 1/9 $
+
+  in every burst. Also, as we found in the case of the man who threw away a small mass,
+
+  $ Delta v = (Delta m)/m v_"e". $
+
+  On combining these two equations we have
+
+  $ Delta v = 1/9 v_"e". $
+
+  This equation shows that we have chosen the bursts so that the change $Delta v$ in the speed is the same for each. In starting from zero, then, the speed $v$ of the rocket increases to $1/9 v_"e"$, then $2/9 v_"e"$, $3/9 v_"e"$, and so on with successive bursts.
+
+  Now let's look at what happens to the mass of the rocket as the speed goes up. In each burst its mass changes from $m_"t"$ to $9/10 m_"t"$. Therefore, after the first burst it is $9/10 m_"o"$, where $m_"o"$ is the original total mass before the rocket was fired. After the second burst the mass is $9/10 times 9/10 m_"o"$ or $(9/10)^2 m_"o"$; after the third it is $(9/10)^3 m_"o"$, and so on. In Fig. 22-20 (a) we have plotted the fraction of the original mass left against the speed attained, measuring this speed as a multiple of $v_"e"$.
+
+  The molecules of gas ejected by a rocket are such tiny masses compared with the mass $m$ that we may think of a continuous ejection of mass. Bursts of $1/10$ of the mass give a crude approximation to continuous ejection. But we can make better and better approximations by using bursts of $1/100$ of the mass, $1/1000$ of the mass, and so on. The graphs we then obtain [Fig. 22-20 (b)] are slightly different, but as the bursts get smaller the graphs get more nearly the same. For sufficiently small bursts—still far larger than individual molecules—we approach the single mathematical curve for continuous ejection. This curve, called the exponential curve, will tell us the relation between the speed we can hope to attain and mass left over.#footnote[The graphs show $m/m_"o"$ vs $v$, the relation between the fractional mass remaining and the speed. They do not show anything about the time taken. The final speed depends only on $v_"e"$ and the fraction of the original mass remaining. You can see that the time taken to burn the fuel does not affect the final speed, by imagining that the engine is turned off for a while. During that time the rocket coasts without changing speed.] The shape of the curve may look familiar to you: it is the same shape as the decay curve which tells the fraction of radioactive atoms left in a sample as time goes on (Fig. 8-5).
+
+  We now can estimate how much of the mass of a rocket we must throw away to get an earth satellite into orbit. We already know that we need a satellite speed of about 8 km/sec for circular motion around the earth. To get this with the smallest loss of rocket mass, we should make the exhaust velocity $v_"e"$ just as high as possible. How large can we possibly make $v_"e"$? This depends on the fuel, and for chemical fuels we can at best get something like 3 km/sec. These chemical fuels are just not powerful enough to get us higher exhaust velocities. Furthermore, the maximum possible $v_"e"$ is probably not yet obtained in practice. Therefore, we shall use $v_"e" = 2$ km/sec. This corresponds to gas temperatures of better than 3000°C, and only skillful nozzle design prevents much of the gas from bombarding the rocket casing and vaporizing it.
+
+  When $v_"e" = 2$ km/sec, $v \/ v_"e"$ for a rocket that would circle the earth is $8/2$, or 4. Referring again to Fig. 22-20(a), we see that at this velocity ratio the mass ratio, $m/m_"o"$, is 0.02, or $1/50$. Ninety-eight percent of the original mass has to be ejected so that the remaining 2 percent attains a velocity of 8 km/sec. In addition we have to get the rocket up to its orbit, forcing it up against air resistance and the gravitational pull of the earth. This means that we must eject still more mass; and only about $1/100$ of the original mass goes into orbit. You can see why it takes tons of rocket to get kilograms of satellite into orbit.
+]
+
+// p.397
+// 章末习题栏目 FOR HOME, DESK, AND LAB（p.397–401，题 1–32；带 * 的题有书末答案，用 short-problem）。
+#sidebar[
+  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+
+  + #short-problem("22-1")[You push a body with a force of 3 newtons for $1/4$ sec. What impulse do you give the body? (Section 1.)]
+
+  + #short-problem("22-1")[How great is the impulse that gives an 8.00-kg mass a change in velocity of 4.00 m/sec? (Section 1.)]
+
+  + #short-problem("22-1")[Suppose you throw a ball against a wall and catch it on the rebound. \
+    #h(1em)\(a) How many impulses were applied to the ball? \
+    #h(1em)\(b) Which impulse was the greatest? (Section 1.)]
+
+  + A 3-kg body has been accelerated by a constant force of 12 newtons from 10 m/sec to 18 m/sec. \
+    #h(1em)\(a) What impulse was given to the body? \
+    #h(1em)\(b) How long was the force acting?
+
+  + A constant force applied to a 2.0-kg object at rest moves it 4.0 m in 2.0 sec. What impulse was applied to the object?
+
+  + A railroad freight car with a mass of $5.0 times 10^4$ kg is rolling along a level track at 0.30 m/sec (0.7 mi/hr). A rope trails behind it. \
+    #h(1em)\(a) A reasonable estimate of the largest force you could apply to stop the car by pulling on the rope is 250 newtons. How long would it take you to bring the car to rest? \
+    #h(1em)\(b) Ten meters from the point where you start pulling, another car is standing. Will there be a crash?
+
+  + A 10-gm rifle bullet traveling at 850 m/sec is stopped in a sandbag and is found to have penetrated 20 cm of sand. \
+    #h(1em)\(a) How great a force acted on the bullet? (Assume the force was constant.) \
+    #h(1em)\(b) How long did it take for the bullet to come to rest?
+
+  + #short-problem("22-2")[What average force is necessary to stop a hammer with 25 newton-sec momentum in 0.05 sec? (Section 2.)]
+
+  + A man is at rest in the middle of a pond on perfectly frictionless ice. How can he get himself to shore?
+
+  + An object with a mass of 10 kg moves along a straight line at a constant velocity of 10 m/sec. A constant force then acts on the object for 4.0 sec, giving it a velocity of $-2$ m/sec. \
+    #h(1em)\(a) Calculate the impulse acting on the object. \
+    #h(1em)\(b) What is the magnitude and direction of the force? \
+    #h(1em)\(c) What is the momentum of the object before and after the force acts?
+
+  + A body is made of two masses $m_1$ and $m_2$, 2.00 kg and 0.500 kg respectively, tied together by a light thread [Fig. 22-21 (a)]. It moves on a frictionless table starting from rest. We set it in motion by applying an impulse of 10 newton-sec to the body, but unfortunately the thread connecting $m_1$ and $m_2$ breaks during the course of the impulse [Fig. 22-21(b)]. As a result, $m_2$ goes off with great speed while $m_1$ at the end is only moving at a speed of 0.20 meters per second. \
+    #h(1em)\(a) How big an impulse did $m_1$ receive? \
+    #h(1em)\(b) How big an impulse did $m_2$ receive? \
+    #h(1em)\(c) How fast is $m_2$ moving at the end of the impulse?
+
+    // FIG 22-21: 线条图（两个带框面板 (a)(b)：(a) 桌面上两小车以 thread 相连，左车标 m₁ = 2 kg，右车标 m₂ = ½ kg，右车旁箭头与标注 impulse = 10 newton-seconds；(b) 线断开后左车 m₁ = 2 kg 以 v₁ = 20 cm/sec 向右运动，右车 m₂ = ½ kg 以 v₂ = ? 向右运动，车后画断线残段），印刷页 p.397 页底通栏；原书图注无编号前缀，图题全文：For Problem 11.（正文以 [Fig. 22-21 (a)]、[Fig. 22-21(b)] 引用，故编号取 22-21）
+    #todofig("22-21")[For Problem 11.]
+
+  + #short-problem("22-2")[An impulse is applied to a moving object at an angle of 120° with respect to its velocity vector./* p.398 */ What is the angle between the impulse vector $arrow(bold(F)) Delta t$ and the change in momentum vector $Delta arrow(bold(p))$? (Section 2.)]
+
+  + #short-problem("22-4")[In Fig. 22-12, how is diagram (b) constructed from diagram (a)? (Section 4.)]
+
+  + #short-problem("22-4")[Two ice pucks initially at rest were driven apart by an explosion with velocities 5 cm/sec and $-2$ cm/sec. What is the ratio of their masses? (Section 4.)]
+
+  + A 20-kg cart is moving with a velocity of 2.0 m/sec. A boy whose mass is 60 kg jumps off the cart. When he hits the ground, he is \
+    #h(1em)\(a) moving at the same velocity as the cart \
+    #h(1em)\(b) not moving relative to the ground \
+    #h(1em)\(c) moving with twice the initial velocity of the cart. \
+    In each case, what is the change in velocity of the cart?
+
+  + Two heavy frictionless carts are at rest. They are held together by a loop of string. A light spring is compressed between them (Fig. 22-22). When the string is burned, the spring expands from 2.0 cm to 3.0 cm, and the carts move apart. Both hit the bumpers fixed to the table at the same instant, but cart _A_ moved 0.45 meter while cart _B_ moved 0.87 meter. What is the ratio of: \
+    #h(1em)\(a) the speed of _A_ to that of _B_ after the interaction? \
+    #h(1em)\(b) their masses? \
+    #h(1em)\(c) the impulses applied to the carts? \
+    #h(1em)\(d) the accelerations of the carts while the spring pushes them apart?
+
+    // FIG 22-22: 线条图（上下两层轨道各一辆小车，上层为 cart A（斜线阴影载荷）与 cart B 以销连接，下层为分开后的两车；标注尺寸 0.87 m 与 0.45 m），印刷页 p.398 页底通栏；原书图注全文：22-22 For Problem 16.
+    #todofig("22-22")[For Problem 16.]
+
+  + A proton (mass $1.67 times 10^(-27)$ kg) with a speed of $1 times 10^7$ m/sec collides with a motionless helium nucleus, and the proton bounces back with a speed of $6 times 10^6$ m/sec. The helium nucleus moves forward with a speed of $4 times 10^6$ m/sec after the bombardment. \
+    #h(1em)\(a) Can you compute the mass of the helium nucleus? If so, what is it? \
+    #h(1em)\(b) Can you compute the force that acted during the collision? If so, what is it? \
+    #h(1em)\(c) If you answered "no" to either (a) or (b), be prepared to discuss in class why you gave this answer.
+
+  + A stationary refrigerator car with mass $2.0 times 10^4$ kg is rammed by a loaded gondola car with mass $3.0 times 10^4$ kg. Before impact, the gondola car was going 1.0 m/sec. If they lock together, what is the new velocity?
+
+  + An experimental rocket sled is slowed down by a scoop which dips into a trough of water. As shown in Fig. 22-23, the scoop is designed so that it ejects the water at right angles to the moving sled, and so that the water leaves the tubes with a speed equal to the speed of the sled at any instant. \
+    #h(1em)\(a) What will be the change in momentum of a small mass of water $m$ ejected toward either side at the instant the sled is traveling with a speed $v$? \
+    #h(1em)\(b) What is the change in momentum of the sled for each mass of water $m$ scooped up? \
+    #h(1em)\(c) Is any advantage gained by ejecting half of the water from each side? Why not eject all of it from one side?
+
+    // FIG 22-23: 线条图（轨道上火箭橇 sled 与水槽：水从上方管流入 scoop、以直角向上下喷出（标注 water ×3、scoop ×2、v⃗、1、2），注 "(tracks and rockets not shown)"），印刷页 p.399 左栏上部；扫描左缘裁切使图号印作 "-23"，据同页 "22-24" 与正文引用还原；原书图注全文：22-23 For Problem 19.
+    #todofig("22-23")[For Problem 19.]
+
+  + An astronaut with a total mass $M$ (including his equipment) has been accidentally separated from his spacecraft and is at rest with respect to the ship at a distance $d$. His tank contains a mass $m_"o"$ of oxygen ($m_"o" << M$) and is equipped with a nozzle through which the gas can be very rapidly ejected at an average speed of $v$. He must/* p.399 */ release oxygen for propulsion to get back to the spacecraft but also needs oxygen for breathing. He breathes oxygen at a rate $R$. \
+    #h(1em)\(a) If he releases an amount $m$ of oxygen for propulsion, what speed $v$ will he acquire? How long will it take him to reach the spacecraft? \
+    #h(1em)\(b) How long can he breathe on the remaining oxygen? \
+    #h(1em)\(c) If he is to return successfully to his craft, his breathing time, $t_"B"$, must be equal to (or greater than) his travel time $t_"T"$. What condition does this place on $m$? \
+    #h(1em)\(d) Calculate how much oxygen the astronaut may safely release for propulsion if $M = 100$ kg, $m_"o" = 0.5$ kg, $d = 45$ m, $v = 50$ m/sec, and $R = 2.5 times 10^(-4)$ kg/sec.
+
+  + #short-problem("22-5")[What is the direction of motion of the center of mass of the balls in Fig. 22-9 after the collision? (Section 5.)]
+
+  + While two 1-kg carts are moving along together with a velocity of 0.5 m/sec, a spring pushes them apart. One of them continues with a velocity of 0.7 m/sec, with its direction of motion unchanged. \
+    #h(1em)\(a) What is the velocity of the center of mass after the spring acts? \
+    #h(1em)\(b) What is the velocity of the other cart after it is pushed by the spring?
+
+  + A rocket is out in free space shooting out a stream of exhaust gases and picking up speed in the opposite direction. What happens to the center of mass of all the matter—that which is ejected and that which is left in the rocket?
+
+  + In Fig. 22-24, the large ball came in at the top of the picture and the little ball at the bottom. As you see, a collision took place in the middle. \
+    #h(1em)\(a) Draw the vectors which represent the change in the velocity of the large ball and the change in velocity of the small ball. Plot these vectors to the same scale and make sure that each one is in the right direction. \
+    #h(1em)\(b) Are these changes of velocity opposite in direction? \
+    #h(1em)\(c) Are they equal in magnitude? \
+    #h(1em)\(d) If their magnitudes differ, what should be their ratio? \
+    #h(1em)\(e) The mass of the large ball is 201 gm. What is the mass of the small ball?
+
+    // FIG 22-24: 照片（multiple-flash 频闪照片，深色背景：大球自画面顶部进入、小球自底部进入，中部碰撞后分开），印刷页 p.399 右栏整栏；原书图注全文：22-24 For Problem 24.
+    #todofig("22-24")[For Problem 24.]
+
+  + A 2.0-kg brick with no horizontal motion is dropped on a 2.0-kg cart moving across a frictionless table at 0.40 meter/sec. \
+    #h(1em)\(a) What is the change in velocity of the cart? \
+    #h(1em)\(b) What is the velocity of the center of mass of the system composed of cart and brick before the brick is dropped?
+
+  + An explosion blows a rock into three parts. Two pieces go off at right angles to each other, a 1.0-kg/* p.400 */ piece at 12 m/sec and a 2.0-kg piece at 8.0 m/sec. The third piece flies off at 40 m/sec. \
+    #h(1em)\(a) Draw a diagram to show the direction in which the third piece goes. \
+    #h(1em)\(b) What is its mass?
+
+  + The system shown in Fig. 22-25 consists of a 5.0-kg frame with a 1.0-kg and a 4.0-kg mass in the middle. At either end of the frame are stops made of putty. The two masses and the frame are mounted on Dry Ice pucks. (The mass of the Dry Ice is included in the values given above.) The center of mass of the whole system is at the center of the frame. An explosion pushes the two masses apart. The 1.0-kg mass goes off with a speed of 12 m/sec. Eventually each mass is trapped by the putty. \
+    #h(1em)\(a) What is the speed of the 4.0-kg mass immediately after the explosion? \
+    #h(1em)\(b) Where is the center of mass of the whole system after 1 sec? After 2 sec? \
+    #h(1em)\(c) What is the velocity of the frame and the attached masses after 100 sec? \
+    #h(1em)\(d) Describe the motion qualitatively from the time of explosion to 100 sec. \
+    #h(1em)\(e) How far does the frame move?
+
+    // FIG 22-25: 线条图（桌面上的框架：中央 1 kg 与 4 kg 两个质量、两端 putty 挡块，中央双向箭头与标注 v = 12 m/sec，四角支承点），印刷页 p.400 右栏上部；原书图注全文：22-25 For Problem 27.
+    #todofig("22-25")[For Problem 27.]
+
+  + A 20-kg car stands at rest on an 80-kg platform as shown in Fig. 22-26. The car can be driven along the platform by a motor and the platform, mounted on rollers, is free to move along the laboratory floor substantially without friction. A stroboscopic camera records any motions that occur. \
+    When the motor is turned on, a study of the photograph shows that over a period of 3.0 sec the platform acquired a velocity of 0.30 m/sec. \
+    #h(1em)\(a) What does the same photograph show for the velocity of the car at the end of the 3.0-sec period? \
+    #h(1em)\(b) With what force did the wheels of the car push against the platform? \
+    #h(1em)\(c) What was the relative velocity of the car along the platform at the end of the 3.0 sec? \
+    #h(1em)\(d) If you know only the relative motion of the car along the platform, what force would you calculate was needed to give the car this velocity in 3.0 sec? Can you explain why the force you calculate here is different from the one you found in Part (b)?
+
+    // FIG 22-26: 线条图（台车 car 置于装滚轮的长平台 platform 上，平台下一台照相机以三脚架向上拍摄），印刷页 p.400 右栏中部；原书图注全文：22-26 For Problem 28.
+    #todofig("22-26")[For Problem 28.]
+
+  + #short-problem("22-6")[What happens to the momentum of a car when it comes to a stop? (Section 6.)]
+
+  + A double star consists of two large masses that attract each other gravitationally. By observing the motion of both masses, we can see that they rotate around each other. \
+    #h(1em)\(a) What do you think happens to the momentum of each of the masses in a double star as time goes on? Explain your answer. \
+    #h(1em)\(b) When observed carefully, the bright star Sirius seems to wobble about, instead of having a uniform motion of the center of mass. From this and other evidence astronomers believe that Sirius has a dark companion. It is really a double star. How does this explain the peculiar observed motion?
+
+  + #short-problem("22-7")[Consider a collision between two particles in which light is emitted in a given direction. Since light exerts a pressure, it must have momentum. If the overall momentum (including the momentum of the light) is conserved, are the forces of interaction between the two particles equal and opposite? (Section 7.)]
+
+  + Figure 22-27 shows the hypothetical force-time graphs between two bodies; $F_(1-2)$ and $F_(2-1)$ are the forces with which the two bodies act on each other. \
+    #h(1em)\(a) Is the total final momentum different from the total initial momentum? \
+    #h(1em)\(b) Is momentum conserved throughout the collision?
+
+    // p.401：本页自 Fig. 22-27 图起，右栏为 FURTHER READING。
+    // FIG 22-27: 坐标图（纵轴 F 上端标 +、下端标 −，0 在轴中部；横轴 t；轴上一个矩形脉冲 F₁₋₂ 在轴上方、另一个 F₂₋₁ 在轴下方（下标 1-2、2-1），两矩形等宽），印刷页 p.401 左栏上部；扫描左缘裁切使图号印作 "-27"，据正文引用 Figure 22-27 还原；原书图注全文：22-27 For Problem 32.
+    #todofig("22-27")[For Problem 32.]
+]
+
+// p.401：FURTHER READING
+=== FURTHER READING
+
+These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
+
+BONDI, HERMANN, _Relativity and Common Sense._ Doubleday Anchor, 1964: Science Study Series. (Chapters 1, 2, 3, and 4)
+
+HOLTON, G., and ROLLER, D. H. D., _Foundations of Modern Physical Science._ Addison-Wesley, 1958. Conservation of momentum. (Chapter 17)

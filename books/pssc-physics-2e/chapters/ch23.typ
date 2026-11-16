@@ -296,8 +296,259 @@ For example, billiard-ball collisions are of this kind. The detailed forces betw
   Furthermore, we should note that we made one tacit assumption in finding $v'_1$ and $v'_2$. We assumed that there was a change in momentum in the interaction. It is possible even in our head-on collision to get another answer: if $v'_1 = v_1$ and $v'_2 = 0$, the momentum is unchanged and no energy transfers from one body to the other over the complete interaction. We shall not worry about this possible answer too much, however, because $m_1$ must pass right through $m_2$ in this case.
 ]
 
-// 本批次止于 p.414 右栏末句 "but observation shows"（未完，接 p.415）。
-// 加框栏目 ON THE DERIVATION OF THE FORMULAS FOR v'₁ AND v'₂ 原书印于 p.414 下半页双栏，此处按左栏→右栏顺序合并为单栏 #sidebar。
+// 加框栏目 ON THE DERIVATION OF THE FORMULAS FOR v'₁ AND v'₂ 原书印于 p.414 下半页双栏，此处按左栏→右栏顺序合并为单栏 #sidebar；其上主文句 "but observation shows" 跨页未完，续文从下段（p.415 起）接完。
+
+/* p.415 */that the kinetic energy of the balls is almost the same after they interact as it was before. Therefore, the forces must be functions only of the separation of the centers of the balls, and the forces are zero when the centers are apart by more than the diameter. In particular, then, we can use the last two equations with $m_1 = m_2$ to describe a head-on collision between a billiard ball in motion and one at rest. From the equations we then get $v'_1 = 0$ and $v'_2 = v_1$ or, in other words, if one billiard ball smacks another head on, the moving ball should stop and the ball at rest take off with the velocity the other used to have. That $m_1$ stops and $m_2$ goes on with the velocity $v_1$ is just what we observe, as Fig. 22-8 shows. // 疑似原书错误：此处印作 "Fig. 22-8"，按上下文应为本章 Fig. 23-8，照录待负责人核。
+
+The same kind of analysis is often of importance in modern high-energy physics. Here the colliding masses may be subatomic particles such as protons, neutrons, mesons, or hyperons. For some of their interactions we do not know the details of the forces. But sometimes we can pick out the elastic collisions by observing the kinetic energies before and after interaction.
+
+Sometimes visible masses (particles whose tracks we can see) collide with particles which
+
+// 加框栏目 DISCOVERY OF THE NEUTRON 原书印于 p.415 下半页双栏，按左栏→右栏顺序合并为单栏 #sidebar；图 23-14 原印于框内右栏上部，按内容顺序置于左右栏文字之间。
+#sidebar[
+  #align(center)[*DISCOVERY OF THE NEUTRON*]
+
+  Here is an outline of one of Chadwick's experiments leading to the discovery of the neutron. A sample of beryllium was bombarded by alpha particles from radioactive polonium, and the beryllium, in turn, was found to be giving off invisible, unknown particles (Fig. 23-14).
+
+  These invisible particles then struck either hydrogen or nitrogen atoms at rest. As a result of the collisions, protons or nitrogen nuclei were knocked out, and Chadwick measured their velocities.
+
+  Suppose we select head-on collisions by looking in the region H (see Fig. 23-14), and we assume that the collisions are elastic. Then, calling $m$ the mass of the invisible particle, and $v$ its velocity, and calling $m_p$ the mass of the protons and $v'_p$ their velocity, we have:
+
+  $ v'_p = frac(2 m, m + m_p) v. $
+
+  In the same way, calling the mass of nitrogen and its velocity $m_N$ and $v_N$,
+
+  $ v'_N = frac(2 m, m + m_N) v. $
+
+  In this equation we can replace $m_N$ by $14 m_p$ because, as we know, the mass of nitrogen is 14 atomic mass units and that of hydrogen is about 1 amu. (See Chapter 8.) After replacing $m_N$ by $14 m_p$, we divide the first equation by the second one. This eliminates
+
+  // FIG 23-14: 示意图（查德威克实验装置：Po 源、Be 靶、α particles、invisible particles 虚线束、右侧氢或其他原子靶标 H、protons or other nuclei，灰底），印刷页 p.415 右栏框内上部；原书图题全文：23-14 Diagram of Chadwick's apparatus.
+  #todofig("23-14")[Diagram of Chadwick's apparatus.]
+
+  the unknown velocity $v$ of the invisible particle with the result:
+
+  $ frac(v'_p, v'_N) = frac(m + 14 m_p, m + m_p). $
+
+  In his experiments, Chadwick measured the velocities $v'_p$ and $v'_N$. He found that the ratio $v'_p / v'_N$ was about 7.5. Therefore
+
+  $ frac(m + 14 m_p, m + m_p) approx 7.5 $
+
+  or
+
+  $ m approx 1.00 m_p. $
+
+  Chadwick repeated the experiment with other substances in place of hydrogen or nitrogen and found again that an invisible particle with about the mass of a proton fitted in with his measurements. He did a number of other experiments. All were consistent, and one of them determined the mass to within less than 1 percent. He had proved that the neutron exists.
+]
+
+/* p.416 */are invisible to us. If we assume that kinetic energy and momentum are conserved, and if we know the mass and the initial and final velocities of the visible particles, we can determine the mass of the invisible and the initial and final velocities of the invisible particles.
+
+In much the same way James Chadwick discovered the neutron in 1932. In his experiments protons at rest were hit by unknown invisible particles which came from a region where beryllium was bombarded by the alpha particles from polonium. After the collisions the tracks of protons could be "seen" and their kinetic energy measured. After examining a large number of collisions, Chadwick concluded that one kind of invisible particle of a mass almost equal to the proton would explain all the observations. Furthermore, when the invisible particles hit atoms, the energy transferred was just what was expected. The "invisible" particle that Chadwick thus discovered is called the neutron. It is one of the building blocks out of which atoms are made; but its existence was only suspected before Chadwick's work. One of Chadwick's experiments is described in more detail in the box.
+
+== Work and Kinetic Energy When More Than One Force Acts
+
+In much of this chapter we have studied the gains and losses of the kinetic energy of a body when it is acted on by a single external force. Even when we dealt with the interaction of two bodies, each body was acted on by a single force. If we now consider more than two bodies, each body will be acted on by the forces of interaction with every other body. How then do we find the changes in kinetic energy of the various bodies?
+
+Let us consider one of the bodies. How does the work which transfers kinetic energy in or out of the body depend on all the forces acting on it and on the distance through which it moves?
+
+We can arrive at the answer to our question in either of two ways. First, if we add all the forces acting on the body, we obtain the net or resultant force on it. This resultant force acting alone produces the same acceleration of the body as a whole—the same acceleration of the center of mass—as all the forces acting together. All our statements about work and kinetic energy are true if the force we use is the _net_ force. The kinetic energy we get this way is the energy of motion of the body as a whole, excluding the energy of internal motions like vibration or rotation of the parts about the center of mass.
+
+Second, we can compute the work done by any one of the forces acting during a specified part of the motion, and add together the amount of work done by each. The sum will be just equal to the work done by the net, or resultant, force. To see how this result comes about, suppose that the motion of the body is along the $x$ axis. Then the work done by each of the forces $F_a$, $F_b$ ... etc., acting on the body is:
+
+$ W_a = F_(a x) x, quad quad W_b = F_(b x) x .... $
+
+In each case it is the component of the force in the direction of the motion times the distance $x$ which the body moves. The total work is then the sum
+
+$ W &= W_a + W_b + ... \
+  &= (F_(a x) + F_(b x) + ...) x = F_x x, $
+
+where $F_x$ is the component of the net force along the direction of motion.
+
+In physical language each force represents the push or pull of some outside agency on the moving body. If the force is in the direction of motion, the work done by this force represents the transfer of energy from the outside agency
+
+// FIG 23-15: 线条图（滑块在桌面上以速度 v 滑动，左下箭头标 F_m、右上箭头标 v、圈注 ① 与 ②、桌面右下箭头标 F_t），印刷页 p.416 右栏下部；原书图题全文：23-15 A mass is sliding along an ordinary table with speed v. A horizontal frictional force F_m acts in region 1 on the lower surface of the mass, taking kinetic energy out of it. The loss of E_K is measured by the work done as the mass moves, slowing down as a result of this frictional force. A frictional force F_t on the table is exerted in region 2 on the surface of the table; it does no work, since the table does not move. The table gains no E_K. Where has this energy gone? Apparently it accumulates in the region of contact around 1 and 2, where we observe an increase in temperature.
+#todofig("23-15")[A mass is sliding along an ordinary table with speed $v$. A horizontal frictional force $F_m$ acts in region 1 on the lower surface of the mass, taking kinetic energy out of it. The loss of $E_K$ is measured by the work done as the mass moves, slowing down as a result of this frictional force. A frictional force $F_t$ on the table is exerted in region 2 on the surface of the table; it does no work, since the table does not move. The table gains no $E_K$. Where has this energy gone? Apparently it accumulates in the region of contact around 1 and 2, where we observe an increase in temperature.]
+
+/* p.417 */to the moving body. If the force is opposite to the direction of motion, the transfer is from the moving body to the outside agency. The net result of the whole process will depend on whether the resultant force is in the direction of motion or opposite to it. In the first case more energy is transferred to the moving body than is taken from it. In the second case more energy is taken out of the moving body than is supplied to it. In this way we can generalize the results of this chapter to apply to as many bodies or as many external forces as are present in a complex situation.
+
+== Loss of Kinetic Energy in a Frictional Interaction
+
+If a frictional force acts on a body—a force that does not depend just on the separation between two bodies—energy is apparently turned into some other form. The kinetic energy of the overall motion of the interacting bodies decreases and finally becomes zero.
+
+Consider the motion of a mass sliding on a tabletop. The frictional force exerted on the mass by the tabletop slows the mass down. The work done is the product of the force and the distance the mass moves. Because the force is opposite to the motion, it transfers energy out of the mass and hence the kinetic energy of the mass decreases by the amount of this transfer.
+
+To what is the energy transferred? There is an equal and opposite force exerted by the mass, acting on the table, but the table hardly moves under the influence of this force. Consequently this force on the table does practically no work, and the kinetic energy of the table does not increase appreciably. The kinetic energy of the mass is taken out, but it is not put into the kinetic energy of the table (Fig. 23-15).
+
+It is, however, common observation that the surfaces of the mass and of the table which have been in contact become warm. The energy taken out of the moving mass is associated with this increase in temperature. We can already get some idea of the connection between this temperature increase and the missing kinetic energy when we recall that the temperature of a gas is proportional to the average $m v^2$ of its
+
+// FIG 23-16: 点绘插画（橡皮泥球落地非弹性碰撞三阶段：左下落箭头、压扁形变、右上反弹箭头，灰底），印刷页 p.417 右栏上部；原书图题全文：23-16 An inelastic collision. The interaction begins when the ball of putty comes in contact with the floor. The ball is permanently deformed by the interaction and, on the rebound, the interaction ceases before the ball reaches the separation at which the interaction started. As a result, the speed on the rebound is less than the speed at which the ball came in.
+#todofig("23-16")[An inelastic collision. The interaction begins when the ball of putty comes in contact with the floor. The ball is permanently deformed by the interaction and, on the rebound, the interaction ceases before the ball reaches the separation at which the interaction started. As a result, the speed on the rebound is less than the speed at which the ball came in.]
+
+molecules (Section 9-5). This means that warming a body, raising its temperature, increases the kinetic energy of its molecular motions. The energy which does not appear as kinetic energy of the motion of the table as a whole may thus be found in the increased energy of motions of the molecules in the warmed regions of the table and the mass.
+
+Let us consider another example of a frictional interaction. When we drop a ball of putty, the interaction between the putty and the floor begins as soon as the ball and the floor come into contact. Forces then begin to act on the putty, slowing it down. Also, the shape of the ball is changed; and, on the rebound, the interaction stops when the ball is closer to the floor than when the interaction began (Fig. 23-16). The force between ball and floor at this position is now zero, whereas when the ball was moving down at this position, the force was not zero. As a result, the total kinetic energy is less after collision than before and the ball of putty bounces back, moving very slowly. The putty ball seems to lose kinetic energy permanently, but we find the putty warmer after collision with the floor than it was before. This interaction is much like that between the sliding mass and the table. In this example, however, the friction may all occur inside the putty ball when one part of the ball moves with respect to another.
+
+A collision in which the forces are smaller when the bodies separate than when the bodies come together is called an _inelastic_ collision. After inelastic collisions, a temperature rise is/* p.418 */ usually observed. In Chapter 25 we shall discuss how this increase in temperature is related to energy in another form. For the present we shall keep our attention on situations in which friction and heating effects can be neglected.
+
+== Conclusion
+
+What are the main things that we have found out in this chapter? In the first place, when a force is applied to a moving body, the transfer of energy to the body is given by the work: that is, by the distance the body moves times the component of the force in the direction of the motion. If the force is opposite to the motion, energy is taken from the body. If the force is in the direction of motion, energy is fed into the body. When more than one force acts on a body the net force changes the motion of the body; and correspondingly the total work measures the change in its kinetic energy.
+
+When two bodies interact and the force of interaction depends only on the distance between the bodies, the total kinetic energy after a completed interaction is the same as the total kinetic energy before the interaction. The collision of the two bodies is elastic.
+
+We can make the same kind of statement when many bodies interact. If they all start so far apart that the forces of interaction are zero and all end up far apart again, the kinetic energy at the beginning and at the end is the same. Some bodies may have gained kinetic energy, others may have lost it, but the total comes back to what it was. This statement about the equality of the total kinetic energy at the beginning and at the end of a completed interaction will be proved in general in the next chapter. Here we should emphasize that the statement is correct only if the interaction forces are functions of the separation of the bodies alone. In other words, the forces must be the same whether the bodies are approaching each other or moving apart.
+
+Forces of interaction are not always functions of separations alone. Recall the examples of the mass rubbing on the table and the putty ball bouncing on the floor. They show that when the forces depend on other things the kinetic energy of bulk motion seems to change permanently. But when this kinetic energy disappears a temperature rise is usually observed. Later we shall find how this temperature increase indicates that the kinetic energy has been transferred to another form.
+
+Even in the course of an elastic collision, the total kinetic energy of the bodies may appear to be lost temporarily. We have found that this lost kinetic energy can eventually be regained. As long as the forces of interaction depend only on the relative positions of the bodies, the "lost" kinetic energy is actually stored in the system. This stored energy we call _potential energy_. It is the subject of the next chapter.
+
+// FOR HOME, DESK, AND LAB 栏目原书印于 p.418 右栏下部至 p.421（页眉均为 FOR HOME, DESK, AND LAB），全部编号题即本章习题，按 ch21 先例并入 #sidebar；带 * 的题用 #short-problem。
+#sidebar[
+  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+
+  + Coal is burned in a city electric power plant to make steam to run a steam turbine that drives an electric generator. The city water department uses this electric supply to run an electric motor to pump water from a well into a standpipe on a hilltop. List, in order, all the energy changes that take place.
+
+  + A cable pulls a car up a mountain with a force of $4 times 10^(3)$ newtons at a velocity of 5 m/sec. It takes the car 5 minutes to reach the top. \
+    #h(1em)\(a) How much work is done in getting the car to the top of the mountain? \
+    #h(1em)\(b) How much work would be done to get the car up the mountain if it traveled 2.5 m/sec?
+
+  + A boat engine delivers energy at a rate of 3000 joules/sec (power of 3000 watts), driving the boat at a constant speed of 9 km/hr. What is the force resisting the motion of the boat?
+
+  + #short-problem("23-3")[Is it possible to exert a force and yet transfer no energy? (Section 3.)]
+
+  + A meter stick, mass 0.20 kg, is lying on a table near two blocks 10 cm high (Fig. 23-17). \
+    #h(1em)\(a) If you lift the stick, holding it horizontal, and put it on the blocks, how much work have you done? \
+    #h(1em)\(b) If you lift one end and set it on one block, and then lift the other end, setting it on the other block, how much work have you done in moving the stick?
+
+  + #short-problem("23-4")[What is the kinetic energy of a 1-kg hammer moving at 20 m/sec? (Section 4.)]
+
+  + #short-problem("23-4")[How does the kinetic energy of a car change when its speed is doubled? (Section 4.)]
+
+  + /* p.419 */#short-problem("23-4")[Two bodies of unequal mass each have the same kinetic energy and are moving in the same direction. If the same retarding force is applied to each, how will the stopping distances of the bodies compare? (Section 4.)]
+
+  + A force of 10.0 newtons acts on a 2.00-kg roller skate initially at rest on a frictionless table. The skate travels 3.00 meters while the force acts. \
+    #h(1em)\(a) How much work is done? \
+    #h(1em)\(b) How much energy is transferred to the skate? \
+    #h(1em)\(c) What is the final speed of the skate?
+
+  + Compare the kinetic energies of two objects, _A_ and _B_, identical in every respect except one. Assume that the single difference is: \
+    #h(1em)\(a) Object _A_ has twice the velocity of _B_. \
+    #h(1em)\(b) Object _A_ moves north, _B_ south. \
+    #h(1em)\(c) Object _A_ moves in a circle, _B_ in a straight line. \
+    #h(1em)\(d) Object _A_ is a projectile falling vertically downward; _B_ is a projectile moving vertically upward at the same speed. \
+    #h(1em)\(e) Object _A_ consists of two separate pieces attached by a light string, each equal in mass to the mass of _B_.
+
+  + A force of 30 newtons accelerates a 2.0-kg object from rest for a distance of 3.0 meters along a level,
+
+    // FIG 23-17: 线条插画三幅 (a)(b)(c)（米尺架在两木块上：整体水平抬起、抬起一端立于一块上、两端分别置于两块上），印刷页 p.419 左栏下部（插在第 11 题句中）；扫描左缘裁切使图号印作 "3-17"，据图号序列还原为 23-17；原书图题全文：23-17 For Problem 5.
+    #todofig("23-17")[For Problem 5.]
+
+    frictionless surface; the force then changes to 15 newtons and acts for an additional 2.0 meters. \
+    #h(1em)\(a) What is the final kinetic energy of the object? \
+    #h(1em)\(b) How fast is it moving?
+
+  + Estimate your kinetic energy (in joules) when you ride your bicycle on the road.
+
+  + A 2.0-kg stone whirls around on the end of a 0.50-m string with a frequency of 2.0 revolutions per second. \
+    #h(1em)\(a) What is its kinetic energy? \
+    #h(1em)\(b) What is the centripetal force on it? \
+    #h(1em)\(c) How much work is done by the centripetal force in one revolution?
+
+  + #short-problem("23-5")[In Fig. 23-8, do the two bodies repel or attract each other? (Section 5.)]
+
+  + A 100-kg mass moves 2.00 meters against a retarding force that increases linearly by 4.00 newtons for every 3.00 meters the mass moves (see Fig. 23-18). If the force is zero at the beginning, how much kinetic energy is lost?
+
+    // FIG 23-18: 坐标图（过原点直线，纵轴 Force in Newtons 刻度 0-4、横轴 Distance s in meters 刻度 0-3），印刷页 p.419 右栏中部；原书图题全文：23-18 For Problem 15.
+    #todofig("23-18")[For Problem 15.]
+
+  + #short-problem("23-7")[When do we call a collision _elastic_? (Section 7.)]
+
+  + #short-problem("23-7")[When a putty ball is thrown at a wall and sticks to it, does the force between the wall and the putty ball depend on the separation alone? (Section 7.)]
+
+  + #short-problem("23-7")[A 3-kg ball with a speed of 6 m/sec strikes another 3-kg ball moving 6 m/sec in the opposite direction. After collision each ball has a velocity equal in magnitude but opposite in direction to its initial velocity. Is this an elastic collision? (Section 7.)]
+
+  + #short-problem("23-8")[A rapidly moving mass $m_1$ strikes a mass $m_2$ at rest in a head-on elastic collision. How does $m_1$/* p.420 */ compare with $m_2$ if $m_1$ comes back along its path at a very low speed? (Section 8.)]
+
+  + /* p.420 */Suppose two bodies collide. When they approach from 10 to 5 cm the repulsive force between them is 3 newtons, and when they go apart from 5 to 10 cm the repulsive force is 1 newton. What will be the change of the total kinetic energy after the cycle of approaching and retreating from 10 to 5 and from 5 to 10 cm?
+
+  + A projectile from an antitank gun (which does not contain an explosive charge) has a mass of about 10 kg and a speed of $10^(3)$ m/sec. A freight car being moved around in a switchyard has a mass of about $10^(4)$ kg and a speed of 1 m/sec. What are their momenta? Their kinetic energies? Why does the projectile do much more damage than the freight car when it hits something?
+
+  + Two 3.0-kg bodies interact. At a given moment the first body is moving to the right at 0.50 m/sec and the second body is moving to the right at 0.30 m/sec, and so at that instant the speed of approach of one body as measured from the other is 0.20 m/sec. If the force of interaction is repulsive and equal to 0.10 newton, at what rate is the total kinetic energy decreasing at that time?
+
+  + A 1.5-kg body is at rest. It is "hit" head on by a body of mass 0.50 kg moving with a speed of 0.20 m/sec. The interaction force depends only on the separation of the two bodies. \
+    #h(1em)\(a) What is the final velocity of each body? \
+    #h(1em)\(b) In what direction does each move after the interaction?
+
+  + An object of mass $m_1$ and kinetic energy $E_K$ collides head on with an object of mass $m_2$ at rest. Assuming the force of interaction depends only on the separation, calculate the kinetic energy transferred if \
+    #h(1em)\(a) $m_2 = .01 m_1$ \
+    #h(1em)\(b) $m_2 = m_1$ \
+    #h(1em)\(c) $m_2 = 100 m_1$ \
+    What is the ratio of $m_1$ and $m_2$ when the transfer of kinetic energy is \
+    #h(1em)\(d) a maximum? \
+    #h(1em)\(e) very small? \
+    (_Note:_ To see this relationship more clearly, you may wish to find the energy transferred for additional values of $m_2$, and make a graph.)
+
+  + A 5.0-kg body is at rest. A 10-kg body approaches it with a velocity of 0.20 m/sec. The interaction force is zero when the separation is greater than 0.10 meter and is 4.0 newtons when the separation is less than this distance. (Note that some of the answers in this problem are easier to get if you use the conservation of momentum.) \
+    #h(1em)\(a) What is the kinetic energy of the masses before the interaction? \
+    #h(1em)\(b) What will be the kinetic energy of each mass after the interaction is complete? \
+    #h(1em)\(c) What will be the kinetic energy of each mass when the separation is at a minimum? Recall that the velocities at minimum separation are equal. \
+    #h(1em)\(d) What is the minimum separation? \[Your answer to part (c) tells you the net loss of kinetic energy of the two masses at minimum separation.\]
+
+  + An antiaircraft shell has a kinetic energy $E_K$ and a momentum $arrow(bold(p))$. Just then it explodes. What can you say about: \
+    #h(1em)\(a) the momentum of the pieces? \
+    #h(1em)\(b) the kinetic energy of the pieces?
+
+  + In one of the experiments that led to the determination of the mass of the neutron, Chadwick measured the velocity of protons that had been hit head on by neutrons. The velocity of the protons was $3.3 times 10^(7)$ m/sec. \
+    #h(1em)\(a) What was the velocity of the neutrons before and after collision with the protons? \
+    #h(1em)\(b) Chadwick also measured the velocity of nitrogen atoms hit head on by the neutrons. What was it? \
+    #h(1em)\(c) What was the velocity of the neutrons after each kind of collision?
+
+  + An empty freight car _A_ of mass $2.5 times 10^(4)$ kg (25 tons) coasts along a horizontal track at 2.0 m/sec until it couples to a stationary car _B_ of mass $5.0 times 10^(4)$ kg. There is little friction, and the brakes are off. \
+    #h(1em)\(a) What is the initial momentum of car _A_? \
+    #h(1em)\(b) What is the speed of the two cars as they move along the track after the interaction? \
+    #h(1em)\(c) What is the total kinetic energy before and after the impact? Is this an example of an elastic collision?
+
+  + A Dry Ice puck is acted upon by two forces $arrow(bold(F))_1$ and $arrow(bold(F))_2$ as shown in Fig. 23-19. Assume that in each case the body starts from rest. \
+    How much work is done on the body as it moves 2 meters if: \
+    #h(1em)\(a) $F_1 = 10$ newtons and $F_2 = 0$? \
+    #h(1em)\(b) $F_1 = 0$ and $F_2 = 10$ newtons? \
+    #h(1em)\(c) $F_1 = 10$ newtons and $F_2 = 10$ newtons?
+
+  + A Dry Ice puck has a mass of 5 kg. It is subjected to a constant force $arrow(bold(F))$ of 50 newtons at an angle of 60° above the horizontal for 2 seconds (Fig. 23-20). \
+    #h(1em)\(a) If the puck starts from rest, what is its change in momentum in the first two seconds the force is applied? \
+    #h(1em)\(b) How much work was done in these two seconds? (_Note:_ $E_K = 1/2 m v^2 = (m v)^2 / (2 m) = p^2 / (2 m)$.) \
+    #h(1em)\(c) What would happen if the force were doubled?
+
+  + /* p.421 */A 100-gm light bulb dropped from a high tower reaches a velocity of 20 m/sec after falling 100 m. About how much energy has been transferred to the air?
+
+  + Suppose you wish to determine the force your bicycle brakes are exerting on the bicycle when you brake hard without skidding. Assume the brakes grip the rim of the wheel. At your disposal is a tape to measure length and a road of known constant slope. Also, you know the total weight of the bicycle and yourself. You do not have a watch. How would you go about it?
+
+  + A horseshoe magnet of mass $m$ stands on end on a frictionless table. A steel ball bearing of mass $m$ is rolled toward the magnet from far away with velocity $v$ and goes through the magnet and far beyond. Assume the force of attraction $F$ changes with distance and is the same in front and behind the magnet. (See Fig. 23-21.) \
+    #h(1em)\(a) What is the final velocity of the ball? \
+    #h(1em)\(b) What is the final velocity of the magnet?
+
+    // FIG 23-19: 线条图（干冰盘受两力：圆盘右侧两箭头标 F₁ 与 F₂，弧形箭头标 90°），印刷页 p.421 左栏下部；扫描左缘裁切使图号印作 "3-19"，据图号序列还原为 23-19；原书图题全文：23-19 For Problem 29.
+    #todofig("23-19")[For Problem 29.]
+
+    // FIG 23-20: 线条图（桌上滑块受与水平虚线成 60° 的力箭头 F），印刷页 p.421 左栏底部；扫描左缘裁切使图号印作 "1-20"，据图号序列还原为 23-20；原书图题全文：23-20 For Problem 30.
+    #todofig("23-20")[For Problem 30.]
+
+    // FIG 23-21: 线条插画（桌面上的马蹄形磁铁，钢球沿虚线轨迹滚向磁铁并穿过，右上方另有一小球），印刷页 p.421 右栏上部；原书图题全文：23-21 For Problem 33.
+    #todofig("23-21")[For Problem 33.]
+
+  + What would be the kinetic energy of a 2.0-kg ball moving in a circle of 1.0-m radius 300 times per minute? What would the kinetic energy be if the ball were split into four equal parts, each 90° apart on the circle, with the same motion as before? Would the kinetic energy change if the 2.0-kg ball were formed into a continuous ring 2.0 m in diameter turning at the same rate?
+]
+
+=== FURTHER READING
+
+These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
+
+ANDRADE, E. N. DA C., _An Approach to Modern Physics_. Doubleday Anchor, 1956. Heat and energy. (Chapter 2)
+
+BONNER, FRANCIS T., and PHILLIPS, MELBA, _Principles of Physical Science_. Addison-Wesley, 1957. A good overview of momentum, work, and energy. (Chapter 10)
+
+GAMOW, GEORGE, _Gravity_. Doubleday Anchor, 1962: Science Study Series. (Chapters 4 and 6)
+
+HOLTON, G., and ROLLER, D. H. D., _Foundations of Modern Physical Science_. Addison-Wesley, 1958. (Chapter 18)
 
 
 

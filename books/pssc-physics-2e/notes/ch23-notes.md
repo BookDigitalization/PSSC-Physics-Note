@@ -92,3 +92,84 @@
 - 未录入：**p.415–421**（本章余下 7 页），含 p.415 的 "DISCOVERY OF THE NEUTRON" 加框栏目、图 23-14、章末 Problems 等。
 - **停点**：本批次止于 **p.414 右栏末句 "but observation shows"（未完句）**。已渲染 p.415 首部确认：p.415 左栏首句为 "that the kinetic energy of the balls is almost the same after they interact as it was before."，与 p.414 末句合成 "but observation shows that the kinetic energy of the balls is almost the same after they interact as it was before."
 - **下一批从 p.415 接续**：在 `ch23.typ` 末尾 `#sidebar` 之后，以行内 `/* p.415 */` 接 "that the kinetic energy of the balls is almost the same after they interact as it was before."，随后录入 p.415–421 余下全部内容（含 "DISCOVERY OF THE NEUTRON" 栏目、图 23-14、章末 Problems 与 short problems）。
+
+# ch23 录入笔记（续录批次：p.415–421）
+
+录入员：第 23 章续录（收尾）批次。全章 p.402–421 至此完整。
+
+## ① 完成页范围 / 逐页看图清单 / 改动文件
+
+- 完成印刷页：**p.415–421（共 7 页）**，从 p.414 右栏末断句 "but observation shows" 行内 `/* p.415 */` 续接，补完整章。
+- 逐页看图（整页 200 dpi，ViewImage 逐张）：**p0414（只核断点）、p0415、p0416、p0417、p0418、p0419、p0420、p0421 —— 8 页全部看过**。
+- 局部放大（clip，放 `build/agents/cont-ch23/clips/`，经 `uv run python`；共 5 轮批量生成 30 张，均针对公式/图注/题号逐字确认，**未用于补写正文**）：
+  - p.415：主文左右栏、DISCOVERY OF THE NEUTRON 框左右栏（全部公式 v'_p、v'_N、比值 ≈ 7.5、m ≈ 1.00 m_p）、图 23-14 图题
+  - p.416：右栏公式 W_a/F_ax、W 合式、图 23-15 图题（补裁图题尾部确认 F_t、E_K）
+  - p.417：左栏末行 "average mv²"（500 dpi 确认 **v 上无横杠**，斜体 m v²）、图 23-16 图题
+  - p.418：左右栏整栏（23-11 Conclusion、FOR HOME 题 1–7 细节）
+  - p.419：左右栏整栏（题 8–19、图 23-17/23-18 图题与坐标轴标注）
+  - p.420：左右栏整栏（题 19 续–30、W_b 公式行 600 dpi 确认末尾 **4 个点**、题 30 Note 公式竖式分式、题 25 Note 与 (a) 项位置）
+  - p.421：左右栏整栏（题 31–34、图 23-19/20/21 图题、FURTHER READING 四条书目）
+- 改动/新建文件（仅在允许范围内）：
+  - `books/pssc-physics-2e/chapters/ch23.typ`（末尾追加本批次全部内容；删除过时停点注释并改写为衔接说明）
+  - `books/pssc-physics-2e/notes/ch23-notes.md`（追加本小节）
+  - `build/agents/cont-ch23/`：`main.typ`、`out.pdf`、`clip.py`、`pages/p0414..p0421.png`、`clips/*.png`、`c-*.png`、`d-*.png`（临时）
+- 未执行 git 操作；未改 `common/`、`main.typ`、`CHAPTERS.md`、`REVISIONS.md`、`CHECKLIST.md`、`TERMINOLOGY.md`、其它章文件、`original/`。
+
+## ② 结构与页界
+
+- 新增节：23-9 Work and Kinetic Energy When More Than One Force Acts（p.416）；23-10 Loss of Kinetic Energy in a Frictional Interaction（p.417）；23-11 Conclusion（p.418）；=== FURTHER READING（p.421，不编号三级标题，按 ch01–ch04 先例）。节号由组件生成。
+- 新增栏目：DISCOVERY OF THE NEUTRON（p.415 下半页框栏，按左栏→右栏合并为单栏 `#sidebar`，图 23-14 按内容顺序置于左右栏文字之间）；FOR HOME, DESK, AND LAB（p.418 右栏–p.421，**本章全部编号题 1–34 即该栏目内容**，按 ch21 先例并入 `#sidebar`，未用 `#exercise`）。
+- 页界标记：`/* p.415 */`（断句续接处，行内）、`/* p.416 */`（"collide with particles which / are invisible to us"，因框栏隔断，置于续段行首）、`/* p.417 */`（"outside agency / to the moving body"）、`/* p.418 */`（"a temperature rise is / usually observed"）、`/* p.419 */`（FOR HOME 题 8 行首）、`/* p.420 */`（题 19 句中 "How does m₁ / compare with m₂"）、`/* p.421 */`（FOR HOME 题 31 行首）。
+- 带 * 题（9 个）：4（23-3）、6、7、8（23-4）、14（23-5）、16、17、18（23-7）、19（23-8），均 `#short-problem("节号")` 包裹，括号内节号照录。
+- 图 23-17、23-18、23-19、23-20、23-21 占位均置于所属列表项内部（缩进续行），避免打断 `+` 列表编号（首轮编译发现图在列表项之间会使编号重启，已修复并复验）。
+
+## ③ unclear / todofig 清单
+
+- `#unclear`：**0 处**。
+- `#todofig`（**7 个**，均附 `// FIG 23-N: 类型、印刷页、图题全文` 注释）：
+
+| 图号 | 印刷页 | 类型 |
+|---|---|---|
+| 23-14 | p.415 | 示意图（查德威克装置：Po、Be、α particles、invisible particles、H、protons or other nuclei） |
+| 23-15 | p.416 | 线条图（桌面滑块，标 F_m、v、①、②、F_t） |
+| 23-16 | p.417 | 点绘插画（橡皮泥球落地碰撞三阶段） |
+| 23-17 | p.419 | 线条插画三幅 (a)(b)(c)（米尺与两木块；图号扫描印作 3-17，据序列还原） |
+| 23-18 | p.419 | 坐标图（Force in Newtons 0–4 / Distance s in meters 0–3 过原点直线） |
+| 23-19 | p.421 | 线条图（干冰盘两力 F₁、F₂ 夹角 90°；图号扫描印作 3-19，还原） |
+| 23-20 | p.421 | 线条图（滑块受 60° 力 F；图号扫描印作 1-20，还原） |
+| 23-21 | p.421 | 线条插画（马蹄形磁铁与钢球虚线轨迹） |
+
+- 图题处理：23-17/18/19/20/21 原书图题即 "For Problem N."，无编号前缀问题；23-14/15/16 图题全文照录于注释与 caption。
+
+## ④ 疑似原书错误 / 体例注意（均照录，未改）
+
+1. **p.415 右栏 "as Fig. 22-8 shows."**：按上下文（m₁ 停止、m₂ 以 v₁ 前进）应指本章 Fig. 23-8（p.409）。400 dpi 放大确认原书确印 "22–8"，疑似原书笔误，**照录**，源码加注，待负责人核。
+2. p.416 公式 `W_b = F_(b x) x ....` 末尾为 **4 个点**（600 dpi 确认；同页其余省略号为 3 点），疑原书句末省略号带句点体例，照录。
+3. p.415 框内下标 p/N、p.416 图题下标 m/t/K 原书均印正体；本章节内已有记号（$E_K$、$v_c$、$F_x$ 等）按前批为斜体下标，本批沿用斜体以保持章内一致（未逐处改用引号正体），登记供整书统一时参考。
+4. p.415 断句续接：原书框栏 ON THE DERIVATION...（p.414）与 DISCOVERY OF THE NEUTRON（p.415）均插在未完句与续句之间，按 ch23 前批先例框栏居中、续句另起段行内 `/* p.N */` 接排。
+
+## ⑤ 识别订正（看图确认，避免凭常识补写）
+
+- 图 23-15 标注为 **F_m / F_t**（整页初看误作 F_f1/F_f2；400 dpi 放大确认下标为 m 与 t），图题同。
+- p.417 "the average $m v^2$ of its"：500 dpi 确认 v 上**无**横杠。
+- p.416 "3000 joules/sec (power of 3000 watts)**,** driving the boat"（逗号非句号）。
+- p.420 题 21 "a mass of about 10 kg"（非 10¹ kg）与 "$10^4$ kg"；题 24 "(a) $m_2 = .01 m_1$"（小数点前无 0，照录）。
+- p.421 图 23-21 图题 "23-21 For Problem 33."；FURTHER READING 四条书目逐字核对（ANDRADE _An Approach to Modern Physics_ 1956 Chapter 2；BONNER & PHILLIPS _Principles of Physical Science_ 1957 Chapter 10；GAMOW _Gravity_ 1962 Chapters 4 and 6；HOLTON & ROLLER _Foundations of Modern Physical Science_ 1958 Chapter 18）。
+- 断字还原（perma-nently、trans-ferred、mo-mentum 等）；OCR 文字层仅用于定位，未复制。
+
+## ⑥ 单章编译结果
+
+- `typst compile build/agents/cont-ch23/main.typ build/agents/cont-ch23/out.pdf --root . --font-path fonts --ignore-system-fonts`：**exit 0，无任何输出 → 无错误、无警告**（两轮：初版与列表编号修复版均通过）。
+- 产物 PDF 22 页（模板 front matter 4 页 + 正文 18 页）。导出 `c-14..c-22.png`、`d-19..d-22.png`（100 ppi）**逐页核对**：断句衔接（"but observation shows / that the kinetic energy..."）、DISCOVERY OF THE NEUTRON 框全部公式、23-9 三式（含 `W_b = F_(b x) x ....`）、23-10/23-11 两节、FOR HOME 题 1–34 编号连续（修复列表中断问题后复验）、9 个 short-problem 带星样式、图 23-14–23-21 占位与图题、FURTHER READING，均渲染正确，无解析错误、无多余空格、无孤立标题。
+
+## ⑦ 障碍
+
+- `clip.py` 期间的 MuPDF `unknown keyword: 'Qq'` 警告为已知可忽略；一次 `uv run python -c` exit 1 无输出（W_b 裁剪），重跑成功（疑似瞬时，与前批 clip6.py 同象）。
+- Git Bash 本批未复现 `add_item` 崩溃，全部命令在 Git Bash 完成。
+- 首轮编译发现 FOR HOME 列表中 `#todofig` 放在列表项之间会使编号重启（16 起重计为 1）；把图占位缩进并入所属列表项内修复，复验通过。此坑建议登记 pitfalls（列表项之间的块元素会终止 `+` 列表）。
+- ViewImage 对同一路径（及内容相同图）去重：d-19.png 与 c-19.png 内容一致被判"identical"，改用 cp 新文件名重看（实际页 19 未变化，无需重看）。
+
+## ⑧ 全章状态
+
+- **ch23 全章 p.402–421 已录完**（前批 p.402–414 + 本批 p.415–421），无遗留页。
+- 全章 todofig 共 21 个（23-1…23-13 前批 14 个 + 本批 7 个），待插图批次替换。

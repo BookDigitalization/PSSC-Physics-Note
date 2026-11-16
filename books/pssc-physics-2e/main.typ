@@ -37,10 +37,16 @@
 #include "/books/pssc-physics-2e/chapters/ch21.typ"
 #include "/books/pssc-physics-2e/chapters/ch22.typ"
 #include "/books/pssc-physics-2e/chapters/ch23.typ"
+#include "/books/pssc-physics-2e/chapters/ch24.typ"
+#include "/books/pssc-physics-2e/chapters/ch25.typ"
 
-// 后续批次：ch22 p.391–401（p.391 顶部是 Fig. 22-18 整幅图，从其图注接续）、
-// ch23 p.415–421（p.414 末句 "but observation shows" 断句，p.415 起续）、ch24–ch25、
-// #part("Part IV — Electricity and Atomic Structure")、
-// #part("Part IV — Electricity and Atomic Structure")、
-// ch26–ch34，最后 back matter（Appendix / Index / Answers to Short Problems）。
+#part("Part IV — Electricity and Atomic Structure")
+
+#include "/books/pssc-physics-2e/chapters/ch26.typ"
+#include "/books/pssc-physics-2e/chapters/ch27.typ"
+
+// 后续批次：ch24 p.434–443（p.433 末句 "…between the earth M and a satellite m" 断句）、
+// ch25 p.456–462（p.456 起新节 25-7 Conservation of Energy）、ch26 p.475–482、
+// ch27 p.494–505（p.493 末句 "As we haul the" 断句）、ch28–ch34，
+// 图版插页 18-A…18-H，最后 back matter（Appendix / Index / Answers to Short Problems）。
 // back matter 的一级标题不编号，照原书写全称。
