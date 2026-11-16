@@ -138,4 +138,187 @@ Ohm's law says that the current in a metal wire is proportional to the potential
 
 Now we add the electric field to our picture. In the short time between collisions, it accelerates the electrons along the wire. The small extra velocity which the electrons acquire along the wire is just proportional to the strength of the field and to the time between collisions. Because of the random changes in direction at each collision, or at worst after every few collisions, the extra velocity along the wire is wiped out and has to be reestablished by the action of the field. Our complete picture then looks like this: the electrons rush around in all directions at huge speeds, but superposed on top of these random motions is a small systematic velocity along the wire. This systematic velocity is proportional to the strength of the field and to the time between collisions. With a potential difference of a few volts across a meter of wire, the systematic velocity is about a centimeter a second. It is this systematic velocity that results in a current. The bigger the systematic velocity the bigger the current; so the current is proportional to the electric field. Our model therefore predicts the experimental result embodied in Ohm's law.
 
-The model also makes another prediction about the electrical resistance. It should increase with increasing temperature. As the temperature goes up, so does the speed of the electrons. Therefore the time between collisions diminishes; and the same field yields less current. This conclusion agrees with the experimental observation that the resistance usually does become greater. This agreement is not perfect, however; detailed experiments show that the resistance usually increases in direct proportion to the temperature, while the model predicts that the resistance should be proportional to only its square root. The discrepancy is explained by two facts. In the first place, because of its high density, we should not expect the electron gas to behave like an ideal gas. The electrons are so close together that the forces between them always influence their motion. Secondly, when a gas of identical particles is dense, quantum effects, which we shall
+The model also makes another prediction about the electrical resistance. It should increase with increasing temperature. As the temperature goes up, so does the speed of the electrons. Therefore the time between collisions diminishes; and the same field yields less current. This conclusion agrees with the experimental observation that the resistance usually does become greater. This agreement is not perfect, however; detailed experiments show that the resistance usually increases in direct proportion to the temperature, while the model predicts that the resistance should be proportional to only its square root. The discrepancy is explained by two facts. In the first place, because of its high density, we should not expect the electron gas to behave like an ideal gas. The electrons are so close together that the forces between them always influence their motion. Secondly, when a gas of identical particles is dense, quantum effects, which we shall/* p.538 */ study later in this book, become important. When these effects are included, the improved model is in accurate correspondence with the experimental facts. Our model remains useful as one of the essential steps to a more complete description.
+
+== An Overall View of a Circuit
+
+When a battery lights a flashlight bulb, runs an electric motor, or maintains the current in an electrolytic cell, the battery delivers energy to the external circuit (the bulb, the motor, or the electrolytic cell). There this energy is transformed into heat, or into mechanical energy. If the circuit contains a radio tube with a heated filament, the electrons gain a large amount of kinetic energy as they cross the vacuum from the filament and crash into the plate. In a tube designed so that the electrons hit a small region of the plate, they may make it white hot. In a metal wire the energy supplied by the battery also goes initially into kinetic energy of motion of the electrons. Then as the electrons collide with the atoms of the wire this kinetic energy is transformed into the energy of random motion of the atoms. Because the collisions take place frequently, the electrons never acquire much kinetic energy. The energy fed in becomes heat almost at once. If the circuit contains a motor, most of the energy may be used to raise weights, though some of the energy always comes out as heat.
+
+Let us think of the circuit sketched in Fig. 29-12. Each electron passing from filament to plate acquires a kinetic energy proportional to the potential difference maintained between them by the battery. Each electron that goes across takes one negative charge from the filament and cancels one positive charge at the plate. If you disconnected the battery by opening the switch, the current would soon stop. With the battery connected, when one electron moves across, another one is forced along the wire from the negative battery terminal, taking the place of the one that has left. A current equal to the current from filament to plate is thus flowing through the wire. A small electric field in the wire forces the electrons to move. So when the current flows, the different parts of the conducting wire are not exactly at the same potential. If the wire is long and thin enough, and if the current is sufficiently great, the potential difference from one end to the other will be big enough for us to measure.
+
+// FIG 29-12: 线条图（灰底：圆形二极管管内画灯丝与板极，管内画虚线电子束并标 +，两条螺旋导线自管子两极引到下方电池，电池两极标 −、+），印刷页 p.538 右栏下部；原书图题全文：29-12 A large potential difference moves electrons from filament to plate in a diode.  Smaller potential differences move the electrons in the wires.
+#todofig("29-12")[A large potential difference moves electrons from filament to plate in a diode. Smaller potential differences move the electrons in the wires.]
+
+The potential difference between the battery terminals—the energy per elementary charge supplied by the battery—is split up into potential differences across the various elements of the circuit. A small potential difference drives the electrons from the negative battery terminal to the filament. It accounts for the energy given to each electron and then dissipated in heat as the electron moves through the wire. A large potential difference accelerates the electrons from the filament to the plate and accounts for the kinetic energy with which they crash into the plate. Finally, another small potential difference drives the electrons through the wire back to the positive battery terminal. The sum of these potential differences is the energy per elementary charge moved through the battery. All this energy is dissipated, heating the wires or heating the plate. All this energy is supplied by the battery.
+
+How the potential difference imposed by the battery is divided between the various elements of a circuit and how large the current is for a given potential difference depends on the physical nature of the circuit elements. In Section 29-4 we have examined the relation between the currents that occur and the potential differ/* p.539 */ences for a few circuit elements. We can now apply what we learned there to more complicated circuits containing more than one circuit element.
+
+// FIG 29-13: 坐标图（上下两幅同型坐标图：纵轴 I、横轴 V，无刻度数字；上图曲线旁标 circuit element no. 1（S 形趋于饱和），下图标 circuit element no. 2（近直线），各有一条竖直虚线自曲线上的点落到横轴），印刷页 p.539 左栏上部；原书图题全文：29-13 I-V curves for two circuit elements.
+#todofig("29-13")[I-V curves for two circuit elements.]
+
+Suppose that we have two circuit elements for which the curves of current vs. potential difference are known, for example, the circuit elements represented by the graphs of Fig. 29-13. If these two elements are connected in parallel as in Fig. 29-14, the potential difference $V$ across their ends from $A$ to $B$ is _automatically_ the same for both elements. The current that comes in at $A$ and goes out at $B$ splits up, and part of it passes through each circuit element. The total current is the sum of the currents through the two elements. It can be found by adding the current $I_1$ that flows through element 1 at the particular value for the potential difference and the current $I_2$ that flows through element 2 at the same value of the potential difference. By adding up the two currents determined from Fig. 29-13 at each value of potential difference, we can make a graph of the total current $I = I_1 + I_2$ passing from $A$ to $B$ versus the potential difference $V$ (Fig. 29-15).
+
+// FIG 29-14: 线条电路图（两个方框分别标 circuit element no. 1 与 circuit element no. 2，并联于左节点 A 与右节点 B 之间，A、B 处画结点圆点并左右引出导线），印刷页 p.539 右栏上部；原书图题全文：29-14 Two circuit elements connected in parallel.
+#todofig("29-14")[Two circuit elements connected in parallel.]
+
+// FIG 29-15: 坐标图（纵轴 I、横轴 V，无刻度数字；三条自原点出发的曲线：实线最陡，两条虚线居下，其中一条渐趋饱和），印刷页 p.539 右栏中部；原书图题全文：29-15 I-V curve for the equivalent circuit element made by placing the circuit elements of Fig. 29-13 in parallel.  It is obtained by adding the currents of the two individual circuit elements when the potential difference has the same value for both.
+#todofig("29-15")[I-V curve for the equivalent circuit element made by placing the circuit elements of Fig. 29-13 in parallel. It is obtained by adding the currents of the two individual circuit elements when the potential difference has the same value for both.]
+
+In this way we combine the two elements in parallel into a new single element represented by the new $I$ versus $V$ graph. This procedure can be extended to handle more circuit elements in parallel by adding the individual currents at each potential difference. Thus, we can always replace a group of circuit elements connected in parallel by an equivalent circuit element that acts in the same way as the whole parallel combination.
+
+For any potential difference $V$ across the parallel combination the energy per elementary charge is still given by the potential difference. Consequently, the power used in the parallel combination is $I V$, where $I$ is the total current—the current that flows through the combination viewed as a single element. This power used is/* p.540 */ made up of the power used in each of the individual elements. For example, if there are two elements,
+
+$ I V = I_1 V + I_2 V, $
+
+where $I_1$ and $I_2$ are the currents through the individual elements that we have connected in parallel. In this equation, each of the terms on the right is the power used in a particular individual circuit element, and their sum on the left is the total power consumed by the whole group combined in parallel.
+
+If we connect individual circuit elements in series, the analysis is somewhat different. The same current must flow through each of the individual elements. Let us start by assuming that this current has a particular value. By using the graphs of current vs. potential difference for each individual circuit element, we can read off the corresponding potential differences. Then to find the potential difference from one end of the series circuit to the other, we must add all of these individual potential drops. On Fig. 29-13, we have marked the same current on each of the current vs. potential difference curves and indicated by the dashed lines how to find the corresponding potential drops. When these two elements are in series, the potential drop across the series circuit is given by the sum of the two potential drops we read on the horizontal axes of the individual $I$ versus $V$ graphs. By following this scheme for each possible current, we can establish the relation between the current and the potential difference across the whole series circuit. We can again graph it as a curve of current vs. potential difference (Fig. 29-16). In this way we can turn the series circuit into an equivalent single circuit element represented by this new curve of current vs. potential difference.
+
+Now that we have found the behavior of this equivalent single circuit element, we can find the current that will flow through the series circuit when any specified potential difference is applied across its ends. As always, this potential difference represents the energy used per elementary charge passing through the circuit. Again the power consumed is $I V$, where $V$ is the potential difference from one end to the other of the whole series circuit. In this case, however, $V$ is the sum of the individual poten/* p.541 */tial drops across the individual elements forming the series circuit. If the circuit is made of two elements, that sum is $V = V_1 + V_2$. Consequently,
+
+$ I V = I V_1 + I V_2. $
+
+In this equation the power consumption of each element is represented by a term on the right-hand side; and the total power consumption $I V$ is just the sum of the power used in each individual element.
+
+We have seen how the potential differences and the currents actually come into adjustment in a real circuit. The results fit into our overall view of a circuit. In every case the sum of the potential difference taken in series around the circuit matches up with the EMF's of the batteries or generators supplying the energy per elementary charge. The energy passed out per elementary charge is equal in each circuit element to the difference in potential from one end of the element to the other. The energy thus transferred into other forms such as chemical stored energy, mechanical energy or heat is supplied by the applied EMF; and the conservation of energy shows us that the sum of the potential differences is always equal to that applied EMF.
+
+// FIG 29-16: 坐标图（纵轴 I、横轴 V，无刻度数字；三条自原点出发的曲线：实线最陡，虚线居中，点线最低渐趋平缓），印刷页 p.540 右栏下部；原书图题全文：29-16 I-V curve for the equivalent circuit element when the circuit elements of Fig. 29-13 are connected in series.  It is obtained by adding the potential differences across the two circuit elements when the current has the same value through both.  You can visualize this addition by looking at the picture from the left.  There if you pick a given current, the potential difference needed to produce it in circuit element 1 is given by the distance along the V axis to the dotted curve.  The potential difference needed to produce this current in circuit element 2 is given by the distance along the V axis to the dashed curve.  The sum of these two potentials is the potential difference needed across the two circuit elements in series to produce the same current.
+#todofig("29-16")[I-V curve for the equivalent circuit element when the circuit elements of Fig. 29-13 are connected in series. It is obtained by adding the potential differences across the two circuit elements when the current has the same value through both. You can visualize this addition by looking at the picture from the left. There if you pick a given current, the potential difference needed to produce it in circuit element 1 is given by the distance along the $V$ axis to the dotted curve. The potential difference needed to produce this current in circuit element 2 is given by the distance along the $V$ axis to the dashed curve. The sum of these two potentials is the potential difference needed across the two circuit elements in series to produce the same current.]
+
+// p.541 章末栏目：FOR HOME, DESK, AND LAB 从本页开始（习题 1–27 跨 p.541–545；p.542–545 页眉均为 FOR HOME, DESK, AND LAB，章末无独立 Problems 标题，习题全部并入本栏目）。
+#sidebar[
+  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+
+  + #short-problem("29-1")[What can you conclude about the field in a current-carrying wire from the fact that the current is always in the direction of the wire? (Section 1.)]
+
+  + #short-problem("29-1")[A uniform high-resistance wire, 10 meters long, is connected to a battery having an EMF of 30 volts as in Fig. 29-3. What is the electric field in this wire? (Section 1.)]
+
+  + #short-problem("29-1")[Assume that a second wire, identical to the first, is connected in parallel with the wire of the previous problem. What changes will occur in the electric field? (Section 1.)]
+
+  + #short-problem("29-1")[If a uniform high-resistance wire, 20 meters long, is connected to a 30-volt battery, what is the potential difference between two points 3 and 15 meters from one end? (Section 1.)]
+
+  + \(a) How would you connect a 90-volt "B" battery and a 1.5-volt flashlight cell to obtain the maximum potential difference? \
+    #h(1em)\(b) How big is that potential difference? \
+    #h(1em)\(c) Suppose you disconnect the 90-volt battery, turn it end for end, and then reconnect it. What potential difference do you get?
+
+  + \(a) Plot the electric field intensity against position along _AB_ for the cases shown in Fig. 29-17. The circuits in (2) and (3) are the same as in (1), except that in (2) _AC_ consists of two parallel lengths of the same uniform wire and in (3) there are two large parallel plates at _C_ whose separation is $1\/3$ the distance _AB_. The EMF of the battery is the same in every case. \
+    #h(1em)\(b) Plot the difference in potential between _B_ and each intermediate point against position along _AB_ for the three cases.
+
+    // FIG 29-17: 线条电路图（整页宽框图，三幅并排小图 (1)(2)(3)：各画矩形导线回路接下方电池（+ − 标极）；(2) 中 A 到 C 之间画双线（两根平行导线）；(3) 中 C 处画两块竖直平行板），印刷页 p.541 页底；原书图题全文：For Problem 6.（原书此图题无图号前缀，正文题 6 引用 Fig. 29-17，编号按 29-17 处理）
+    #todofig("29-17")[For Problem 6.]
+
+  + Two uncharged parallel plates are connected as shown in Fig. 29-18. When the switches are closed, connecting the plates to a 270-volt battery, charges flow until each plate has $6.4 times 10^(-9)$ coulomb. \
+    #h(1em)\(a) How much work does the battery do in charging the plates? \
+    #h(1em)\(b) How much energy is stored in the charged plates? \
+    #h(1em)\(c) Where does the rest of the energy go?
+
+    // FIG 29-18: 线条电路图（左为两条水平平行板，经导线各接一开关，上支串接锯齿电阻，右下为电池盒，接线端标 +、−），印刷页 p.541 右栏上部；原书图题全文：29-18 For Problem 7.
+    #todofig("29-18")[For Problem 7.]
+
+  + The two plates of Problem 7 are charged with the 270-volt battery so that each plate has $6.4 times 10^(-9)$ coulomb or $4.0 times 10^10$ elementary charges. The battery is disconnected and the negative plate is heated until electrons are emitted from its surface and accelerated toward the positive plate. \
+    #h(1em)\(a) What is the kinetic energy in joules of an electron arriving at the positive plate when this process has just begun? \
+    #h(1em)\(b) What is the kinetic energy of one of these electrons when $3.0 times 10^10$ elementary charges are left on the negative plate? \
+    #h(1em)\(c) What is the total kinetic energy which these electrons bring to the positive plate if the process/* p.542 */ continues until the plates are completely discharged?
+
+  + #short-problem("29-2")[Why is it desirable that an electrometer should not remove much charge from the object on which it takes a reading? (Section 2.)]
+
+  + #short-problem("29-2")[Under what condition can you use a current-type voltmeter to measure potential difference between two points in a closed circuit? (Section 2.)]
+
+  + Suppose you were given two electrometers which measure potential differences in the 10,000-volt range. One of them is calibrated but the other is not. You are also given a glass rod and a piece of cloth, but you are forbidden to buy any batteries. Can you calibrate the second electrometer by connecting it to the first?
+
+  + An electron gun shoots a stream of electrons between two deflecting plates of length $l = 6.0$ cm (Fig. 29-19). The electron mass is $0.91 times 10^(-30)$ kg. The potential difference between the filament and plate of the gun is 2500 volts ($2.5 times 10^3 times 1.6 times 10^(-19)$ joule per elementary charge). The electric field $E$ between the deflecting plates is 1000 newtons per coulomb (1000 newtons per $6.25 times 10^18$ elementary charges). \
+    #h(1em)\(a) If the deflecting plates are separated by 0.20 cm, what is the potential difference from one deflecting plate to the other? \
+    #h(1em)\(b) What is the speed of the electrons leaving the gun? \
+    #h(1em)\(c) How long do the electrons take to pass through the length $l$? \
+    #h(1em)\(d) As an electron passes between the deflecting plates, it picks up a sidewise velocity because of the electric force exerted on it. How big is this sidewise velocity when the electron leaves the deflecting plates? \
+    #h(1em)\(e) How far is the electron pushed sidewise in passing between the plates?
+
+    // FIG 29-19: 线条图（整页宽：左侧电子枪弧形板（引线下标 − V 2500 volts +），水平偏转板对（板长标 l = 6 cm，板间画竖直箭头与 − 电荷行），下方标 E = 1000 newtons/coulomb；三束虚线轨迹：beam when E = 0（水平）、beam deflected（下斜），板端标 distance beam pushed sideways；右下角矢量图（v 与 v_x）），印刷页 p.542 页顶（跨栏）；原书图题全文：29-19 For Problem 12.
+    #todofig("29-19")[For Problem 12.]
+
+  + \(a) For the apparatus used in Problem 12, find a formula for the sidewise displacement of any ion accelerated through the same potential difference $V$ in the gun and deflected by the same deflecting field $E$. Write the formula in terms of $E$, $V$, and $l$, the length of the deflecting field. \
+    #h(1em)\(b) What is the influence of the mass of the ion? \
+    #h(1em)\(c) What is the influence of the charge of the ion?
+
+  + #short-problem("29-3")[Assume that the battery shown connected to the source of electrons in Fig. 29-8 is one of 45 volts. What will be the kinetic energy of the electrons passing through the hole in the curved plate? (Section 3.)]
+
+  + #short-problem("29-3")[Assume that the electrons in Fig. 29-8 are accelerated by a 45-volt battery and that the potential divider and two batteries across the parallel plates are replaced by a 30-volt storage battery. Describe what happens to the kinetic energy of an electron which passes through the hole in the plate at the left and strikes the plate at the right. (Section 3.)]
+
+  + #short-problem("29-4")[Assume that the diode whose current vs. potential curves are shown in Fig. 29-11 is connected, in series with a variable resistor, to a 90-volt battery. If the filament is heated to 2100° K, what resistance in the resistor will limit the current to $1.2 times 10^(-3)$ ampere? (Section 4.)]
+
+  // p.543
+  + Figure 29-20 shows a device for calibrating the ammeter $A$. It is an insulated can with a coil of wire in it. Water flows in at the top of the diagram and passes thermometer $T_1$. Then, after flowing past the coil of wire, it flows out at the bottom of the diagram past thermometer $T_2$. The difference of potential across the coil in the calorimeter is measured, using a calibrated electrometer, so that we know the potential difference between the points $alpha$ and $beta$. In an experiment (i) the flow of water is 1 gram per second, (ii) thermometer $T_2$ reads a temperature 1°C higher than thermometer $T_1$ and (iii) the electrometer reads a potential difference of 2.09 volts. \
+    #h(1em)\(a) What is the current through the ammeter? \
+    #h(1em)\(b) How would you calibrate an ammeter with this device?
+
+    // FIG 29-20: 线条图（量热器装置：左上烧杯向管内倒水，水平圆管外套 heat insulation（箭头标注），管内画线圈，轴线两端标 α（左）、β（右），管右接安培计 A，进水口温度计 T_1、出水龙头旁温度计 T_2，龙头下接烧杯，下方一台仪器（左端经箭头接线），整图加框），印刷页 p.543 左栏中部；原书图题全文：For Problem 17.（原书图号印作 "·20"，"29-" 未见于扫描（仅余一点），正文题 17 引用 Figure 29-20，按 29-20 处理，同 p.527 的 28-18 前例）
+    #todofig("29-20")[For Problem 17.]
+
+  + In the circuit shown in Fig. 29-21, two resistors, a diode, an electric motor $M$, and an electrolytic cell are connected in series with a battery. The difference of potential across each of these circuit elements is measured and it is found that they are all the same. A certain amount of heat is dissipated per second in the first resistor. Compare this with the amount of heat dissipated per second \
+    #h(1em)\(a) In the second resistor. \
+    #h(1em)\(b) In the diode. \
+    #h(1em)\(c) In the motor which runs a fan. \
+    #h(1em)\(d) If there is actually less heat dissipated in the electrolytic cell than in resistor $R_1$, which terminal $A$ or $B$, would be positive when the cell is used as a source of potential difference?
+
+    // FIG 29-21: 线条图（灰底：电池盒（标 −、+），锯齿电阻 R_1，风扇马达 M（画叶片），锯齿电阻 R_2，烧杯电解槽内两极板 A、B，串联回路；烧杯右侧标 heating current，右下注明 R_1 and R_2 are metal resistors），印刷页 p.543 右栏下部；原书图题全文：29-21 For Problem 18.
+    #todofig("29-21")[For Problem 18.]
+
+  + \(a) In Problem 17, what is the resistance in ohms of the coil? \
+    #h(1em)\(b) Show that the power dissipation from the coil is given by $I^2 R$.
+
+  + If the conduction electrons in a metal move freely through it like the molecules of a gas, what is the mean thermal speed of the electrons at 27°C?
+
+  + \(a) A copper wire has $n$ conduction electrons per unit volume. The wire is carrying a current $I$ produced by a systematic drift of the conduction electrons parallel to its length with an average velocity $v$. The area of cross section of the wire is $A$. How many electrons pass a marked point on the wire during the time $Delta t$? \
+    #h(1em)\(b) If each electron carries a charge $q$, what is the current in the wire? \
+    #h(1em)\(c) Suppose that each copper atom in the wire contributes one conduction electron. Calculate the number of conduction electrons per cubic centimeter, taking the atomic mass of copper as 63 and its density as 8.9 gm/cm³. \
+    #h(1em)\(d) A common size of wire has an area of cross section of 0.83 mm². A reasonable current for this wire is 5 amperes. What is the systematic drift velocity of the electrons along it?
+
+  + #short-problem("29-5")[If the marks in Fig. 29-13 refer to volts and amperes and we connect the two circuit elements in series with a battery, what voltage would be needed to give a current of 2.0 amperes? (Section 5.)]
+
+  // p.544
+  + We have two lengths of wire made of exactly the same metal and of exactly the same cross-sectional area. One wire is twice as long as the other. \
+    #h(1em)\(a) When the same difference of potential is imposed on the ends of both wires, what is the ratio of the currents that will pass through the wires? \
+    #h(1em)\(b) How does the resistance of a wire depend on its length?
+
+  + There are two wires of identical material of exactly the same length and the same cross-sectional area. \
+    #h(1em)\(a) If the same difference of potential is imposed across their ends, what is the ratio of the current that will pass through them? \
+    #h(1em)\(b) If the wires side by side are viewed as a single conductor, what is the ratio of the current through this combined conductor to the current through one of the single wires with the same potential difference across its ends? \
+    #h(1em)\(c) If we have a wire of twice the cross-sectional area and the same length and material as each of the original ones, what current do you expect will flow through it compared to one of the original wires, with the same potential difference across its ends? \
+    #h(1em)\(d) What do you expect to be the dependence of the resistance of a wire on its cross-sectional area?
+
+  + In Fig. 29-22(a), the current through a metal circuit is plotted as a function of the potential difference across its ends. In Fig. 29-22 (b), we plot the current through a diode as a function of the potential difference across it. \
+    #h(1em)\(a) If a current of $5 times 10^(-3)$ ampere passes through both circuit elements in series, what is the potential difference from one end to the other of the resistor? What is the potential difference across the diode? \
+    #h(1em)\(b) If the diode and the resistor are connected in parallel as in Fig. 29-22(c), and the potential difference across the diode is 100 volts, what is the current through each of the circuit elements? \
+    #h(1em)\(c) What then is the total current passing point $A$ in the figure? \
+    #h(1em)\(d) What is the resistance in ohms of the resistor?
+
+    // FIG 29-22a: 坐标图（纵轴 Current in units of 10^(-3) amperes，刻度 5、10、15；横轴 Potential difference in volts，刻度 200、400、600；过原点直线），印刷页 p.544 右栏上部；原书图题全文：29-22a For Problem 25.
+    #todofig("29-22a")[For Problem 25.]
+
+    // FIG 29-22b: 坐标图（同轴与刻度；曲线先陡升后在约 7–8 处趋饱和变平），印刷页 p.544 右栏中部；原书图题全文：29-22b For Problem 25.
+    #todofig("29-22b")[For Problem 25.]
+
+    // FIG 29-22c: 线条电路图（上方电池盒（标 −、+），中部锯齿电阻（标 resistor），下方二极管符号（标 diode，圆内画灯丝与板极），右侧导线上标结点 A，三者并联），印刷页 p.544 右栏下部；原书图题全文：29-22c For Problem 25.
+    #todofig("29-22c")[For Problem 25.]
+
+  + The same diode and resistor as were used in Problem 25 are connected in series. The potential difference from one end of the circuit to the other is 1000 volts. \
+    #h(1em)\(a) What current flows through the circuit? \
+    #h(1em)\(b) What is the potential difference between one end and the other of the resistor?
+
+  // p.545
+  + Connect a 270-volt battery in series with a 1,000,000-ohm and a 2,000,000-ohm resistor. \
+    #h(1em)\(a) What potential difference do you expect across the megohm resistor? \
+    #h(1em)\(b) What potential difference do you expect across the 2,000,000-ohm resistor? \
+    Now suppose you measure the potential differences with a voltmeter. \
+    #h(1em)\(c) If the voltmeter has a resistance of 10 megohms, what potential difference would you expect across the 2,000,000-ohm resistor? \
+    #h(1em)\(d) What potential difference would you expect to read across the megohm resistor?
+]
+
+// p.545（FURTHER READING 在原书 p.545 左栏；本章至此完结，p.545 右栏空白）
+=== FURTHER READING
+
+These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
+
+FINK, DONALD G., and LUTYENS, DAVID M., _The Physics of Television_. Doubleday Anchor, 1960: Science Study Series.
+
+WILSON, ROBERT R., and LITTAUER, RAPHAEL, _Accelerators_. Doubleday Anchor, 1960: Science Study Series. A good treatment of modern high-energy machines of physics.

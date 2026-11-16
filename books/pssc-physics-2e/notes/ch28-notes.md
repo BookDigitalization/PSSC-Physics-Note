@@ -61,3 +61,72 @@
 
 - 本批止于 **p.517 右栏末段**："…The energy supplied per elementary"
 - 下一批从 **p.518** 接续，接续句应为 "charge…" 开头（补完 "The energy supplied per elementary charge …" 一句）。p.518 起含图 28-12，直至 p.527 章末 Problems。
+
+---
+
+# ch28 录入报告（续录批次，cont-ch28）
+
+录入员批次：ch28 p.518–527（章 28 全章 p.506–527 的收尾 10 页）。全章至此录完。
+
+## 1. 完成范围与逐页看图清单
+
+- 在 `books/pssc-physics-2e/chapters/ch28.typ` 末尾追加 p.518–527：以行内 `/* p.518 */` 把 p.517 末句拼完为 "The energy supplied per elementary charge is known as the EMF of the battery."（续文以 p.518 扫描为准），并删除原过时停点注释。
+- **逐页 ViewImage 看图确认**：p0517（只核断点）、p0518、p0519、p0520、p0521、p0522、p0523、p0524、p0525、p0526、p0527（11 页全部看图，未跳页）。
+- 局部放大（PyMuPDF clip 450–700 dpi）另核 8 处存疑：p.518 图 28-12 类型与图题、p.519 右栏顶部接句、p.521 三条图题（编号完整性）、p.523 栏目公式（含 U 下标）与 coulomb 定义式、p.524 第 2(a) 题 "½mv²"、p.525 第 10(c) 题分数与 Ag⁺NO₃⁻、p.527 图 28-18 编号与 Further Reading 年份。
+- 改动文件：仅 `chapters/ch28.typ`（追加）、本笔记、`build/agents/cont-ch28/` 临时文件。未 git。
+
+## 2. 断点衔接
+
+- p.517→518：行内 `/* p.518 */`，句子 "The energy supplied per elementary/* p.518 */ charge is known as the EMF of the battery." 拼接自然，输出 PDF 中该句连贯。
+- 其余页界：p.519、p.520、p.521 三处段落中途换页均用行内 `/* p.N */`（"...is the pattern/* p.519 */ of electric force..."、"...discussing the energy/* p.520 */ of an elementary charge..."、"Now, the Coulomb force/* p.521 */ between each pair..."）；p.522–523（"con/* p.523 */tinue"）、p.523–524（"ap/* p.524 */pliances"）同样行内拼接；p.525→526 页界在习题 13/14 之间（栏内单独 `// p.526` 注释）；p.526→527 在题 26(a) 句中行内拼接。
+- p.521 内左栏→右栏的换栏断句（"...but the electric field of the micro-microbalance is still 3.0 × 10⁻¹⁴ newton/elem. ch."）经 450 dpi 放大核清后直接连写（换栏不加注释）。
+
+## 3. #unclear 清单
+
+- 无（存疑处均已放大核清，无黄底标注）。
+
+## 4. #todofig 清单（新增 7 幅，编号自 28-12 续编，均待插图批次）
+
+| 图号 | 原书印刷页 | 位置 | 类型 |
+|---|---|---|---|
+| 28-12 | p.518 | 左栏上部 | 线条画（量热器：电流表＋水＋电阻丝＋温度计＋隔热层＋电池） |
+| 28-13 | p.521 | 左栏顶部 | 线条图（V–r 曲线绕轴旋转示意）；**原书图注编号印作 "8-13"（"2" 缺印）** |
+| 28-14 | p.521 | 左栏中部 | 线条画（三维"势能山"曲面） |
+| 28-15 | p.521 | 右栏下部 | 照片（灰底白色轨迹线，A→B 多路径） |
+| 28-16 | p.525 | 右栏中部 | 线条图（三只电流表＋导线＋电阻线圈＋电池）；图题 "For Problem 10." |
+| 28-17 | p.526 | 左栏中部 | 线条图（三板 A/B/C，1.0 cm、0.5 cm，灯丝 F，100/200 volts 电池）；图题 "For Problem 15." |
+| 28-18 | p.527 | 左栏下部 | 线条图（两板 A/B 顶连弹簧，底座＋干冰盘）；图题 "For Problem 26."；**原书图注编号印作 "8-18"（"2" 缺印）** |
+
+28-16、28-17、28-18 按 pitfalls 登记的做法缩进并入所属列表项（10、15、26）内，列表编号未重启（输出 PDF 已验证 1–30 连续）。
+
+## 5. 疑似原书错误／原书印刷现象（均照录，未改）
+
+1. **p.521 图 28-13 图注编号印作 "8-13"**（450 dpi 确认，"2" 缺印；同页 28-14、28-15 完整）。按 28-13 处理，源码 `// FIG 28-13` 注释登记。
+2. **p.527 图 28-18 图注编号印作 "8-18"**（450 dpi 确认，"2" 缺印）。按 28-18 处理，源码注释登记。
+   —— 与前批 p.513 "8-9b" 合计，本章图注缺 "2" 的印刷瑕疵共 3 处（28-9b、28-13、28-18）。
+3. **p.523 栏目公式下标记法不一致**：框内为 $U_e$（小写 e，700 dpi 确认），而 p.520 正文为 $U_G$、$U_E$（大写）。两者均照录。
+4. p.523 栏目估算数字复核：k(1)(−1)/10⁻¹⁰ = −2.3×10⁻²⁸/10⁻¹⁰ = −2.3×10⁻¹⁸ J ✓；"about 6 electron volts"（2.3/0.16 ≈ 14？）—— 原书作 "this estimate is about 6 electron volts"，数字上 2.3×10⁻¹⁸/1.6×10⁻¹⁹ ≈ 14 而非 6，**疑为原书自身数字瑕疵，照录未改**（"it runs from about 2 to about 20 electron volts" 与 14 相容）。待负责人定夺是否登记 REVISIONS。
+5. p.527 Further Reading "Faraday's paper of 1834"（450 dpi 确认；正文 p.515 作 Faraday 1833 发现，两者所指不同——1833 为发现年份、1834 为论文发表年份，非矛盾）。
+6. p.524 第 2(a) 题首次误读为 "(in joules?)"，放大 500 dpi 实为数学式 ½mv²，已按扫描录入。
+
+## 6. 表外写法（本批处理方式）
+
+- EMF 符号 ℰ 用 `$cal(E)$`；Iℰt 写 `$I cal(E) t$`。
+- 单位串 "joule/elem. ch."、"elem. ch./sec" 作为整体带引号文本写入数学（斜杠在引号串内为字面）；数字与单位间 `thin`。
+- k 的单位沿用 ch27 写法：`"newton" dot "m"^2`、`("elem. ch.")^2`。
+- 银离子硝酸盐 `$"Ag"^(+) "NO"_3^(-)$`；分数 ½、⅓ 用 `$frac(1,2)$`、`$frac(1,3)$`。
+- "(3)(1.4 × 10⁻¹⁷ …)" 与 "1 ampere = 6.25 × 10¹⁸" 照录（后者为普通等号，非 ≡）。
+- 加框栏目 ELECTRON VOLTS AND ATOMS 用 `#sidebar`＋居中标题（同 p.510 栏目做法）；FOR HOME, DESK, AND LAB 用 `#sidebar`＋`#short-problem("28-N")`（节号取题末 "(Section N.)"），FURTHER READING 用 `===` 三级标题置于 sidebar 之外（均沿 ch27 模式）。
+
+## 7. 单章编译结果
+
+- `typst compile build/agents/new-ch28a/main.typ build/agents/cont-ch28/out.pdf --root . --font-path fonts --ignore-system-fonts`：**无错误、无警告**（退出码 0，无任何输出）。
+- 输出 22 页（正文 18 页 = p.506–527）。导出第 12–22 页 PNG 与原书 p.517–527 **逐段核对**：文字、公式、数字、图题、脚注、题号、列表编号均一致；不核对版面。重点核了 p.518 拼接句、三电池 EMF 公式、ℰq/Iℰ 公式、coulomb 定义分式、栏目三行公式、FOR HOME 题 1–30 编号连续性与三个习题图占位位置。
+
+## 8. 障碍
+
+- 无。MuPDF `unknown keyword: 'Qq'` 警告照旧出现，可忽略；本批全程 PowerShell，未触发 Git Bash 崩溃。
+
+## 9. 停点
+
+- **第 28 章已全部录完（p.506–527）**，无剩余页。待办：插图批次（本章共 19 个 todofig：28-1…28-18 含 28-9a/b/c）；p.523 栏目 "about 6 electron volts" 数字疑点待负责人确认是否登记 REVISIONS.md。

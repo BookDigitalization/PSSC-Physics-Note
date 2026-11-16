@@ -176,7 +176,277 @@ The energy supplied per elementary charge does not depend on the magnitude of th
 
 We have used the ion currents because they are easy to understand. They are not essential to our result. If we connect a current meter and a high-resistance wire in series between positive and negative terminals of a battery, we can measure the number of elementary charges transported past any point in the circuit in a specified time. In such a circuit almost all the energy that the moving charges acquire from the electric field is turned immediately into thermal energy in the high-resistance wire. By measuring the heat dissipated in the wire, we can calculate the energy supplied by the battery per elementary charge (Fig. 28-12). We find that the energy supplied per elementary charge is the same in this different circuit as it is for an ion beam between parallel metal plates, as long as we use the same battery each time.
 
-All these experiments indicate that a battery is a device which supplies a definite amount of energy per elementary charge; for example, as we calculated in Section 28-1, a 90-volt battery supplies $1.4 times 10^(-17)$ joule per elementary charge. The energy supplied per elementary
+All these experiments indicate that a battery is a device which supplies a definite amount of energy per elementary charge; for example, as we calculated in Section 28-1, a 90-volt battery supplies $1.4 times 10^(-17)$ joule per elementary charge. The energy supplied per elementary/* p.518 */ charge is known as the EMF of the battery. You should read this name as "ee em eff." The old name from which the initials come is the electromotive force, but this name is misleading for we are not dealing with a force in the usual sense at all. Almost everyone now calls the energy per elementary charge the EMF rather than using the old words. We shall symbolize the EMF by the letter $cal(E)$.
 
-// 本批次止于 p.517 右栏末句 "The energy supplied per elementary"（句子未完，接 p.518）。
-// p.518 起归下一批次；图 28-12 原书在 p.518，本批次不写。
+Suppose we take three identical batteries, each of which supplies an EMF of $1.4 times 10^(-17)$ joule per elementary charge. If we connect them in series in a circuit, each should supply $1.4 times 10^(-17)$ joule for each elementary charge. The total EMF—that is, the total amount of energy supplied by all the batteries per elementary charge—should therefore be
+
+$ (3)(1.4 times 10^(-17) thin "joule/elem. ch.") \
+  = 4.2 times 10^(-17) thin "joule/elem. ch." $
+
+This is exactly what we find; and indeed it is exactly what you would expect on the basis of the experiments with the batteries in series that we mentioned in Section 27-6. There, when we connected three hundred 90-volt "B" batteries in series to make a large electric balance, we increased the force between the parallel metal plates in proportion to the number of batteries. Consequently, the batteries also supplied energy per elementary charge in proportion to their number.
+
+// FIG 28-12: 线条画（量热器装置：左侧圆形电流表（表盘画指针与刻度）经导线接到右侧圆柱形量热器剖面——外壳内点纹隔热层（标 heat insulation），内含水（标 water）与电阻丝（锯齿线），顶部插温度计；下方一只电池经两条导线接入电路），印刷页 p.518 左栏上部；原书图题全文：28-12 We can measure the energy dissipated as heat in a resistance wire by the temperature rise of the water surrounding the wire. Since the current meter indicates the number of elementary charges that pass per second, we can calculate the energy supplied per elementary charge by the battery.
+#todofig("28-12")[We can measure the energy dissipated as heat in a resistance wire by the temperature rise of the water surrounding the wire. Since the current meter indicates the number of elementary charges that pass per second, we can calculate the energy supplied per elementary charge by the battery.]
+
+Now we are in a position to answer the question of how much energy a battery supplies to an electrical circuit. This energy is just the product of $cal(E)$, the EMF of the battery, times the total charge $q$ that is transported:
+
+$ cal(E) q = ("elem. ch.")("joules/elem. ch.") = "joules". $
+
+If no charges are transported the battery supplies no energy.
+
+If instead of the total charge $q$ we know the current $I$, or the rate at which charge is transported, then the rate at which the battery supplies energy is given by $I cal(E)$:
+
+$ I cal(E) = ("elem. ch./sec")("joules/elem. ch.") \
+  = "joules/sec". $
+
+The rate at which energy is supplied to a circuit is known as the _power_ supplied. The unit of power 1 joule/sec is called a watt after James Watt, the steam-engine maker. During a time interval $t$, the battery supplies a total energy of $I cal(E) t$; in other words, the energy supplied by the battery is equal to the product of the power and the time.
+
+== Electric Field and Electric Potential
+
+We have used batteries as the ultimate sources of stored energy. That energy is used to concentrate charges, and the electric force fields originating from these concentrations of charge in turn convey the energy to the ions moving between the metal plates or to the electrons moving in metal wires. The electric force fields are set up whenever we concentrate charges, whether we make these concentrations by the action of a battery, by rubbing, or by any other means. We should, therefore, discuss the energy of an elementary charge in an electric force field without restricting the discussions to a particular source of EMF. For this reason we shall now return to the electric force field.
+
+In Section 27-3, we discussed the electric force field produced by a fixed distribution of charges. The electric force field is the pattern/* p.519 */ of electric force that would be exerted by a given distribution of charges on another charged object. In imagination we place this other charge successively at each point in space, and we either measure or compute the force that would be exerted on it at all the different points.
+
+The magnitude and direction of the electric force at any point depend not only on the distribution of the charges exerting the force but also on the charge and position of the body on which the force is exerted. We now define the _electric field_ $arrow(bold(E))$ as the electric force per elementary charge, acting on a positive elementary charge. In other words, the force at any particular point in space on one elementary charge is given by one elementary charge times the electric force $arrow(bold(E))$ arising from all other charges. Hence, the electric force $arrow(bold(F))$ on a body carrying a charge $q$, where $q$ can be any number of elementary charges, is $q$ times the electric field; that is,
+
+$ arrow(bold(F)) = q arrow(bold(E)). $
+
+Because the charge $q$ times the electric field gives the force $arrow(bold(F))$ exerted on that charge, the units of electric field are newtons per elementary charge.
+
+From the vector equation $arrow(bold(F)) = q arrow(bold(E))$ we can see that the electric field is in the same direction as the force on a positive charge, and in the opposite direction from the force on a negative charge. We can picture the electric field with the same lines we drew in Chapter 27 to picture the electric force field exerted by charged bodies, since we drew the force field lines to show the direction of the force exerted on a positive charge. For example, the electric field due to a positive point charge points outward, and the electric field due to a negative point charge points inward.
+
+Suppose we know that a micro-microbalance exerts a force of $3.0 times 10^(-14)$ newton on each elementary charge between its plates. We can say this now in a different way: the electric field between the plates of the microbalance is $3.0 times 10^(-14)$ newton per elementary charge (pointing from the positively charged plate to the negatively charged plate). If a plastic sphere having a charge of two elementary charges is between the plates of this micro-microbalance, the electric force on it is $6.0 times 10^(-14)$ newton, but the electric field of the micro-microbalance is still $3.0 times 10^(-14)$ newton/elem. ch. The electric field depends only on the micro-microbalance and not on the charge of the plastic sphere on which the force is exerted.
+
+The electric field of a micro-microbalance is due to the net effect of all the charges on the plates of the apparatus. Let us consider a much simpler example: the electric field around a body of charge $q_1$ located at a fixed point. Coulomb's law tells us that a body of charge $q_2$, located a distance $r$ away from the first body, will experience a force of magnitude
+
+$ F = frac(k q_1 q_2, r^2) = E q_2, $
+
+so the electric field due to the first body has magnitude
+
+$ E = frac(k q_1, r^2). $
+
+The direction of $arrow(bold(E))$ points outward from the first body if the charge on it is positive, inward if it is negative. Notice that the magnitude of $arrow(bold(E))$ varies from point to point in this case, while it was the same at all points between the plates of the micro-microbalance (since the force on a given charge was the same at all points between the plates). In general, the value of the electric field at a point due to a charged body depends upon where the point is in relation to the body.
+
+As you can see, the electric field is an aid that allows us to say what the force will be on any charge placed at any position. When the field is due to a collection of charges located at one point, the equation for the field is simply a restatement of Coulomb's law. Even when the electric field is produced by charges located at many different points, the vector sum of the Coulomb forces exerted by all the charges on another charge $q$ is equal to $q arrow(bold(E))$.
+
+Although the electric field does not contain any new information, it is a great convenience. At times we can evaluate it without going through the detailed computation of the force based on knowing the magnitude and position of the charges. Later we shall find it even more important. For example, in Chapter 31 we shall discover electric fields that arise in other ways.
+
+We have introduced the electric field here mainly for the purpose of discussing the energy/* p.520 */ of an elementary charge as it moves from one point in space to another. For the simple case of an elementary charge moving from one point to another in the vicinity of the charge $q_1$, we already know a great deal about the energy. We know about this energy because the Coulomb field of force has exactly the same form as the gravitational field of force that we studied in Part III. In Section 24-5 we found that two masses which attract each other with a gravitational force
+
+$ arrow(bold(F)) = G frac(m_1 m_2, r^2), "attractive" $
+
+have a corresponding gravitational potential energy
+
+$ U_G = - G frac(m_1 m_2, r). $
+
+The zero of potential energy is chosen to be at infinite separation, and the minus sign indicates that the potential energy is then negative at any separation $r$. The potential energy is negative because the masses attract each other as indicated.
+
+Now we know that two charged bodies interact with an electric force
+
+$ arrow(bold(F)) = k frac(q_1 q_2, r^2), "repulsive (for like charges)." $
+
+So in exactly the same way, they have an electric potential energy
+
+$ U_E = k frac(q_1 q_2, r). $
+
+There is no minus sign in this expression because charges of the same sign repel, instead of attracting, each other like gravitating masses. The potential energy of two like charges, which has been taken as zero at infinite distance, will have a positive value for any finite value of $r$. The potential energy of two unlike charges is also taken to be zero at infinite separation, but is negative for finite values of $r$, because the charges attract.
+
+Now, since the potential energy when the charge $q_2$ is a distance $r$ from the charge $q_1$ is $k q_1 q_2 \/ r$, then the potential energy per elementary charge due to the electric field of $q_1$ is
+
+$ V = frac(k q_1, r). $
+
+We shall call this potential energy per elementary charge the _electric potential_ $V$ at the distance $r$, or the _electric potential drop_ between $r$ and infinity. If the charge $q_1$ is held in position and $q_2$ is moved from $r$ to infinity under the influence of the Coulomb force alone, it will gain kinetic energy equal to $V q_2$. Since $V$ is the kinetic energy per elementary charge, it is measured in joules per elementary charge. Like the electric field, the electric potential at a point depends only on the charges producing the field and on the position of the point. However, electric potential is a scalar, not a vector. It is positive when $q_1$ is positive, negative when $q_1$ is negative.
+
+Just as we can work out the electric field $arrow(bold(E))$ throughout space, so we can work out the electric potential $V$ for every point in space. To illustrate this potential field around a positive charge $q_1$ we start by plotting a graph of $V$ versus $r$. To visualize the field of electric potential at all points on a plane through the charge $q_1$, we swing the graph around a vertical axis passing through $r = 0$ (Fig. 28-13). In other words, we swing it around the position of the charge $q_1$. As it sweeps around, the graph generates a potential "hill" whose height above any point on the plane represents the potential at that point. The potential "hill" for a plane passing through a point charge is shown in Fig. 28-14. We shall find this potential "hill" of great value in Chapter 32 when we discuss the motion of one charged particle in the Coulomb field of another.
+
+// FIG 28-13: 线条图（左上方为 $V$–$r$ 曲线（网格状双曲线一支）绕竖直轴旋转示意：顶部画旋转轴与旋转箭头，曲线自轴处陡升向外衰减；下方画一块平面，平面上标 $q_1$ 位置与指向曲线的旋转箭头），印刷页 p.521 左栏顶部；原书图注编号印作 "8-13"（"2" 疑漏印，按 28-13 处理，同 p.513 的 28-9b）；原书图题全文：28-13 A graph of electric potential V versus the distance r from a charge q₁ is rotated around a vertical axis passing through r = 0 in order to create the potential "hill" of Fig. 28-14.
+#todofig("28-13")[A graph of electric potential $V$ versus the distance $r$ from a charge $q_1$ is rotated around a vertical axis passing through $r = 0$ in order to create the potential "hill" of Fig. 28-14.]
+
+// FIG 28-14: 线条画（三维"势能山"：中央尖峰（近轴处陡峭细高）四周接平坦网格平面，峰身画网格曲面线与中心竖直虚线轴），印刷页 p.521 左栏中部；原书图题全文：28-14 The height of the potential "hill" directly above any point on the plane represents the electric potential at that point on the plane.
+#todofig("28-14")[The height of the potential "hill" directly above any point on the plane represents the electric potential at that point on the plane.]
+
+We can extend the idea of electric potential to include potentials which are due to more than a single point charge. At any point, the potential $V$ of a system of several point charges is just the algebraic sum of the potentials at that point due to each point charge. The potential "hill" for such a system could be drawn, but it would have a much more complicated surface than that of Fig. 28-14. If a charge $q$ is brought from infinity to any point _P_ and the other charges are prevented from moving, the change in potential energy of the combined system, including $q$, would be $V q$, where $V$ is the potential at point _P_. Sometimes we are interested in knowing how the potential energy of a system changes as a charge is moved from one point to another within the system. Now, the Coulomb force/* p.521 */ between each pair of charged bodies depends not on the individual positions of the bodies, but only on the separation between them. We saw in Chapter 24 that, for forces of this type, the change in potential energy of the system as one of the bodies moves along any path from some point _A_ to another point _B_ depends only on the positions of _A_ and _B_, and not on the particular path (Fig. 28-15). Suppose we nail down all of the charges in the system but one, of size $q$, and let it move from _A_ to _B_. Then the change in electric potential energy, equal to the potential energy when $q$ is at _B_ minus the potential energy when $q$ is at _A_, is just $q$ times the difference between the electric potentials at the points _B_ and _A_ due to all of the other charges. Thus,
+
+$ Delta U = q (V_B - V_A). $
+
+The quantity $(V_B - V_A)$ is called the _electric potential difference_ between points _B_ and _A_ in the field of all the nailed-down charges.
+
+For example, suppose that in a Millikan experiment a positive elementary charge gains a kinetic energy of $5.0 times 10^(-17)$ joule as it is accelerated from the positive plate to the negative plate. This tells us that the electric potential difference between the plates is $5.0 times 10^(-17)$ joule/elem. ch. Since the charge has gained kinetic energy and the system has lost potential energy, the potential at the negative plate is lower than the potential at the positive plate. The potential falls from the positive plate to the negative plate. If the charge were to move from the negative to the positive plate, on the other hand, it would be moving to a region of higher potential. A positive charge acted upon by the Coulomb force alone would decelerate and lose kinetic energy, while the potential energy of the system would increase.
+
+// FIG 28-15: 照片（灰底：多条白色弯曲轨迹线自左下 _A_ 附近蜿蜒延伸至右上 _B_，部分轨迹端部带箭头，示同一电荷在电场中的不同路径），印刷页 p.521 右栏下部；原书图题全文：28-15 When a charge moves from a point A to a point B in an electric field produced by nailed-down charges, the change in potential energy does not depend on what path the charge takes.
+#todofig("28-15")[When a charge moves from a point _A_ to a point _B_ in an electric field produced by nailed-down charges, the change in potential energy does not depend on what path the charge takes.]
+
+// p.522
+== Batteries, Volts, and Amperes
+
+In Section 28-5 we looked at some of the evidence that batteries supply a definite amount of energy per elementary charge, but we did not examine why or how the battery maintains a constant EMF. Although we shall not attempt a detailed explanation here, we shall try to get a crude idea of how this comes about.
+
+Batteries are made by connecting a large number of electrochemical cells in series. In a single electrochemical cell charges are forced onto the terminals against the electric repulsion of the charges already present. Their electric potential energy is thus increased. This increased potential energy of charges at the terminals is supplied by chemical energy released in chemical reactions between the constituents of the cell. In each individual chemical reaction the chemical potential energy is reduced a definite amount. Also because each individual chemical reaction involves a definite number of atoms or ions moving across the cell, this particular amount of energy is used to push a definite number of elementary charges up the electrical hills at the terminals. Therefore the cell gives a fixed energy per elementary charge. Also, a battery of cells in series gives an energy per elementary charge in direct proportion to the number of cells.
+
+As long as the chemical composition and the positions of the constituents of a cell stay substantially the same, each individual chemical reaction is just like every other one. So a fixed EMF is maintained. When too much charge has been transferred, however, too many chemical reactions have taken place, and the composition of the cell is changed.
+
+Then the cell no longer provides the same chemical reactions with the same ions moving through the same distances. The EMF falls off and we say that the battery has run down. In some cells, by forcing a current to pass in the opposite direction, we can reverse the chemical reactions, thus "recharging" the battery. Here "recharging" means restoring the chemical energy. We do not change the electrical charge of the battery.
+
+The reactions that go on in electrochemical cells of many different kinds transfer about the same number of joules per individual chemical reaction (the same number of joules per elementary charge), in many cases about 1 or $2 times 10^(-19)$ joule per elementary charge. It is therefore convenient to use a practical unit of EMF of about this size. The practical unit that is commonly used is called the _volt_. We define the volt as $1.60 times 10^(-19)$ joule per elementary charge. A flashlight dry cell, for example, gives 1.5 volts or $2.4 times 10^(-19)$ joule per elementary charge; and, as we know, the 90-volt balancing battery gives $90 times 1.6 times 10^(-19) = 1.4 times 10^(-17)$ joule per elementary charge.#footnote[We have defined the volt as $1.60 times 10^(-19)$ joule per elementary charge. Often the practical unit of current is defined first, and the volt is defined in terms of it. As we shall see later, the two definitions agree.]
+
+We have defined the volt as a certain number of joules per elementary charge. Thus if we want to measure the number of volts supplied by a given battery, we must perform an experiment using this battery to provide energy to a measured number of charges. However, we need to do this only once, because we can keep our calibrated battery as a standard, just as we can keep a good meter stick on hand to use in distance measurements. (Prescriptions for making standard cells, the Weston cell for instance, will be found in treatises on electricity.)
+
+Using the volt as the unit of EMF will prove convenient not only in practical work dealing with electrochemical cells or batteries, but also in studying the fundamental structure of atoms. The chemical reactions which transfer a few volts—a few times $1.6 times 10^(-19)$ joule per elementary charge—are rearrangements of the structure of atoms and molecules. The energy required to pull out an electron or to move one around from one atom to another is therefore about a volt times an elementary charge. For this reason, physicists often state energies in electron volts. These are parcels of $1.6 times 10^(-19)$ joule, and they are of just the right size to measure the energies of individual chemical reactions or the energies required to ionize individual atoms. In the box we have estimated the energy needed to ionize an atom, and it is a reasonable number of electron volts.
+
+We chose our basic unit of EMF, the joule per elementary charge, so that, when the charge is measured in numbers of elementary charges, $q cal(E)$ gives the energy in joules. We would like to con/* p.523 */tinue to measure the energy in joules even when we shift the unit of EMF to the practical unit, the volt (or $1.60 times 10^(-19)$ joule per elementary charge). We therefore introduce a new unit of charge. We design the new unit, the coulomb, so that one coulomb times an EMF of one volt gives one joule.
+
+$ (1 "coul")(1 "volt") = 1 "joule". $
+
+Since 1 volt is $1.60 times 10^(-19)$ joule per elementary charge, this is
+
+$ (1 "coul")(1.60 times 10^(-19) thin "joule/elem. ch.") = 1 "joule". $
+
+Consequently,
+
+$ 1 "coulomb" = frac(1 thin "joule", 1.60 times 10^(-19) thin "joule/elem. ch.") \
+  = 6.25 times 10^18 thin "elem. ch." $
+
+The unit of current that goes along with this unit of charge is called an _ampere_. An ampere is a flow of charge of 1 coulomb per second. Therefore 1 ampere = $6.25 times 10^18$ elementary charges per second.
+
+When we deal with light bulbs or electric irons the ampere is a more convenient unit of current than the basic current unit of one elementary charge per second. The current that runs an ordinary light bulb is about an ampere. It would be clumsy to say that the lamp current is about $10^19$ elementary charges per second. Most current meters are calibrated in amperes, that is, in units of $6.25 times 10^18$ elementary charges per second. The common name for a current meter is an ammeter.
+
+The volt and the ampere are designed to fit together in the same way that the joule per elementary charge fits with a current measured in elementary charges per second.
+
+In other words, when the current is measured in elementary charges per second and the EMF in joules per elementary charge the power is $I cal(E)$ watts. In just the same way, if we measure the current in amperes (coulombs per second) and the EMF in volts (joules per coulomb), the power $I cal(E)$ again is given in watts. The practical units fit together in the same way as the natural units, because we have designed the coulomb so that, when a charge of 1 coulomb moves through an EMF of 1 volt, a joule of energy is transferred.
+
+// 加框栏目 ELECTRON VOLTS AND ATOMS 原书印于 p.523 右栏（整栏框内文字），此处按 #sidebar 呈现（同 p.510 的做法）。
+#sidebar[
+  #align(center)[ELECTRON VOLTS AND ATOMS]
+
+  We can see that the volt ($1.6 times 10^(-19)$ joule per elementary charge) and the electron volt ($1.6 times 10^(-19)$ joule) are of the right size for atomic affairs by computing the electric potential energy of an electron at the outside of an atom. Since atoms are neutral, such an electron must be acted on by the electric force from one positive elementary charge at about the distance given by the atomic radius. For hydrogen it is the force exerted by the proton. We know that atomic dimensions are in the range of an angstrom, that is $10^(-10)$ meter. Then since the charges are of opposite sign and each is one elementary charge in magnitude, the electric potential energy is
+
+  $ U_e = k frac(q_1 q_2, r) \
+    = frac((2.3 times 10^(-28) thin frac("newton" dot "m"^2, ("elem. ch.")^2)) (1 "elem. ch.")(-1 "elem. ch."), 10^(-10) thin "m") \
+    = -2.3 times 10^(-18) thin "joule". $
+
+  This energy may not be the only energy. For instance, in a planetary model, as we know from Chapter 24, the kinetic energy of the electron is half as great and, of course, positive. But in any case this electric potential energy gives us an estimate of the order of magnitude of the energy we must supply in order to take the electron away from the atom. Therefore, the binding or ionization energy of an atom is of the order of $10^(-18)$ joule. Since electron volts are $1.6 times 10^(-19)$ joule at a throw, this estimate is about 6 electron volts. The actual amount of energy necessary to ionize an atom depends on the kind of atom, but it runs from about 2 to about 20 electron volts. This indicates that the electric forces holding the atom together account for the energy necessary to rearrange or pull apart the electric particles of which it is made.
+]
+
+Motors, light bulbs, and other electrical ap/* p.524 */pliances are usually designed to use energy at a particular rate. The power, which is the energy they consume per unit time, is usually specified; and so is the voltage at which they will use this power. From the power and the voltage you can determine what current they will draw. For example, a 60-watt, 110-volt light bulb will draw a current of $frac(60,110) = 0.545$ ampere when an EMF of 110 volts is placed across its terminals.
+
+Although the volt is a convenient unit of EMF and the ampere is a convenient unit of current, the coulomb turns out to be an appallingly large unit of charge. If two charges, each one a coulomb, are placed a meter apart, the force between them is about ten billion newtons. When dealing with the forces between charges, therefore, it is often more convenient to use the microcoulomb ($10^(-6)$ coulomb) as the unit of charge. A toy balloon charged by being rubbed on a woolly sleeve might have a charge of a few tenths of a microcoulomb.
+
+== Status Report
+
+In this chapter we have considered charges that move and energy transferred under the influence of the Coulomb forces exerted by charges at rest. In Section 28-4, we found that as long as the charges exerting the force were at rest, the electric force on a moving charge is the same as the force on a charge standing still at the same position. Because the Coulomb forces depend only on the separations between the charges, there is a well-defined electrical potential energy.
+
+Except for the forces exerted by batteries or generators, in this chapter we have used only the same electric forces that we had studied in the last chapter. Now in considering the forces, two problems remain. In the first place, what can we say about the forces on charges moving through batteries and generators, the forces that apparently move the charges against the Coulomb forces exerted by the concentrations of charge standing still? Secondly, what happens when a charge exerting a force on another charge is itself in motion?
+
+In Chapter 30 we shall see that Coulomb's law does not adequately describe the force between two charged particles when both of the particles are moving. Then we find that in addition to the Coulomb force, a new force appears—a force that depends upon the motions. This additional force is of great practical importance, for it runs most of our electrical machinery. Furthermore, as we shall see in Chapter 31, this same additional force is responsible for the EMF of electric generators. Finally we are left with the forces and the EMF's supplied by batteries. As we have indicated here, their explanation can be given only in terms of the energy transfers taking place in chemical reactions. In other words, the energy supplied by a battery can be understood only when we look inside the atoms. We shall just be able to start examining the internal energy of atoms in the last chapter of the book.
+
+In the next chapter, we shall look in more detail at energy flow and electric currents. We shall be especially concerned with the application of these ideas to electric circuits.
+
+// p.524 章末栏目：FOR HOME, DESK, AND LAB 从本页右栏开始（习题 1–30 跨 p.524–527；p.525–527 页眉均为 FOR HOME, DESK, AND LAB，章末无独立 Problems 标题，习题全部并入本栏目）。
+#sidebar[
+  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+
+  + #short-problem("28-1")[Suppose we use two 90-volt batteries in the apparatus of Fig. 28-1, and use doubly charged ions: what energy will each ion have when it hits the negative plate? (Section 1.)]
+
+  + Two large parallel metal plates, 6.2 cm apart in a vacuum tube, are connected to the terminals of two 90-volt batteries in series. A doubly charged oxygen ion starts from rest at the surface of one plate and is accelerated across to the other plate. \
+    #h(1em)\(a) With what kinetic energy $frac(1,2) m v^2$ does the oxygen ion crash into the other plate? \
+    #h(1em)\(b) If the ion starts halfway between the plates, with what kinetic energy does it hit the negative plate?
+
+  + #short-problem("28-1")[If singly charged helium ions were put through the apparatus of Fig. 28-4, what would be the time of flight? (Section 1.)]
+
+  + In a time-of-flight experiment like that described in this chapter, you have adjusted the sweep circuit of the oscilloscope so that the beam moves across the tube in 0.5 sec. The total length of the trace made in that time is 10 cm. The contact points on the track for the rolling ball are 1.2 m apart. If the spikes on the oscilloscope trace are 8.0 cm apart, what is the speed of the ball?
+
+  + In the apparatus used to measure the mass of the positive hydrogen ion (proton) of Section 28-1,/* p.525 */ you use a source of heavy hydrogen and observe a spike which corresponds to ions arriving with a time of flight 1.4 times that of the usual positive hydrogen ions. \
+    #h(1em)\(a) What is their mass if they are singly charged? \
+    #h(1em)\(b) If doubly charged? \
+    #h(1em)\(c) Could they be singly charged helium ions? Doubly charged helium ions? \
+    Remember that the mass of a helium atom is 4 atomic mass units, and the mass of a hydrogen atom 1 atomic mass unit.
+
+  + #short-problem("28-2")[If $2 times 10^16$ pairs of singly charged ions are produced per second and reach the plates of Fig. 28-10 without recombining, what is the current in the battery connected to the plates? (Section 2.)]
+
+  + #short-problem("28-2")[A poorly made diode tube has considerable residual gas left inside. When the filament is heated and a battery connected between filament and anode, there is a current within the tube consisting of both electrons and positive ions. Consider a plane close to the filament. In each second, $3.0 times 10^16$ electrons are emitted by the filament and move across the plane toward the anode. Also, $0.6 times 10^16$ singly charged positive ions per second pass through this surface in the opposite direction. What is the current through the plane? (Section 2.)]
+
+  + You ionize some gas between parallel metal plates, making equal numbers of negative and positive ions in every small volume between the plates. There is a battery and a current meter connected in series with the plates, and a steady current is flowing through the circuit. The positive plate is on the left, and the negative on the right. \
+    #h(1em)\(a) In what direction do you expect the electric current to go between the plates? \
+    #h(1em)\(b) If the current meter measures $10^16$ elementary charges per second, how many positive elementary charges are brought per second by the ions coming to the negative plate? \
+    #h(1em)\(c) How many negative elementary charges are coming per second to the negative plate? \
+    #h(1em)\(d) In one second, how many positive ions cross to the right through a plane halfway between the plates?
+
+  + You are given some metal wire, batteries, and a calibrated current meter. How can you calibrate a second current meter?
+
+  + You are given a half dozen identical current meters, one of which has a single calibration point—that is, a mark correctly indicating when a 1-ampere current (a current of $6.25 times 10^18$ elementary charges per second) is passing through it. You also have a few batteries and a large number of identical metal wires. Answer the following questions to complete the calibration of the current meter. \
+    #h(1em)\(a) Assume you have marked a number of current meters to read 1 ampere. Then you connect three as in Fig. 28-16. Explain how you can get a 2-ampere calibration point on one of them. \
+    #h(1em)\(b) Make sketches showing how to connect the current meters in order to mark one scale at 3 and 4 amperes. \
+    #h(1em)\(c) How would you connect the current meters so as to calibrate one of them to read $frac(1,2)$ and $frac(1,3)$ amperes? (Use sketches.)
+
+    // FIG 28-16: 线条图（方框内：顶部三只圆形电流表经导线互连（两只居上、一只在左下），标注 identical wires（两处，箭头指导线）与 current meters（箭头指表）；下方接锯齿形电阻（标 uniform coil of resistance wire），电阻两端经导线接到电池盒），印刷页 p.525 右栏中部；原书图题全文：28-16 For Problem 10.
+    #todofig("28-16")[For Problem 10.]
+
+  + #short-problem("28-3")[When $3.00 times 10^22$ atoms of aluminum are deposited in the apparatus of Fig. 28-11, how many atoms of copper will be deposited? (Section 3.)]
+
+  + A current meter has been built and you want to calibrate its scale. It is connected in series with an electrolytic cell containing a solution of silver nitrate ($"Ag"^(+) "NO"_3^(-)$) and a battery. A steady current which deflects the meter to the upper part of the scale flows for half an hour. At the end of this period, it is found by weighing that the negative electrode has 1.92 gm of silver deposited on it. \
+    #h(1em)\(a) How many elementary electric charges per second passed through the circuit? (_Note:_ A mole of silver has a mass of 108 grams.) \
+    #h(1em)\(b) What would you do to complete the calibration of this instrument?
+
+  + #short-problem("28-4")[A doubly charged ion is accelerated from rest by a force of $3.10 times 10^(-15)$ newton over a distance of 9.3 millimeters. How much kinetic energy does the ion gain? (Section 4.)]
+
+  // p.526
+  + #short-problem("28-4")[Other measurements on the ion of the previous problem, after it had been accelerated, show its momentum to be $1.24 times 10^(-21)$ kg meters/second. What is the mass of the ion? (Section 4.)]
+
+  + In Fig. 28-17, electrons emitted at _F_ are accelerated toward _B_. \
+    #h(1em)\(a) How much energy will the electrons have which hit plate _B_? \
+    #h(1em)\(b) What is the electric field between _A_ and _B_ and between _B_ and _C_? \
+    #h(1em)\(c) Some will travel through the hole in _B_. Where will they go?
+
+    // FIG 28-17: 线条图（方框内：三块竖直金属板 _A_、_B_、_C_，顶部标板间距 1.0 cm（_A_–_B_）与 0.5 cm（_B_–_C_，双向箭头）；左侧画灯丝 _F_（两根引线）；下方两只电池盒分别标 100 volts 与 200 volts，接线上标 +、− 极），印刷页 p.526 左栏中部；原书图题全文：28-17 For Problem 15.
+    #todofig("28-17")[For Problem 15.]
+
+  + With the same apparatus as in Problem 2, how many doubly charged oxygen ions would have to go from the positive plate to the negative plate before that plate is heated up by one joule by the dissipation of kinetic energy of the ions?
+
+  + Suppose the doubly charged ions in the last problem were made by ripping electrons off oxygen atoms located halfway between the plates. Then the oxygen ions are accelerated in one direction and the electrons are accelerated in the opposite direction from the midpoint between the plates. How much energy will the electrons have dissipated heating the positive plate in the time that one joule is dissipated at the negative plate?
+
+  + What evidence do you have that all elementary charges are the same? Be prepared to discuss it in class.
+
+  + #short-problem("28-5")[Three 90-volt batteries are connected in series across two parallel plates 1.00 mm apart. What is the force on an elementary charge between the plates? (Section 5.)]
+
+  + #short-problem("28-5")[A battery with an EMF of $2.9 times 10^(-17)$ joule/elementary charge is transporting charge at the rate of $6.0 times 10^18$ elementary charges/second. What is the power supplied by the battery? (Section 5.)]
+
+  + #short-problem("28-6")[A single elementary charge is now at a distance $r$ from a fixed charge $q$. If the elementary charge is allowed to move freely away under the repulsion of the Coulomb field, what will be its kinetic energy at a very large separation? (Section 6.)]
+
+  + #short-problem("28-6")[An excess of $1 times 10^10$ negative elementary charges is placed on a small object. What would be the electric field and electric potential at a point 0.5 m away? (Section 6.)]
+
+  + (a) Find the electric and the gravitational forces on an electron and a proton between two large parallel metal plates, 20 cm apart. The potential difference between the plates is maintained by 20,000 volts' worth of battery. The plates are horizontal; consider the upper plate positive. \
+    #h(1em)\(b) Move the particles up 1 cm. What are the forces now? \
+    #h(1em)\(c) What are the changes in gravitational potential energy and in electric potential energy in this motion?
+
+  + In nuclear fission, the nucleus of an atom of uranium 238 sometimes breaks into just two fragments, owing to the Coulomb force of repulsion between its protons. Imagine that the split has just happened, and the two fragments are still touching each other (roughly $10^(-14)$ m apart, center-to-center) and at rest. Find their total kinetic energy when they are very far apart, if one has $Z_1 = 42$ elementary charges and the other has $Z_2 = 50$ elementary charges. Give your answer in joules and in millions of electron volts (Mev).
+
+  + (a) Two protons are released from rest $10^(-10)$ m apart. What will their kinetic energy be at large separation? \
+    #h(1em)\(b) Suppose one of the protons is nailed down. What will the kinetic energy be at large separation?
+
+  + Two vertical metal plates stand parallel to each other (Fig. 28-18). Both are mounted on insulating bases, but plate _A_ is bolted to the table and plate _B_ is set on a Dry Ice puck so that it can move freely. They are connected by an insulating spring which can be either stretched or compressed. \
+    #h(1em)\(a) Plate _B_ is held fast in such a position that/* p.527 */ there is no force exerted by the spring, and the two plates are charged by connecting them to a battery. The battery is disconnected and plate _B_ is let go. Describe the motion qualitatively but in detail. \
+    #h(1em)\(b) Can you think of a purely mechanical system which behaves in the same way?
+
+    // FIG 28-18: 线条图（方框内：两块竖直金属板 _A_、_B_，顶端由螺旋弹簧（线圈）连接，各自立在水平底座上，右底座上画一小矩形块（干冰盘），底部为台面横线），印刷页 p.527 左栏下部；原书图注编号印作 "8-18"（"2" 疑漏印，按 28-18 处理，同 p.513 的 28-9b、p.521 的 28-13）；原书图题全文：28-18 For Problem 26.
+    #todofig("28-18")[For Problem 26.]
+
+  + Two identical charges $q$ are nailed in place on the $x$ axis, equal distances $a$ above and below the origin of coordinates. \
+    #h(1em)\(a) Find an expression for the potential energy due to the interaction of an elementary charge on the $x$ axis, a distance $x$ from the origin, with one of the nailed-down charges; with both of the nailed-down charges. \
+    (_Note:_ Measure the potential energy with the zero chosen when the elementary charge is at infinity. Express your answer in terms of the constant $k$ in Coulomb's law, the distances $a$ and $x$, and the charge $q$.) \
+    #h(1em)\(b) What would be the potential energy due to the interaction of the elementary charge if the two nailed-down charges were equal and opposite?
+
+  + #short-problem("28-7")[A battery connected to an electric heater supplies $3.12 times 10^19$ elementary charges per second and produces an output of 60 joules per second (watts). What is the EMF of the battery in joules per elementary charge? In volts? (Section 7.)]
+
+  + #short-problem("28-7")[What is the current in amperes when $3.12 times 10^19$ elementary charges per second flow in a circuit? (Section 7.)]
+
+  + #short-problem("28-7")[In Problem 27 of Chapter 24, we found that the binding energy of the electron to the proton was $2.3 times 10^(-18)$ joule. How many electron volts is this? (Section 7.)]
+]
+
+// p.527（FURTHER READING 在原书 p.527 右栏；习题图 28-18 在 p.527 左栏，已随题 26 放置）
+=== FURTHER READING
+
+These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
+
+MacDONALD, D. K. C., _Near Zero_. Doubleday-Anchor, 1961: Science Study Series. (Chapter 3)
+
+MAGIE, WILLIAM FRANCIS, _A Source Book in Physics_. McGraw-Hill, 1935. Extract from Faraday's paper of 1834 on laws of electrolysis. (Pages 492–498)

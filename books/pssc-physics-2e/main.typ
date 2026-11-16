@@ -46,9 +46,14 @@
 #include "/books/pssc-physics-2e/chapters/ch27.typ"
 #include "/books/pssc-physics-2e/chapters/ch28.typ"
 #include "/books/pssc-physics-2e/chapters/ch29.typ"
+#include "/books/pssc-physics-2e/chapters/ch30.typ"
+#include "/books/pssc-physics-2e/chapters/ch31.typ"
+#include "/books/pssc-physics-2e/chapters/ch32.typ"
+#include "/books/pssc-physics-2e/chapters/ch33.typ"
 
-// 后续批次：ch28 p.518–527（p.517 末句 "The energy supplied per elementary" 断句，p.518 起续）、
-// ch29 p.538–545（p.537 末句 "…which we shall" 断句，p.538 首行 "study later in this book, become important." 接续）、
-// ch30–ch34，图版插页 18-A…18-H，
-// 最后 back matter（Appendix / Index / Answers to Short Problems）。
+// 后续批次：ch28–ch29 全章完结；ch30 p.559–571（p.558 末 "…There we used the" 断句）、
+// ch31 p.584–593（p.583 末断词 "pro-"，p.584 起 "cess of charging…" 还原接续）、
+// ch32 p.604–611（p.603 末句 "…so different that we" 断句，先补 Fig. 32-16 占位）、
+// ch33 p.624–637（p.623 末句 "…laws of relativity" 断句）、ch34 p.638–662，
+// 图版插页 18-A…18-H，最后 back matter（Appendix / Index / Answers to Short Problems）。
 // back matter 的一级标题不编号，照原书写全称。
