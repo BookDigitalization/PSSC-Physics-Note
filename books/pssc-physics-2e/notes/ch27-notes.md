@@ -85,3 +85,67 @@
 - 本批止于 **p.493 左栏末句**："Let us note one more thing. As we haul the"（句子未完）。
 - 下一批从 **p.494** 顶部接续 "As we haul the" 的宾语（p.494 未见，不得臆测）。
 - 未录入页：p.494–505（含 27-5 节、实验数据表与章末 Problems）；p.493 右栏三幅插图已占位，无正文遗留。
+
+---
+
+# ch27 录入报告（续录批次：p.494–505，全章完）
+
+> **本续录报告由主会话复核补写**（第九批录入 agent 因服务端错误中断未产出报告），依据 `chapters/ch27.typ` 源码、扫描页与 `build/agents/cont-ch27/` 遗留产物写成。正文本身未由本报告作者改动，以下内容均为对现状的核对记录。
+
+## ① 完成范围与逐页看图清单
+
+- 续录 `books/pssc-physics-2e/chapters/ch27.typ` 末尾：p.494–505，覆盖 §27-4 末段收尾、§27-5 The Elementary Charge（p.494 起，含 Table 1 与 Fig. 27-19 柱状图）、§27-6 A Large Electric Balance（p.497）、§27-7 The Constant in Coulomb's Law（p.498）、§27-8 Conservation of Charge（p.500）、§27-9 The Electric Charge of Electrons and Other Particles of Matter（p.500）、FOR HOME, DESK, AND LAB 栏目（题 1–24）与 FURTHER READING。**全章（p.483–505）至此录完。**
+- 断点衔接：p.493/494 跨页句按 p.494 扫描续完，行内拼接 `As we haul the/* p.494 */ charged sphere up and down between the metal plates, it moves at the same terminal velocity...`（源码 ch27.typ:129），与扫描一致。
+- 其余跨页点（均经扫描核对）：
+  - p.494/495 `you see that they are` → `all multiples of 0.00560 kg`（行内 `are/* p.495 */`）；
+  - p.495/496 `When the plates are` → `uncharged and no electric force is acting`（行内 `are/* p.496 */`）；
+  - p.496/497 `differences in the electric` → `force on each sphere`（行内 `electric/* p.497 */`）；
+  - p.500/501 断词还原 `several ele-` + `mentary charges`（行内 `ele/* p.501 */mentary`，词界标记嵌在还原词内，同前半批 `sur/* p.489 */face` 做法）；
+  - p.502/503、p.503/504 在 FOR HOME 栏目内（题 5→6、题 12→13）；题 24 止于 p.504，p.505 左栏为题 22、24 的插图，右栏为 FURTHER READING。
+- 改动文件：`chapters/ch27.typ`（末尾续写）、本笔记、`build/agents/cont-ch27/` 临时文件。未动其它文件，未 git。
+- **逐页看图清单（13/13 全部整页复核，主会话 2026-11-16 逐页看图）**：p0493（断点核对）、p0494、p0495、p0496、p0497、p0498、p0499、p0500、p0501、p0502、p0503、p0504、p0505（`build/agents/cont-ch27/pages/`，cont-ch27 agent 渲染遗留）。另 `build/agents/cont-ch27/` 根目录存有 45 张 z494…z505 局部放大裁剪（系 cont-ch27 agent 的图题/数字核对遗留产物）。
+- 页界标记（源码内，本批新增）：`the/* p.494 */`（行内）、`are/* p.495 */`（行内）、`are/* p.496 */`（行内）、`electric/* p.497 */`（行内）、`// p.498`、`// p.499`、`Coulomb's law./* p.500 */`（行内）、`ele/* p.501 */mentary`（行内）、`// p.502`、`// p.503`、`// p.504`、`// p.505`。
+
+## ② unclear / todofig 清单
+
+- `#unclear`：**全章 0 处**（本批亦无新增）。
+- `#todofig`：**全章 31 个，本批新增 14 个**（27-18、27-19、27-22…27-33，均占位待插图批次，`// FIG` 注释登记类型与印刷页）：
+  - 27-18（p.494 中部跨全宽）线条图六分（Terminal Velocity / Driving Force 两列 (a)(b)(c)，标 v⃗₀、F⃗_e、F⃗_g、2F⃗_e）
+  - 27-19（p.495 左栏下部）柱状图（五袋弹子质量，A–E）
+  - 27-22（p.498 顶部跨全宽）线条图（(a) 加大极板面积 (b) 加大板距 2d）
+  - 27-23（p.499 右栏上下两幅）照片（大电力天平 (a)(b)）
+  - 27-24（p.501 右栏上部）线条图两幅 ((a) electron multiplier＋counter (b) metal bottle)
+  - 27-25…27-33（p.502–505）FOR HOME 栏目内习题插图 9 幅（For Problem 2、3、4、5、6、7、12、22、24），其中 27-30 为坐标图（y 轴 Force of repulsion in 10⁻⁷ newtons，刻度 0/2.0/4.0；曲线在 x≈1.15 处陡升至峰后缓降）
+- **录入遗漏（见 ③-2）**：Fig. 27-20、27-21 无 todofig 占位。
+
+## ③ 疑似原书问题与录入疑点
+
+1. **p.495 Fig. 27-19 图号漏印（疑似原书问题，已在源码注释登记）**：扫描 p.496 图题 "The masses of the five bags of marbles. …" 前无 "27-19" 编号前缀，而正文两处称 "as in Fig. 27-19" / "plotting these masses as in Fig. 27-19"，疑似原书漏印图号。源码 `// FIG 27-19` 注释已照录此情况，todofig 仍按正文引用号取 "27-19"。
+2. **Fig. 27-20、27-21 缺 todofig 占位（录入遗漏，非原书问题；主会话复核发现，未代改正文）**：扫描 p.496 页顶跨全宽有两幅柱状图并带图题——
+   - 27-20 The terminal velocities (measured in units convenient for this experiment) due to the electric part of the driving force acting on several plastic spheres. The terminal velocity due to the gravitational part of the driving force has been subtracted from the observed values.
+   - 27-21 The terminal velocities of Fig. 27-20 replotted in order of increasing magnitude. Note that the magnitudes cluster around certain values which are whole-number multiples of the lowest one.
+   正文（p.496，源码 ch27.typ:180）引用了 "plotted in Fig. 27-20" 与 "(Fig. 27-21)"，但 `chapters/ch27.typ` 中**没有** `#todofig("27-20")` / `#todofig("27-21")`，也没有对应 `// FIG 27-20` / `// FIG 27-21` 注释。需后续批次补两处占位（连同 `// FIG` 注释登记）。本报告按约定不代改正文。
+3. 无其它疑似原书错误。本批数字经逐页看图核对一致（0.00560/0.02800/… kg、1030/1120/580/860、6.8/13.5/20.4/27.3、6.7×10⁻⁴、3.1×10⁻³、2.9×10⁻¹⁵、2.8×10⁻¹⁴、1.4×10⁻¹⁴、3.55×10⁻³、2.5×10¹¹、2.4×10⁻²⁸、2.306×10⁻²⁸、2×10⁻⁶⁴、10³⁶、6×10²³ 等，q = 3.55…/1.4… = 2.5×10¹¹ 算式自洽 ✓）。
+4. 注意（非错误）：p.503 Fig. 27-30 坐标轴下方有铅笔手写 "distance from large sphere in cm"，非印刷内容，源码注释已注明未录。
+
+## ④ 新发现的表外写法
+
+- 无新词条。Table 1（p.495）用 `#table` 四列呈现，`SUPPOSED NUMBER OF MARBLES` 与 `MASS PER MARBLE` 两列照原书留空（扫描确认空白）；分式 `2\/sqrt(3)` cm（题 3 图 27-26 标注）写入 FIG 注释。
+- 原书脚注续用 `*` 编号（章文件顶部 `#set footnote(numbering: "*")` 沿用前半批），本批新增 2 条：p.498（Eric Rogers，影片 "Coulomb Force Constant."）、p.499（影片 "Millikan Experiment."），原书分别印作 * 与 **，由脚注计数器自动编号呈现。
+
+## ⑤ 章末要素统计
+
+- FOR HOME, DESK, AND LAB：1 处 `#sidebar`，题 1–24（题 1–5 原书 p.502、题 6–12 原书 p.503、题 13–24 原书 p.504；p.503、p.505 页眉均为 FOR HOME, DESK, AND LAB，章末无独立 Problems 标题，源码注释已登记）。
+- short-problem（带 `*`）：**7 处**——题 1（27-1）、题 8、9、10、11（27-3×4）、题 16（27-6）、题 20（27-7），与扫描页星号逐一吻合。
+- FURTHER READING：3 条书目（BORN、MAGIE、MILLIKAN），标点逐字核对一致。
+- Table 1：1 处 `#table`（p.495）。无独立 `#exercise`。
+
+## ⑥ 单章编译结果
+
+- `typst compile build/agents/new-ch27a/main.typ build/agents/new-ch27a/verify.pdf --root . --font-path fonts --ignore-system-fonts`：**无错误、无警告**（stdout/stderr 均空，rc=0，2026-11-16 主会话亲跑复核）。
+- 输出 **20 页**（模板 front matter 4 页 + 正文 16 页），Table 1、行间公式（q = 3.55×10⁻³/1.4×10⁻¹⁴ = 2.5×10¹¹、k = F r²/q₁q₂ 三行推导、最终 Coulomb 定律）与 FURTHER READING 均完整呈现。
+
+## ⑦ 旧停点表述已被取代
+
+- 本笔记前半 §⑦「p.494–505 未动，留给后续批次」的停点表述**已被本续录批次取代**：全章 **p.483–505 已录完**，无遗留正文页。旧正文一字未改（本报告为 append-only 追加）。
+- 后续工作：插图批次（27-1…27-33，**含补建 27-20、27-21 占位**，共应有 33 张 todofig，现存 31 张）、逐章核对。

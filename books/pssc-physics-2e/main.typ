@@ -44,9 +44,11 @@
 
 #include "/books/pssc-physics-2e/chapters/ch26.typ"
 #include "/books/pssc-physics-2e/chapters/ch27.typ"
+#include "/books/pssc-physics-2e/chapters/ch28.typ"
+#include "/books/pssc-physics-2e/chapters/ch29.typ"
 
-// 后续批次：ch24 p.434–443（p.433 末句 "…between the earth M and a satellite m" 断句）、
-// ch25 p.456–462（p.456 起新节 25-7 Conservation of Energy）、ch26 p.475–482、
-// ch27 p.494–505（p.493 末句 "As we haul the" 断句）、ch28–ch34，
-// 图版插页 18-A…18-H，最后 back matter（Appendix / Index / Answers to Short Problems）。
+// 后续批次：ch28 p.518–527（p.517 末句 "The energy supplied per elementary" 断句，p.518 起续）、
+// ch29 p.538–545（p.537 末句 "…which we shall" 断句，p.538 首行 "study later in this book, become important." 接续）、
+// ch30–ch34，图版插页 18-A…18-H，
+// 最后 back matter（Appendix / Index / Answers to Short Problems）。
 // back matter 的一级标题不编号，照原书写全称。

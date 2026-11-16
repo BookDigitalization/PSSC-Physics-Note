@@ -126,7 +126,7 @@ Apparatus with which this experiment was actually performed is shown in Fig. 27-
 
 With the micro-microbalance we can show that the electric force is proportional to the number of identical batteries connected in series with the plates. Suppose we first measure the terminal velocity of a plastic sphere when no electric force acts on it [Fig. 27-18 (a)]. Then we select the battery and plate separation which will produce an electric force which just balances the gravitational force, so that the terminal velocity is zero [Fig. 27-18 (b)]. We now connect an additional battery, identical to the first, in series and find that the sphere moves upward with a terminal velocity equal and opposite to the terminal velocity with no electric force [Fig. 27-18 (c)]. This leads us to conclude that the electric force when two batteries are used is twice the electric force when only one is used. Indeed, if we add a third battery in series to the other two, the sphere moves upward with a terminal velocity of twice the magnitude of the terminal velocity with no electric force. While one battery just cancels the force of gravity, the other two produce a net force on the sphere which is double in magnitude and opposite in direction to the gravitational force.
 
-Let us note one more thing. As we haul the
+Let us note one more thing. As we haul the/* p.494 */ charged sphere up and down between the metal plates, it moves at the same terminal velocity, no matter where it is between the plates. The electric force is therefore the same at all points between the plates. This is an experimental proof of the constancy of the electric force field between charged plates. It agrees with the theoretical conclusion stated in the last section where we asserted that the field _should_ be constant.
 
 // FIG 27-15: 线条图（两块水平平行板接电池，平衡电池反接后的示意图：上板标 −、下板标 +，板间球上画力矢量 F_E（向下）与 F_g（向下），左侧接电池标 +、−），印刷页 p.493 右栏上部；原书图题全文：27-15 With the connections of the balancing battery reversed, the electric force now acts downward. The driving force is twice the gravitational force.
 #todofig("27-15")[With the connections of the balancing battery reversed, the electric force now acts downward. The driving force is twice the gravitational force.]
@@ -137,5 +137,256 @@ Let us note one more thing. As we haul the
 // FIG 27-17: 照片（micro-microbalance 极板特写：显微镜已移开，可见两块金属板及其与电池的接线），印刷页 p.493 右栏下部；原书图题全文：27-17 A close-up of the micro-microbalance plates. The microscope has been removed to show the plates and their connections to the batteries more clearly.
 #todofig("27-17")[A close-up of the micro-microbalance plates. The microscope has been removed to show the plates and their connections to the batteries more clearly.]
 
-// 本批次止于 p.493 左栏末句 "Let us note one more thing. As we haul the"（句子未完，接 p.494）。
-// p.493 右栏全为插图（图 27-15、27-16、27-17），无正文。
+// FIG 27-18: 线条图（灰底，左右两列并排、各三行 (a)(b)(c)：左列标 Terminal Velocity——(a) 板间小球标 $arrow(v)_0$ 向下；(b) 接电池，标 $arrow(v) = 0$；(c) 两电池串联，标 $arrow(v)_0$ 向上；右列标 Driving Force——(a) 标 $arrow(F)_g$ 向下；(b) 标 $arrow(F)_e$ 向上、$arrow(F)_g$ 向下；(c) 标 $2 arrow(F)_e$ 向上、$arrow(F)_g$ 向下；上下两块粗横线为极板，各接下方电池并标 +、−），印刷页 p.494 中部跨全宽；原书图题全文：27-18 We can show that the electric force on a sphere is proportional to the number of batteries in series by (a) measuring the terminal velocity when no electric force is acting, (b) balancing the gravitational force on the sphere with an equal and opposite electric force, and (c) measuring the terminal velocity after a second identical battery has been added in series. The final terminal velocity is equal and opposite to the terminal velocity in (a), showing that now the electric force on the sphere must have twice the magnitude of the gravitational force.
+#todofig("27-18")[We can show that the electric force on a sphere is proportional to the number of batteries in series by (a) measuring the terminal velocity when no electric force is acting, (b) balancing the gravitational force on the sphere with an equal and opposite electric force, and (c) measuring the terminal velocity after a second identical battery has been added in series. The final terminal velocity is equal and opposite to the terminal velocity in (a), showing that now the electric force on the sphere must have twice the magnitude of the gravitational force.]
+
+// p.494 右栏（27-5 节标题与首段起，首句跨页接 p.495 左栏）
+== The Elementary Charge
+
+Suppose somebody gives you a set of stiff paper bags, sealed shut, with various numbers of marbles in them. He challenges you to tell whether the marbles he put in are all alike and how many are in each bag—without breaking the seals. You weigh the bags and find the masses for the marbles given in Table 1. By plotting these masses as in Fig. 27-19, you see that they are/* p.495 */ all multiples of 0.00560 kg. Then you might very well decide that all the marbles have equal mass. This would make sense, because with marbles of 0.00560 kg there would be 5 in bag _A_, 1 in bag _B_, 3 in bag _C_, 2 in _D_, and 4 in _E_. (You would probably rattle bag _B_ to see whether your idea was correct.)
+
+On the other hand, if there are huge numbers of marbles in each bag, you probably will not suspect that every marble has the same mass. For example, suppose that the collections of marbles have masses of 5.76 kg, 6.27 kg, 3.24 kg, 4.82 kg, etc., that is, about 1030, 1120, 580, 860 . . . marbles. With such masses, even if you suspect that the marbles are identical, you will find it hard to convince yourself. In order to be sure that all the collections are whole numbers of identical marbles, you would have to measure to a small fraction of 1-marble accuracy. That means weighing to something like 1 part in 10,000, which is a much more difficult and much less convincing job. If the numbers of identical objects involved are still larger, like the numbers of atoms in a mole—$6 times 10^23$ of them—the job would be hopeless.
+
+#align(center)[TABLE 1]
+
+#table(
+  columns: 4,
+  align: (col, row) => if row == 0 { center } else if col == 1 { right } else { center },
+  stroke: none,
+  table.hline(y: 0),
+  table.hline(y: 1),
+  table.hline(y: 6),
+  table.header(
+    [BAG],
+    [MASS OF MARBLES \ IN THE BAG],
+    [SUPPOSED NUMBER \ OF MARBLES],
+    [MASS PER \ MARBLE],
+  ),
+  [A], [0.02800 kg], [], [],
+  [B], [0.00560 kg], [], [],
+  [C], [0.01680 kg], [], [],
+  [D], [0.01120 kg], [], [],
+  [E], [0.02240 kg], [], [],
+)
+
+// FIG 27-19: 柱状图（灰底，五根竖直箭头柱 A–E，高度对应 Table 1 各袋质量：A 0.0280、B 0.0056、C 0.0168、D 0.0112、E 0.0224 kg；y 轴标 mass in kg，刻度 0.0100、0.0200、0.0300，图中画横向虚线便于比较），印刷页 p.495 左栏下部；原书图题未印图号（正文称 Fig. 27-19，疑似原书漏印图号），图题全文：The masses of the five bags of marbles. The horizontal broken lines are to make comparison easier.
+#todofig("27-19")[The masses of the five bags of marbles. The horizontal broken lines are to make comparison easier.]
+
+// p.495 右栏（p.495 左栏末句 "3.24 kg," 已与右栏段首 "4.82 kg, etc.," 在上段内合并；本段起于右栏第二段）
+Because there are so many atoms even in a very small sample, the masses of atoms were not established by weighing small numbers of them. A less direct method was used (see Chapter 8). For the same reason, the elementary unit of charge was not discovered by measuring large charges and seeing that they come in multiples of a single unit. The charges we normally deal with involve huge numbers of elementary electric charges, millions of millions of them, and the presence or absence of one more charge is far too hard to detect. Consequently, the earliest evidence for an elementary charge came indirectly, in the nineteenth century. Because this evidence is indirect and because it is tied to other aspects of atomic theory, we shall deal with it in Section 28-3. Here instead we shall look at some evidence which became available early in the present century. At that time micro-microbalances like the one described in the last section were being developed for measuring ionic charge. In 1909 R. A. Millikan perfected a balance much like the one we have described, and he performed a series of experiments which clearly show the existence of the elementary unit of charge. Where we use plastic spheres of known mass, he used tiny oil drops—and he had to measure their masses while examining their charges. Our experiment is therefore easier than his, but otherwise it is nearly the same.#footnote[In Millikan's time there were no standardized plastic spheres and no electron microscopes with which to see that they are all the same. He was forced to do something different.]
+
+Suppose that we place several spheres like those shown in Fig. 27-11 between the plates of the micro-microbalance. When the plates are/* p.496 */ uncharged and no electric force is acting, all the spheres have the same terminal velocity. This occurs because the spheres have the same mass, so the driving force due to gravity is the same on each sphere. On the other hand, when the plates are charged, the terminal velocities are no longer the same for each sphere. The driving force is now part electric and part gravitational, so the terminal velocity is the vector sum of a part due to the electric and a part due to the gravitational driving force. If we subtract the terminal velocity due to the gravitational driving force, we will find the terminal velocity each sphere would have if the only driving force were electric. Since we know that the terminal velocity is proportional to the driving force, we will be able to determine the electric force acting on each sphere.
+
+The terminal velocities of several spheres were measured in an experiment using the equipment of Fig. 27-16 and 27-17. The terminal velocity due to the gravitational driving force alone was subtracted from each observed value, and the resulting velocities due to the electric driving force alone are plotted in Fig. 27-20. Note that the values are not distributed randomly. They cluster around certain values which are multiples of the lowest one. For this particular experiment, the velocities cluster around 6.8, 13.5, 20.4, and 27.3 (in units which were convenient to use in this experiment), as seen by rearranging them in order of magnitude (Fig. 27-21). Since the terminal velocity is proportional to the driving force, we conclude from these data that the electric force is also distributed around certain values. Now, the electric force is proportional to the charge on the plates and to the charge on the spheres. The charge on the plates is fixed throughout the experiment; thus, the differences in the electric/* p.497 */ force on each sphere must arise from differences in the electric charge on each sphere. These differences come in multiples of a basic unit.
+
+// FIG 27-20: 线条图（柱状图：电场驱动力所致终端速度分布，纵轴单位为实验方便单位），印刷页 p.496 页顶跨全宽；原书图注全文：27-20 The terminal velocities (measured in units convenient for this experiment) due to the electric part of the driving force acting on several plastic spheres. The terminal velocity due to the gravitational part of the driving force has been subtracted from the observed values.
+// （补占位说明：第九批续录 agent 遗漏，由主会话依据 notes/ch27-notes.md ③-2 登记的图题全文与 p.496 扫描补建，2026-11-16。）
+#todofig("27-20")[The terminal velocities (measured in units convenient for this experiment) due to the electric part of the driving force acting on several plastic spheres. The terminal velocity due to the gravitational part of the driving force has been subtracted from the observed values.]
+
+// FIG 27-21: 线条图（柱状图：图 27-20 的终端速度按大小递增重排，数值聚簇于最小值的整数倍附近），印刷页 p.496 页顶跨全宽（与 27-20 并列）；原书图注全文：27-21 The terminal velocities of Fig. 27-20 replotted in order of increasing magnitude. Note that the magnitudes cluster around certain values which are whole-number multiples of the lowest one.
+#todofig("27-21")[The terminal velocities of Fig. 27-20 replotted in order of increasing magnitude. Note that the magnitudes cluster around certain values which are whole-number multiples of the lowest one.]
+
+We can do other experiments like this with spheres of different size and different material, and many were done by Millikan. For example, with a sphere of twice the mass, the balancing force is twice as big. The ratio of velocity to driving force is also different. But when we take all the changes into account, we find that all the experiments give the same natural unit of charge. We can use different gases; we can ionize them in different ways; we can even send in electrons or other charged particles—we always find the same unit. We shall call it the elementary charge.
+
+== A Large Electric Balance
+
+With a micro-microbalance we can measure the charge of an object as a certain number of elementary charges. We know that this method will work when the number of elementary charges is small and the object is microscopic. Will it also work for large numbers of elementary charges? A really large number of elementary charges will not stay on a microscopic object. On the other hand, if the object is large enough to retain a large amount of charge, it will be too large for the micro-microbalance. Consequently, the micro-microbalance will not work for large numbers of elementary charges.
+
+How, then, are we going to measure a large charge as a number of elementary charges? There are several ways, but the most obvious is to build a bigger balance. We want a balance large enough to accommodate a sphere from a Coulomb experiment (see Sections 27-1 and 27-2) or some similar object. If we can measure the charge on such an object in terms of the number of elementary charges, we should then be able to measure all charges as numbers of elementary charges. Indeed, we shall see in the next section that once we have measured one big charge, the Coulomb experiment will let us measure any other in terms of elementary charges.
+
+The new balance must be large enough to accommodate a reasonably large object, and at the same time we must know the electric force on an elementary charge between the plates. (Unless we know the force on an elementary charge in the balance, we can use it only to measure big charges in terms of an arbitrary unit of charge.) If we could do an accurate Millikan experiment in a large balance, we could compare a big charge directly with an elementary charge. Unfortunately, to do a Millikan experiment with a large balance is impractical. However, there is a way around this difficulty: we can build a large balance in which the force on each elementary charge between the plates is exactly the same as the force on an elementary charge in the micro-microbalance. To design the large balance in this way, we must learn how the dimensions of a balance are related to the force it exerts. Then we can increase the size of the balance without changing the force.
+
+In order to scale up a balance, we shall have to change both the area of the plates and their separation. We can learn the effect of each of these changes by experiment, both with the micro-microbalance and with widely separated charged plates exerting forces on large charges.
+
+When we use plates of larger area at the same distance apart and connected to the same battery (Fig. 27-22), the force on a charge between them is the same. However, if we again keep the same battery connected, but now increase the separation between the plates, the force decreases, going in inverse proportion to the separation. We can compensate for this by using more batteries. Since the force increases in proportion to the number of batteries (Section 27-4), we must double the number of batteries whenever we double the separation of the plates. Direct tests demonstrate the same thing. As long as the plates are big compared with their distance apart, we keep the same electric force by increasing the separation and increasing the number of batteries in the same proportion. The exact area of the plates does not matter. Therefore, to scale up the micro-microbalance to a convenient size, we use big parallel metal plates a convenient distance apart. And we make sure that the electric force on an elementary charge between the plates is the same as in the micro-microbalance by charging the plates with a sufficient number of batteries in series.
+
+// p.498（原书 p.498 顶部跨全宽为图 27-22，随后 27-7 节起于左栏）
+// FIG 27-22: 线条图（灰底，两组装置上下排列：(a) 上为两块小平行板间距标 d、接一个电池（标 −、+），板间画点状电荷与向上箭头，下为两块大平行板间距标 d、接一个电池；(b) 上为两块板间距标 d 接一电池，下为两块板间距标 2d 接一电池），印刷页 p.498 顶部跨全宽；原书图题全文：27-22 (a) If we increase the area of the plates without changing the separation or the battery, the force on an elementary charge anywhere between the plates remains the same. (b) If we double the distance between the plates with the same battery connected, the force is halved. In general, the force is proportional to 1/d, where d is the distance between plates.
+#todofig("27-22")[(a) If we increase the area of the plates without changing the separation or the battery, the force on an elementary charge anywhere between the plates remains the same. (b) If we double the distance between the plates with the same battery connected, the force is halved. In general, the force is proportional to $1\/d$, where $d$ is the distance between plates.]
+
+== The Constant in Coulomb's Law
+
+When we discussed Coulomb's law and the electric charge in Sections 27-1 and 27-2, we found that
+
+$ F = k frac(q_1 q_2, r^2), $
+
+where $F$ is the force one charge exerts on the other, $q_1$ and $q_2$ are the charges, and $r$ is the separation between them. The proportionality factor $k$ is a constant. Its value depends on the units in which we measure force, separation, and charge. Now we are in a position to evaluate the constant $k$ in Coulomb's law.
+
+We can measure the forces that two equally charged spheres exert on each other by doing a Coulomb experiment. In one such experiment,#footnote[This experiment was performed by Prof. Eric Rogers in the film "Coulomb Force Constant."] it was found that two equally charged spheres a distance 0.15 meter apart repelled each other with forces of $6.7 times 10^(-4)$ newton.
+
+// p.499（原书 p.499 右栏为图 27-23 两幅照片及图题）
+A large electric balance like the one described in the last section was used to find the charge on each sphere. In this balance the force on each elementary charge was the same as that between the plates of the micro-microbalance used in a previously done Millikan experiment.#footnote[Shown in the film "Millikan Experiment."] The force on each elementary charge was kept the same by using plates 100 times as far apart and by using 100 times as many batteries in series.
+
+In the Millikan experiment, a charged sphere was held at rest between plates $3.1 times 10^(-3)$ meter apart connected to three 90-volt "B" batteries in series. The mass of the sphere was known to be $2.9 times 10^(-15)$ kg, so the gravitational force on it was $2.8 times 10^(-14)$ newton. Hence the magnitude of the balancing electric force must also have been $2.8 times 10^(-14)$ newton. It was determined later in the experiment that the sphere had two elementary charges on it. Therefore, the micro-microbalance exerted a force of $1.4 times 10^(-14)$ newton on each elementary charge.
+
+The force exerted by the plates of a large electrical balance on a charged Coulomb sphere was measured by attaching the sphere to the end of an insulating balance arm [Fig. 27-23 (a)]. First, with the plates uncharged and not connected to any batteries, the position of the scale was adjusted so that the pointer on the balance arm was at zero. Then, with the plates connected to three hundred 90-volt batteries, the change in the pointer's position due to the electric force on the sphere was noted [Fig. 27-23 (b)] and was found to correspond to a force of $3.55 times 10^(-3)$ newton. Since the plates exerted a force of $1.4 times 10^(-14)$ newton on each elementary charge, the charge on the sphere must have been
+
+$ q = frac(3.55 times 10^(-3) "newton", 1.4 times 10^(-14) "newton"\/"elem. ch.") \
+  = 2.5 times 10^(11) "elementary charges!" $
+
+// FIG 27-23: 照片两幅 (a)(b)（大电力天平：(a) 无人施力时天平横梁水平、右侧立竖直标尺；(b) 接电池组后塑料横梁下压、指针偏转；实验者立于装置旁，桌上堆叠电池组与配重，背景有 DANGER 标牌），印刷页 p.499 右栏上下两幅；原书图题全文：27-23 A large electric balance. (a) When no electric force is acting, the scale is set so that the pointer is at zero. (b) When the large plates are connected to the stack of batteries, the electric force on the sphere pushes down on it, causing the plastic balance arm to pivot on the vertical support. The entire balance arm, support, and scale are jacked up in order to keep the sphere in the center of the plates, where the force field is most nearly uniform. The scale is calibrated by placing a tiny known mass on the sphere (with the plates uncharged) and noting how many divisions correspond to the known gravitational force on the mass.
+#todofig("27-23")[A large electric balance. (a) When no electric force is acting, the scale is set so that the pointer is at zero. (b) When the large plates are connected to the stack of batteries, the electric force on the sphere pushes down on it, causing the plastic balance arm to pivot on the vertical support. The entire balance arm, support, and scale are jacked up in order to keep the sphere in the center of the plates, where the force field is most nearly uniform. The scale is calibrated by placing a tiny known mass on the sphere (with the plates uncharged) and noting how many divisions correspond to the known gravitational force on the mass.]
+
+In the Coulomb experiment described at the beginning of this section, we now have values for all of the experimental quantities. We can, therefore, solve for the constant $k$ in Coulomb's law./* p.500 */ We have:
+
+$ k = frac(F r^2, q_1 q_2) \
+  = frac((6.7 times 10^(-4) "newton")(0.15 "meter")^2, (2.5 times 10^(11) "elem. ch.")(2.5 times 10^(11) "elem. ch.")) \
+  = 2.4 times 10^(-28) frac("newton" dot "m"^2, ("elem. ch.")^2). $
+
+We can check on the value of $k$ by doing other Coulomb experiments and using the large balance to measure the charges. As we expect, the value of $k$ always comes out the same. It is one of the universal constants of nature. A great deal of work with all sorts of experiments has gone into measuring $k$ accurately. The results of all these experiments are in close agreement, and the value given by the best experiments is almost exactly $2.306 times 10^(-28) "newton" dot "m"^2\/("elem. ch.")^2$.
+
+Consequently, we now write Coulomb's law as
+
+$ F = (2.306 times 10^(-28) frac("newton" dot "m"^2, ("elem. ch.")^2)) frac(q_1 q_2, r^2) $
+
+where $q_1$ and $q_2$ are the numbers of elementary charges and $r$ is the separation.
+
+As we remarked in the last section, once we can measure an ordinary charge by counting the elementary charges, we should be able to devise a procedure for measuring any charge in terms of elementary charges without going to the extreme of bringing each charge into a large electrical balance. Our knowledge of the value of $k$ is the key to measuring charges. By charge sharing we can always get two equal charges. After measuring the force between them at a definite distance we know $F$, $r$, and $k$ in Coulomb's law, and we can therefore work out $q$ in elementary charges. Using one of the charged bodies as a standard, we can then measure the number of elementary charges on any other body by measuring the force between it and the standard.
+
+In addition to giving us a practical way of counting the numbers of elementary charges by measuring electric forces between ordinary-sized objects, the constant $2.306 times 10^(-28) "newton" dot "m"^2\/("elem. ch.")^2$ tells us directly the force between two elementary charges one meter apart. They exert just $2.306 times 10^(-28)$ newton on each other. No doubt that force looks absolutely negligible. But in fact it is huge. The gravitational attraction between two hydrogen atoms at this distance is about $2 times 10^(-64)$ newton. The electric force between two elementary charges is $10^36$ times as big. (If you say this in terms of millions of millions, you have to say the word "million" six times over.) The force is so big that two moles of elementary charge (two collections of $6 times 10^23$ charges) placed one on each side of the earth would push on each other with a force of half a million newtons—50 tons. Two moles of the heaviest atoms placed at opposite ends of a diameter of the earth would have no appreciable gravitational effect on each other.
+
+== Conservation of Charge
+
+Our picture of particles of electric charge leads to the idea of the conservation of charge. When we charge bodies by rubbing them, we transfer charged particles from one to another. What one body gains in charge the other one loses. When we charge the plates of an electric balance with a battery, the battery transfers charge from one plate to the other. The charges of the plates are equal and opposite.
+
+In certain very unusual circumstances we can "create" charged particles, but we shall find that we always create them in pairs, and the charge of one particle is equal and opposite to the charge of the other. Sometimes nature "creates" charged particles automatically; for instance, a neutron turns into a proton and an electron. The proton and electron thus created have equal and opposite charges. The total charge is zero before and after the creation.
+
+All our evidence indicates that the total amount of charge never changes. Like the conservation of energy, the conservation of charge is a law of nature which extends over everything we know.
+
+== The Electric Charge of Electrons and Other Particles of Matter
+
+We already know that electrons have a negative electric charge, but we have yet to find out whether their charge equals one or several ele/* p.501 */mentary charges. We can determine the charge of an electron by counting electrons as we add them to a neutral body and then measuring the charge on the body in numbers of elementary charges.
+
+With an electron gun (Section 26-13) we can produce a beam of high-speed electrons which will make a luminous spot on a fluorescent screen. If the number of electrons passing per second in the beam is small enough, the individual electrons will cause individual scintillations like the scintillations with which we counted radioactive disintegrations in Sections 8-3 and 8-7. Although each scintillation gives off very little light, the scintillations can be detected by looking at them with a photoelectric cell. Thus the electrons can be counted individually. The electrons can also be counted directly by using a special kind of amplifier called an electron multiplier. With such counting, we can determine experimentally the number of electrons passing per second in the electron beam [Fig. 27-24(a)].
+
+After we have measured the number of electrons per second in the beam, we can catch the beam in a metal bottle [Fig. 27-24(b)]. The electrons which enter the bottle stop in the metal walls, and even if they eject other electrons from the inner surfaces of the wall, hardly any particles will find their way out of the small neck of the bottle. The bottle therefore is charged up only by the charge brought in by the electrons. After a sufficiently long time, the bottle will acquire enough charge to be measured, and we can therefore determine the charge brought into the bottle in each second. By dividing the charge per second by the number of electrons per second in the beam, we then find the charge of an electron. It is exactly one negative elementary charge.
+
+// FIG 27-24: 线条图两幅 (a)(b)（真空管内电子束实验：(a) 束自左射向 electron multiplier，其下接 counter 方框，管内标 vacuum；(b) 同一电子束射入 metal bottle（球形瓶），管内标 vacuum），印刷页 p.501 右栏上部；原书图题全文：27-24 (a) We can measure the number of electrons per second passing in an electron beam by directing the beam at a counter. (b) We can determine the rate at which the same beam carries charge by firing the beam at a "bottle" with a narrow opening for a long enough time to accumulate a measurable charge on the bottle.
+#todofig("27-24")[(a) We can measure the number of electrons per second passing in an electron beam by directing the beam at a counter. (b) We can determine the rate at which the same beam carries charge by firing the beam at a "bottle" with a narrow opening for a long enough time to accumulate a measurable charge on the bottle.]
+
+We can also use the same kind of measurement to measure the charge of the particles shot out in the radioactive disintegration of polonium. Indeed, the first experiment of this kind was done by Rutherford and Geiger in 1908 in order to find the charge of these atomic fragments, which we usually call alpha particles. They found that an alpha particle carries exactly two positive elementary charges. Later experiments showed that an alpha particle can be decomposed into more basic units, into two protons and two neutrons. As we already know, the neutrons are neutral. Each of the protons, on the other hand, has one positive elementary charge. A number of other charged particles are now known which differ in mass from electrons or protons. But when we carry the decomposition of matter far enough, all the electric particles found always have either one positive or one negative elementary charge.
+
+// p.502 章末栏目：FOR HOME, DESK, AND LAB（本章习题栏，习题 1–5 在原书 p.502；p.503、p.505 页眉均为 FOR HOME, DESK, AND LAB，章末无独立 Problems 标题，习题 1–24 全部并入本栏目）
+#sidebar[
+  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+
+  + #short-problem("27-1")[Two small electrified objects _A_ and _B_ are separated by 0.03 meter, and repel each other with a force of $4.0 times 10^(-5)$ newton. If we move body _A_ an additional 0.03 meter away, what is the electric force now? (Section 1.)]
+
+  + Three equally charged objects are located as shown in Fig. 27-25. The electric force exerted by _A_ on _B_ is $3.0 times 10^(-6)$ newton. \
+    #h(1em)\(a) What electric force does _C_ exert upon _B_? \
+    #h(1em)\(b) What is the net electric force on _B_?
+
+    // FIG 27-25: 线条图（方框内水平线上三点 A、B、C，A–B 段标 2 cm、B–C 段标 1 cm，双箭头标距），印刷页 p.502 左栏中部；原书图题全文：27-25 For Problem 2.
+    #todofig("27-25")[For Problem 2.]
+
+  + Suppose that we place three small charged spheres, with equal charges on them, as shown in Fig. 27-26. Sphere _C_ exerts a force of $4 times 10^(-6)$ newton on _B_. \
+    #h(1em)\(a) What force does _A_ exert on _B_? \
+    #h(1em)\(b) What is the net force on _B_?
+
+    // FIG 27-26: 线条图（方框内：A 与 B 两球水平相距，A–B 间标分式 $2\/sqrt(3)$ cm，B 正下方为 C，B–C 间标 1 cm），印刷页 p.502 左栏下部；原书图题全文：27-26 For Problem 3.
+    #todofig("27-26")[For Problem 3.]
+
+  + Four identical conducting spheres mounted on Dry Ice pucks are held on a smooth level table at the four corners of a square. Two of them carry a charge of $+q$ and the other two carry a charge of $-q$ each, as shown in Fig. 27-27. \
+    #h(1em)\(a) Make a vector diagram, to scale, showing the electric forces on sphere 1. \
+    #h(1em)\(b) If all the pucks are released at the same time, in what direction will each of them move?
+
+    // FIG 27-27: 线条图（方框内正方形四角四个圆球：左上球 1 标 +q、右上球 2 标 −q、左下球 3 标 −q、右下球 4 标 +q；上边 1–2 间与右边 2–4 间各标距离 r，双箭头标距），印刷页 p.502 右栏上部；原书图题全文：27-27 For Problem 4.
+    #todofig("27-27")[For Problem 4.]
+
+  + Two equally charged identical conducting spheres _A_ and _B_ repel each other with a force of $2.0 times 10^(-5)$ newton [Fig. 27-28(a)]. Another identical uncharged sphere _C_ is touched to _A_ [Fig. 27-28(b)] and then moved over right next to _B_ [Fig. 27-28(c)]. \
+    #h(1em)\(a) What is the electric force on _A_ now? \
+    #h(1em)\(b) What is the net electric force on _C_ (after it has touched _A_) when it is halfway between _A_ and _B_?
+
+    // FIG 27-28: 线条图（方框内三行 (a)(b)(c)：(a) 球 A 与球 B 左右分开；(b) 球 A 与球 C 上下相接触、球 B 在右；(c) 球 A 在左、球 B 与球 C 右侧相接触；各球为带短线阴影的圆），印刷页 p.502 右栏下部；原书图题全文：27-28 For Problem 5.
+    #todofig("27-28")[For Problem 5.]
+
+// p.503（习题 6–12 在原书 p.503）
+  + Two charged balls _A_ and _B_ each with mass _m_ are placed as shown in Fig. 27-29. The ball _A_ is free to move; _B_ is fixed in position. \
+    #h(1em)\(a) How does the force $F_e$ between them depend upon _X_? \
+    #h(1em)\(b) Find the relationship between the electric force $F_e$ and the weight $m g$ in terms of _X_ and _l_. \
+    #h(1em)\(c) If the charge remains the same and the separation _X_ is cut in half, how must the weight have changed?
+
+    // FIG 27-29: 线条图（方框内：顶部斜线阴影悬点，两根摆线均标 $l$，左线吊球 A（标 $F_e$ 水平向左箭头、$m g$ 竖直向下箭头），A、B 间水平虚线标 X，右线竖直吊球 B），印刷页 p.503 左栏上部；原书图题全文：27-29 For Problem 6.
+    #todofig("27-29")[For Problem 6.]
+
+  + The graph in Fig. 27-30 shows the electric force of repulsion on a tiny charged conducting sphere as a function of its separation from a large conducting sphere. The large sphere has a radius of 1 cm, and has 10 times the charge of the small sphere. \
+    #h(1em)\(a) How is the force changing as the separation changes from 5 cm to 3 cm? \
+    #h(1em)\(b) Explain the behavior of the force between separations 2 cm and 1 cm.
+
+    // FIG 27-30: 坐标图（方框网格：y 轴标 Force of repulsion in $10^(-7)$ newtons，刻度 0、2.0、4.0；x 轴刻度 0–5、无印刷轴标签（本扫描本有铅笔手写 "distance from large sphere in cm"，非印刷内容，未录）；曲线在 x≈1.15 处自图底陡升至峰（x≈1.4、y≈3.7）后单调缓降），印刷页 p.503 左栏下部；原书图题全文：27-30 For Problem 7.
+    #todofig("27-30")[For Problem 7.]
+
+  + #short-problem("27-3")[What would happen to the force on the movable charge in Fig. 27-5 if charge 3 changed to the opposite sign? (Section 3.)]
+
+  + #short-problem("27-3")[Match the fields shown in Fig. 27-8 with the grass-seed patterns of Fig. 27-9. (Section 3.)]
+
+  + #short-problem("27-3")[Can electric field lines cross one another? (Section 3.)]
+
+  + #short-problem("27-3")[If a charged particle is free to move, will it travel along an electric field line? (Section 3.)]
+
+  + If you continue the experiment shown in Fig. 27-18, what sphere velocities will you expect to get in the situations in Fig. 27-31?
+
+    // FIG 27-31: 线条图（方框内三行 (a)(b)(c)：(a) 两块水平粗横板上标 −、下板标 +，板间一点，下接一个电池标 −、+；(b) 上板标 − −、下板标 + +，板间一点，下接两个串联电池；(c) 上板标 + + +、下板标 − − −，板间一点，下接三个串联电池标 −、+），印刷页 p.503 右栏下部；原书图题全文：27-31 For Problem 12.
+    #todofig("27-31")[For Problem 12.]
+
+// p.504（习题 13–24 在原书 p.504）
+  + Suppose we measure the speed of the plastic spheres between the plates of a micro-microbalance and find it is three halves of their speed under gravity alone. The weight of a sphere is $2.8 times 10^(-14)$ newton. \
+    #h(1em)\(a) What is the electrical force on them if they are moving upward? \
+    #h(1em)\(b) If they are moving downward?
+
+  + There is a relationship between the charge on two parallel plates and the force they exert on a charged object between them. There is also a relationship between the number of batteries connected and the force on a charged object between the plates. What is the relationship between the number of batteries and the amount of charge the batteries put on the plates?
+
+  + How would increasing the size of the plastic spheres used in a Millikan experiment affect their terminal velocity?
+
+  + #short-problem("27-6")[If the force on each elementary charge in a Millikan experiment was $1.4 times 10^(-14)$ newton, what would it be if we increased the distance between the plates by a factor of 10? (Section 6.)]
+
+  + Refer to Fig. 27-22(b). \
+    #h(1em)\(a) Without moving the plates, how can we increase the force on the elementary charge between the plates which are a distance $2 d$ apart so that it will equal the force on the plates which are a distance _d_ apart? \
+    #h(1em)\(b) The plates which are a distance _d_ apart are insulated so that when they are disconnected from their battery the number of charges on the plates remains constant. When the plates are disconnected and then separated to a distance $3 d$, it is found that the force on the elementary charge has not changed. If they are reconnected to batteries, how many batteries would have to be connected in series with these plates so that force will not change?
+
+  + Only one of several identical metal spheres is charged. The charged sphere _A_ experiences a force $F = 1.0 times 10^(-4)$ newton when placed midway between certain charged parallel plates. \
+    #h(1em)\(a) Sphere _A_ is then touched to one of the uncharged spheres (_B_). What force does _A_ now experience when placed between the same plates? \
+    #h(1em)\(b) _A_ is touched to another of the uncharged spheres (_C_). What force does _A_ now experience? \
+    #h(1em)\(c) What force is exerted on sphere _B_ when it is between the plates? On sphere _C_?
+
+  + Two large metal plates are separated by 0.10 m. They are connected to the terminals of a battery. A small charged ball halfway between them experiences an electric force of $3 times 10^(-4)$ newton. The plates are now moved apart until the separation is 0.15 m. The same battery is connected to them. \
+    #h(1em)\(a) What force now acts on the ball? \
+    #h(1em)\(b) If we add two more identical batteries in series at the new separation, what is the force on the ball?
+
+  + #short-problem("27-7")[What will be the force of repulsion between two small spheres 1.0 meter apart if each has an excess of $10^6$ elementary charges? (Section 7.)]
+
+  + A plastic sphere of mass $3.06 times 10^(-15)$ kg is in an electric force field which exerts an upward force of $1.00 times 10^(-14)$ newton on each positive electric particle. The electric force exerted on the sphere is sufficient to balance the force of gravity on it. \
+    #h(1em)\(a) What is the excess of electric particles on the sphere? \
+    Suppose that each molecule has a mass of $3.00 times 10^(-26)$ kg. \
+    #h(1em)\(b) How many molecules are there in the sphere? \
+    #h(1em)\(c) What fraction of the molecules in the sphere have lost or gained an elementary charge?
+
+  + A sphere of mass $4.5 times 10^(-3)$ kg is hanging on a string 2.0 meters long between two oppositely charged parallel plates as shown in Fig. 27-32. At equilibrium the ball has been pulled 2.0 cm from its original position. \
+    #h(1em)\(a) What is the magnitude of the electric force on the sphere? \
+    The electric force on each elementary charge between the plates is $3.0 times 10^(-14)$ newton. \
+    #h(1em)\(b) What is the excess of electric particles on the ball?
+
+    // FIG 27-32: 线条图（方框内：顶部悬点吊细长摆线，线底小球位于两块竖直平行板之间；总摆长标 2.0 meters（自悬点至球心双箭头），两板间距标 2.0 cm），印刷页 p.505 左栏上部；原书图题全文：27-32 For Problem 22.
+    #todofig("27-32")[For Problem 22.]
+
+  + In an experiment two small conducting spheres (120 milligrams each) were suspended on two fine insulating fibers 82 cm long. When equal charges were placed on the two spheres, they separated and came to rest with a distance of 10 cm between centers. What was the number of elementary charges on each sphere?
+
+  + A thin layer of radioactive material emitting beta particles is painted on a small conducting sphere. The sphere is then hung on an insulating thread in an evacuated chamber (Fig. 27-33). \
+    After 50 days we measure the charge on the sphere and find it to be $4.32 times 10^(10)$ positive elementary charges. (The sphere has been kept in an evacuated chamber, so very few charges have leaked off.) In a separate experiment with a Geiger counter we find beta particles shooting out at the average rate of $1.00 times 10^4$ per second. \
+    #h(1em)\(a) What is the charge of one beta particle? \
+    #h(1em)\(b) What do you think beta particles may be?
+
+    // FIG 27-33: 线条图（方框内：圆柱形容器（透视，柱壁画竖直细线），内挂细线吊点画阴影小球；标注 evacuated chamber（箭头指容器）、radioactive source（箭头指球）、small sphere（箭头指球）），印刷页 p.505 左栏下部；原书图题全文：27-33 For Problem 24.
+    #todofig("27-33")[For Problem 24.]
+]
+
+// p.505（FURTHER READING 在原书 p.505 右栏；习题图 27-32、27-33 亦在 p.505 左栏，已随题 22、24 放置）
+=== FURTHER READING
+
+These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
+
+BORN, MAX, _The Restless Universe_. Dover, Second Revised Edition, 1957. A complete and understandable picture of the mass, charge, and energy relationships of the electron. (Chapter II)
+
+MAGIE, WILLIAM FRANCIS, _A Source Book in Physics_. McGraw-Hill, 1935. Extracts from Coulomb's work in 1785. (Pages 408–420)
+
+MILLIKAN, R. A., _The Electron_. University of Chicago Press. 1924; Phoenix Books, reissue, 1964.

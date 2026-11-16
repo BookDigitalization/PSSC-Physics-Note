@@ -269,3 +269,162 @@ the sum of the transfer $Delta W$ by mechanical energy dissipation and the trans
 We can dissipate energy in water in innumerable ways—even dropping stones into it will do. The result is always the same. Whenever 4.2 joules are dissipated in a gram of water, its temperature rises 1°C. To raise the temperature of 2 grams takes just twice the energy. Similarly, whenever 12.4 joules are dissipated in a mole of helium (4 grams), its temperature rises 1°C. The rise in temperature is different for different substances as the examples show, but in any one substance we always get the same results over the same temperature range.
 
 Precise measurements show that 4.185 joules are necessary to raise the temperature of 1 gram of water 1° from 14.5°C to 15.5°C. This amount of energy is called a calorie.#footnote[Units like the calorie came into use very early in the study of heat flow. They are used because it is so easy to estimate the amount of energy being transferred through heat flow by transferring the energy to a known mass of water and measuring the temperature rise. Note that there is a larger unit, the "kilocalorie" or Calorie with a capital C, which is 1000 times as big as the small-c calorie. The Calorie is the unit commonly used today in specifying energy yields from food.] The calorie is just another unit of energy. We could measure the kinetic energy of the bulk motion of an object in calories just as well as in joules; for instance, a 3-kg mass moving 2 m/sec has $frac(1, 2) (3)(2)^2 = 6$ joules or $frac(6, 4.185) approx 1.45$ calories of kinetic energy; however, the joule connects directly with our units of force and distance so that the joule is usually more convenient. We shall stick to joules. One unit is enough.
+
+// p.456
+== Conservation of Energy
+
+When gross mechanical energy is changed into heat, the same number of joules of mechanical energy gives the same heating. If we put the heat into a standard amount of water, for instance, we always get the same temperature rise. But Joule experiments and heat-flow experiments fail to answer all the questions we can ask about heat and mechanical energy. Can we turn heat into mechanical energy at the same rate of exchange at which the mechanical energy turns into heat? Can we get 4.2 joules of gross mechanical energy from the heat that comes out of a gram of water when its temperature falls 1°C? Our earlier experiments suggest that we should get 4.2 joules, but we need direct evidence. Lots of things—even door latches—act one way when going in one direction and differently when reversed.
+
+The simple way to check up on the change _from_ heat _to_ mechanical energy would be to pour a known amount of heat $Delta Q$ into a heat engine and measure the work $Delta W$ the engine does. We must be sure, however, to leave the heat engine at the end with the same energy it had at the beginning; otherwise we must know how much extra energy the engine has retained or how much it has given us from its original stock.
+
+The usual way to make sure that the engine is not contributing energy is to get the engine back at the end into exactly the same condition it was in at the beginning. We then find, however, that the engine does not simply take in the heat $Delta Q$ and produce work. It takes in the heat $Delta Q$, produces some work, _and_ pours out some heat $Delta Q$. If we wish to see whether internal energy can be turned into gross mechanical energy joule for joule, we must use the net flow of heat—that going in minus that coming out—to compare with the work. Consequently, we must measure all the heat taken in and all the heat coming out by observing the temperature changes of the surroundings. Then we can compare the _net_ flow of heat into the engine with the _net_ work measured by forces times distances. Such experiments have been carried out. The Frenchman Hirn even traced all the heat and all the work in and out of the steam engine of a textile mill. The result is that the heat does turn into mechanical work at par. When we can change 4.2 joules of heat into mechanical energy, we get 4.2 joules of mechanical energy.
+
+Although the energy equivalence of heat and mechanical energy is complete—the same when the transfer is in either direction—there is an essential difference between transfers in the two directions. We can easily change _all_ of a supply of gross mechanical energy into heat; but we can change only a fraction of the available heat into gross mechanical energy if we do not allow any other changes to occur in the system. We pour the heat into an engine at a high temperature; and normally some of it must be poured out again at a lower temperature; and the remainder turns into mechanical energy at full value. The fact that whatever energy is changed in form is converted at full value is a version of the first law of thermodynamics. The question of how large a fraction can be converted is the subject of the second law of thermodynamics.
+
+We now believe that heat, internal energy, and mechanical energy are just different forms of energy, and no energy is lost or gained in turning one into the other. Energy, like momentum, is conserved; but to see that it does not change amount we had to find ways to measure heat flow and to keep track of the amount that is locked up in internal energies as well as the energy of bulk motions and raised weights. No single experiment leads all by itself to our conviction that energy is conserved. But we assume conservation in thinking about all kinds of physical and chemical processes. Innumerable such processes go on daily: chemicals react, heat is released, engines run. And energy bookkeeping balances out time after time. If any substantial amount of energy were disappearing, we should have felt the loss long since. If there were mysterious sources from which energy entered, the gain should have become apparent. It is on this overall check of conservation as well as on innumerable detailed checks of all sorts of transformations that our belief in energy conservation really rests.
+
+By adding heat flow to mechanical work, we have extended the conservation of energy beyond simple mechanical systems. The extension was made by including a new transfer/* p.457 */ mechanism. Heat flow was the first new mechanism to be added to work, but we have since discovered that other mechanisms have to be included. For example, the energy reaching us from the sun does not arrive here either through mechanical work or through the kind of heat flow that occurs between a hot and a cold body in contact. Radiation—visible and invisible light—carries the energy. If we want the conservation of energy to span our universe, we must take account of this energy of radiation in the same way that we had to include the momentum of radiation to explain the behavior of bodies which emit or absorb light.
+
+Experiment and theory combine to assure us that energy is indeed conserved when radiation is included. But, whereas the transfer of thermal energy by ordinary heat flow can be viewed as a microscopic version of the transfer of energy through work, the transfer through radiation is different. We cannot be satisfied that we understand that mechanism until we have studied radiation. Here we shall not try to go through the details. Even without studying the mechanism, however, we can extend the conservation of energy to include radiation by performing experiments like those with which we extended the conservation of energy to include heat flow. We can use a measured amount of energy to run a light for a while and absorb the emitted radiation on a black surface. The surface gets hot, and we can measure the energy which goes into heating the black surface and the energy left as heat in the source of light. We find the sum is equal to the energy we fed in. Part of the energy has gone from the light source to the absorber. And it has gone without loss or gain.
+
+The radiation need not be visible. For example, we can put a hot body and a cold body inside of a very good reflector of radiation (Fig. 25-5). We make such a good vacuum inside the reflector that ordinary heat flow cannot take place. Nevertheless, the hot body loses energy and the cold one gains energy. The energy flows from one to the other as radiation. We find the total energy is conserved.
+
+Like the transfer of momentum, the transfer of energy by radiation takes time. The light from the sun transfers its energy and momentum to us here 8.3 minutes after it leaves the sun. As far as we know, nothing ever moves faster. Energy transfer by other mechanisms is slower, but usually the distances are so short that we may fail to detect the time lag.
+
+For many ordinary mechanical systems—such as billiard balls colliding or the earth going around the sun or even the operation of a steam engine—the part played by radiation in energy transfer is so small that we can usually ignore it. But radiation must be considered not only when we look into the energy transfer from stars but also whenever we consider atoms emitting or absorbing light.
+
+All physical happenings, from the evolution of a star to the life of a firefly, are in essence transformations of energy from one form to the other. Even on a cosmic scale, we can trace its flow. Physicists have now learned about the nuclear energy that supplies the radiant energy of the stars. Our physical knowledge is consistent with a universal conservation of energy. To the best of our knowledge, the total energy in a region changes only when an exchange of energy occurs between the region and its surroundings. Then, if our region is the whole universe, we can expect no change of the total energy—because, by definition, there is nothing outside the universe. This assumption, that the total energy of the universe is constant, is the basis of most cosmological theories. But that is a daring generalization from our limited ex/* p.458 */perience. We live in a small corner of the universe, and we have tested the validity of our physical laws over a very limited period of time. It is conceivable that these laws, including the law of conservation of energy, are not rigorously correct. In our limited view, energy _is_ conserved with great precision; but a tiny rate of destruction or creation may have escaped our notice—if, for example, the total energy of the universe had doubled in the course of several billion years, we probably should not be aware of this change. Indeed, some cosmological theories assume a continuous creation of energy.
+
+Here is one of the live scientific questions of today. Cosmologists are working hard to find out whether energy _is_ completely conserved over the whole universe. And just now, for the first time, there is a possibility of actual experiments to decide between the rival theories.
+
+// FIG 25-5: 照片（半色调，带全反射壁的圆柱容器剖面画：内有 hot 与 cold 两个物体，右下角伸出管子标 "to vacuum pump"），印刷页 p.457 右栏底部；原书图题全文：25-5 A hot object and a cold object are placed in a container with reflecting walls. There is a good vacuum in the container, so that energy is not transferred by the air molecules. Even so, the warm body cools off and the cold body warms up as energy is transferred by radiation.
+#todofig("25-5")[A hot object and a cold object are placed in a container with reflecting walls. There is a good vacuum in the container, so that energy is not transferred by the air molecules. Even so, the warm body cools off and the cold body warms up as energy is transferred by radiation.]
+
+// FOR HOME, DESK, AND LAB 栏目原书印于 p.458 左栏下部至 p.460（页眉均为 FOR HOME, DESK, AND LAB），全部编号题即本章习题，按 ch23 先例并入 #sidebar；带 * 的题用 #short-problem（节号照题末括注）。
+#sidebar[
+  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+
+  + #short-problem("25-1")[If a molecule of mass $m$ and velocity $v$ hits a wall head on and rebounds with velocity $-v$, what is the impulse given to the wall? (Section 1.)]
+
+  + A machine gun fires a stream of 10-gram bullets at the rate of 400 rounds per minute. The bullets, moving at velocity 300 m/sec, hit a wall of solid rock and stop dead. Calculate: \
+    #h(1em)\(a) the force on the wall, \
+    #h(1em)\(b) the kinetic energy of the bullets arriving at the wall in one minute, \
+    #h(1em)\(c) the kinetic energy of the bullets in 1-meter length of the stream as they approach the wall. Compare twice this answer with your answer to (a).
+
+  + #short-problem("25-1")[What is the pressure $P$ on a wall having area $A$, which is pushed by force $F$? (Section 1.)]
+
+  + #short-problem("25-1")[Why is the pressure of a gas proportional to the number of molecules per unit volume? (Section 1.)]
+
+  + #short-problem("25-1")[How does the total kinetic energy of the center-of-mass motion of the molecules in a sample of gas depend on the number of molecules $N$, the volume $V$, and the pressure of the gas $P$? (Section 1.)]
+
+  + A gas in a cylinder pushes a piston out, increasing its volume by $Delta V$. The gas exerts a pressure $P$ on the face of the piston, which has an area $A$. The force exerted by the gas moves the piston a distance $Delta x$, transferring energy $F Delta x$ to some outside machinery. Show that the work $F Delta x$ is equal to $P Delta V$. \
+    (_Note:_ This is a very useful expression for work whenever we deal with a gas or a liquid pushing a piston; work equals the pressure times the change in volume.)
+
+  + #short-problem("25-2")[By how much does the pressure of a gas in a steel cylinder increase if the temperature changes from 25°C to 100°C? (Section 2.)]
+
+  + #short-problem("25-2")[By how much does the average kinetic energy of the center-of-mass motion of the molecules of a gas change if the gas is warmed from 25°C to 100°C? (Section 2.)]
+
+  + #short-problem("25-2")[One mole of helium at 60°C is mixed with one mole of argon at 30°C. What is the temperature of the mixture? (Section 2.)]
+
+  + #short-problem("25-2")[One mole of helium at 100°C is mixed with one mole of gas $X$ at 20°C, and the final temperature of the mixture is 50°C. Can a molecule of gas $X$ contain only one atom? (Section 2.)]
+
+  + In a certain gas $frac(1,3)$ of the energy of the molecules is tied up in motion of the atoms around each other, and $frac(1,3)$ in motion of the centers of mass. \
+    #h(1em)\(a) On the average, what is the kinetic energy of the center-of-mass motion of one such molecule when the temperature is 300°K? \
+    #h(1em)\(b) If the temperature is raised 1°C, what energy must be supplied to a mole ($0.6025 times 10^24$ molecules) of the gas?
+
+  + One mole of an ideal monatomic gas (in practice, helium or argon) is placed in a cylinder at temperature 273°K. The gas is at atmospheric pressure, $1.02 times 10^5$ newtons/m². At this pressure and temperature the gas occupies $2.24 times 10^(-2)$ m³. \
+    A piston in the cylinder is then pushed in to decrease the volume by $2.45 times 10^(-4)$ m³. \
+    #h(1em)\(a) How much mechanical work must be done to push the piston in? (Neglect the change in pressure.) \
+    #h(1em)\(b) What is the final temperature of the gas if the container is completely insulated? (Remember, 12.4 joules of energy raise its temperature one degree.) \
+    #h(1em)\(c) By what fraction of its original value does the pressure change?
+
+  + \(a) Estimate the speed of oxygen molecules at room temperature from the following data: 32 grams of oxygen at room temperature (20°C) at/* p.459 */ one atmospheric pressure ($1.02 times 10^5$ newtons/m²) occupy $2.4 times 10^(-2)$ m³. \
+    #h(1em)\(b) The same volume of hydrogen at the same temperature and pressure weighs only 2 grams. Estimate the average speed of hydrogen molecules at room temperature. \
+    #h(1em)\(c) From your answer to (a), estimate the average speed of nitrogen molecules at room temperature, within 10 percent. \
+    #h(1em)\(d) What is the average speed of air molecules at room temperature, within 10 percent? \
+    #h(1em)\(e) What is the speed of oxygen molecules at room temperature and two atmospheres pressure?
+
+  + #short-problem("25-3")[What is the total momentum of the molecules of a mole of helium gas in a container at a temperature of 300°K? (Section 3.)]
+
+  + A large bag of sand is hung from a tree by a long rope. A boy shoots a bullet into the sandbag, and the bullet stays in the bag. \
+    #h(1em)\(a) Describe the energy changes. \
+    #h(1em)\(b) Suppose a 10-gram bullet is moving at 300 m/sec when it hits the bag, and the bag has a total mass of 1990 grams. Calculate the amount of kinetic energy: \
+    #h(2em)\(i) the bullet had originally, \
+    #h(2em)\(ii) the bullet and bag have after collision, \
+    #h(2em)\(iii) that disappears. \
+    #h(1em)\(c) What fraction of the original kinetic energy of the bullet goes into heat?
+
+  + #short-problem("25-4")[In Fig. 25-4, why is it important for the masses to fall slowly? (Section 4.)]
+
+  + In one of his most famous experiments, Joule churned water with a paddle wheel driven by two loads, each of mass 14 kg, each falling vertically about 2 meters. He had about 7 kg of water to be heated. After each churning he hauled his loads up and let them fall again. What temperature rise would you expect him to find after twenty falls? \
+    (_Note:_ this is a reversal of the logic of Joule's great experiment. You know that 4.2 joules will always raise the temperature of a gram of water 1°C; Joule was trying to find this out.)
+
+  + #short-problem("25-5")[A piece of lead is repeatedly hit with a hammer. Does its internal energy increase? Does heat flow into the lead from the outside? (Section 5.)]
+
+  + #short-problem("25-5")[A hot stone is placed in a pail of cold water. Is work done by the stone on the water? (Section 5.)]
+
+  + #short-problem("25-5")[If the pail in the preceding problem is thermally insulated, what happens to the total internal energy of the stone and water while the stone cools down and the water warms up? (Section 5.)]
+
+  + #short-problem("25-6")[How many joules are required to change the temperature of 50 gm of water by 5 degrees centigrade? (Section 6.)]
+
+  + Suppose we take 18 grams of water (one mole) at boiling point and turn it into vapor in a cylinder. The cylinder is closed by a frictionless piston, which is so light that the gas remains at atmospheric pressure at all times. \
+    #h(1em)\(a) What volume will the water vapor occupy if it behaves as an ideal gas? (Water vapor is not an ideal gas, but the error due to the assumption will be less than 10 percent.) \
+    #h(1em)\(b) What work must be done in pushing the piston out against atmospheric pressure as the whole of the water vaporizes? \
+    #h(1em)\(c) Given that each gram of water takes 540 calories to tear its molecules apart into vapor, how much heat is needed to convert the water to vapor and push the piston out? \
+    #h(1em)\(d) What fraction of the total heat needed is converted to work in pushing the piston out?
+
+  + One mole of helium at 24°C is placed in contact with water at 26°C insulated from the rest of the world. The final temperature of both is measured to be 25°C. How much water was there?
+
+  + A high-speed swimmer uses 120,000 joules of energy in a half-minute race. Three quarters of the energy is wasted through heat flow; the rest is dissipated by his hands and legs, by mechanical work. \
+    #h(1em)\(a) In 30 seconds he swims 50 meters. Estimate the average force opposing his motion. \
+    #h(1em)\(b) Describe the changes of form of energy in the swimming. \
+    #h(1em)\(c) Where and in what form is the energy that has been released when he has finished the race?
+
+  + Suppose you have two large boxes of negligible mass. Box _A_ contains one mole of helium at 60°C; the other box, _B_, contains one mole of cool argon (also a noble gas) at 10°C. \
+    #h(1em)\(a) The two boxes are placed side by side in contact with all their outer surfaces insulated. After some time, both gases are at the same temperature. What is the temperature, and why? \
+    #h(1em)\(b) Instead of being placed side by side, the two boxes are joined together to make one large box, without change of volume, so that the gases mix. What will be the final temperature of the mixture? \
+    #h(1em)\(c) Now suppose that box _B_ contains one mole of cold nitrogen at 10°C instead of the argon. The hot helium and cold nitrogen are allowed to mix as in (b) above. Will the final temperature be the same as in (b) or higher or lower? \
+    #h(1em)\(d) Give a clear reason for your answer to (c).
+
+  + /* p.460 */#short-problem("25-7")[Why do the brake drums get hot when a car goes at constant speed down a long, steep mountain road? (Section 7.)]
+
+  + When you rub your hands together vigorously, they warm up but finally reach a maximum temperature no matter how long you rub. How do you account for the warming up and the eventual stopping of the temperature rise?
+
+  + An amateur photographer had an electric fan in his darkroom to cool him when he was working there in hot weather. He would start the fan in the _closed_ room 2 hours before he started to work there. Did he act wisely?
+
+  + A mountain climber can climb about 1500 feet or 500 meters vertical rise per hour. \
+    #h(1em)\(a) How much energy does such a climber gain as gravitational potential energy in a five-hour climb up a mountain? \
+    #h(1em)\(b) The human body is an inefficient chemical-mechanical machine. At best its muscles deliver only 25 percent of the chemical energy used as useful mechanical energy. The other 75 percent or more is wasted through heat flow. Assuming this efficiency, how much chemical energy does the climber use in 5 hours? \
+    #h(1em)\(c) Assume that, aside from mountain climbing, he needs $2.2 times 10^6$ small calories per 24 hours. How much total energy should he take in his daily diet if he makes that climb every morning? \
+    #h(1em)\(d) If the climber walks down the mountain every afternoon, he loses the potential energy he gained. Why does that not help him to reduce his diet?
+
+  + A rocket is equipped with insulated containers full of very hot gas instead of combustible fuel. The hot gas rushing out of a nozzle drives the rocket forward. \
+    #h(1em)\(a) Where does the momentum that the rocket acquires come from? \
+    #h(1em)\(b) Where does the rocket's kinetic energy come from? \
+    #h(1em)\(c) If the gas is ejected into a box standing on the ground as the rocket starts out, and the temperature of the gas collected in the box is measured after the rocket has left, do you expect that temperature to be higher, lower, or the same as the original temperature of the store of gas in the rocket?
+
+  + \(a) A cylinder containing helium gas is closed with a movable piston which has negligible friction. A man pushes on the piston and drives it in quickly, compressing the helium. The helium warms up. Why does the helium warm up? Discuss the mechanism of the warming up in terms of molecular behavior. \
+    #h(1em)\(b) A cylinder with a movable piston contains compressed helium. The piston is released and the helium pushes it out and cools. Explain in terms of molecular behavior how the helium cools. \
+    #h(1em)\(c) A large box with a good vacuum in it contains a small bottle of compressed helium. A trigger is arranged to remove the stopper of the helium bottle. When the helium is let out of the bottle, no change of temperature is observed after the release is all over. Explain, from the point of view of molecular behavior, why the helium does not change temperature when it expands into the big box. \
+    #h(1em)\(d) Although compressed helium shows no final change of temperature, some other gases show a noticeable cooling after they have expanded into vacuum from high compression. What does that tell you about these other compressed gases?
+]
+
+=== FURTHER READING
+
+These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
+
+BROWN, SANBORN C., _Count Rumford_. Doubleday Anchor, 1962: Science Study Series. Good, readable, historical information. (Chapters 7, 10, and 12)
+
+DAVIS, KENNETH S., and DAY, JOHN ARTHUR, _Water—The Mirror of Science_. Doubleday Anchor, 1961: Science Study Series. (Chapters 1 and 5)
+
+HOLTON, G., and ROLLER, D. H. D., _Foundations of Modern Physical Science_. Addison-Wesley, 1958. Heat, molecular motion, and the conservation of energy. (Chapters 16, 17, 18, 19, and 20)
+
+HUGHES, DONALD J., _The Neutron Story_. Doubleday Anchor, 1959: Science Study Series. (Chapters 2, 5, and 6)
+
+MACDONALD, D. K. C., _Near Zero_. Doubleday Anchor, 1961: Science Study Series. Entire book is an excellent supplement for this chapter.
+
+ROGERS, ERIC M., _Physics for the Inquiring Mind_. Princeton University Press, 1960. A good discussion of kinetic theory. (Chapters 25–30)
+
+SANDFORT, JOHN F., _Heat Engines_. Doubleday Anchor, 1962: Science Study Series. (Chapters 3, 4, 5, and 6)
+
+// 本章正文止于 p.460（FURTHER READING 末条 SANDFORT）；p.461 为空白页，p.462 为 Part IV 分隔页（印 "part IV"，属 main.typ 的 #part，不录入本章）。全章 p.444–460 至此录完。

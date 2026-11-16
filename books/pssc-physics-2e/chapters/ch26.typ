@@ -167,8 +167,194 @@ Nothing of this kind happens. Under ordinary circumstances, the electroscope rem
 
 But now let us bring some radioactive material near the charged electroscope, or let us direct a beam of X rays toward it. The electroscope will gradually discharge. Furthermore, if we remove the radioactive material (or shut off the X-ray beam) before the electroscope has lost all its charge, it will stop discharging.
 
-We can interpret these results by assuming that the X rays, or the radiations from the radioactive material, break up the gas molecules into electrically charged fragments. Some of these fragments may be identical with the ultimate building blocks of matter that we have been talking about. Others may be composed of several such particles. Some may be made of a charged fragment of a molecule that has attached itself to a neutral molecule, thus producing a heavier charged unit. The charged molecular fragments or more complex units are
+We can interpret these results by assuming that the X rays, or the radiations from the radioactive material, break up the gas molecules into electrically charged fragments. Some of these fragments may be identical with the ultimate building blocks of matter that we have been talking about. Others may be composed of several such particles. Some may be made of a charged fragment of a molecule that has attached itself to a neutral molecule, thus producing a heavier charged unit. The charged molecular fragments or more complex units are/* p.475 */ called _ions_; and a gas containing ions is said to be _ionized_.
 
-// 本批次止于 p.474 右栏末句 "The charged molecular fragments or more complex units are"（未完，接 p.475）。
-// p.465/466 两个 * 脚注、p.468/473/474 三个 * 脚注均按原书 * 编号用 #footnote 录入。
-// 本段（p.464–474）无公式、无习题、无 FOR HOME, DESK, AND LAB 栏目。
+While an ordinary gas is an insulator, an ionized gas behaves like a conductor. A positively charged object immersed in an ionized gas attracts the negative ions; a negatively charged object attracts the positive ions. In either case the ions, as they come in contact with the object, gradually neutralize the original charge.
+
+There are many experiments we can do to show that the conductivity of gas results from ionization. For example, we can make sure that the discharge of an electroscope placed in a beam of X rays is not due to a direct effect of the X rays on the stem of the electroscope. The experiment illustrated in Fig. 26-17 shows that the X rays are acting on the gas. In this experiment we pump air into the electroscope through a tube, part of which can be irradiated. We charge the electroscope and start the pump. Then we turn on the X rays. The electroscope begins to discharge, because ions formed by the X-ray beam are carried into the electroscope case by the moving air. With the X-ray machine still running, we stop the pump. The flow of air stops, and the ions formed in the tube no longer reach the electroscope. The gradual discharge of the electroscope also stops.
+
+At the beginning of this section we said that gases usually are good insulators. We might have said that in the absence of ionizing radiation they are perfect insulators. As a matter of fact, however, a small amount of radiation is present everywhere. Most materials around us contain minute traces of radioactive substances. And although we can eliminate radiation from materials nearby, cosmic rays will make some ions. Even exceedingly thick shields of materials free from radioactivity are incomplete protection against these penetrating radiations that originate outside of our atmosphere. Thus, gases are always slightly ionized and therefore slightly conducting. This conductivity, however, is so small that it can only be detected with very delicate apparatus.
+
+// p.475 处的插图（印刷页 p.475 左栏上部）：
+// FIG 26-17: 照片（X 射线使空气电离的实验装置：X 射线管、铅屏、吸气泵、验电器，图中标注 lead、A、suction pump），印刷页 p.475 左栏上部；原书图题全文：26-17 X rays ionize the air at A. When this air with the ions reaches the electroscope, the leaves fall.
+#todofig("26-17")[X rays ionize the air at A. When this air with the ions reaches the electroscope, the leaves fall.]
+
+== The Cloud Chamber
+
+Figures 1-7 and 8-3 show the visible tracks left by fast-moving particles in the near-boiling liquid of a bubble chamber and in photographic emulsions. Actually, only fast-moving _charged_ particles leave these tracks. Each track is an indirect effect of the electric forces exerted by the passing charged particle upon the atoms of the emulsion or the liquid.
+
+A _cloud chamber_ also enables us to "see" the paths of charged particles in gases (Fig. 26-18). The particles leave a trail of positive and negative ions; and the operation of the cloud chamber is based upon the observed fact that vapors condense more easily around such ions than in open space.
+
+// p.475 处的插图（印刷页 p.475 右栏下部）：
+// FIG 26-18: 照片（云室中 α 粒子在氦气中的白色径迹，束状自底部向上散开），印刷页 p.475 右栏下部；原书图题全文：26-18 A cloud-chamber photograph showing the paths of alpha particles in a chamber containing helium. (From P. M. S. Blackett, in Proceedings of the Royal Society, 107A, 349; 1925.)
+#todofig("26-18")[A cloud-chamber photograph showing the paths of alpha particles in a chamber containing helium. (From P. M. S. Blackett, in Proceedings of the Royal Society, 107A, 349; 1925.)]
+
+// p.476
+A type of cloud chamber called a diffusion chamber is shown in Fig. 26-19. A simple version of it consists of a shallow cylindrical box, the bottom of which is kept cold while the transparent top is kept at a higher temperature. On the wall of the chamber there is a wick of cloth or of blotting paper soaked in alcohol. The alcohol continuously evaporates from the wick and condenses on the cold floor. Just above the floor there is a region where the alcohol vapor does not condense spontaneously but will condense around any ion formed. When a charged particle traverses this region, its track becomes visible. This cloud chamber is cheap to make, and it runs continuously. With it we can see the passage of an occasional charged cosmic ray. Also, by putting a bit of radioactive material in the chamber we can see the tracks of the charged fragments emitted in radioactive decay, as in Fig. 26-20.
+
+// p.476 处的插图（印刷页 p.476 左栏）：
+// FIG 26-19: 照片（干冰块上的简易扩散云室实物：圆柱塑料盒、深色毛毡带、瓶塞插针），印刷页 p.476 左栏上部；原书图题全文：26-19 A simple cloud chamber. The chamber itself is a cylindrical plastic box which rests on a large block of Dry Ice. A dark felt band, soaked in methanol, encircles the inside of the top of the chamber. A tiny radioactive source is placed in the eye of the needle projecting into the chamber. The needle is supported by a cork stopper inserted in a hole near the back of the plastic cover. The bottom of the chamber is painted black so that the white fog tracks will be plainly visible when viewed from above and illuminated from the side.
+#todofig("26-19")[A simple cloud chamber. The chamber itself is a cylindrical plastic box which rests on a large block of Dry Ice. A dark felt band, soaked in methanol, encircles the inside of the top of the chamber. A tiny radioactive source is placed in the eye of the needle projecting into the chamber. The needle is supported by a cork stopper inserted in a hole near the back of the plastic cover. The bottom of the chamber is painted black so that the white fog tracks will be plainly visible when viewed from above and illuminated from the side.]
+
+// FIG 26-20: 照片（扩散云室中 α 粒子径迹的俯视照片，白色雾迹），印刷页 p.476 左栏下部；原书图题全文：26-20 Tracks of alpha particles in the diffusion cloud chamber.
+#todofig("26-20")[Tracks of alpha particles in the diffusion cloud chamber.]
+
+== Conductivity of Solutions
+
+Some liquids are electrical conductors; others are insulators. The behavior of water and of water solutions is particularly interesting. In order to study this behavior experimentally we shall use the arrangement shown in Fig. 26-21. In series we connect a metal plate, an electric current meter, a battery, and a second metal plate. Then we stick the metal plates (called electrodes) into a glass of water.
+
+If the water is pure, the meter shows no current. Since the molecules in liquids are free to move, the absence of current proves that the water molecules are electrically neutral.
+
+When we dissolve some table salt in the water, the meter shows a current in the circuit. The same thing happens with many other chemical compounds such as hydrochloric acid, sulfuric acid, copper sulfate, potassium chloride, etc. We can explain the conductivity of these solutions by assuming that the table salt (or the other dissolved substance) breaks up into positively and negatively charged fragments, which we shall again call positive and negative ions. This explanation is much like the explanation of electric conduction in gases. In liquids, however, unlike gases, no outside ionizing agent is/* p.477 */ needed. The ions seem to be formed in a spontaneous breakup of the dissolved substance.
+
+// p.477 处的插图（印刷页 p.477 页顶跨全宽）：
+// FIG 26-21: 线条图（液体导电实验装置：烧杯中两块极板、电流计、电池串联，图中标 + / − 号，杯内画离子），印刷页 p.477 页顶跨全宽；原书图题全文：26-21 Apparatus for studying electrical conduction in a liquid. When salt is dissolved in the water, the meter shows a current. The charge is carried through the solution by positive and negative ions.
+#todofig("26-21")[Apparatus for studying electrical conduction in a liquid. When salt is dissolved in the water, the meter shows a current. The charge is carried through the solution by positive and negative ions.]
+
+We get convincing support for our explanation of the electrical conductivity of solutions by observing what happens at the electrodes. If we have a copper salt (for instance copper sulfate) dissolved in the water, we find that when there is an electric current the negative electrode gradually becomes coated with a film of copper. If, instead, we fill the cell with a solution of a silver salt (such as silver nitrate), we find that the negative electrode becomes coated with a film of silver. This suggests that when copper sulfate or silver nitrate breaks up in solution, the _metal_ atoms are carried by the _positive_ ions. The motion of these ions in the electric current involves a detectable transport of matter.
+
+The phenomenon described above is known as _electrolysis_. It is commonly used in electroplating and in many other manufacturing processes, such as refining copper, producing hydrogen gas, and producing aluminum. In Section 28-3 we shall see how to use electrolysis to measure electric current.
+
+== Electrons in Metals
+
+Metals are the commonest kind of conductor. What kind of electric particles are free to move in them, making them conduct? Are these particles positive or negative or both? No single experiment is capable of answering this question in such a clear-cut manner as in the case of conducting gases and liquids. However, one observation gives us a very suggestive clue; and together with other pieces of circumstantial evidence it provides an answer.
+
+It is natural to think that the electric particles in metals are in a state of thermal agitation like the molecules of a gas (see Chapter 9 and Chapter 25). Yet experiments show that a charged piece of metal in a vacuum holds its charge indefinitely. Consequently, we know that the electric particles cannot ordinarily escape from the metal. And we conclude that, when they are near the surface of the metal, the moving particles experience forces that prevent their escape by attracting them back into the metal.
+
+Now suppose we heat the metal. As the temperature increases, the speeds of the particles/* p.478 */ must increase, just as the speeds of gas molecules do. At high enough temperatures an appreciable fraction of the particles should have sufficient speed to escape. Like rockets moving fast enough to escape from the gravitational attraction of the earth, these high-speed particles should not fall back into the metal. They should get out beyond the reach of the attractive forces.
+
+// p.478 处的插图（印刷页 p.478 页顶跨全宽）：
+// FIG 26-22: 照片（真空管热电子发射实验装置实物：电池组、真空玻璃管、电流计，图中标注 resistance wire、evacuated glass envelope、current meter、metal cylinder、filament、battery A、battery B），印刷页 p.478 页顶跨全宽；原书图题全文：26-22 Apparatus for investigating electrical conduction in metals. The electric current from battery A heats the filament. We can raise the temperature of the filament by removing resistance wire from the circuit of battery A. The current meter connected to battery B shows when charge flows through the space between the filament and the cylinder.
+#todofig("26-22")[Apparatus for investigating electrical conduction in metals. The electric current from battery A heats the filament. We can raise the temperature of the filament by removing resistance wire from the circuit of battery A. The current meter connected to battery B shows when charge flows through the space between the filament and the cylinder.]
+
+With the apparatus shown in Fig. 26-22 we can do experiments to see what actually happens when we heat a metal. The essential part of this equipment is a hollow metal cylinder with a thin metal wire filament stretched along its axis. The cylinder and the filament are sealed in a glass vessel, which is thoroughly evacuated. To heat the filament we connect it to a battery marked _A_ in the figure. We also connect the filament through a current meter to the negative terminal of a battery _B_. The positive terminal of the battery _B_ is connected to the cylinder.
+
+When the filament is at ordinary temperatures, there is no current in the _B_ battery circuit. But if we gradually raise the temperature of the filament, the meter will eventually register a current, indicating that electric particles pass through the empty space between the filament and the cylinder. As we raise the temperature of the filament further, going from orange hot to white hot, this current increases very rapidly.
+
+We repeat the experiment, reversing the connections to the battery _B_. The cylinder is now _negatively_ charged and the filament _positively_. In this case the meter shows no current, even when the filament is white hot.
+
+What do these results mean? Suppose first that the hot filament boils out negative particles. When the filament is negative and the cylinder positive, these particles are repelled by the filament and attracted by the cylinder. Therefore they travel from the filament to the cylinder; they then flow through the metal wire to the positive battery terminal and from the negative terminal through the metal wire back again to the hot filament. Thus the emission of negative particles from the filament effectively bridges the gap between the filament and the cylinder so that a steady current is observed in the circuit.
+
+Suppose, on the other hand, that the filament emits positive particles. They would bridge the gap when the filament is positive and the cylinder negative; and we would then observe a current in the _B_ battery circuit. Consequently the fact that there is no current with the filament positive proves that the filament emits no positive particles. And we conclude that all the electric particles boiled out of a hot metal are negatively charged.
+
+// p.479
+We are naturally led to believe that we see here, boiled out into the vacuum, the same particles which move around inside a metal. These particles are called _electrons_. The emission of electrons by metals is known as thermionic emission. Further experiments indicate that electrons are the same in all metals. In the experiment described above, we can make the filament and the cylinder of different metals—for example, tungsten and nickel. We then run a thermionic current for a long time (but at a temperature at which tungsten does not evaporate appreciably). We find no trace of the filament's metal on the cylinder, no matter how long electrons have been flowing across. There is no change in the chemical composition of either the cylinder or the filament. The electrons that have come out of the tungsten must be identical with the electrons already inside the nickel.
+
+This conclusion is supported by similar evidence from metals in contact. We can leave a nickel wire connected across the brass terminals of a battery and let a current run for days in succession without noticing any change in the wire itself or in the battery terminals. A great many electrons have gone from one metal to the other across the contact, but no change takes place in the brass or the nickel. The electrons of nickel and brass are thus indistinguishable.
+
+Finally, we conclude that electrons must be among the ultimate building blocks of all metals and in fact of all atoms. Today the correctness of this conclusion is beyond doubt. We shall meet more of the evidence for it in later chapters.
+
+== Diodes, Electron Guns, Cathode-Ray Oscilloscopes
+
+Thermionic emission has many practical applications; one of the most important is in radio tubes. The device we used to demonstrate thermionic emission is a simple type of radio tube called a diode (Fig. 26-23). (In radio language the hot wire from which the electrons are emitted is called the cathode, and the electrode to which the electrons travel is called the plate.) In a diode, electrons flow from the cathode to the plate, but not in the opposite direction. It/* p.480 */ can therefore be used as a valve (or "rectifier" or "detector") to change a current that flows alternately in each direction in a circuit into a current that flows intermittently but in one direction only.
+
+// p.479 处的插图（印刷页 p.479 右栏）：
+// FIG 26-23: 照片（商品二极管实物，中央白色金属管被内部加热），印刷页 p.479 右栏上部；原书图题全文：26-23 A photograph of a commercial diode. The white metal tube in the center is heated internally and emits electrons. When it is charged negatively and the outer cylinder is positive, the electrons move through the space between.
+#todofig("26-23")[A photograph of a commercial diode. The white metal tube in the center is heated internally and emits electrons. When it is charged negatively and the outer cylinder is positive, the electrons move through the space between.]
+
+We can also use a diode to make an electron gun by drilling a hole in the plate. (See Fig. 26-24.) Although most of the electrons driven across from the hot filament hit the plate, those moving straight toward the hole go through and travel on until they meet the wall of the tube. If the wall opposite the electron gun is covered with fluorescent paint, a bright spot appears where the electrons hit.
+
+// FIG 26-24: 线条图（电子枪：圆柱开孔并延长玻璃管，一端涂荧光物质，图中标注 hole、bright spot），印刷页 p.479 右栏下部；原书图题全文：26-24 The simple diode can be converted to an electron gun by drilling a hole in the cylinder and extending the glass envelope. One end of the tube is coated with a fluorescent substance that glows where the beam of electrons strikes it.
+#todofig("26-24")[The simple diode can be converted to an electron gun by drilling a hole in the cylinder and extending the glass envelope. One end of the tube is coated with a fluorescent substance that glows where the beam of electrons strikes it.]
+
+With one more modification, the tube we have described becomes a cathode-ray oscilloscope. We put two small horizontal metal plates in the tube so that the electron beam passes between them (Fig. 26-25). If one plate is charged positive and the other negative, the electrons are shoved vertically toward the positive plate and hit the fluorescent screen at a new place. Even a single flashlight battery connected across the deflecting plates produces a visible deflection of the spot. Consequently, we can use this oscilloscope as an electrometer. And if we couple it with an amplifier like the one in a radio, it can be a far more sensitive instrument than the electrometers we described previously.
+
+// p.480 处的插图（印刷页 p.480 左栏）：
+// FIG 26-25: 线条图（电子枪加一对水平偏转板作静电计，图中标注 deflecting plates、bright spot、position of spot when no charge on deflecting plates），印刷页 p.480 左栏上部；原书图题全文：26-25 The electron gun can be made to serve as an electrometer by putting a pair of horizontal metal plates in front of the hole. If, for example, we put a positive charge on the upper plate and a negative charge on the lower, the electron beam will be deflected upward. The movement of the spot away from its center position is a measure of the charge on the plates.
+#todofig("26-25")[The electron gun can be made to serve as an electrometer by putting a pair of horizontal metal plates in front of the hole. If, for example, we put a positive charge on the upper plate and a negative charge on the lower, the electron beam will be deflected upward. The movement of the spot away from its center position is a measure of the charge on the plates.]
+
+In addition to its sensitivity as an electrometer, the cathode-ray oscilloscope has an even more useful property: the speed of its response. Because of the mass of its moving parts, an ordinary electrometer takes an appreciable time to reach the equilibrium position after it has been charged. The electrons, on the other hand, have astonishingly small mass compared to the lightest mechanical part. Consequently, the deflection of the electron beam occurs practically instantaneously. Thus the cathode-ray oscilloscope is capable of showing very rapid changes of charge, something that ordinary electrometers cannot do.
+
+With the cathode-ray oscilloscope we can even study in detail how a rapidly changing charge varies with time. For this purpose we equip the oscilloscope with a second pair of metal plates arranged to deflect the beam horizontally (Fig. 26-26). A "sweep circuit" gradually charges this pair of plates and then/* p.481 */ discharges them suddenly, only to start charging them again. During the gradual charging the bright spot where the electrons hit swings horizontally across the screen at a constant speed; then, on discharge, it returns quickly to the starting point. At the same time the first pair of plates produces a vertical deflection corresponding to their charges. As a result of the two deflections the spot traces a curve which gives a graphical picture of the way the charge on the vertical plates changes with time (Fig. 26-27).
+
+// FIG 26-26: 线条图（示波管第二对偏转板，图中标注 horizontal deflectors connected to sweep、vertical deflectors connected to source of varying charge we want to measure），印刷页 p.480 左栏下部；原书图题全文：26-26 An oscilloscope tube has a second pair of plates to give a horizontal deflection. Charging these plates swings the spot across the face of the tube.
+#todofig("26-26")[An oscilloscope tube has a second pair of plates to give a horizontal deflection. Charging these plates swings the spot across the face of the tube.]
+
+// p.481 处的插图（印刷页 p.481 左栏下部）：
+// FIG 26-27: 照片（示波管屏面上径迹的照片，屏上可见水平扫描中一段快速上移的曲线），印刷页 p.481 左栏下部；原书图题全文：26-27 A photograph of a trace on the face of an oscilloscope tube. While the sweep circuit moved the beam from left to right, a battery rapidly charged two metal plates connected to the vertical deflection plates of the tube. A moment later they were allowed to discharge more slowly through a wire of high resistance.
+#todofig("26-27")[A photograph of a trace on the face of an oscilloscope tube. While the sweep circuit moved the beam from left to right, a battery rapidly charged two metal plates connected to the vertical deflection plates of the tube. A moment later they were allowed to discharge more slowly through a wire of high resistance.]
+
+The cathode-ray oscilloscope has many applications. Television and radar tubes are special types of cathode-ray tubes. The pictures they paint are produced by deflecting the electron beam horizontally and vertically over the face of the tube while the strength of the beam is varied to make each little region of the screen glow bright or stay dark in response to signals from the TV camera.
+
+// p.481 章末栏目：FOR HOME, DESK, AND LAB（本章习题栏，习题 1–9 在原书 p.481）
+#sidebar[
+  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+
+  + #short-problem("26-1")[If two charged rods repel each other, what can be said about the sign of the charge on each rod? (Section 1.)]
+
+  + #short-problem("26-1")[You find that object _A_ repels object _B_, _A_ attracts _C_, and _C_ repels _D_. If you know that _D_ is positively charged, what kind of charge does _B_ have? (Section 1.)]
+
+  + Suppose that you have electrified a plastic rod by rubbing it with wool. \
+    #h(1em)\(a) Do you expect the wool to become charged? \
+    #h(1em)\(b) How could you find out if it does?
+
+  + #short-problem("26-2")[Must all the negative charges be removed in order for a rod to become positively charged? (Section 2.)]
+
+  + #short-problem("26-4")[(a) Why can't you electrify a metal rod by rubbing it while holding it in your hand? \
+    #h(1em)\(b) What could you do to electrify a metal rod? (Section 4.)]
+
+  + When the gasoline tank of an airplane is filled, the metal nozzle of the hose is always carefully connected to the metal of the airplane by a wire before the nozzle is inserted in the tank. Be prepared to explain why this procedure is followed, and to describe how it accomplishes its purpose.
+
+  + (a) When you touch a metal object like a door handle on a dry winter day, you are likely to see a spark and feel a definite shock. We usually explain this by saying that we have built up a static charge. How could you tell the sign of the charge you are carrying? \
+    #h(1em)\(b) If you accumulate a static charge and then touch the wooden frame of a door, you often find no spark or shock—although there would be if you touched the metal handle. Why? \
+    #h(1em)\(c) Sometimes, if you touch the wooden frame and then touch the metal handle, there is no spark or shock in either case—although there would have been one if you had touched the handle first. Suggest an explanation.
+
+  + #short-problem("26-4")[If you observe that the leaves of an isolated electroscope are repelling each other strongly, what can you tell about the charge on the leaves and the electroscope knob? (Section 4.)]
+
+  + #short-problem("26-4")[What will happen if you touch together the knobs of two identically charged electroscopes \
+    #h(1em)\(a) if both are positively charged? \
+    #h(1em)\(b) if both are negatively charged? \
+    #h(1em)\(c) if one is negative and the other positive? (Section 4.)]
+
+// p.482（习题 10 起在原书 p.482）
+  + #short-problem("26-5")[As you bring a charged rod near a negatively charged electroscope, the leaves start to collapse. What is the charge on the rod? (Section 5.)]
+
+  + #short-problem("26-5")[If you move a charged rod toward a positively charged electroscope, the leaves at first collapse and then diverge. What charge is on the rod? (Section 5.)]
+
+  + Three metal blocks in contact are resting on a plastic tabletop. You place two objects with strong positive charges, one at each end of the line of blocks, close to but not touching the blocks. You then poke the blocks apart with an (uncharged) insulating rod, while the objects with strong positive charges are nearby. Finally you remove the two positively charged objects. \
+    #h(1em)\(a) What charge is now on each block? \
+    #h(1em)\(b) Explain how the blocks acquired these charges by describing the motion of negative particles.
+
+  + You have two metal spheres of the same size mounted on insulating stands, a strip of plastic, and a piece of cotton cloth. Describe what you would do to give the two spheres equal electrical charges (a) of the same sign, (b) of opposite signs.
+
+  + (a) Describe the steps you would take to charge an electroscope positively by induction. \
+    #h(1em)\(b) Using labelled sketches, describe the movement of negative electric particles during the charging process.
+
+  + We think the earth has a slight electric charge. How would you go about testing for it?
+
+  + How can you find out with an electroscope which terminal of a battery is positive?
+
+  + #short-problem("26-8")[What will happen to the electroscope leaves in Fig. 26-15 if the resistance wire is left in place and the battery is disconnected? (Section 8.)]
+
+  + #short-problem("26-9")[Why would an electroscope discharge more slowly in a vacuum chamber than in air? (Section 9.)]
+
+  + #short-problem("26-11")[If you want to place a coat of silver on a spoon immersed in a silver solution, which battery terminal would you connect to the spoon? (Section 11.)]
+
+  + We have seen that electric charge will flow through certain solutions, such as copper sulfate in water. In this case there is a deposit of copper built up on the negative electrode. Recall the explanation given for this in Section 26-11, and think how this process might be used as a current-measuring device. Be prepared to discuss your ideas in class.
+
+  + #short-problem("26-12")[Suppose the entire battery _B_ circuit of Fig. 26-22 were replaced by a positively charged electroscope with the knob connected to the metal cylinder inside the glass envelope. What would happen when the filament was heated? (Section 12.)]
+
+  + Suppose we have a large number of identical particles. Any two of them at 10 cm separation repel with a force of $3 times 10^(-10)$ newton. \
+    #h(1em)\(a) If one of them is at 10 cm from a group of _n_ others, how strongly do you expect it to be repelled? \
+    #h(1em)\(b) Suppose you measure the repulsion and find it is $6 times 10^(-6)$ newton: how many particles were there in the group?
+
+  + Suppose we have a large number of positive and negative electric particles, all exactly the same (except for sign). This means that any pair of them either attract or repel depending on their signs, but the magnitude of the force between them is the same as long as the separation distance is the same. For example, the force between any two of them at 10 cm is $3 times 10^(-10)$ newton.
+
+    A single positive particle is 10 cm from a group containing _P_ positive particles and _N_ negative particles. \
+    #h(1em)\(a) How strongly will it be repelled? \
+    #h(1em)\(b) You are unable to count the particles, but you measure the force and find it is $6 times 10^(-6)$ newton. What does this tell you about _P_ and _N_?
+
+  + #short-problem("26-13")[In Fig. 26-26, what charge would you put on the horizontal deflector nearest you to make the beam move to the left-hand side of the tube face? (Section 13.)]
+]
+
+=== FURTHER READING
+
+These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
+
+BOYS, C. V., _Soap Bubbles_. Doubleday Anchor, 1959: Science Study Series. Of particular interest here are those demonstrations that show the effects of electrical charge on thin streams of water. (Lecture III)
+
+FINK, DONALD G., and LUTYENS, DAVID M., _The Physics of Television_. Doubleday Anchor, 1960: Science Study Series. Easily read discussion of subatomic physics showing the electron playing a basic part in television. (Chapters 2 and 3)
+
+HOLTON, G., and ROLLER, D. H. D., _Foundations of Modern Physical Science_. Addison-Wesley, 1958. A very readable summary of the contributions made by Gilbert, Gray, DuFay, and Franklin and Coulomb's work which followed. (Chapter 26)
+
+WEISSKOPF, VICTOR F., _Knowledge and Wonder_. Doubleday Anchor, 1963: Science Study Series.

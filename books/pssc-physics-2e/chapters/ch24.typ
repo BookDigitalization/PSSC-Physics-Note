@@ -4,6 +4,9 @@
 // 本章脚注原书用 * 编号（同 ch21/ch23 的处理）。
 #set footnote(numbering: "*")
 
+// 行内分式行框（p.434 起有多处行内分式；ch06 同款，TERMINOLOGY 待定项）。
+#show math.equation.where(block: false): set text(top-edge: "bounds", bottom-edge: "bounds")
+
 // p.422
 IN THE LAST chapter we focused our attention on the transfer of kinetic energy from one moving body to another. We found that for completed collisions within an isolated system the loss of kinetic energy of one body must equal the gain of kinetic energy of the other _as long as the force of interaction depends solely on their separation_. Then with the help of the law of conservation of momentum we were able to calculate the final velocities of two bodies colliding head on in terms of their masses and their velocities prior to the interaction.
 
@@ -275,7 +278,317 @@ A standard workhorse#footnote[The output of workhorses was determined by James W
 
 In the last section we determined the gravitational potential energy when a mass $m$ is near the surface of the earth. We assumed that the strength of the gravitational field was constant. On the other hand, we know that when two masses move over larger distances, the gravitational force between them changes. What is the correct expression for the gravitational potential energy in this more general case? What, for example, is the gravitational potential energy of the system consisting of the earth and a satellite?
 
-As we know from Chapter 21, the force of attraction between the earth $M$ and a satellite $m$
+As we know from Chapter 21, the force of attraction between the earth $M$ and a satellite $m$/* p.434 */ is $G M m\/r^2$, where $r$ is the distance to the satellite from the center of the earth. The force-separation curve in Fig. 24-14 is a graph of this function.
 
-// 本批次止于 p.433 右栏末句 "As we know from Chapter 21, the force of attraction between the earth M and a satellite m"（未完，接 p.434，下一批从 "…" 接续）。
-// p.431 从 "Indeed, this gives us the right result..." 起；p.424 图 24-2、24-3 印于左栏；p.429 图序：上部为 24-10、下部为 24-9（原书如此）。
+// 本批次止于 p.433 右栏末句（p.434 起由 cont-ch24 批次接续完成全章）。
+
+The area under this curve between two different separations measures the work done as the separation changes. For instance, the unshaded area represents the work needed to increase the separation from $r'$ to $r$. Using mathematical methods somewhat more complicated than we wish to discuss here, we can find the area under the force-separation curve from any separation $r$ to infinity. This is the dark gray-shaded area extending infinitely to the right from $r$. It is
+
+$ frac(G M m, r). $
+
+This, then, is the work to pull the bodies apart from separation $r$ to infinite separation. This work measures the energy transferred into potential energy of separation to force the bodies apart. The work is therefore equal to the difference $U_oo - U_r$ between the potential energy at infinite separation and the potential energy at separation $r$; that is,
+
+$ U_oo - U_r = frac(G M m, r). $
+
+On solving this equation for $U_r$, we see that the potential energy at the separation $r$ is
+
+$ U_r = U_oo - frac(G M m, r), $
+
+and if we set the potential energy equal to zero at infinite separation, we get
+
+$ U_r = - frac(G M m, r). $
+
+Once we have this expression for the potential energy, we can prove that it is correct. This proof is shown in the box.
+
+Now that we have the potential energy, we can get the total energy $E$ by adding the kinetic energy $E_K$ to it. The result is
+
+$ E = E_K + U_r = E_K - frac(G M m, r). $
+
+Just as we found for masses moved by springs and for objects moving near the earth's surface, the total energy is conserved. For any motion under the influence of the gravitational attraction alone, what is gained in potential energy as the bodies separate is paid for by a reduction in kinetic energy. For instance, as a satellite goes around the earth it goes slowest when it is farthest away and fastest when it is nearest the earth. As the earth goes around the sun the same relations are true.
+
+// FIG 24-14: 线条图（Gravitational force (attractive)—Separation 曲线，纵轴标 (attractive)、横轴 Separation，r′→r 无阴影面积、r→∞ 深灰阴影面积），印刷页 p.434 右栏上部；原书图题全文：24-14 A graph of the force of gravitational attraction versus the distance to the center of the earth. The unshaded area represents the work needed to increase the separation between the earth and a body from r′ to r. The dark-gray area is the work needed to bring the body from separation r to infinity.
+#todofig("24-14")[A graph of the force of gravitational attraction versus the distance to the center of the earth. The unshaded area represents the work needed to increase the separation between the earth and a body from $r'$ to $r$. The dark-gray area is the work needed to bring the body from separation $r$ to infinity.]
+
+== Escape Energy and Binding Energy
+
+With what energy must we launch a rocket in order to escape entirely from the earth? We found in the last section that the gravitational potential energy for a mass $m$ at a separation $r$ from the center of the earth is just
+
+$ U_r = - frac(G M m, r). $
+
+Here $M$ is the mass of the earth, and the zero of potential energy has been chosen at infinite separation. If we wish to launch the rocket from the surface of the earth (where $r = r_e$) with enough energy so that it will just be able to get out to very large separation with no extra energy/* p.435 */ left over, we must give it in the launching an initial kinetic energy of
+
+$ E_K = + frac(G M m, r_e). $
+
+Then the change in kinetic energy, from $+frac(G M m, r_e)$ to zero, just compensates for the change in potential energy, from $-frac(G M m, r_e)$ to zero, or $Delta E_K = -Delta U$ as we expect. This amount of kinetic energy is the minimum which the rocket can have to just barely escape from the earth's gravitational pull. You will notice that this escape kinetic energy, $E_K = frac(G M m, r_e)$, is directly proportional to the mass of the satellite; to blast off a more massive rocket requires more energy, just as you would expect. If we put in numerical values for the gravitational constant $G$, the mass of the earth $M$, and the radius of the earth $r_e$ from Chapter 21, we find that the required escape kinetic energy is $6.24 times 10^(7)$ joules for each kilogram of mass of/* p.436 */ the rocket. For a rocket having a mass of one metric ton (1000 kg) to escape completely from the earth requires that we give it an energy of $6.24 times 10^(10)$ joules.
+
+// BOX：原书 p.435 整页方框（p.434 "This proof is shown in the box." 所指），标题为小型大写字母含行内数学；数字版用 #sidebar 呈现（ch05 先例）。
+#sidebar[
+  #align(center)[#smallcaps[A Proof That $U_r = -frac(G M m, r)$ Is the Correct Expression for the Gravitational Potential Energy]]
+
+  If a satellite moves from a point $P$, a distance $r$ from the center of the earth, to some other point $P'$, a distance $r + Delta r$ from the center of the earth, the kinetic energy of the satellite changes by an amount $Delta E_K$ equal to the negative of the change in gravitational potential energy between the two points:
+
+  $ Delta E_K = -Delta U = -(U_(P') - U_P). $
+
+  If we assume that
+
+  $ U = - frac(G M m, r) $
+
+  is the correct expression for the gravitational potential energy at the separation $r$ from the center of the earth, then
+
+  $ Delta E_K = -(- frac(G M m, r + Delta r) + frac(G M m, r)). $
+
+  Another way to evaluate this change in the kinetic energy is by considering the work done by the gravitational force on the satellite as it moves from $P$ to $P'$. This work is just the magnitude of the average gravitational force times $Delta r$, the component of the displacement along the direction of the force.
+
+  $ Delta E_K = -F_("av") Delta r. $
+
+  The minus sign is used because when $Delta r$ is positive, the satellite moves out from the earth and loses kinetic energy; when $Delta r$ is negative, it gains kinetic energy.
+
+  Equating these two expressions for $Delta E_K$ we find
+
+  $ -F_("av") Delta r = -(frac(G M m, r) - frac(G M m, r + Delta r)) $
+
+  $ "or" quad F_("av") Delta r = G M m (1/r - 1/(r + Delta r)) $
+
+  $ = G M m frac((r + Delta r) - r, r(r + Delta r)) $
+
+  $ = G M m frac(Delta r, r(r + Delta r)). $
+
+  Therefore,
+
+  $ F_("av") = frac(G M m, r(r + Delta r)). $
+
+  Now if we want to get the value of the force at a certain point $P$ instead of the average force over an interval, we must make the interval very small; that is, we must let $Delta r$ approach zero. Then $F = frac(G M m, r^2)$, which is the correct magnitude for the gravitational force.
+
+  Obtaining the correct expression for the gravitational force shows that we must have started with the correct expression for the gravitational potential energy. A different expression for $U$ would have led to a different force, and we would have seen that it was incorrect.
+]
+
+We can also find the initial speed $v_e$ which the rocket must have in order to escape from the earth. Since kinetic energy is $1/2 m v^2$, we can write the escape kinetic energy as
+
+$ E_K = frac(G M m, r_e) = 1/2 m v_e^2. $
+
+Since the mass of the rocket appears in both expressions for $E_K$, we can eliminate it and find
+
+$ 1/2 v_e^2 = frac(G M, r_e) = 6.24 times 10^(7) frac("joules", "kg") $
+
+which is now independent of the rocket mass. [If you work out the units, you will find that $1 ("m/sec")^2$ = 1 joule/kg.] Thus,
+
+$ v_e = sqrt(12.48 times 10^(7)) = 1.12 times 10^(4) "m/sec" $
+
+or 11.2 km/sec. The quantity $v_e$, usually called the "escape velocity," does not depend on the mass which is being launched. It is the initial speed that must be given to _any_ body in order for it to escape from the earth and never return.
+
+Many of our most interesting rockets are designed not to escape the earth's gravitational pull, but to place a satellite into a fairly stationary orbit around the earth just a few hundred kilometers above its surface. It is interesting to compare the energy needed to place a satellite in orbit with the energy that would be required to cause it to escape. To simplify the calculation, let us make two fairly good assumptions. First, we shall assume that the orbit is circular—this requires very delicate control of the launching conditions, but it can be done; second, we shall approximate the radius of the orbit by the radius of the earth: if the satellite is just above the earth's atmosphere, as in manned satellites, for example, these radii differ by only two or three percent.
+
+In order to move in a circular orbit of radius $r_e$ at constant speed $v$, a satellite of mass $m$ requires a centripetal force $frac(m v^2, r_e)$, which will be supplied by the gravitational force of the earth $frac(G M m, r_e^2)$. Therefore,
+
+$ frac(m v^2, r_e) = frac(G M m, r_e^2) quad "or" quad m v^2 = frac(G M m, r_e). $
+
+Thus the kinetic energy of the orbiting satellite is
+
+$ E_K = 1/2 m v^2 = 1/2 frac(G M m, r_e). $
+
+This is just half of the kinetic energy of escape. In other words, to put a satellite into orbit just above the earth's atmosphere requires only half the energy that it takes to throw the satellite permanently away from the earth.
+
+Now, an orbiting satellite is still in the gravitational field of the earth; so, in addition to kinetic energy, there is also a potential energy of separation $U = - frac(G M m, r_e)$ at the radius $r_e$. We can therefore write the _total energy_ of the orbiting satellite-earth system as
+
+$ E = E_K + U &= 1/2 frac(G M m, r_e) + (- frac(G M m, r_e)) \
+  &= -1/2 frac(G M m, r_e). $
+
+What is the meaning of the negative sign on the total energy? In the previous section we chose the potential energy to be zero at infinite separation. If the kinetic energy of the satellite is also zero at infinite separation, then the total energy is zero as well. The negative total energy, then, indicates that we must do work on or supply energy to the system in order to get it to the zero total energy condition of no velocity and infinite separation. When the satellite has less than enough energy to escape from the gravitational field of the earth, we say that it is bound to the earth. The energy that we must supply to overcome the binding and just allow the satellite to escape is called the "binding energy."
+
+For the satellite orbiting the earth just above the earth's atmosphere, we must supply the energy to bring $E$ up to zero, so
+
+$ "binding energy" = + 1/2 frac(G M m, r_e). $
+
+For our metric-ton satellite in such an orbit, the binding energy comes out to be $3.12 times 10^(10)$ joules. For a metric-ton satellite which is stationary on the earth's surface before launching, the total energy is just the potential energy/* p.437 */ $- frac(G M m, r_e)$, so the binding energy needed to overcome this is $+ frac(G M m, r_e) = 6.24 times 10^(10)$ joules (just twice as much as for the orbiting case). Your own binding energy on the surface of the earth (the energy necessary to send you to outer space) amounts to about 4 or $5 times 10^(9)$ joules. We can even find the binding energy of the earth to the sun: it is just
+
+$ "binding energy" = frac(G M_("sun") m_("earth"), 2 r_o), $
+
+where $r_o$ is the radius of the orbit of the earth around the sun. The proof is identical to the one we did for the satellite orbiting the earth. Putting in values from Chapter 21, we find that the binding energy of the earth to the sun is a bit more than $2 times 10^(33)$ joules! That's a lot of energy!
+
+For the general case, when an object in a gravitational field has a total energy
+
+$ E = 1/2 m v^2 - frac(G M m, r) $
+
+which is negative, the object is "bound" by the gravitational field with a binding energy of:
+
+$ -E = frac(G M m, r) - 1/2 m v^2. $
+
+There are binding energies of importance in atomic physics also, that of the electron to the proton in hydrogen, for example. However, the scale of these binding energies is quite different, and they arise from electrical rather than from gravitational forces. We shall postpone our discussion of these atomic binding energies until Part IV.
+
+== Total Mechanical Energy
+
+In this chapter we have investigated the potential energy of systems in which the parts interacted through forces that were equal and opposite and which pointed along a line connecting their centers of mass. The parts acted like point masses; that is, each acted as if its mass were concentrated at its center of mass. Even the gravitational attraction of the earth on a mass nearby appears to come from the point at the earth's center. But it is not clear that all mechanical systems involve only such simple forces of interaction, nor that their parts can be treated as points. What happens to energy in mechanical systems where we cannot be sure that all interactions are like these?
+
+To answer this question, suppose we have a toy merry-go-round (see Fig. 24-15) which is driven by a weight-and-pulley system. Several turns of string are wrapped around the shaft, and then the string goes through a pulley and down to the mass $M$. If we let the merry-go-round go, it will start to rotate, gradually speeding up as the mass $M$ falls. No one would try to analyze this system by finding a set of interaction forces between all the atoms. But by viewing the merry-go-round as a collection of small masses and finding their speeds, we can calculate the kinetic energy of each piece. Then, adding up, we can find the total kinetic/* p.438 */ energy of the whirling merry-go-round. We can also measure the distance that the mass $M$ has fallen and the kinetic energy of the mass. When we do such an experiment with a merry-go-round on nearly frictionless bearings, we find that the kinetic energy gained by the merry-go-round and the mass $M$ is just equal to the decrease in the gravitational potential energy as the mass $M$ falls toward the earth. Eventually the string is unwound, but the whirling merry-go-round continues to turn. The string then wraps around the center post in the other direction. The weight rises, and the merry-go-round slows down. When the merry-go-round stops turning, the mass $M$ is almost back up to its original position. It fails to return to the original height only because of the energy transferred into other forms through frictional interactions.
+
+// FIG 24-15: 照片（灰度半色调，玩具旋转木马装置：八柱亭顶插旗、转台小马、三脚支腿，缠绕轴与滑轮、下悬重物标 M），印刷页 p.437 右栏下部；原书图题全文：24-15 A toy merry-go-round driven by a falling weight. As the weight falls, the merry-go-round begins to rotate, turning faster and faster. The whirling platform and the falling weight gain kinetic energy which is equal to the loss in potential energy of the weight.
+#todofig("24-15")[A toy merry-go-round driven by a falling weight. As the weight falls, the merry-go-round begins to rotate, turning faster and faster. The whirling platform and the falling weight gain kinetic energy which is equal to the loss in potential energy of the weight.]
+
+We can consider more and more complex mechanical systems and, without analyzing the forces of interaction in detail, we can often evaluate the kinetic energy and the potential energy. Their sum then represents the total mechanical energy in the system. When frictional interactions are very small, the energy may change back and forth between potential and kinetic, but the total mechanical energy remains constant.
+
+But sometimes we get into trouble; frictional interactions frequently cannot be made so small that we can neglect them. We then see the total mechanical energy disappear and the parts of the mechanical system get warmer. In the next chapter we shall learn how to take account of this energy which is transferred away as heat. Then we shall see why we believe that energy is always conserved.
+
+// FOR HOME, DESK, AND LAB 栏目原书印于 p.438–443（p.439–443 页眉均为 FOR HOME, DESK, AND LAB），全部编号题即本章习题，按 ch21/ch23 先例并入 #sidebar；带 * 的题用 #short-problem。
+#sidebar[
+  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+
+  + #short-problem("24-1")[In Fig. 24-1, where is the acceleration of the block greatest? (Section 1.)]
+
+  + #short-problem("24-1")[How could you determine the $k$ for the spring in Fig. 24-5? (Section 1.)]
+
+  + A mass of 4.0 kg sliding with a velocity of 3.0 m/sec on a frictionless horizontal table collides with a queer kind of spring bumper. The bumper exerts a constant force of 120 newtons on the mass as it moves in (compressing the spring) and the same force on the way out until the spring is back where it was. \
+    #h(1em)\(a) Is this an elastic collision? How do you know? \
+    #h(1em)\(b) What is the kinetic energy at the beginning of the interaction? \
+    #h(1em)\(c) How much is the spring compressed? \
+    #h(1em)\(d) What is the ratio of kinetic energy to potential energy when the spring has been compressed 10 cm?
+
+  + A 3.0-kg mass moving with a velocity of 2.0 m/sec collides with a spring bumper which exerts a force $F = 100 x$, where $F$ is the force in newtons and $x$ is the compression in meters. \
+    #h(1em)\(a) Draw a graph of $F$ versus $x$ from $x = 0$ to $x = 0.40 "m"$. \
+    #h(1em)\(b) What is the potential energy stored in the spring when $x = 0.10 "m"$? What is the kinetic energy of the mass at this point? \
+    #h(1em)\(c) What will happen if the spring is compressed 0.10 m by hand and then the 3-kg mass is/* p.439 */ placed in contact with the spring and the hand is removed?
+
+  + The force-compression curve of a spring is shown in Fig. 24-16. \
+    #h(1em)\(a) How much work is done in compressing the spring 0.3 m? \
+    #h(1em)\(b) What is the potential energy of the spring when compressed this amount?
+
+    // FIG 24-16: 坐标图（纵轴 Force (newtons) 刻度 0–4、横轴 Compression (meters) 刻度 0–0.4，折线自原点至约 (0.2, 2) 后变陡上升），印刷页 p.438 右栏下部（题 5 下）；原书图题全文：24-16 For Problem 5.
+    #todofig("24-16")[For Problem 5.]
+
+    #h(1em)\(c) Place a 2-kg mass at rest against the spring when it is compressed 0.3 m. Let go. What is the kinetic energy of the mass as it passes the point where the spring is compressed 0.2 m?
+
+  + Pretend you are given two springs of different sizes. How would you set them up so that the force-compression curve of the system looks like Fig. 24-16?
+
+  + A 1.0-kg mass moving with a velocity of 10 m/sec strikes a spring, compressing it a distance of 0.20 m. The mass rebounds with a speed of 8.0 m/sec. \
+    #h(1em)\(a) What is the loss in kinetic energy of the mass? \
+    #h(1em)\(b) What happens to this lost energy? \
+    #h(1em)\(c) Which of the force-compression curves in Fig. 24-17 do you think is most likely correct for this spring?
+
+  + A linear elastic spring is compressed 0.2 m by a force of 20 newtons. \
+    #h(1em)\(a) What is the force constant $k$ (or force-compression ratio) of the spring? \
+    #h(1em)\(b) What is the equation for the potential energy stored by the spring as a function of its compression?
+
+  + #short-problem("24-2")[In Fig. 24-10, we see two masses which have a certain amount of stored energy at separation $s$ and are moving to the right. If we placed the two masses at rest in the same positions and released them, which way would they go? (Section 2.)]
+
+  + Figure 24-18 shows a roller skate with a mass $M$ mounted on it by four hacksaw blades attached to a base. The mass $M$ is equal to the mass of the roller skate plus the mass of the base. If you hold the roller skate and pull the mass $M$ out to the left, and then let the whole system go, the mass moves to the right and the skate to the left. Be prepared to describe the further motion, indicating the form of the energy at various stages.
+
+    // FIG 24-18: 线条画（四轮溜冰鞋上经四根钢锯条架起质量块 M 的装置，左侧拉开位置），印刷页 p.439 右栏（题 10 下）；原书图题全文：24-18 For Problem 10.
+    #todofig("24-18")[For Problem 10.]
+
+    // FIG 24-17: 坐标图三幅 (a)(b)(c)（Force—Compression 曲线/回线，纵轴 newtons 刻度 0–600、横轴 meters 刻度 0–0.3，曲线带箭头示往复路径，(b) 单支、(a)(c) 往复不重合），印刷页 p.439 底部整宽框图（属题 7 引用，原书即印于题 10 之后）；扫描左缘裁切使图号印作 "-17"，据图号序列还原为 24-17；原书图题全文：24-17 For Problem 7.
+    #todofig("24-17")[For Problem 7.]
+
+// p.440（整页插图：24-19 与 24-20 上下排列，位于题 10 与题 11 之间；todofig 缩进并入题 10 项内以免列表编号重启）
+    // FIG 24-19: 线条画（弹簧枪纵向剖面：枪内弹簧与活塞 m、球 M、虚线轮廓方块、双箭头标距离 d），印刷页 p.440 上部整宽框图；原书图题全文：24-19 For Problem 13.
+    #todofig("24-19")[For Problem 13.]
+
+    // FIG 24-20: 坐标图（Displacement (meters)—Time (seconds) 网格图，两条曲线标注 1 kg mass 与 3 kg mass，d 双箭头两处、纵轴 0.10 标注，横轴刻度 0–0.24），印刷页 p.440 下部整宽框图；原书图题全文：24-20 For Problem 16.
+    #todofig("24-20")[For Problem 16.]
+
+// p.441（顶部为整宽框图 24-21，随后题 11–20）
+    // FIG 24-21: 线条图（摩擦轨道侧视图：左平台—下凹谷底—右侧 45° 上坡，标注 0.5 m、1 m 深度与坡角 45°，谷坡上点 P 处小球），印刷页 p.441 顶部整宽框图；扫描左缘裁切使图号印作 "-21"，据图号序列还原为 24-21；原书图题全文：24-21 For Problem 18.
+    #todofig("24-21")[For Problem 18.]
+
+  + What will happen if the 3.0-kg mass in Problem 4 hooks itself onto the spring and remains fastened to it?
+
+  + In Fig. 24-7, why does the large ball not gain kinetic energy while the force of the cage acts on it?
+
+  + Suppose we have a spring-operated popgun something like the one in Fig. 24-19. It has a piston of mass $m$ fastened to the end of a light spring whose force constant is $k$, and it shoots a ball of mass $M$. When the gun is loaded, the piston is pushed down the barrel until the spring is compressed through a distance $d$, and latched to the trigger.
+
+    Leaving out friction for the sake of simplicity, work out an argument to decide whether all the potential energy of the spring will be transferred to the ball.
+
+  + A linear spring with constant $k$ is compressed between two Dry Ice pucks of mass $m_1$ and $m_2$. The spring is compressed a distance $x$ and then tied with a thread. Both pucks are initially at rest. \
+    #h(1em)\(a) If the thread is burned, what is the total kinetic energy of both pucks? \
+    #h(1em)\(b) What are the momenta of the pucks, and how are they related? \
+    #h(1em)\(c) What is the kinetic energy of each puck in terms of its momentum and its mass? \
+    #h(1em)\(d) What fraction of the total energy does each puck acquire? What is their ratio?
+
+  + A spring bumper with restoring force $F = 200 x$, where $F$ is in newtons and $x$ in meters, is compressed 0.100 meter. A 0.500-kg mass is placed next to the end of the spring and the whole thing let go. \
+    #h(1em)\(a) With what momentum will the mass leave the spring? \
+    #h(1em)\(b) We do the same thing with masses 0.125 kg, 2.00 kg, and 8.00 kg. What is the momentum of each as it leaves the spring? \
+    #h(1em)\(c) What is the energy of each as it leaves the spring?
+
+  + Figure 24-20 is the graph of the displacements as a function of time of two interacting masses $m_1$ = 3 kg and $m_2$ = 1 kg. \
+    #h(1em)\(a) What is the initial kinetic energy of $m_1$? \
+    #h(1em)\(b) What is the final kinetic energy of $m_1$? \
+    #h(1em)\(c) What is the final kinetic energy of $m_2$? \
+    #h(1em)\(d) What is the minimum total kinetic energy? \
+    #h(1em)\(e) What is the maximum potential energy?
+
+  + #short-problem("24-3")[A 70-kg boy climbs 5 meters up a rope. What is the increase of his potential energy? (Section 3.)]
+
+  + (a) A ball of mass 0.25 kg is thrown to the right at a speed of 2.0 meters per second. It starts along the frictionless surface at the left of Fig. 24-21. How high up the slope at the right will it go before coming momentarily to rest? What kind of motion will it perform? \
+    #h(1em)\(b) If the ball is released from rest at point $P$, what kind of motion will it perform? How high up the slope on the right will it rise? What is the binding energy (the extra energy needed to make the ball escape from the well in the center of the figure)? \
+    #h(1em)\(c) What is the binding energy in part (a)?
+
+  + A linear spring whose force-extension ratio $k$ is 40 newton/m hangs vertically, supporting a 0.80-kg mass at rest. The mass is then pulled down a distance of 0.15 m. \
+    #h(1em)\(a) How high will it rise? \
+    #h(1em)\(b) What will be its maximum velocity? \
+    #h(1em)\(c) How would the answers to (a) and (b) differ if the experiment were done on the moon?
+
+  + A 0.200-kg stone is thrown upward from a point/* p.442 */ 20.60 meters above the earth's surface at an angle of 60 degrees with the horizontal and with a speed of 20.0 m/sec. \
+    #h(1em)\(a) What is its total energy? \
+    #h(1em)\(b) What will be its total energy when it is 15.0 m above the earth's surface? \
+    #h(1em)\(c) What will be its speed 15.0 m above the earth?
+
+  + A ball of mass $m$ drops from a height $h$, as shown in Fig. 24-22, and compresses the spring, of force constant $k$, a distance $x$. The mass of the spring is negligible compared with the mass of the ball. \
+    #h(1em)\(a) Express the maximum compression of the spring, $x$, in terms of $m$, $h$, and $k$. \
+    #h(1em)\(b) Evaluate $x$ if $m$ = 4 kg, $h$ = 3 meters, and $k$ = 500 newtons/meter.
+
+    // FIG 24-22: 线条画（球 m 自高度 h 落到弹簧上压缩 x，右侧标 h 与 x 的分段线），印刷页 p.442 右栏上部（题 21 下）；原书图题全文：24-22 For Problem 21.
+    #todofig("24-22")[For Problem 21.]
+
+  + When an object of mass $m$ moves from $r$ to $r'$ in the earth's gravitational field, the potential energy changes by $Delta U = -G M m (1/r' - 1/r)$, where $M$ is the mass of the earth.
+
+    Show that, if the object moves away from the earth a distance $Delta r = (r' - r)$ which is very small compared with its distance from the earth's center, the above expression reduces to
+
+    $ Delta U = m g Delta r. $
+
+  + The force field between a pair of protons is repulsive. Does the potential energy increase or decrease as a pair of protons are brought together?
+
+  + #short-problem("24-5")[A satellite in a circular orbit about the earth has a kinetic energy $E_K$. How much more energy would be required to make it escape from the earth? (Section 5.)]
+
+  + #short-problem("24-5")[A rocket of mass $m$ ceases to climb when it has reached a distance $10 r_e$ from the center of the earth. How much more energy would it require in order to escape? (Section 5.)]
+
+  + #short-problem("24-5")[How do the escape speeds of a 10-mg grain of sand and a $10^3$-kg rocket compare? Ignore the effects of air resistance. (Section 5.)]
+
+  + What is the binding energy of the proton and electron in a hydrogen atom if the proton and electron are $0.50 times 10^(-10)$ m apart and the force of attraction between them is given by
+
+    $ F = frac(2.3 times 10^(-28), r^2) "newtons". $
+
+    when $r$ is in meters?
+
+    Remember, the electron will not stand still long with a force on it. Assume it is moving in a circle around the proton.
+
+  + Find the binding energy, to two significant figures, of: \
+    #h(1em)\(a) a 70-kg man to the earth. \
+    #h(1em)\(b) the moon to the earth.
+
+  + Would the kinetic energy you would have at the equator due to the rotation of the earth make much difference in your binding energy to the earth?
+
+  + (a) How much work would be required to launch a 1-kg satellite from the earth and cause it to move in the earth's orbit but on the opposite side of the sun, as shown in Fig. 24-23? \
+    #h(1em)\(b) What work would be required for this satellite to leave the solar system from this point? \
+    #h(1em)\(c) What is the ratio of the energy required to escape the solar system compared with the energy required to escape the earth, for a satellite launched from the earth?
+
+    // FIG 24-23: 线条图（地球轨道大圆，中心小圆标 sun，圆上左侧点标 earth、右侧点标 satellite），印刷页 p.442 右栏下部（题 30 下）；原书图题全文：24-23 For Problem 30.
+    #todofig("24-23")[For Problem 30.]
+
+  + #short-problem("24-6")[You are given a very complicated mechanism with levers and wheels in it. It is known that there is no motor inside and that there is very little friction. A string comes out of each side of the apparatus. In order to lift a body 0.10 m on the right-hand string, you must pull 6.0 m on the left-hand string. With what force do you have to pull the left-hand string in order to lift a 12-newton weight on the right-hand string? (Section 6.)]
+
+  + A drainpipe pointing slightly downhill sticks out from a retaining wall at the side of a road. A ball thrown up the pipe comes back with a speed greater than that with which it was thrown. If you observed this, would you be surprised? What would you suspect?
+
+  + A laboratory cart fitted with a spring bumper is rolled across the table with a velocity $v_0$ and collides with another cart of equal mass which is standing at rest. The spring constant of the bumper is $k$. Assuming that friction in the wheels and bumper is low enough that mechanical energy will be conserved, express the compression of the spring at the moment when the two carts are closest together in terms of $v_0$, $m$, and $k$. Work this problem in center-of-mass coordinates. That is to say, consider all the motions in a frame of reference which moves so that in it the total momentum of the two carts is always zero.
+]
+
+=== FURTHER READING
+
+These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
+
+ANDRADE, E. N. DA C., _An Approach to Modern Physics_. Doubleday Anchor, 1956. Heat and energy. (Chapter 2)
+
+BONNER, FRANCIS T., and PHILLIPS, MELBA, _Principles of Physical Science_. Addison-Wesley, 1957. A good overview of momentum, work, and energy. (Chapter 10)
+
+GAMOW, GEORGE, _Gravity_. Doubleday Anchor, 1962: Science Study Series. (Chapters 4 and 6)
+
+HOLTON, G., and ROLLER, D. H. D., _Foundations of Modern Physical Science_. Addison-Wesley, 1958. (Chapter 18)
+
+// 页界备注：p.431 从 "Indeed, this gives us the right result..." 起；p.424 图 24-2、24-3 印于左栏；p.429 图序：上部为 24-10、下部为 24-9（原书如此）；p.440 整页为图 24-19、24-20，无正文；p.443 章末为题 31–33 与 FURTHER READING（全章完）。
