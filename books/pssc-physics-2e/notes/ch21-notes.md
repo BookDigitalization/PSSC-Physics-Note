@@ -7,7 +7,7 @@
 完成 **p.358–367 共 10 印刷页**（PDF 382–391，由 `render-pages.py` 按 SEGMENTS 自动换算：印刷页 +24）。p.368–377 未录入，留给后续批次。
 
 渲染命令：
-`uv run python scripts/render-pages.py "original/Physics, 2nd Edition (PSSC (Physical Science Study Commitee)).pdf" 358-367 --dpi 200 --out build/agents/new-ch21a/pages`
+`uv run python scripts/render-pages.py "original/Physics, 2nd Edition.pdf" 358-367 --dpi 200 --out build/agents/new-ch21a/pages`
 
 **10 页整页图（200 dpi）全部逐页 ViewImage 看过**，`p0358.png`…`p0367.png`：
 
@@ -132,3 +132,77 @@
 **下一批（p.368–377）请从 p.368 页首续完这一句**：已额外渲染 p.368 页首 clip 核对衔接（仅用于定位，未录入）——p.368 左栏首行是顶格的段落续行 `dynamical explanation will be easier to arrive at and to understand, …`，与本批末的 `…suspect that the` 直接拼成 `…suspect that the dynamical explanation will be easier to arrive at …`。下一批从该续行开始，按 p.368 扫描逐页录入直到章 21 结束（p.377）。p.368 之后应包含本章余下正文、章末 `FOR HOME, DESK, AND LAB` 栏目与带 `*` 的 short problems（本批 p.358–367 内未出现任何习题或栏目框，`#exercise`/`#short-problem`/`#sidebar` 均未使用）；p.368 左栏下部已出现新节标题（21-7 起）。`ch21.typ` 末尾已留接续注释；节计数当前到 `21-6`，后续新节由 `== 节名` 自动续编 `21-7`…。
 
 > 提醒：本文件只写 p.358–367，未看、未录 p.368–377 的任何内容；跨页未完句已按 p.367 原样保留，不补写。
+
+## 续录批次（p.368–377，第七批）
+
+> 本续录报告由主会话复核补写（第七批录入 agent 因服务端错误中断未产出报告），依据 `books/pssc-physics-2e/chapters/ch21.typ`、`original/Physics, 2nd Edition.pdf` 扫描页与该 agent 的 `build/agents/cont-ch21b/` 产物。如实标注来源，不虚构「agent 逐页看图」等无法证实的过程细节：下列逐页清单依据 `pages/` 下实际存在的 PNG 文件名列出，主会话另用 ViewImage 抽查 p.368 确认断点衔接。本次只追加本报告，不改任何 `.typ` 源码；build 产物缺口（见第 6 节）如实报告，不掩盖。
+
+### 1. 完成页范围与断点衔接
+
+- 完成印刷页 **p.368–377**，补完整章（全章 p.358–377）。正文已写入 `chapters/ch21.typ`（自 `/* p.368 */` 起），本补写仅补记录，不重录正文、不改 `.typ`。
+- **断点衔接（以源码实际内容描述）**：前半批停在 p.367 右栏末未完句 `…we should certainly suspect that the`。`ch21.typ:190` 在该句后紧跟行内 `/* p.368 */` 标记，续文为 `dynamical explanation will be easier to arrive at and to understand, the simpler the description of the motion.` —— 与 p.368 左栏顶格续行直接拼成完整句 `…suspect that the dynamical explanation will be easier to arrive at and to understand, the simpler the description of the motion.`，未凭记忆补写。ViewImage 抽查 `p0368.png` 左栏首行确为 `dynamical explanation will be easier to arrive at and to understand, the simpler the description of the motion.`，与源码一致。
+- 另：p.368 左栏末 `…we shall find that a simple` 与右栏首 `law of force between chunks of matter leads to…` 为同一句跨栏续接，`ch21.typ:232` 有专门注释说明，并按阅读顺序合并为一段（`ch21.typ:233`）。
+- 本批新增 5 节（`== 节名` 自动编号 21-7 … 21-11）：21-7 Newton（p.368 右栏）、21-8 Universal Gravitation（p.370）、21-9 Some of Newton's Later Accomplishments（p.372）、21-10 Laboratory Tests of the Law of Universal Gravitation（p.372）、21-11 A Small Discrepancy（p.375）。`ch21.typ:223–224` 另记 FIG 21-12 / TABLE 3 位置说明与 p.368 续句说明。
+
+### 2. 逐页看图清单（依据 `build/agents/cont-ch21b/pages/` 下 PNG 文件名如实列出）
+
+`pages/` 下共 **11 张 200 dpi 整页图**：`p0367.png`（断点核对）、`p0368.png`、`p0369.png`、`p0370.png`、`p0371.png`、`p0372.png`、`p0373.png`、`p0374.png`、`p0375.png`、`p0376.png`、`p0377.png`。同目录顶层另有约 50 张放大 clip（`p368-left/right/ltop/rtop`、`p369-*`、`p370-*`、`p371-*`、`p372-*`、`p373-*`、`p374-*`、`p375-*`、`p376-*`、`p377-*`、`p377-reading.png` 等，未单独建 `clips/` 子目录）、`clip.py`、`main.typ`、`verify.pdf`、`recheck.pdf`；**无 `out.pdf`**（见第 6 节）。主会话抽查：`p0368.png`（断点衔接）。
+
+| 印刷页 | PNG 文件 | 源码对应内容要点（页码取自源码 `/* p.N */` / `// p.N` 标记） |
+|---|---|---|
+| p.367 | `p0367.png` | 断点核对：前半批末未完句 `…suspect that the`；Fig. 21-12、TABLE 3（前半批已录） |
+| p.368 | `p0368.png` | 顶格续行拼句；参考系、地心／日心对比 3 段；跨栏续句合并；节 21-7 Newton（右栏） |
+| p.369 | `p0369.png` | 月球运动与 apple、`$2.7 times 10^(-3)$ m/sec²`；`$a = (4 pi^2 R)/T^2$`、`$F = 4 pi^2 K m/R^2$`；Fig. 21-13（Sir Isaac Newton） |
+| p.370 | `p0370.png` | Fig. 21-14 图题；节 21-8 Universal Gravitation；`$F = (4 pi^2 K_s) m/R^2$`、`$g = (4 pi^2 K_e)/R_e^2$`、`$a_m/g = R_e^2/R_m^2$` |
+| p.371 | `p0371.png` | Newton 1665–1666 引文；`$F_"1-2" = G m_1 m_2/R^2$` 与 `$F_"2-1"$`；Fig. 21-15 图题；Huygens/Hooke 脚注 |
+| p.372 | `p0372.png` | 节 21-9（Neptune 发现）；Fig. 21-16（Principia 1687 书页）；节 21-10 Laboratory Tests… 起 |
+| p.373 | `p0373.png` | 地球质量与 `$G$` 估算、`$g = G m_e/R_e^2$`；Cavendish 实验（`/* p.373 */` 在 p.372→373 段） |
+| p.374 | `p0374.png` | `/* p.374 */ $G = 0.667 times 10^(-10)$`；Fig. 21-17（卡文迪许扭秤）；长脚注；`$5 1/2$` 倍水密度 |
+| p.375 | `p0375.png` | Fig. 21-18（卡文迪许原始论文装置图）；节 21-11 A Small Discrepancy（Mercury 轨道／Einstein） |
+| p.376 | `p0376.png` | `#sidebar[FOR HOME, DESK, AND LAB]` 起（p.376–377 共 27 题）；`/* p.377 */` 落在题 17(c) 段中 |
+| p.377 | `p0377.png` | 习题续至题 27；`=== FURTHER READING` 7 条书目，章末收尾 |
+
+### 3. todofig / unclear 统计（Grep `ch21.typ`）
+
+- **`#todofig`：全章共 20 张**；前半批 14 张（21-1 … 21-12，含 21-3a/3b、21-7a/7b）未动，**本批新增 6 张**，编号清单：**21-13**（p.369）、**21-14**（p.370）、**21-15**（p.371）、**21-16**（p.372）、**21-17**（p.374）、**21-18**（p.375）。全部占位、未重绘未裁剪，紧邻均有 `// FIG 21-N: 类型、印刷页、图题全文` 注释。
+- **`#unclear`：全章 0 处**（Grep 无匹配），本批新增 0 处。
+- 数据表：本批无新增（TABLE 1 / 2 在 p.365、TABLE 3 在 p.367，均属前半批）。负指数沿用 `$10^(-N)$` 括号形式。
+- `#short-problem`：全章 8 处，均为本批新增（前半批 0 处）。
+
+### 4. 疑似原书错误／存疑照录（查源码 `// FIG` 注释）
+
+- 本批 6 条 `// FIG` 注释中 **4 条**记录扫描左缘裁切导致图号缺首字符（均按编号序列还原、照录，判定为裁切非原书内容错误，未擅自「纠正」正文）：
+  - `// FIG 21-13`（`ch21.typ:262`）：原书图号印作 `-13`（缺 `21`），还原 21-13
+  - `// FIG 21-14`（`ch21.typ:268`）：印作 `1-14`（缺 `2`），还原 21-14
+  - `// FIG 21-16`（`ch21.typ:327`）：印作 `1-16`（缺 `2`），还原 21-16
+  - `// FIG 21-17`（`ch21.typ:352`）：印作 `1-17`（缺 `2`），还原 21-17
+- `// FIG 21-15`（`ch21.typ:313`）、`// FIG 21-18`（`ch21.typ:364`）：**无**存疑／错误记录。
+- 另有节标题注释（非 `// FIG`）：`ch21.typ:235` 记节 21-7 原书页首无节号（按位置补），`ch21.typ:367` 记节 21-11 原书编号左缘裁切印作 `·11`（据页眉 21-11 还原）；均照录、未改节名。
+- 前半批 `// FIG 21-3a`（`-3a`）、`// FIG 21-12`（`1-12`）与节号 `I-5` 属同类，不属本批，已在旧笔记 ③ 登记。
+- 结论：本批未发现需改动的原书数字或结论错误；裁切缺字均按编号体系还原并在注释登记。
+
+### 5. 章末要素统计（Grep `ch21.typ`）
+
+- **FOR HOME, DESK, AND LAB**：1 处（`#sidebar`，`ch21.typ:375–376`，p.376–377），栏目内 **27 题**（`^\s*\+ ` 计 27），无独立 Problems 标题。
+- **FURTHER READING**：1 处（`=== FURTHER READING`，`ch21.typ:465`），**7 条书目**（ANDRADE；BONDI；COHEN；GAMOW；HOLTON & ROLLER；KOESTLER；WEISSKOPF），章末以书目结束。
+- **`#short-problem`：8 处**（全章＝本批新增 8），节号 21-4、21-5（4 处）、21-7、21-8（2 处）；题文 `(Section N.)` 照录。
+- 脚注：文件头 `#set footnote(numbering: "*")`（`ch21.typ:5`）；本批含多处 `#footnote`（p.370 Huygens/Hooke 注、p.374 Cavendish 悬丝注等）。
+
+### 6. 单章编译结果与该 agent 的 build 产物状态（如实报告）
+
+- **`build/agents/cont-ch21b/main.typ` 存在**（127 B，内容：`#import "/common/series.typ": *` / `#show: series` / `#counter(heading).update(20)` / `#include "/books/pssc-physics-2e/chapters/ch21.typ"`），**未缺失**。
+- **`out.pdf` 不存在**：第七批 agent 因服务端错误中断时未生成 out.pdf，如实记录、不掩盖。目录内 `verify.pdf`（288934 B）与 `recheck.pdf`（288934 B）存在。
+- 主会话按任务要求亲自运行：`typst compile build/agents/cont-ch21b/main.typ build/agents/cont-ch21b/verify.pdf --root . --font-path fonts --ignore-system-fonts` → **退出码 0，stdout/stderr 均为空：无错误、无警告**，**编译未失败**。
+- `uv run python`（pymupdf）复核 `verify.pdf` **共 21 页**。
+- 目录内另有 11 张 `pages/` 整页图、约 50 张放大 clip（顶层）、`clip.py`；**未导出 `c-*.png` 核对图**（与 cont-ch19b 不同），故本批没有 agent 导出的逐页渲染核对图；可核者为 `pages/` 扫描图、主会话 ViewImage 抽查 `p0368.png` 与本次编译产物。
+- 结论：main.typ 未缺失、编译未失败；唯一产物缺口是 `out.pdf` 缺失，属第七批中断遗留，已如实说明。
+
+### 7. 与旧笔记的关系（append-only 声明）
+
+- 旧第 **⑦** 节「停点」所写「p.368–377 留给后续批次」**已被本续录批次取代**：ch21 全章 p.358–377 现已补齐，无未录入页。
+- 旧正文（①–⑦ 各节，含末行提醒「本文件只写 p.358–367，未看、未录 p.368–377」）**一字不改**，保持 append-only——该提醒描述的是前半批当时的状态，仍是历史事实，不予改动；本次只在文件末尾追加本报告。不改任何 `chapters/*.typ`，不改 CHECKLIST / CHAPTERS / REVISIONS / main.typ，不执行 git 提交。
+
+### 8. 正文疑点
+
+- **未发现明显截断或遗漏**：p.368 断点句完整续完（ViewImage 抽查 `p0368.png`）、p.368 跨栏续句已按源码注释合并、章末 FOR HOME 27 题 + FURTHER READING 7 条书目齐全、单章编译无错误无警告、21 页。
+- 唯一可核实的遗留是 build 产物缺口（`out.pdf` 缺失、无 `c-*.png` 导出核对图），属第七批中断遗留的记录／产物问题，非正文内容问题；已如实列出，不自行补写正文。若后续核对发现正文缺漏，只在报告中列为疑点。

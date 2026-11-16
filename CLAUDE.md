@@ -51,7 +51,7 @@ build/                     编译产物（不入库）
 
 ## 原书情况（2026-11-12 核对）
 
-- `original/Physics, 2nd Edition (PSSC (Physical Science Study Commitee)).pdf`：**715 页**，约 218 MB，页面 659×830 pt，FineReader 生成。每页是整页扫描图 **+ 一层 OCR 文字**；PDF 自带 47 条书签（Part／章级，仅可用于定位，不作为结构依据）。
+- `original/Physics, 2nd Edition.pdf`：**715 页**，约 218 MB，页面 659×830 pt，FineReader 生成。每页是整页扫描图 **+ 一层 OCR 文字**；PDF 自带 47 条书签（Part／章级，仅可用于定位，不作为结构依据）。
 - 结构：4 个 Part（I The Universe／II Optics and Waves／III Mechanics／IV Electricity and Atomic Structure）→ **34 章** → 节（`2-3 Time and Its Sweep` 形式）→ 章末 Problems（其中带 `*` 并标节号的 short problems 有书末答案）；书末 Appendix（Table of Trigonometric Functions、Physical Constants and Conversion Factors、Table of the Elements）、Index、Answers to Short Problems。
 - **页码映射（按印刷页码，不要估）**：
   - PDF 1–21：前置页（封面、版权页、Preface、The Development of This Book、Contents，罗马页码 i–xvii）；PDF 22 空白，PDF 23 为 Part I 扉页（原书 p.1，不印页码）。
@@ -77,7 +77,7 @@ build/                     编译产物（不入库）
 - 字体**只用开源免费字体**（OFL）：西文正文 `New Computer Modern`／`Libertinus Serif`，标题与强调用无衬线 OFL 字体，公式 New Computer Modern；中文数字版注如需中文用 `Noto Serif SC`。**禁止** Times New Roman、SimSun、Microsoft YaHei 等商业／系统字体。字体文件在 `fonts/`（不入库），编译必须带 `--font-path fonts --ignore-system-fonts`；字体选择集中在 `common/series.typ`。
 - 公式必须是真正的 Typst 数学（`$ v = s / t $`），不能是图片；单位写成 `"cm/sec"` 文本。
 - Python 3.13 + PyMuPDF（`import pymupdf`）渲染原书页，**一律 `uv run`**：
-  `uv run python scripts/render-pages.py "original/Physics, 2nd Edition (PSSC (Physical Science Study Commitee)).pdf" 9-13`
+  `uv run python scripts/render-pages.py "original/Physics, 2nd Edition.pdf" 9-13`
   按印刷页码渲染到 `build/pages/p0009.png…`（默认 150 dpi）。
 - 插图：线条图／示意图／坐标图／受力图／刻度一律用 **CeTZ**（固定 `@preview/cetz:0.4.2`）矢量重绘，图中文字必须是真文字；照片、半色调写实插图、雕版版画（书中大量高速摄影等）用 `scripts/crop-figure.py` 按网格坐标从扫描页裁剪为**灰度 PNG**（保留层次，不做二值化），放 `figures/`，源码注释记录来源印刷页与图号。彩色图版插页（18-A…18-H）同样保留为位图。**不要用自动描摹（vtracer 等）把位图转 SVG**。
 - 量坐标：`uv run python scripts/render-pages.py … --dpi 200 --grid 100` 输出带真实坐标网格的页面图，按网格数字读坐标，不要凭缩放显示估。

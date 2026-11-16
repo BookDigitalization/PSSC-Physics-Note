@@ -187,7 +187,7 @@ On the other hand, there is nothing wrong in describing the motion directly, usi
 
 The situation is like that of a man on the ground watching the motion of a point on the edge of the wheel of a car (Chapter 6). He sees the point move on a cycloidal path with a speed that varies periodically from zero to a maximum value. On the other hand, a man who describes the motion with respect to the axle of the wheel finds that the point moves at constant speed around a circle. Both men are right; and if we take account of the motion of the axle with respect to the ground, the two descriptions are equivalent. In just the same way, geocentric and heliocentric descriptions of the planetary systems can be equivalent, as are the systems of Tycho Brahe and of Copernicus (Fig. 21-6 and 21-7); and which we adopt is a matter of convenience. For navigation, for example, the earth-centered view is preferable—we don't care how simple the motions would appear from the sun. We want to know where we are when we see the planets in certain directions at a certain time. Consequently, the geocentric language is used in celestial navigation of ships and airplanes today.
 
-When we wish to explain planetary motions, however, the situation is different. In the first place we should certainly suspect that the
+When we wish to explain planetary motions, however, the situation is different. In the first place we should certainly suspect that the/* p.368 */ dynamical explanation will be easier to arrive at and to understand, the simpler the description of the motion. In the second place, we already know that Newton's law of motion applies only in certain frames of reference. Even the uniform motion that goes on in the absence of a net force on an object will not look uniform to an observer who spins around like a top. In this case we know that complicated fictitious forces will appear, and then we cannot find a simple dynamical explanation. Consequently, in making the transition from kinematics to dynamics, it is important to find a preferred frame of reference where fictitious forces do not confuse us.
 
 // FIG 21-12: 线条图（各行星与太阳视圆面大小的比较，标注 edge of sun's disc 与 Mercury…Pluto），印刷页 p.367 左栏；原书图号在扫描上印作 "1-12"（左缘裁切缺 "2"，据图号序列还原为 21-12）；原书图注全文：1-12 The approximate sizes of the planets compared to the sun. The total mass of all the planets equals only 1.34 × 10^-3 of the sun's mass.
 #todofig("21-12")[The approximate sizes of the planets compared to the sun. The total mass of all the planets equals only $1.34 times 10^(-3)$ of the sun's mass.]
@@ -220,6 +220,262 @@ It is impossible to show in a small drawing both the relative sizes and the dist
   table.hline(),
 )
 
-// 本批次止于 p.367 右栏末句 "In the first place we should certainly suspect that the"（未完，接 p.368）。
-// 图 21-12 与 Table 3 原书印于 p.367 左栏，此处按内容顺序置于本页正文之后。
-// 后续批次从 p.368 接续上面这个未完句，并录入 p.368–377。
+// 图 21-12 与 Table 3 原书印于 p.367 左栏，按内容顺序置于 p.367 正文之后；p.368 左栏首段（跨页续句）已随上段录入并标 /* p.368 */。
+// 以下为 p.368 左栏其余段落起至 p.377 章末，按双栏阅读顺序录入。
+
+To explain planetary motion dynamically, we need to choose an appropriate frame of reference. Can we choose that frame so that the earth is at rest in it? To this question the answer seems to be "no." In any such frame, the motions of the planets imply irregular forces and no dynamical explanation has been found. We can only retire to the Aristotelian view that planets are different from other matter and behave according to their own special laws of motions.
+
+The Ptolemaic system was appropriate to this Aristotelian view. It also fitted with a geocentric dynamics for earthly objects. It led to the idea that the orbits of the planets should appear simplest when viewed with the earth as center (and not around some other point). The greater simplicity of the planetary orbits in Kepler's heliocentric description thus undermines the whole Aristotelian picture.
+
+In the heliocentric system, on the other hand, the earth becomes a planet like other planets. Then there is no reason left to have a special geocentric dynamics. Instead we can look again for a single dynamics that includes the motions of objects on the earth and of all the planets including our own. Indeed the heliocentric view provided the clue from which we have constructed a dynamical explanation of planetary motion.
+
+// p.368 左栏末 "…that a simple" 与右栏首 "law of force…" 为同一句跨栏续接，按阅读顺序合并。
+In the rest of this chapter we shall see how the heliocentric system fits in with the new dynamics of Galileo and Newton. There we shall follow in the footsteps of Newton. With the heliocentric description and a frame of reference tied to the fixed stars, we shall find that a simple law of force between chunks of matter leads to the observed planetary motions. It explains them on the basis of the same dynamics that applies here on earth. Since the time when this law of gravitational force was postulated by Newton, it has also been experimentally tested for small pieces of matter here on earth. It is valid here as well as through astronomical distances. Thus the search for a dynamics in which motions here and in the heavens are of just the same kind was successful. On a geocentric picture no such unified explanation is available.
+
+// 节 21-7 原书印于 p.368 右栏中部（页首无节号），按阅读顺序置于右栏正文开始处；节标题不手写编号。
+== Newton
+
+Isaac Newton was born in 1642, the year Galileo died. He brought together the discoveries of Copernicus, Kepler, Galileo, and others in astronomy and in dynamics. To these he added his own findings and fused them into a structure that still stands today, one of the greatest achievements of science. So profound and clear was his understanding that he was able to apply the laws of motion successfully to an astonishing number of phenomena, from the movement of the planets to the rise and fall of the tides.
+
+Between the time of Kepler and that of Newton a great change had taken place in scientific thought. After Galileo's work the feeling grew that there were universal laws governing the motion of bodies and that these laws might apply to motion in the heavens as well as on earth. The scientific discussions in the Royal Society of London often centered about the question, "What sort of force does the sun exert on the planets which causes the planets to move according to the laws which Kepler has discovered?" With Kepler's laws as a guide Newton answered this question. He created a planetary dynamics which was so successful that for many years scientists complained that nothing was left to be done.
+
+Newton's first effort to understand the motion of celestial bodies was directed toward a study of the motion of the moon. Newton knew that if no force acted on the moon it would move in a straight line with constant speed. However, as viewed from the earth, the moon follows a nearly circular path. Consequently, there must/* p.369 */ be an acceleration toward the earth and a force which produces it. He stated:
+
+"Nor could the moon without some such force be retained in its orbit. If this force was too small, it would not sufficiently turn the moon out of a rectilinear course; if it was too great it would turn it too much and draw the moon from its orbit toward the earth."
+
+What is the force that causes the moon to move about the earth? Newton said that the answer came to him while he was sitting in a garden. He was thinking about this problem when an apple fell to the ground; the force which the earth exerted on the apple might, he thought, also be exerted on the moon. The moon might be a falling body.
+
+In Chapter 20 we calculated the acceleration of the moon toward the earth and found it to be about $2.7 times 10^(-3)$ m/sec², nowhere near the value of 9.8 m/sec² which is the acceleration of a falling body at the earth's surface. Newton carried out essentially the same calculation. At first he did not have available a very accurate value for the radius of the moon's orbit. He did know, however, that it was about sixty times the radius of the earth; and, using a rough value for the earth's radius, he could obtain the radius of the moon's orbit and calculate the moon's acceleration. When he found out how small the acceleration of the moon is, Newton must have asked himself questions like these: Why is the acceleration of a falling body so much greater than that of the moon? Does the force with which the earth attracts a body decrease as the body gets farther and farther away? If so, what is the exact relation between the force and the distance of separation?
+
+Newton had assumed that the earth pulled on the moon in the same general way that it pulled on the falling apple. If this assumption was to be retained, any postulated law of force would have to explain the acceleration $g$ of a body at the earth's surface and the much smaller value of the acceleration of the moon. Newton explained many years later that he was led to the correct force law by working backward from Kepler's third law. He temporarily left the forces that were exerted by the earth and considered instead the forces exerted by the sun on the planets, the centripetal forces which keep the planets moving in their orbits. Newton wanted to know how the force on a planet varied with the radius of the planet's orbit. We shall now see how this force may be calculated.
+
+One of Kepler's triumphs was his description of planetary orbits as ellipses. But the planetary orbits are nearly circular, and for simplicity we shall approximate them as circles with the sun at their common center. Let us consider a planet moving around the sun with a period $T$ in a circular orbit of radius $R$. As we learned in Section 20-5, the centripetal acceleration of a planet or any object moving uniformly around a circle is $a = (4 pi^2 R)/T^2$. Therefore the centripetal force on the planet must be
+
+$ F = m a = (m 4 pi^2 R)/T^2, $
+
+where $m$ is the mass of the planet. This is the force that acts on the planet.
+
+In order to eliminate the period $T$ and express the force as a function of $R$ and $m$ alone, Newton used Kepler's third law $R^3/T^2 = K$, or $T^2 = R^3/K$. On substituting $R^3/K$ for $T^2$ in the equation $F = (m 4 pi^2 R)/T^2$, we find the force on the planet is
+
+$ F = 4 pi^2 K m/R^2. $
+
+// FIG 21-13: 照片（艾萨克·牛顿肖像半身像），印刷页 p.369 左栏下部；图号在扫描上印作 "-13"（左缘裁切缺 "21"，据图号序列还原为 21-13）；原书图注全文：21-13 Sir Isaac Newton.
+#todofig("21-13")[Sir Isaac Newton.]
+
+// p.370
+The force is proportional to the mass of the planet and inversely proportional to the square of the distance from the sun (Fig. 21-14).
+
+// FIG 21-14: 线条图（椭圆轨道上 Earth、Sun、Mars，标注 F_e = 4π²K m_e/R₁²、F_M = 4π²K m_M/R₂²、R₁、R₂ 与力矢量箭头），印刷页 p.370 左栏上部；图号在扫描上印作 "1-14"（左缘裁切缺 "2"，据图号序列还原为 21-14）；原书图注全文：21-14 The gravitational force exerted by the sun on a planet is proportional to the mass of the planet and inversely proportional to the square of its distance from the sun.
+#todofig("21-14")[The gravitational force exerted by the sun on a planet is proportional to the mass of the planet and inversely proportional to the square of its distance from the sun.]
+
+Eventually Newton was able to show that any body moving under the action of this force must move in an elliptical orbit with the sun at one focus and that the line connecting the sun with the body will sweep out equal areas in equal times. Furthermore, we know from the method by which we found the force that Kepler's third law will follow from it. The whole system of planetary motion described by Kepler's law, therefore, follows from this law of force and Newton's law of motion.#footnote[Huygens and Hooke also used Kepler's third law and Newton's law of motion to infer that $F$ is proportional to $1/R^2$, but they did not show that Kepler's other laws then followed. Newton provided the law of motion, found the law of force, and also showed that it resulted in Kepler's description of planetary motions.]
+
+== Universal Gravitation
+
+Notice that the factor $(4 pi^2 K)$ in the law of force between the sun and a planet enters the equation from the law of periods. It applies to any planet of any mass on any orbit around the sun. Therefore, $(4 pi^2 K)$ depends only on the properties of the sun; it measures the strength of the sun as the source of the force of attraction.
+
+The force between the sun and a mass $m$ is
+
+$ F = (4 pi^2 K_s) m/R^2, $
+
+where $4 pi^2 K_s$ refers to the sun and $R$ is the distance between the sun and the mass $m$. Perhaps the force between the earth and a mass $m$ is
+
+$ F = (4 pi^2 K_e) m/R^2, $
+
+where $(4 pi^2 K_e)$ is the strength of the earth as a source of gravitational attraction and $R$ is now the distance between the earth and the mass $m$. With such ideas Newton returned to the problem of the moon's motion about the earth. Measuring $R$ from the center of the earth, the value of the gravitational field strength $g$ (the acceleration of a mass falling at the earth's surface) is then
+
+$ g = F/m = (4 pi^2 K_e)/R_e^2, $
+
+where $R_e$ is the radius of the earth, the distance between the center of the earth and a mass $m$ at its surface. Also, the value of the gravitational field strength at the distance of the moon, which is the acceleration of the moon toward the earth, is
+
+$ a_m = (4 pi^2 K_e)/R_m^2, $
+
+where $R_m$ is the distance from the center of the earth to the center of the moon. On dividing this equation by the last one we get
+
+$ a_m/g = R_e^2/R_m^2 quad "or" quad a_m = g R_e^2/R_m^2. $
+
+Since Newton knew that $R_e/R_m$ is about $1/60$ and $g$ is 9.8 m/sec², he found that $a_m approx 2.7 times 10^(-3)$ m/sec². This is about the same value of $a_m$ that he obtained from the radius and period of the moon (Section 21-7).
+
+Now Newton had obtained the acceleration of the moon in two different ways: from $R_m$ and the period of the moon's motion without any reference to the inverse-square law of force, and from $g$ at the earth's surface by using the inverse-square law in the ratio $(R_e/R_m)^2$. The approximate agreement of the values he obtained gave him support for the idea that the force between earth and moon was of the same kind as that between the sun and the planets. They/* p.371 */ were both gravitational forces like the force on the falling apple.
+
+Newton probably did not show that all of Kepler's laws follow from the law of gravitational force until several years after his original discoveries. But he discovered the law of force and applied it to the problem of the moon when he was twenty-four years old. Of this period Newton later wrote: "And the same year I began to think of gravity extending to ye orb of the Moon, and . . . from Kepler's Rule (third law) . . . I deduced that the forces which keep the Planets in their Orbs must (vary) reciprocally as the square of their distances from the centers about which they revolve: and thereby compared the force requisite to keep the Moon in her Orb with the force of gravity at the surface of the earth, and found them to answer pretty nearly. All this was in the two plague years of 1665 and 1666, for in those days I was in the prime of my age for invention, and minded Mathematicks and Philosophy more than at any time since."
+
+Newton certainly suspected that the inverse-square law of attraction applied not only to the sun and planets, not only to the earth and moon, but also to any two chunks of matter. This suspicion leads immediately to the question: What property of a body determines its gravitational attraction for other masses? What property of the earth determines how large $4 pi^2 K_e$ is for the earth? What determines $4 pi^2 K_s$ for the sun? Perhaps $4 pi^2 K$ depends on a new property of a body; but if gravitational attraction is a property of all bodies, it is reasonable to suppose that $4 pi^2 K$ depends on the quantity of matter in the body. The simplest assumption is that $4 pi^2 K$ is proportional to the mass of the body. Then $4 pi^2 K_e = G m_e$ for the earth, and $4 pi^2 K_s = G m_s$ for the sun, where $G$ is the proportionality factor between $4 pi^2 K$ and $m$ for any body.
+
+Newton made this assumption. With it, the magnitude of the gravitational force of attraction that a body of mass $m_1$ exerts on a body of mass $m_2$ at a distance $R$ becomes
+
+$ F_"1-2" = (4 pi^2 K_1) m_2/R^2 = G m_1 m_2/R^2. $
+
+Furthermore, because every mass attracts every other piece of matter gravitationally, the mass $m_2$ also exerts a gravitational force on $m_1$. Since $4 pi^2 K_2 = G m_2$, the magnitude of this force of attraction exerted by $m_2$ on $m_1$ is
+
+$ F_"2-1" = (4 pi^2 K_2) m_1/R^2 = G m_2 m_1/R^2. $
+
+// FIG 21-15: 线条图（两个圆 m₁、m₂，相向的力矢量 F₂₋₁、F₁₋₂，间距标注 R），印刷页 p.371 右栏上部；原书图注全文：21-15 The force of gravitation exerted by m₁ on m₂ is equal and opposite to the force exerted by m₂ on m₁.
+#todofig("21-15")[The force of gravitation exerted by $m_1$ on $m_2$ is equal and opposite to the force exerted by $m_2$ on $m_1$.]
+
+Therefore, the two forces are equal in magnitude, although they are opposite in direction (Fig. 21-15). The expression $F = G m_1 m_2/R^2$ for the magnitude of the attraction summarizes Newton's law of universal gravitation: any two bodies attract each other with forces proportional to the mass of each and inversely proportional to the square of the distance between them. The universal gravitational constant, $G$, does not depend on what objects are considered, where they are, or what their state of motion may be.
+
+We do not know in detail how Newton arrived at the law of universal gravitation. In addition to the reason that we have given to make the law plausible, a number of other considerations may have suggested the same result. For example, as we shall see in the next chapter, Newton eventually assumed that the forces of interaction between two bodies are always equal and opposite, and he may already have had this idea in mind when he formulated the law of universal gravitation. Whatever the steps by which Newton was led to the law of universal gravitation, the law eventually stands or falls by the consistency between the predictions we can make from it and the actual behavior of the universe. On the basis of this law Newton was able to take great strides in building up a theoretical system of the universe.
+
+// p.372
+== Some of Newton's Later Accomplishments
+
+Newton applied the law of universal gravitation to a wide variety of problems. As we mentioned previously, he derived all three of Kepler's empirical laws from the law of universal gravitation. He then examined the tides and explained them on the basis of the gravitational force exerted by the moon, both on the earth and on the oceans. He began to analyze the small irregularities (perturbations) of planetary orbits. These small deviations of the planets from their predicted elliptical paths can be explained by the small gravitational interactions among the planets themselves. Not only is the earth attracted by the sun, but also in varying degree it is attracted by each of the other planets. These attractions are relatively small because of the small masses of the planets in comparison with the mass of the sun; but their effects can be observed and they are predicted correctly by Newton's theory.
+
+Later this perturbation theory led to the discovery of a new planet. In the nineteenth century seven planets were known. Of these, the/* p.373 */ original six behaved well; but the seventh, Uranus, which had been discovered by Herschel in 1781, did not act quite as expected. When the perturbations of its orbit by the other planets had been computed, the result did not agree with the details of the observed motion. The astronomers Adams and Leverrier arrived independently at the conclusion that there must be another yet undiscovered planet (still farther away from the sun but close enough to influence the motion of Uranus); and on September 23, 1846, the astronomer Galle found the new planet where Leverrier had told him to look. This new planet was named Neptune.
+
+// FIG 21-16: 照片/书页复制（牛顿《Philosophiae Naturalis Principia Mathematica》1687 年版一页，含木星四颗大卫星周期 "Satellitum tempora periodica." 与 "Satellitum distantia à centro Jovis." 拉丁文表格及 Hypoth. VI/VII 段落），印刷页 p.372（图注在左栏下部，书页图跨双栏）；图号在扫描上印作 "1-16"（左缘裁切缺 "2"，据图号序列还原为 21-16）；原书图注全文：21-16 A page from Newton's "Philosophiae Naturalis Principia Mathematica" (London, 1687). The periods of revolution of the four largest moons of Jupiter are given at the top of the page. The table gives the radii of the orbits of the moons as measured by different observers. The bottom line of the table gives the radii as calculated from the periods using Kepler's third law.
+#todofig("21-16")[A page from Newton's "Philosophiae Naturalis Principia Mathematica" (London, 1687). The periods of revolution of the four largest moons of Jupiter are given at the top of the page. The table gives the radii of the orbits of the moons as measured by different observers. The bottom line of the table gives the radii as calculated from the periods using Kepler's third law.]
+
+Among the many other problems to which Newton applied the law of universal gravitation, one is of particular interest to us. It concerns the calculation of the acceleration of the moon from the inverse-square law of force and the value of $g$ at the surface of the earth (Section 21-8). When he originally performed this calculation, Newton used the distances $R_e$ and $R_m$ from the center of the earth. Although the center of the earth is a natural place from which to measure $R$, Newton was not sure that it was the right place. Because he suspected that the inverse-square law of attraction applied to any two pieces of matter, Newton thought that the gravitational attraction of the earth for an object should be the resultant of the forces attracting it toward each piece of matter in the earth.
+
+The different pieces of matter in the earth are located at various distances from an object at the earth's surface. Do they, all acting together, produce the same force on this object that they would produce if all were concentrated at the center of the earth? Does the force fall off as $1/R^2$ even close to the surface of the earth? Before he would be satisfied, Newton had to solve the mathematical problem of adding up all the forces arising from all the pieces of matter of which the earth is made. He had to prove that this vector sum gave the inverse-square law of force outside the surface of the earth.
+
+Now we can solve this problem by applying an elegant mathematical theorem; but in Newton's time this theorem and its basis were unknown. Newton himself invented the mathematics (now called the calculus) necessary to solve this and similar problems. When he obtained the answer it turned out that his original assumption was correct. When the forces from each piece of matter fall off as the square of the distance, spherical bodies do attract one another as though the entire mass of each were concentrated at its center. Newton was delighted.
+
+== Laboratory Tests of the Law of Universal Gravitation
+
+The direct way to see if Newton's law of universal gravitation is consistent with the behavior of all matter is to measure the gravitational forces between chunks of matter in the laboratory. We should find the gravitational attraction between two masses and measure the force on each; we should use objects of various materials to see that the mass alone determines the attraction. If the law were found to be consistent with our measurements, we would then naturally evaluate the universal constant of proportionality $G$.
+
+Such experiments are difficult. Even when two stones are placed close together, they do not attract each other noticeably. With a crude estimate of $G$ we can see why. According to the law of universal gravitation, the gravitational force on a mass $m$ at the surface of the earth is
+
+$ F = G (m_e m)/R_e^2. $
+
+The gravitational field strength $g$ is therefore
+
+$ g = F/m = G m_e/R_e^2. $
+
+In this equation we know $g$; it is 9.8 m/sec². We know the radius of the earth $R_e = 6.38 times 10^6$ meters; and Newton knew an approximate value for it. To determine $G$, therefore, we need only to estimate the mass of the earth.
+
+Newton made such an estimate. He guessed a reasonable value for the average density of the earth, about five times the density of water, and multiplied it by the volume of the earth. The mass of the earth is then estimated as about $6 times 10^(24)$ kg; and the order of magnitude of $G$ is $10^(-10) ("m"^3)/("kg-sec"^2)$. We now know $G$ accurately. It is/* p.374 */ $G = 0.667 times 10^(-10) ("m"^3)/("kg-sec"^2)$. Applying this result to two stones 0.1 m apart and each of 1 kg mass, we find that their gravitational attraction should be about $10^(-8)$ newtons, about one billionth of the force pulling them toward the earth. Newton also concluded that "the gravitation \[between such stones\] must be far less than to fall under the observation of our senses." He therefore directed his attention to the calculations about the gravitational interactions of the planets and their satellites which we mentioned in the last section.
+
+// FIG 21-17: 线条图（卡文迪许扭秤装置简图，悬丝吊起水平轻杆，两端小球，外侧两个大球，标注力矢量 F），印刷页 p.374 左栏上部；图号在扫描上印作 "1-17"（左缘裁切缺 "2"，据图号序列还原为 21-17）；原书图注全文：21-17 A simplified diagram of the apparatus used by Cavendish to verify the law of universal gravitation for small objects and to measure the gravitational constant G.
+#todofig("21-17")[A simplified diagram of the apparatus used by Cavendish to verify the law of universal gravitation for small objects and to measure the gravitational constant $G$.]
+
+One hundred years later, in 1798, Lord Cavendish succeeded in measuring the gravitational interaction of laboratory-sized objects. The apparatus he used is diagramed in Fig. 21-17. Two small spheres were mounted on opposite ends of a light rod 2 meters long. This rod hung horizontally with its center below a fine vertical wire from which it was suspended. At the ends of the rod and on the side of the case which contained the apparatus, Cavendish mounted ivory rulers with which to measure the position of the rod. When Cavendish placed two large masses near the small spheres at the ends of the rod, the small spheres were attracted toward the big masses and the wire suspension twisted.
+
+Cavendish recorded the position of the rod with the suspension twisted when the big masses were located as shown in Fig. 21-17. Then he moved each of the large masses to the symmetrical position on the other side of the little spheres. The gravitational attraction twisted the suspension in the opposite direction, and he measured the new position. By measuring the changes in position when known forces were applied to the small balls, Cavendish could find the strength of the gravitational forces between the small balls and the large masses.#footnote[The force at various twists of the suspension can be found dynamically by taking away the large masses and letting the rod carrying the small balls swing horizontally, twisting and untwisting the wire suspension. The motion of the rod then depends on the known masses of the small balls and on the forces exerted on them by the twisted suspension. The size of these forces can therefore be determined from the motion. Now consider the whole system at rest with the large masses in position. The net force on each ball must be zero; but the suspension is twisted because of the gravitational forces between the large masses and the balls on the rod. The net force, zero, is the resultant of the gravitational force and the force exerted by the twisted suspension. The gravitational force is therefore equal in magnitude and opposite in direction to the force exerted by the suspension. Since we now know the force exerted by the suspension, we also know the gravitational force.]
+
+Actually Cavendish performed numerous experiments. He had to evaluate possible extraneous effects, such as convection currents in the air due to slight temperature differences. He wanted to make sure that he was not measuring magnetic forces by mistake. He needed many determinations to make sure that his results were reproducible and to determine their accuracy. With these experiments Cavendish determined $G$. He expressed his answer in terms of the mean density of the earth, which he found to be close to $5 1/2$ times that of water, very close to Newton's estimate.
+
+By using different substances for the various objects, we can modify the Cavendish experiment to show that the masses alone determine the gravitational attraction. By changing the relative positions of the small and large masses, we can check up on the inverse-square law at laboratory rather than planetary distances. Many modifications of the Cavendish experiments have been carried out, and so far Newton's law of universal gravitation is consistent with all of them.
+
+// p.375
+// FIG 21-18: 线条图（卡文迪许原始论文中的装置图，木箱内悬丝、水平杆、大球 W、小球 x、标尺 A、灯 L、望远镜 T 等字母标注），印刷页 p.375 左栏上部（图占上半页全宽）；原书图注全文：21-18 The sketch of the Cavendish apparatus which appeared in Cavendish's original paper. The two large masses are labeled W and the small masses x. Notice that the whole device is mounted in a large case G with outside controls to move the weights and adjust the horizontal rod. Scales at A near the ends of the rod were illuminated by the lamps L and observed through the telescopes T.
+#todofig("21-18")[The sketch of the Cavendish apparatus which appeared in Cavendish's original paper. The two large masses are labeled W and the small masses x. Notice that the whole device is mounted in a large case G with outside controls to move the weights and adjust the horizontal rod. Scales at A near the ends of the rod were illuminated by the lamps L and observed through the telescopes T.]
+
+// 节 21-11 原书编号在扫描上左缘裁切印作 "·11"，据页眉 21-11 还原；节标题不手写编号。
+== A Small Discrepancy
+
+Three centuries have passed since Newton's work on gravitation. During that time the law of gravitation has been tested through the most detailed calculations of the motion of the planets and their moons. In almost every case, the calculations have predicted orbits which are in agreement with actual observation. There is, however, one exception: an extremely small irregularity in the orbit of the planet Mercury which is not predicted by Newton's law of gravitation. Even though the discrepancy is minute, an improved theory is needed to explain it.
+
+Such a theory was provided by Albert Einstein in his general theory of relativity. At the heart of his theory lies the remarkable equivalence of gravitational and inertial mass. Einstein welded them into one entity. His theory is built upon the theory of Newton, just as Newton's theory was built on the work of Galileo and Kepler. Out of it come all the results of Newton's theory (but the calculations are more difficult). Actually, when we say it gives the same results, we mean that the differences between the predictions of Einstein's gravitational theory and Newton's mechanics are usually so small that they cannot be observed. Only under exceptional circumstances are the predicted differences observable. Mercury's orbit is one of these rare exceptions. Here Einstein's predictions of the orbit bring theory into accord with observation.
+
+// p.376
+#sidebar[
+  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+
+  + Three fireflies _X_, _Y_, and _Z_ are on a moving bicycle at night. _X_ is in the very center of one of the axles, which turns with the wheel. _Y_ is on the rim of the wheel. _Z_ is on the frame of the bicycle outside the circumference of the rim. Draw sketches and use a few words to describe the motions \
+    #h(1em)\(a) of _X_ and _Y_ as viewed by _Z_. \
+    #h(1em)\(b) of _Y_ and _Z_ as viewed by _X_. \
+    #h(1em)\(c) of _X_ and _Z_ as viewed by _Y_. \
+    #h(1em)\(d) of all three as seen by an observer standing near the bicycle.
+
+  + #short-problem("21-4")[(a) In Fig. 21-4, what is the ratio of the greatest distance to the shortest distance between the earth and Mars? \
+    #h(1em)\(b) What about Fig. 21-7 (a)? (Section 4.)]
+
+  + The fixed stars go around in about one day as seen by an observer on the earth. About how long do the following revolutions appear to take? \
+    #h(1em)\(a) The sphere of the fixed stars as seen by someone on the moon. (From the earth, we always see the same side of the moon.) \
+    #h(1em)\(b) The earth about the moon as seen from the moon. \
+    #h(1em)\(c) The sun as seen from the moon. Does the sun appear to rotate as if it were one of the fixed stars? Does it appear to rotate faster or slower? Remember that the earth and moon go around the sun once every year.
+
+  + Does Tycho Brahe's geocentric system account for the fact that there is a maximum angle between Venus and the sun as seen from the earth?
+
+  + The earth's orbit around the sun is nearly circular, and the moon moves in a nearly circular orbit around the earth. The radius of the earth's orbit is $1.5 times 10^(11)$ meters, and that of the moon's orbit is $4 times 10^8$ meters. \
+    #h(1em)\(a) How often is the moon between the earth and the sun? \
+    #h(1em)\(b) How far has the moon moved around the sun in the interval between two successive times when the moon is between the earth and the sun? \
+    #h(1em)\(c) Sketch the orbit of the earth going around the sun and on the same figure sketch the orbit of the moon going around the sun. \
+    #h(1em)\(d) Does the moon show retrograde motion as seen by an observer at the sun? (Retrograde motion is motion like that shown in Fig. 21-2.)
+
+  + #short-problem("21-5")[What area is swept out by Jupiter in making one fourth of a revolution around the sun? (See Table 2.) (Section 5.)]
+
+  + How fast, in m²/sec, is area swept out by \
+    #h(1em)\(a) the radius from sun to earth? \
+    #h(1em)\(b) the radius from earth to moon?
+
+  + #short-problem("21-5")[Figure 21-10 shows the orbits of the planets about the sun. When does Pluto move (a) fastest? (b) slowest? (Section 5.)]
+
+  + #short-problem("21-5")[Table 1 does not include Uranus, Neptune, and Pluto. What value do you predict for the ratio $R^3/T^2$ for each of these planets? (Section 5.)]
+
+  + #short-problem("21-5")[If a small planet were discovered whose distance from the sun was eight times that of the earth, how many times longer would it take to circle the sun? (Section 5.)]
+
+  + Between September 21 and March 21 there are three days fewer than between March 21 and September 21. These are the dates when day and night are of equal length, and between them the earth moves 180° around its orbit with respect to the stars. From this and Kepler's law of equal areas, explain how you can determine the part of the year during which the earth is closest to the sun.
+
+  + Astronomers have observed that Halley's comet has a period of 75 years and that its smallest distance from the sun is $8.9 times 10^(10)$ meters, but its greatest distance from the sun cannot be measured because it cannot be seen. Use this information together with the second footnote in Section 21-5 to compute its greatest distance from the sun. (It was Newton who told Halley how to compute the orbit of a comet. Halley found and calculated the orbit and period of the comet that bears his name in the course of a general analysis he made of comets' orbits.)
+
+  + #short-problem("21-7")[The radius of the moon's orbit is 60 times greater than the radius of the earth. How many times greater is the acceleration of a falling body on the earth than the acceleration of the moon toward the earth? (Section 7.)]
+
+  + #short-problem("21-8")[(a) Calculate $K_e$ from Table 2. \
+    #h(1em)\(b) Using the value of $K_s$ from Table 1 and your answer to (a), determine the ratio of the mass of the earth to the mass of the sun. (Section 8.)]
+
+  + #short-problem("21-8")[At what height above the earth's surface will a rocket have half the force of gravitation on it that it would have at sea level? Express your answer in earth radii. (Section 8.)]
+
+  + (a) At what height will a satellite moving in the plane of the equator stay over one place on the equator of the earth? One way to get the answer is to compare this satellite with the moon, which is at 59.5 earth radii from the center of the earth and takes 27 days to go around the earth. \
+    #h(1em)\(b) How fast is the satellite accelerating toward the earth? \
+    #h(1em)\(c) Using the inverse-square law and $g$ at the surface of the earth, find the gravitational field/* p.377 */ strength at the height of the satellite. Compare with your answer to (b).
+
+  + Find the weight of a 100-kg man on Jupiter.
+
+  + A 70-kg boy stands 1 meter away from a 60-kg girl. Calculate the force of attraction (gravitationally) between them.
+
+  + A satellite circles the earth once every 98 minutes at a mean altitude of 500 km. Calculate the mass of the earth. The masses of planets are actually calculated from satellite motions, and one reason for establishing artificial earth satellites is to get a better value for the mass of the earth.
+
+  + (a) If $T$ is the period of a satellite circling around just above the surface of a planet whose average density is $rho$, show that $rho T^2$ is a universal constant. \
+    #h(1em)\(b) What is the value of the constant?
+
+  + The earth is acted upon by the gravitational attraction of the sun. Why doesn't the earth fall into the sun? Be prepared to discuss your answer.
+
+  + (a) What is the speed of the moon around the sun compared to that of the earth around the sun? \
+    #h(1em)\(b) If the earth could be removed suddenly without disturbing the motion of the moon, what would be the subsequent path of the moon? \
+    #h(1em)\(c) Calculate the ratio of the force of attraction exerted by the sun on the moon to the force exerted by the earth on the moon. \
+    #h(1em)\(d) Why does the sun not capture the moon, taking it away from the earth?
+
+  + Assume the earth is perfectly round and has a radius of 6400 km. \
+    #h(1em)\(a) How much less does a man with a mass of 100 kg apparently weigh at the equator than at the poles because of the rotation of the earth? \
+    #h(1em)\(b) How fast would the earth have to spin in order that he would exert no force on a scale at the equator? \
+    #h(1em)\(c) How many times larger is the speed of rotation in (b) than the actual speed?
+
+  + A 10,000-kilogram spaceship is drifting on a long mission toward the outer edge of the solar system. It has put out a small experimental satellite which revolves around it at a distance of 120 meters under their mutual gravitational attraction. \
+    #h(1em)\(a) What is the period of revolution of the satellite? \
+    #h(1em)\(b) What is the speed of the satellite?
+
+  + An astronomer observes a planet with a small satellite revolving around it in a circular orbit of radius $r$ and with a period of time $T$. \
+    #h(1em)\(a) What is the mass of the planet? \
+    #h(1em)\(b) What is the acceleration of the satellite toward the planet? \
+    #h(1em)\(c) What is the gravitational force on the satellite? \
+    #h(1em)\(d) The astronomer measures the radius of the planet and finds it to be $1/10$ of the radius of the orbit of the satellite. What is the gravitational field strength of the planet at its surface?
+
+  + Two unequal masses $m_1$ and $m_2$, which are isolated in free space, attract each other with a gravitational force $F = G m_1 m_2/R^2$. What are the accelerations of $m_1$ and $m_2$? Is your answer in conflict with the justified expectation that an observer on $m_1$ will see that $m_2$ is coming toward him with the same acceleration as that with which an observer on $m_2$ is seeing $m_1$ coming toward $m_2$?
+
+  + Astronomical observations indicate that the sun is describing a circular orbit around the center of our galaxy. The radius of the orbit is about 30,000 light-years (= $2.7 times 10^(20)$ m) and the period of one complete revolution is about 200 million years. In this motion the sun is acted on by the gravitational pull of the great quantity of stars lying inside its orbit. \
+    #h(1em)\(a) Calculate the total mass of these stars from the data given. \
+    #h(1em)\(b) How many stars of mass equal to the sun ($2 times 10^(30)$ kg) does this represent?
+]
+
+=== FURTHER READING
+
+These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
+
+ANDRADE, E. N. DA C., _Sir Isaac Newton._ Doubleday Anchor, 1958. Science Study Series, 1965.
+
+BONDI, HERMANN, _The Universe at Large._ Doubleday Anchor, 1960: Science Study Series. Explains the part universal gravitation plays in determining the orbits of satellites from the astronomer's viewpoint. (Chapters 9 and 10)
+
+COHEN, I. BERNARD, _The Birth of a New Physics._ Doubleday Anchor, 1960: Science Study Series. (Chapters 1, 2, 3, 4, 6, and 7)
+
+GAMOW, GEORGE, _Gravity._ Doubleday Anchor, 1962; Science Study Series. (Chapters 2, 4, and 8)
+
+HOLTON, G. and ROLLER, D. H. D., _Foundations of Modern Physical Science._ Addison-Wesley, 1958. (Chapter 11)
+
+KOESTLER, ARTHUR, _The Watershed._ Doubleday Anchor, 1963: Science Study Series. An excellent detailed study of Kepler.
+
+WEISSKOPF, VICTOR F., _Knowledge and Wonder._ Doubleday Anchor, 1963: Science Study Series. (Chapters 1, 3, and 9)

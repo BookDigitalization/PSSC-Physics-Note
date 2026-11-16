@@ -43,9 +43,9 @@ CeTZ 陷阱：变量名不要叫 `fill`、`stroke`、`line`、`circle`、`arc`�
 
 ## 三、照片裁剪
 
-1. 先渲染整页并叠网格：`uv run python scripts/render-pages.py "original/Physics, 2nd Edition (PSSC (Physical Science Study Commitee)).pdf" 9-11 --dpi 200 --grid 100 --out build/agents/<代号>/pages`。网格图 `*-grid.png` 上标的是**真实像素坐标**。
+1. 先渲染整页并叠网格：`uv run python scripts/render-pages.py "original/Physics, 2nd Edition.pdf" 9-11 --dpi 200 --grid 100 --out build/agents/<代号>/pages`。网格图 `*-grid.png` 上标的是**真实像素坐标**。
 2. 看图确定每张照片的矩形边界（不要混入正文、页眉、相邻图或图注），必要时放大确认。
-3. 裁剪：`uv run python scripts/crop-figure.py "original/Physics, 2nd Edition (PSSC (Physical Science Study Commitee)).pdf" --page 9 --rect 120,300,1700,900 --dpi 200 --out books/pssc-physics-2e/figures/fig2-1.png`
+3. 裁剪：`uv run python scripts/crop-figure.py "original/Physics, 2nd Edition.pdf" --page 9 --rect 120,300,1700,900 --dpi 200 --out books/pssc-physics-2e/figures/fig2-1.png`
 4. 用 ViewImage 看输出 PNG，确认只剩目标照片、没有正文文字，边界没切掉主体。
 
 脚本按印刷页码自动做分段映射（与 `render-pages.py` 的 `SEGMENTS` 一致），输出灰度 PNG。

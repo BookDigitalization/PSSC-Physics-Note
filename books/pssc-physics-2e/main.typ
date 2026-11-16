@@ -35,9 +35,12 @@
 #include "/books/pssc-physics-2e/chapters/ch19.typ"
 #include "/books/pssc-physics-2e/chapters/ch20.typ"
 #include "/books/pssc-physics-2e/chapters/ch21.typ"
+#include "/books/pssc-physics-2e/chapters/ch22.typ"
+#include "/books/pssc-physics-2e/chapters/ch23.typ"
 
-// 后续批次：ch18 p.306–316（含图版 18-E…18-H 引用）、ch19 p.328–334、
-// ch20 p.348–357、ch21 p.368–377、ch22–ch25、
+// 后续批次：ch22 p.391–401（p.391 顶部是 Fig. 22-18 整幅图，从其图注接续）、
+// ch23 p.415–421（p.414 末句 "but observation shows" 断句，p.415 起续）、ch24–ch25、
+// #part("Part IV — Electricity and Atomic Structure")、
 // #part("Part IV — Electricity and Atomic Structure")、
 // ch26–ch34，最后 back matter（Appendix / Index / Answers to Short Problems）。
 // back matter 的一级标题不编号，照原书写全称。

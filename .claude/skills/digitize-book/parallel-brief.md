@@ -29,7 +29,7 @@
 ## 三、渲染扫描与自检
 
 - **页码映射由脚本处理**：PDF 24–324 → p.2–302（−22），PDF 325–326 为无页码彩色图版，PDF 327–710 → p.303–686（−24）。命令：
-  `uv run python scripts/render-pages.py "original/Physics, 2nd Edition (PSSC (Physical Science Study Commitee)).pdf" 9-13 --dpi 200 --out build/pages/<代号>`
+  `uv run python scripts/render-pages.py "original/Physics, 2nd Edition.pdf" 9-13 --dpi 200 --out build/pages/<代号>`
   输出目录、临时脚本、solo 编译文件都放自己的子目录（`build/agents/<代号>/`），不要用共享根目录。
 - **逐页看图再录入，绝不复制 OCR 文字层**。200–220 dpi 整页图可读；看不清时用 PyMuPDF `clip` 局部放大到 300–500 dpi（经 `uv run`，脚本写自己的目录）。注意双栏阅读顺序、章首页右半的大章号／章名、分数／指数、正负号、单位、图注出处、题号。
 - **只录任务指定的印刷页段**，不要自行扩大范围，也不要跳过某页去写后面的内容。没看完的页在报告里如实列出，绝不臆造。

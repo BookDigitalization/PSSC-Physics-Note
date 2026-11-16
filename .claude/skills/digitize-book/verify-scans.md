@@ -10,7 +10,7 @@
 
 ## 方法
 
-1. 渲染整页看大意：`uv run python scripts/render-pages.py "original/Physics, 2nd Edition (PSSC (Physical Science Study Commitee)).pdf" 9-13 --dpi 150`，输出 `build/pages/p0009.png…`（页范围写法 `9-13,20`，不要空格分隔）。
+1. 渲染整页看大意：`uv run python scripts/render-pages.py "original/Physics, 2nd Edition.pdf" 9-13 --dpi 150`，输出 `build/pages/p0009.png…`（页范围写法 `9-13,20`，不要空格分隔）。
 2. 不确定的地方**放大到 300–500 dpi**：用 PyMuPDF 按 clip 区域渲染（经 `uv run`），保存到自己的 scratchpad 子目录再看图。不要凭缩小的显示图认字或估坐标。
 3. 并排对照成书 PDF 对应页：整书用 `just check`；并行录入期间不要编译整书，按 [parallel-brief.md](parallel-brief.md) 自建 `build/solo-<代号>/main.typ` 单章编译并导出 PNG。
 4. 每项结论写进 `CHECKLIST.md`：✔ + "已核对：……"，写清是"与扫描一致""录入订正"还是"原书如此"。

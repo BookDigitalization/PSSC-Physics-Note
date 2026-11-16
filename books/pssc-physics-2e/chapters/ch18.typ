@@ -220,7 +220,209 @@ We can now see why we did not need to worry about the diffraction pattern of sin
 
 We have learned from our study of single-slit diffraction that light from a point source passing through a small slit or pinhole spreads out to give an image larger than the size of the hole. We also learned that small holes spread the light more than large holes. This diffraction caused by a small hole is of great importance in designing microscopes and telescopes. It determines the ultimate limit of their magnification.
 
-To see why diffraction limits magnification, let us consider what happens when two point sources, close together, send light through a pinhole onto a screen. In Fig. 18-14 (a), $I_1$ is the image of source $S_1$, and $I_2$ is the image of source $S_2$. These images are, in fact, diffraction patterns produced by the tiny pinhole, and they are large and fuzzy. In Fig. 18-14 (b) everything is the same but the hole is smaller. This spreads the light still more, and the images are now so large that they overlap. It is difficult to decide, from looking at the screen, whether the pattern is that of two separate sources or of a single odd-shaped source. When the hole is so small, or
+To see why diffraction limits magnification, let us consider what happens when two point sources, close together, send light through a pinhole onto a screen. In Fig. 18-14 (a), $I_1$ is the image of source $S_1$, and $I_2$ is the image of source $S_2$. These images are, in fact, diffraction patterns produced by the tiny pinhole, and they are large and fuzzy. In Fig. 18-14 (b) everything is the same but the hole is smaller. This spreads the light still more, and the images are now so large that they overlap. It is difficult to decide, from looking at the screen, whether the pattern is that of two separate sources or of a single odd-shaped source. When the hole is so small, or/* p.306 */ the sources are so close that the images cannot be distinguished, we say the sources are unresolved. When we can separate them, we say they are resolved. The _resolution_ of an optical instrument is a measure of its ability to give separated images of objects that are close together.
 
-// 本批停止点：p.305 右栏末句 "When the hole is so small, or" 未完，下一批从 p.306 接续该句。
-// Fig. 18-14 (a)/(b) 的图在本批正文被引用，但图本身在 p.306（下一批），本批不占位。
+// FIG 18-14: 半色调示意图/线条混合（横跨双栏：(a) 两个点光源 S1、S2 经 barrier 上的 pinhole 到 screen 上形成像 I1、I2，模糊但可分辨；(b) 针孔更小，两像重叠不可分辨），印刷页 p.306 上部；原书图注全文：18-14 (a) When light from two sources S1 and S2 passes through a small hole, the images are fuzzy but resolved. (b) When the hole is very small, the images overlap and are unresolved. (See Fig. 18-15.)
+#todofig("18-14")[(a) When light from two sources $S_1$ and $S_2$ passes through a small hole, the images are fuzzy but resolved. (b) When the hole is very small, the images overlap and are unresolved. (See Fig. 18-15.)]
+
+If we substitute a lens for the pinhole, we can focus the light from two point sources and produce what appear to be sharp images. Careful examination of these images, however, shows that a lens cannot eliminate the spreading of light by diffraction because light in passing through a lens is passing through a hole of limited size. Figure 18-15 shows a series of photographs of three point sources seen through lenses of the same focal length but different diameter. In the top picture the light passes through a small-diameter lens; in the second picture it passes through a larger lens; and in the last, through a very large lens. In the top picture, the images are unresolved. As the lens becomes larger, diffraction decreases and resolution improves, until with a large lens the images are so clearly separated that even if the sources were closer together, we could still resolve them.
+
+In a microscope, where the light passes through a small objective lens, we expect that diffraction will be important. We can usefully increase the magnification of a microscope until diffraction stops us from resolving nearby objects. A further increase in magnification makes everything look larger, but it does not enable us to see objects which are closer together. Increasing the magnifying power of microscopes/* p.307 */ with the best of lenses is futile beyond the point where detail fails to be resolved because of diffraction.
+
+Telescopes also are subject to diffraction. The greater the size of the objective, whether mirror or lens, the better is the resolution. The large Hale telescope on Mt. Palomar gives sufficiently good resolution to resolve individual stars in the Andromeda Nebula, a feat that smaller telescopes are unable to accomplish.
+
+// FIG 18-15: 照片（三张竖排：不同直径透镜下三个点光源的衍射图样，自上而下分辨率提高），印刷页 p.307 左栏下部；原书图注全文：18-15 Diffraction patterns from three point sources produced by lenses of different diameters. As the diameter is increased (top to bottom), the resolution improves. (Courtesy: Francis Sears, "Principles of Physics, III," Addison-Wesley Publishing Co.)（扫描左缘被裁，编号显示为 -15，实为 18-15）
+#todofig("18-15")[Diffraction patterns from three point sources produced by lenses of different diameters. As the diameter is increased (top to bottom), the resolution improves. (Courtesy: Francis Sears, "Principles of Physics, III," Addison-Wesley Publishing Co.)]
+
+== Interference in Thin Films
+
+Of the many interference patterns we can see, among the most common are those we observe when light is incident on a thin soap film. When white light falls on a thin film it gives striking color effects (Fig. 18-E opposite page 302).
+
+// FIG 18-E: 彩色图版，PDF 325–326，不占印刷页码，留插图批次。正文 p.307 节 18-9 首次引用（"color effects (Fig. 18-E opposite page 302)"）；图版页图题全文照录。
+#todofig("18-E")[Interference seen in white light reflected by a thin soap film. The film fills a circular aperture. The picture was taken shortly after the film had drained enough so that the upper region is less than $lambda/4$ thick for all wavelengths of visible light.]
+
+// FIG 18-F: 彩色图版，PDF 325–326，不占印刷页码，留插图批次。正文 p.307 节 18-9 引用（"(Fig. 18-F opposite page 302)"），p.308、p.313 题 27 再引用；图版页图题全文照录。
+#todofig("18-F")[Bright interference seen in red light reflected from the same soap film. Top: at almost the same time that Fig. 18-E was photographed. Below: at a later time. Because the film has drained more, the dark region extends farther down at the top.]
+
+// FIG 18-G: 彩色图版，PDF 325–326，不占印刷页码，留插图批次。正文 p.307 节 18-9 引用（"(Fig. 18-G opposite page 303)"），p.313 题 23/26/28 再引用；图版页图题全文照录。
+#todofig("18-G")[An interference pattern produced when light of one spectral color is reflected from the two sides of an air wedge made by separating two pieces of plate glass by a thin sheet inserted at the left end.]
+
+To study this effect we shall examine the pattern obtained with a single color (Fig. 18-F opposite page 302). In the reflected light from the film there is a wide dark region at the top. In this region the soap film is very thin, because the water has drained down toward the bottom, leaving only a few clinging molecular layers behind. If we look farther down the film, the thickness increases, until finally we come to a thickness at which reflected light is clearly visible. Still lower down, at a greater thickness, a dark bar appears in the photograph; the reflection is absent. Then continuing farther, bright and dark bars succeed one another as the thickness gets greater.
+
+That the observation of a bright or a dark bar really depends on the thickness of the film is borne out by watching the bars while a newly formed film is draining. When the top has drained to a certain thickness, a bright bar forms there. As the draining continues, the bar moves down the film, and a dark bar forms in the thinning region above. Bar after bar moves down the film, each staying with its appropriate thickness. Finally a dark region spreads down from the top when the film is very thin.
+
+Experiments with wedges---air between plate glass, for instance---show the dependence on thickness even more clearly (Fig. 18-G opposite page 303). As the angle of the wedge is reduced, the bars, which in this case are equally spaced, move apart so that each bar stays exactly at its appropriate thickness in the wedge.
+
+How can we explain these alternating bright and dark bars? They are very similar to the alternating bars in Young's interference pattern, and their explanation is almost the same. When light passes through a sheet of refractive material, some of the light is reflected at the first surface it meets, and some is reflected at the second surface. Take a look at Fig. 13-7, or think of your reflection in a glass window when you sit in a lighted room on a dark night. If the glass is thick, the two reflections are sufficiently/* p.308 */ far apart to be apparent. Of course, a small part of the light that has been reflected at the bottom of the glass will be reflected again at the top instead of passing out. Some light may be partially reflected several times inside the glass, but for a weakly reflecting material like glass or a soap film, only the reflection as the light enters and the first reflection inside are usually appreciable (Fig. 18-16).
+
+// FIG 18-16: 半色调示意图（薄膜上两条反射光线，标 1、2），印刷页 p.308 右栏上部；原书图注全文：18-16 Rays 1 and 2 represent the two most important reflections from a thin film.
+#todofig("18-16")[Rays 1 and 2 represent the two most important reflections from a thin film.]
+
+For thin soap films, as well as for thick glass, the two strongest reflected beams of light travel over different paths. We shall call the beam which is reflected at the outside surface No. 1, and the beam which has passed through the film and has been reflected at the other side beam No. 2. It is the interference between these two beams that produces the bright and dark bars in the reflected light of a single color and the color effects when white light is incident.
+
+To understand the interference patterns most easily, let us consider only the case of light striking the film normal to the surface. In the figures we shall refer to (Fig. 18-17 through 18-21), we have drawn the rays tipped a little from the normal in order to be able to tell them apart. (Of course, these "normal rays" would not show any bending as they go through the surfaces.) We shall start with a very thin film like the one at the top of the soap film shown in Fig. 18-F. As we know from experiments with monolayers (Section 8-2), even if the film in this region is many molecular layers thick, it is still very thin compared with the wavelength of visible light. For yellow light the wavelength is about $6 times 10^(-7)$ meter, while the thickness of a film 100 atoms thick is only $10^(-8)$ meter. Our thin film is illustrated in Fig. 18-17. Because its thickness is much less than the wavelength of the light, the path difference between the two beams is very small compared to a wavelength, and we might expect that the two reflected beams add together so that a reflected crest in one and a reflected crest in the other are almost superposed. The reflected light should then be appreciable. Instead, we see that no net reflection occurs. The whole top of the soap film is dark. Apparently the waves in the two reflected beams cancel each other instead of reinforcing.
+
+// FIG 18-17: 半色调示意图（薄膜上光线 1、2，左侧标 λ 表示膜厚远小于波长），印刷页 p.308 右栏中部；原书图注全文：18-17 Although there is negligible path difference between beam No. 1 reflected from the top of a very thin film and beam No. 2 reflected from the bottom, the two reflected beams cancel.
+#todofig("18-17")[Although there is negligible path difference between beam No. 1 reflected from the top of a very thin film and beam No. 2 reflected from the bottom, the two reflected beams cancel.]
+
+This cancellation may seem puzzling; but when we recall the behavior of waves reflected on coil springs, it is less astonishing. When a pulse traveling along a spring is reflected from a heavier spring in which the speed of waves is smaller, it turns upside down. When a pulse is reflected from a lighter spring where the speed is greater, it stays right-side up (Section 15-4). Here with light we have an analogous situation. The light beam reflected from the outside of a soap film is reflected from a more refractive material in which the wave moves more slowly, while the light beam reflected inside the thin film is reflected from air, a less refractive medium in which the wave moves faster. Perhaps we can picture the more refractive medium as acting like a heavy spring. Then light waves reflected from the outside of the film into beam/* p.309 */ No. 1 should turn upside down. An incident crest turns into a reflected trough. On the other hand, an incident crest reflected inside the film will be reflected into beam No. 2 as a crest. Because one wave is turned upside down and the other is not, the two waves cancel; and we see no reflected light.
+
+Let us now consider what happens as the soap film becomes thicker. Beam No. 2, which penetrates back and forth through the soap film, has a longer path than the beam reflected from the top surface. In beam No. 2, therefore, the crests fall farther and farther behind as the thickness is increased. When the thickness becomes one quarter of a wavelength, the path in the soap film is a half wavelength long; and the crests in this beam have dropped behind by a half wavelength (Fig. 18-18). Instead of coinciding with troughs in beam No. 1, as they do for a very thin film, they have now been delayed until they coincide with crests. The crests in the two beams add together, and the total reflected light intensity is at a maximum.#footnote(numbering: "*")[Clearly, the wavelength we are using is the wavelength in the soap film.]
+
+// FIG 18-18: 半色调示意图（薄膜光线 1、2，左侧标 1/4 λ），印刷页 p.309 右栏上部；原书图注全文：18-18 Light reflected from the top and bottom of a film that is λ/4 thick. Because of the extra path length λ/2 in beam No. 2, and because the waves in beam No. 1 are turned upside down on reflection, the two reflected rays reinforce.
+#todofig("18-18")[Light reflected from the top and bottom of a film that is $lambda/4$ thick. Because of the extra path length $lambda/2$ in beam No. 2, and because the waves in beam No. 1 are turned upside down on reflection, the two reflected rays reinforce.]
+
+As we increase the thickness of the soap film still further, the crests in the internally reflected beam fall still farther behind. When the film is half a wavelength thick, the length of the path back and forth inside the film is a full wavelength. Since the crests in beam No. 2 have fallen behind by a whole wavelength, they now coincide with troughs in beam No. 1 just as they did when the film was extremely thin (Fig. 18-19). The crests and troughs in the two reflected beams cancel again, and we see a dark bar in the light reflected from the soap film at this thickness. As we continue to increase the thickness, every quarter wavelength we shift from a region in which there is no reflection to a region of maximum reflection, or from a region of maximum reflection to a region of no reflection again. There is no reflection from the film when its thickness is $1/2 lambda$, $lambda$, $3/2 lambda$, etc. Maximum reflection occurs when the film is $1/4 lambda$, $3/4 lambda$, $5/4 lambda$, and so on. It is for this reason that the bright and dark bars seen in a thin wedge are equally spaced. The thickness of the wedge increases at a constant rate, so the bars alternate with constant spacing.
+
+// FIG 18-19: 半色调示意图（薄膜光线 1、2，左侧标 1/2 λ），印刷页 p.309 右栏中部；原书图注全文：18-19 The two reflected rays when the film is half a wavelength thick. The path difference is λ, and beam No. 1 is inverted on reflection. They cancel.
+#todofig("18-19")[The two reflected rays when the film is half a wavelength thick. The path difference is $lambda$, and beam No. 1 is inverted on reflection. They cancel.]
+
+== Interference in Light Transmitted Through Thin Films
+
+When the intensity of reflected light changes as a function of thickness, what happens to the light transmitted by the film? When there is no reflected light we expect that the intensity of the transmitted light will be the same as that of the incident light. Experiments agree with our expectation. At thicknesses $1/2 lambda$, $lambda$, $3/2 lambda$, etc., all the light is transmitted. Furthermore, at those thicknesses for which reflection takes place, the/* p.310 */ intensity of the transmitted light is less by just the intensity of the reflected light.
+
+We can understand in terms of interference why the transmitted light decreases when the reflected light increases. Like the reflected light, the transmitted light is made of two interfering beams. They are the beam of light that passes straight through the film without any reflections and a beam made of light which is internally reflected twice (Fig. 18-20). Other internal reflections give beams too weak to be important.
+
+We now examine how the two beams $a$ and $b$ in Fig. 18-20 add up for two different thicknesses of the film, a thickness at which there is no reflection and a thickness at which there is maximum reflection. There is no reflection when the film is $1/2 lambda$ thick. In this case (Fig. 18-21) the twice-reflected wave $b$ is delayed by a whole wavelength with respect to the unreflected wave $a$ because of its extra journey back and forth across the film. A crest in the twice-reflected wave, therefore, comes out of the bottom of the film along with a crest in the unreflected wave. The two crests must be added together, and the net effect is to produce crests in the transmitted light which are larger than those in the unreflected beam.
+
+On the other hand, when there is a maximum reflection, at the thickness $1/4 lambda$ for example, the twice-reflected wave $b$ travels an extra distance $1/2 lambda$ compared to the unreflected beam $a$. The crest in $b$ therefore coincides with a trough in $a$ and the superposition of $a$ and $b$ results in smaller troughs and smaller crests in the transmitted light. We thus see that when there is no reflected light from the film, the transmitted beam is more intense; and when there is a maximum in the reflection from the film, the transmitted light is less intense. If we work through the details quantitatively, we find that the sum of the intensity transmitted and the intensity reflected is, indeed, equal to the intensity of the incident light.
+
+// FIG 18-20: 半色调示意图（透射光线 a 与两次反射光线 b，标 1、2），印刷页 p.310 左栏中部；原书图注全文：18-20 The unreflected ray a and the ray that is twice reflected, b, are superposed in the transmitted light.
+#todofig("18-20")[The unreflected ray $a$ and the ray that is twice reflected, $b$, are superposed in the transmitted light.]
+
+// FIG 18-21: 半色调示意图（透射光线 a 与两次反射光线 b，左侧标 1/2 λ），印刷页 p.310 左栏下部；原书图注全文：18-21 The transmitted ray and the twice-reflected ray reinforce when the film is λ/2 thick. The extra distance traveled by b is λ.
+#todofig("18-21")[The transmitted ray and the twice-reflected ray reinforce when the film is $lambda/2$ thick. The extra distance traveled by $b$ is $lambda$.]
+
+== Color Effects in Interference
+
+In explaining interference patterns we have concentrated on those produced by light of a single spectral color. We can now go back to the interference pattern of white light, shown opposite pages 302 and 303, and explain the many bright colors in those patterns. We consider the interference pattern of each spectral color separately; then, by noting which spectral colors are present and which are absent at a given place, we can predict the color that we shall see at that place in the white light pattern. For example, if at one place blue light is absent but red light is intense, we shall see a color belonging to the red end of the spectrum---yellow or red. If at another place only blue and red light are present, we shall see purple. The procedure is illustrated in Fig. 18-H and in the accompanying text opposite page 303. There it is applied to the white light diffraction pattern of a single slit. You can apply the same procedure to Young's interference pattern, to thin film interference patterns, and in fact to any other interference pattern.
+
+// FIG 18-H: 彩色图版，PDF 325–326，不占印刷页码，留插图批次。正文 p.310 节 18-11 引用（"The procedure is illustrated in Fig. 18-H"），p.312 题 10 再引用；图版页图题全文照录。
+#todofig("18-H")[Formation of a white light diffraction pattern from the diffraction patterns of the spectral colors.]
+
+// p.311
+== Conclusion
+
+In this part of the course we have examined the behavior of light. We started with its simplest properties, propagation through vacuum, reflection, and refraction. These we tried to explain with a particle model. We have gone on to the characteristic wave behavior of light, examining diffraction and interference. With the aid of the ripple tank, we have seen this kind of wave behavior directly.
+
+We now see that light behaves like waves. Not only does it reflect and refract like waves: it also exhibits interference effects. Reflection and refraction may be explained on a simple particle theory, but interference is the identifying characteristic of waves. Since the demonstration of interference in light, the wave nature of light has never been doubted.
+
+Although light is an old interest, new aspects are still being discovered. Just in our century, we have shown that X rays are light waves, and we have measured their wavelengths by observing interference patterns. But we have also discovered that light exhibits some particle-like behavior. In certain circumstances we can even count these particles, as we shall see in Part IV. We now are beginning to understand how to describe both the wave and particle aspects of light in one theory.
+
+You probably have many questions to ask about light. For example, just how is the measured intensity related to the height of the waves? We shall not answer this question here, but you can learn about it. Probably most of the questions you will ask have intrigued other people, and something is already known about them. A number of them have given rise to startling developments. Take one example: through what medium is light propagated? Its propagation is influenced by various materials, but it does pass through vacuum. If we assume the existence of a medium for the propagation of light through vacuum (it has been named "the aether"), we later find that this aether is impossible to detect. The failure of measurements designed to show the presence of the aether was one of the important puzzles that led Einstein to formulate his theory of relativity.
+
+We can study more about light, and we can also study more about waves in general. The relation of wave height to intensity is really a general question. So are many others. To illustrate we shall take a last example.
+
+You may have noticed that some rooms (usually those with large, unbroken wall areas) have "dead spots" where it is very difficult to hear a note of a certain pitch. Nearby, this same note may be clearly audible. You can easily demonstrate this effect with a high-pitched whistle. It occurs because of interference between direct waves from the source and waves reflected from the walls. At some frequencies the nodes and maxima form a fixed pattern in the room, commonly referred to as a standing wave pattern.
+
+While using the ripple tank you have undoubtedly seen waves hitting a reflecting barrier head on and traveling back in the opposite direction. If the incident and reflected waves are of about equal height, close to the barrier you can see regularly spaced regions of no motion alternating with zones where the water appears to move up and down. In this region we do not see the traveling waves propagating in either direction. Here again we have an example of a standing wave interference pattern. Standing wave patterns occur for all kinds of waves. We shall return to them briefly in Part IV when we study matter waves.
+
+// p.312
+#sidebar[
+  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+
+  + #short-problem("18-1")[In a ripple tank the size of a lake, with long waves on it, how would you search for nodal lines with a boat in the dark? (Section 1.)]
+
+  + Why can't we see interference from two incandescent filaments?
+
+  + In an interference pattern produced by white light passing through two narrow slits, the distance between the black bars is 0.32 cm. The distance between slits is about .02 cm, and the distance to the screen on which the bars are observed is 130 cm. Find the average wavelength of white light.
+
+  + A source of red light produces interference through two narrow slits spaced a distance $d = .01$ cm apart. At what distance from the slits should we place a screen so that the first few interference bars are spaced one centimeter apart? What will be the spacing of the bars if we then use violet light?
+
+  + When a source of light of wavelength $lambda$ is used in a two-slit experiment with narrow slits separated a distance $d$, at what angles do you expect to find the _maxima_ in the light intensity in the interference pattern?
+
+  + A double-slit source of constant phase delay can be produced, using the direct light from a single slit and the reflected light from a glass plate, as shown in Fig. 18-22. The interference fringes can be observed by means of a simple magnifier focused on the edge of the glass plate. When observed in this manner, the dark lines are found to be equally spaced, starting at the reflecting surface of the plate. \
+    #h(1em)\(a) What does this indicate about the phase delay between the two sources? \
+    #h(1em)\(b) If the wavelength is 5400 angstroms and the black bars are 0.9 mm apart, how far is the source slit above the plane of the surface of the glass plate when the slit is 60 cm from the edge of the glass plate?
+
+    // FIG 18-22: 线条图（横跨双栏：light source / single slit / 60 cm / virtual image of slit / glass plate / 眼睛），印刷页 p.312 下部；原书图注全文：18-22 For Problem 6.
+    #todofig("18-22")[For Problem 6.]
+
+  + #short-problem("18-3")[How far would light travel in air in $3 times 10^(-9)$ sec? (Section 3.)]
+
+  + Calculate the period of yellow light. About how many wavelengths are included in a light wave during emission of a light burst by a single atom?
+
+  + #short-problem("18-4")[A double-slit interference pattern was produced with the yellow light of sodium, and a spacing of 1.0 mm between nodes was obtained. What would be the spacing if violet light of potassium were used in the same system? (Section 4.)]
+
+  + #short-problem("18-5")[What is the ratio of the spacing of the nodes in Fig. 18-H (facing page 303) between red and blue light? (Section 5.)]
+
+  + Suggest an optical method for measuring the width of a narrow slit.
+
+  + What happens to the diffraction of a single slit when you turn the slit as in Fig. 18-23 instead of holding the opening perpendicular to the path of the light? Why?
+
+    // FIG 18-23: 线条图（横跨双栏：straight filament source S / 光线斜穿 single slit / less than 90° / 人眼），印刷页 p.313 上部；原书图注全文：18-23 For Problem 12. The light rays pass obliquely through a single slit.
+    #todofig("18-23")[For Problem 12. The light rays pass obliquely through a single slit.]
+
+  + #short-problem("18-6")[Why is the partial reinforcement referred to in Fig. 18-11 for a single-slit interference pattern so much less than the central maximum for the same slit? (Section 6.)]
+
+  + /* p.313 */ (a) When yellow light passes through a slit 1 mm wide, at what angles are the first three nodes in the diffraction pattern? \
+    #h(1em)\(b) If the slit is 10 times as wide? \
+    #h(1em)\(c) If it is $1/10$ as wide?
+
+  + In Fig. 18-8, how will the diffraction pattern be affected \
+    #h(1em)\(a) if you cover the right-hand half of the sources? \
+    #h(1em)\(b) if you cover the extreme left quarter and the extreme right quarter?
+
+  + When a source of wavelength $lambda$ is used with three slits, each separated from its neighbor by the distance $d$, show that you get maximum intensity at the same angles as for two slits only.
+
+  + Two 3-inch loudspeakers emit a steady pitch whose frequency is 1000 vibrations per second. These sources are in phase and are 2 meters apart. \
+    #h(1em)\(a) At what angles would you expect to hear no sound? (The speed of sound is about 300 m/sec) \
+    #h(1em)\(b) What do you think would happen if you tried this experiment in a room with hard-surfaced walls?
+
+  + In Fig. 18-13, identify the dark regions arising from the diffraction pattern of each slit and the dark bars arising from interference between the slits.
+
+  + #short-problem("18-8")[How does the magnification in the top picture in Fig. 18-15 compare with that in the bottom picture? (Section 8.)]
+
+  + Microscopes in which the object is illuminated by ultraviolet light can give higher magnifications than microscopes that use visible light. \
+    #h(1em)\(a) How do you explain this? \
+    #h(1em)\(b) How are the images seen if no visible light is used? \
+    #h(1em)\(c) Since glass is opaque to ultraviolet light, how can such a microscope be made?
+
+  + Two images can be just resolved when the central maximum of one falls on the first node of the other. \
+    #h(1em)\(a) Show that the resolution of a narrow slit depends upon $lambda/w$ where $w$ is the slit width. \
+    #h(1em)\(b) About how close together can two line sources be placed and still be resolved if they are viewed through a .01-cm slit (about the smallest size you can make easily) 3 meters away from the sources?
+
+  + Stars are often photographed through a blue filter. What is the advantage of this?
+
+  + #short-problem("18-9")[What would happen to the distance between the lines in Fig. 18-G (facing page 303) if red light were used instead of green? (Section 9.)]
+
+  + #short-problem("18-9")[What is the wavelength in water of green light whose wavelength in vacuum is 5600 A? (The speed of light in water is $3/4 c$.) (Section 9.)]
+
+  + #short-problem("18-9")[Several different materials are used to make $lambda/4$ thick films for red light at 6100 A. Will these films all have the same thickness? (Section 9.)]
+
+  + #short-problem("18-9")[In Fig. 18-G (facing page 303), if at the left-hand side you put 2 sheets between the glass plates instead of one, how will it affect the pattern? (Section 9.)]
+
+  + From the photograph of the soap film at the top in Fig. 18-F, plot a graph of film thickness against vertical distance down the film.
+
+  + Two pieces of plate glass 10 cm long make an air wedge like that shown in Fig. 18-G. The plates are separated at one end by a human hair with a diameter of 0.09 mm. The reflected interference pattern is observed by looking in a direction perpendicular to the surfaces of the plates. \
+    #h(1em)\(a) What is the spacing of the bars if the incident light is blue? \
+    #h(1em)\(b) How many bright bars are seen per centimeter if the incident light is red? \
+    #h(1em)\(c) /* p.314 */ Is the light reflected from the end where the plates are in contact a maximum or a minimum? \
+    #h(1em)\(d) Can you tell from this experiment which reflected waves are turned upside down?
+
+  + In Fig. 18-21, (a) what is the path difference between rays $a$ and $b$? \
+    #h(1em)\(b) How many times are the waves inverted? \
+    #h(1em)\(c) What is the overall phase delay between rays $a$ and $b$?
+
+  + Lenses are often coated with a thin film to reduce the intensity of reflected light. \
+    #h(1em)\(a) If the index of refraction of the coating is 1.3, what is the smallest thickness that will give a minimum reflection of yellow light? \
+    #h(1em)\(b) Such lenses often show a faint purple color by reflected light. Why?
+
+  + Can you suggest reasons why no interference is seen when light reflects from the two surfaces of a windowpane?
+]
+
+=== FURTHER READING
+
+These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
+
+FINK, DONALD G., and LUTYENS, DAVID M., _The Physics of Television._ Doubleday Anchor, 1960: Science Study Series. A careful description of physical and psychological color and its relation to the production of color television. (Chapter 6)
+
+MAGIE, WILLIAM FRANCIS, _A Source Book in Physics._ McGraw-Hill, 1935. (See especially Thomas Young.)
+
+MURCHIE, GUY, _Music of the Spheres._ Houghton Mifflin, 1960. While music, light, and color are emphasized, a much broader area of wave phenomena is covered. (Chapters 11 and 12)
+
+VAN BERGEIJK, W. A., PIERCE, J. R., and DAVID, E. E., JR., _Waves and the Ear._ Doubleday Anchor, 1959: Science Study Series.
+
+WEISSKOPF, VICTOR F., _Knowledge and Wonder._ Doubleday Anchor, 1963: Science Study Series. (Chapters 3 and 9)
+
+WIGHTMAN, W. P. D., _The Growth of Scientific Ideas._ Yale University Press, 1953. Provides resource material on the part Young, Huygens, and others played in the development of wave theory. (Chapters XII and XIV)

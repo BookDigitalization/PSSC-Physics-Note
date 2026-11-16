@@ -5,7 +5,7 @@
 ## ① 完成页范围 / 逐页看图清单 / 改动文件
 
 - **完成 p.318–327 共 10 个印刷页**；p.328–334（章末 Problems / FOR HOME, DESK, AND LAB / 书末答案引用等）**未录入**，留给后续批次。p.317 为 Part III 扉页，不录入正文，由 `main.typ` 的 `#part` 处理。
-- 渲染：`uv run python scripts/render-pages.py "original/Physics, 2nd Edition (PSSC (Physical Science Study Commitee)).pdf" 318-327 --dpi 200 --out build/agents/new-ch19a/pages`（输出 p0318.png … p0327.png，映射为 PDF 342–351）。
+- 渲染：`uv run python scripts/render-pages.py "original/Physics, 2nd Edition.pdf" 318-327 --dpi 200 --out build/agents/new-ch19a/pages`（输出 p0318.png … p0327.png，映射为 PDF 342–351）。
 - **逐页 ViewImage 看图清单（10 张整页图全部看过）**：
   | 印刷页 | 图片 | 主要内容 |
   |---|---|---|
@@ -104,3 +104,66 @@
 - **本批次停在 p.327 右栏末句 `In fact, such experiments have been done`**（原书无句号，段落跨页；源码中该句后为行内 `/* p.328 */` 标记，随后是说明注释）。
 - 下一批请**从 p.328 开头续完这一句**（`…such experiments have been done …`，具体续文以 p.328 扫描为准，切勿凭记忆补写），再继续节 19-6 余下内容与章末部分。
 - 下一批的章文件应**在现有 ch19.typ 末尾追加**，不要重复章首 `= 章名` 与 `#import`；注意 `/* p.328 */` 是本批次的行内页界，追加内容应接在该句之后（必要时把该标记调整为正确的跨页位置）。
+
+## 续录批次（p.328–334，第七批）
+
+> 本续录报告由主会话复核补写（第七批录入 agent 因服务端错误中断未产出报告），依据 `books/pssc-physics-2e/chapters/ch19.typ`、`original/Physics, 2nd Edition.pdf` 扫描页与该 agent 的 `build/agents/cont-ch19b/` 产物。如实标注来源，不虚构「agent 逐页看图」等无法证实的过程细节：下列逐页清单依据 `pages/` 下实际存在的 PNG 文件名列出，主会话另用 ViewImage 抽查 p.328 确认断点衔接。本次只追加本报告，不改任何 `.typ` 源码。
+
+### 1. 完成页范围与断点衔接
+
+- 完成印刷页 **p.328–334**，补完整章（全章 p.318–334）。正文已写入 `chapters/ch19.typ`（自 `/* p.328 */` 起），本补写仅补记录，不重录正文、不改 `.typ`。
+- **断点衔接（以源码实际内容描述）**：前半批停在 p.327 右栏末句 `In fact, such experiments have been done`（原书无句号、段落跨页）。`ch19.typ:224` 在该句后紧跟行内 `/* p.328 */` 标记，续文为 `many times over. To within our best experimental accuracy, the inertial masses of all objects are proportional to their gravitational masses.` —— 即 p.328 左栏顶格续行 `many times over. …` 直接拼回、句子完整，未凭记忆补写。ViewImage 抽查 `p0328.png` 左栏首行确为 `many times over. To within our best experimental accuracy, the inertial masses of all objects are proportional to their gravitational masses.`，与源码一致。
+- 本批新增 5 节（`== 节名` 自动编号 19-7 … 19-11）：19-7 Newton's Law: Dynamical Measurement of Force; Units（p.328）、19-8 Forces That Change, and Newton's Law（p.329）、19-9 How Forces Add; the Net Force（p.329）、19-10 The Vector Nature of Newton's Law（p.331）、19-11 Forces in Nature（p.331）。文件头另有 `#set footnote(numbering: "*")`（`ch19.typ:5`），p.328 起出现原书 `*` 脚注。
+
+### 2. 逐页看图清单（依据 `build/agents/cont-ch19b/pages/` 下 PNG 文件名如实列出）
+
+`pages/` 下共 **8 张 200 dpi 整页图**：`p0327.png`（断点核对）、`p0328.png`、`p0329.png`、`p0330.png`、`p0331.png`、`p0332.png`、`p0333.png`、`p0334.png`。同目录另有 `clips/` 放大图（`p327-break.png`、`p328-L1…R3`、`p329…p334` 分栏 clip、`cap-19-11…cap-19-19` 图题 clip、`note-p328-end.png`）、`c-05.png…c-19.png`（15 张 out.pdf 导出核对图）、`clip*.py`、`verify.py`、`text.txt`、`main.typ`、`out.pdf`、`verify.pdf`、`recheck.pdf`。主会话抽查：`p0328.png`（断点衔接）。
+
+| 印刷页 | PNG 文件 | 源码对应内容要点（页码取自源码 `/* p.N */` / `// p.N` 标记） |
+|---|---|---|
+| p.327 | `p0327.png` | 断点核对：前半批末句 `In fact, such experiments have been done`；Fig. 19-10 图题 |
+| p.328 | `p0328.png` | 续完断点句；19-6 收尾（kilogram/Sèvres、`m/m_s = a_s/a`）；节 19-7 起与 `*` 脚注；`F = m (Δv)/(Δt)`、`F = ma`、newton 单位 |
+| p.329 | `p0329.png` | 节 19-8、19-9；Fig. 19-11 图题；`$10^5$` / `$10^8$ m/sec` 相对论段 |
+| p.330 | `p0330.png` | Fig. 19-12 / 19-13 / 19-14 三张图题（矢量加法）；net force 正文 |
+| p.331 | `p0331.png` | 节 19-10（`$arrow(bold(F)) Δt = m Δ arrow(bold(v))$`）、节 19-11 Forces in Nature；Fig. 19-15 图题 |
+| p.332 | `p0332.png` | `#sidebar[FOR HOME, DESK, AND LAB]` 起（题 1–11）；Fig. 19-16（For Problem 11.） |
+| p.333 | `p0333.png` | 题 12–23（`/* p.333 */` 在题 15 前）；Fig. 19-17（For Problem 21.）、Fig. 19-18（For Problem 23.） |
+| p.334 | `p0334.png` | 题 24–34（`one/* p.334 */ rope` 跨页断字还原）；Fig. 19-19（For Problem 30.）；`=== FURTHER READING` 5 条书目，章末收尾 |
+
+### 3. todofig / unclear 统计（Grep `ch19.typ`）
+
+- **`#todofig`：全章共 21 张**；前半批 12 张（19-1 … 19-10，含 19-5a/5b/5c）未动，**本批新增 9 张**，编号清单：**19-11**（p.329）、**19-12**（p.330）、**19-13**（p.330）、**19-14**（p.330）、**19-15**（p.331）、**19-16**（p.332）、**19-17**（p.333）、**19-18**（p.333）、**19-19**（p.334）。全部占位、未重绘未裁剪，紧邻均有 `// FIG 19-N: 类型、印刷页、图题全文` 注释。
+- **`#unclear`：全章 0 处**（Grep 无匹配），本批新增 0 处。
+- 数据表：本批无新增（TABLE 1 / TABLE 2 在前半批）。矢量记号本批首次使用 `$arrow(bold(x))$`（Fig. 19-11…19-15 图注与 19-10 节），沿用 ch06 口径。
+- `#short-problem`：全章 16 处，均为本批新增（前半批 0 处）。
+
+### 4. 疑似原书错误／存疑照录（查源码 `// FIG` 注释）
+
+- 本批 9 条 `// FIG` 注释中，仅 **1 处存疑照录**：`// FIG 19-17`（`ch19.typ:372`）记「原书图注无编号前缀，图题全文：For Problem 21.」，源码照录为 `#todofig("19-17")[For Problem 21.]`，未补编号前缀。
+- 其余 8 条（19-11…19-16、19-18、19-19）`// FIG` 注释**无**存疑／错误记录。
+- 前半批 `// FIG 19-2` 的「原书图注编号作 `9-2`（首位 1 疑漏印）」不属本批范围，已在旧笔记 ③ 登记，正文一字未改。
+- 结论：本批未发现需改动的原书数字或结论错误；未新增 REVISIONS／TERMINOLOGY 改动（本补写也不改这些文件）。
+
+### 5. 章末要素统计（Grep `ch19.typ`）
+
+- **FOR HOME, DESK, AND LAB**：1 处（`#sidebar`，`ch19.typ:315–316`，p.332–334），栏目内 **34 题**（`^\s*\+ ` 计 34），无独立 Problems 标题。
+- **FURTHER READING**：1 处（`=== FURTHER READING`，`ch19.typ:421`），**5 条书目**（COHEN；GALILEO GALILEI；GAMOW；KOESTLER；MURCHIE），章末以书目结束。
+- **`#short-problem`：16 处**（全章＝本批新增 16），节号 19-1 / 19-2 / 19-3 / 19-4 / 19-5 / 19-6 / 19-7 / 19-9；题文 `(Section N.)` 照录。
+- 脚注：文件头 `#set footnote(numbering: "*")`（`ch19.typ:5`），本批 p.328 起 1 处 `#footnote`（`ch19.typ:236`，Newton's first/second law 注）。
+
+### 6. 单章编译结果（主会话亲自复核）
+
+- `build/agents/cont-ch19b/main.typ` 存在，内容：`#import "/common/series.typ": *` / `#show: series` / `#counter(heading).update(18)` / `#include "/books/pssc-physics-2e/chapters/ch19.typ"`。
+- 命令：`typst compile build/agents/cont-ch19b/main.typ build/agents/cont-ch19b/verify.pdf --root . --font-path fonts --ignore-system-fonts` → **退出码 0，stdout/stderr 均为空：无错误、无警告**。
+- `uv run python`（pymupdf）复核 `verify.pdf` **共 19 页**。
+- 目录内 `out.pdf`、`recheck.pdf`、`verify.pdf` 均存在；本批产物完整。
+
+### 7. 与旧笔记的关系（append-only 声明）
+
+- 旧第 **⑧** 节「停点」（及第 ① / ⑦ 节所写「p.328–334 留给后续批次」）**已被本续录批次取代**：ch19 全章 p.318–334 现已补齐，无未录入页。
+- 旧正文（①–⑧ 各节）**一字不改**，保持 append-only；本次只在文件末尾追加本报告。不改任何 `chapters/*.typ`，不改 CHECKLIST / CHAPTERS / REVISIONS / main.typ，不执行 git 提交。
+
+### 8. 正文疑点
+
+- **未发现明显截断或遗漏**：p.328 断点句完整续完（ViewImage 抽查 `p0328.png`）、章末 FOR HOME 34 题 + FURTHER READING 5 条书目齐全、单章编译无错误无警告、19 页。
+- 需留意（非错误，照录）：short-problem 的节号引用只到 19-9，而本批新增节到 19-11（19-10 / 19-11 无 short problem）；题文节号与原书一致，未改。若后续核对发现正文缺漏，只在报告中列为疑点，不自行补写正文。

@@ -3,7 +3,7 @@
 插图员：第 1 章插图员
 章号：1　章文件：`books/pssc-physics-2e/chapters/ch01.typ`
 执行规范：`.claude/skills/digitize-book/figures.md`（插图批次，本任务以它为准）；总规则 `CLAUDE.md`
-图源：`original/Physics, 2nd Edition (PSSC (Physical Science Study Commitee)).pdf`（只读，未改）
+图源：`original/Physics, 2nd Edition.pdf`（只读，未改）
 工具：全部 Python 调用经 `uv run`；渲染/裁剪 PyMuPDF；编译 Typst 0.15.1。
 
 ## 做法
