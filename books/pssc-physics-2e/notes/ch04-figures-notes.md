@@ -88,3 +88,67 @@ Caption 不带编号，`Fig. 4-M` 由组件自动输出）。顶部加
   patch-ch04.py、main.typ、pages/、zoom/、generated.typ、out.pdf、text.txt、c-5…c-12.png）。
 - 未改 `common/`、`main.typ`、`CHAPTERS.md`、`REVISIONS.md`、`CHECKLIST.md`、`TERMINOLOGY.md`、
   别人的章文件、`original/`；未执行 `git add/commit/push`；未写 `build/pssc-physics-2e.pdf`。
+
+---
+
+# 第二批：4 处剩余 `#todofig`（2026-11-17）
+
+插图员：ch04 插图员。处理 ch04 中余下 4 处占位：Fig. 4-7、4-8a、4-8b、4-9。
+按 `// FIG` 注释判型：4-7 为坐标曲线图 → CeTZ 矢量重绘；4-8a/4-8b 为半色调照片、
+4-9 为雕版版画 → 灰度 PNG 裁剪。无一处把线条图裁成位图，未自动描摹。
+逐页看图：p.46（4-7）、p.49（4-8a/4-8b/4-9）整页 200 dpi + `--grid 100`；
+4-7 另用 pymupdf `clip` 600/400 dpi 放大确认刻度与曲线；p.49 用 50 px 细网格
+（`build/agents/fig-ch04/zoom_grid.py` 生成 `p0049-left-*.png`、`p0049-right.png`）逐张定 rect。
+临时图与脚本均在 `build/agents/fig-ch04/` 下。
+
+## ① 4 张图各自做法
+
+| 图号 | 印刷页 | 类型 | 做法 | 图中标注清单 |
+|---|---|---|---|---|
+| 4-7 | p.46 | 线条图（坐标曲线图，灰底网格） | `fig-4-7()` 追加到 `figures/ch04-figures.typ` 末尾，`fig-canvas(180,96)`；带箭头坐标轴、细网格、`I/I₁=(10/d)²` 用 81 点分段 `line` 逼近、5 个实心数据点 | 纵轴 `Intensity`（竖排）刻度 0/1；横轴 `Distance (m)` 刻度 0/10/20/30/40/50；5 点标注 $I_1$、$1/4 I_1$、$1/9 I_1$、$1/16 I_1$、$1/25 I_1$（真文字数学），分别在 d=10/20/30/40/50 |
+| 4-8a | p.49 | 照片（半色调） | `scripts/crop-figure.py` 裁灰度 PNG | 图含顶部刻度尺、手写“4 inches”括线、野牛与瞪羚两根腿骨、骨上“1770”手写号（均为位图原样保留，不补画标注） |
+| 4-8b | p.49 | 照片（半色调） | 同上 | 瞪羚腿骨放大图，单根骨头，无图内文字 |
+| 4-9 | p.49 | 雕版版画（Galileo 骨骼示意） | 同上 | 上方小细骨 + 下方大粗骨两根，无数字标注 |
+
+章文件 `chapters/ch04.typ`：4 处 `#todofig(...)` 全部替换为
+`#fig(...)`——4-7 用 `fig-4-7()`，4-8a/4-8b/4-9 用
+`image("/books/pssc-physics-2e/figures/fig4-N.png", width: 100%)`。
+图题逐字照录原占位（含破折号 `—`、`¼`、撇号 `’` 等原书标点，未改）；
+各保留 `// FIG 4-N:` 注释并补一行 `// 图来源：CeTZ 重绘 p.46` / `// 图来源：扫描裁剪 p.49`。
+图文件已有 `#import ".../ch04-figures.typ": *`，直接复用未重复添加。全章 `#todofig` 残留 0。
+
+## ② 照片裁剪 rect（`--dpi 200`，印刷页 p.49 = PDF 71）
+
+| 输出 PNG | --page | --rect (x0,y0,x1,y1) | 尺寸 |
+|---|---|---|---|
+| `figures/fig4-8a.png` | 49 | `248,600,862,1275` | 614×675 px, gray |
+| `figures/fig4-8b.png` | 49 | `262,1450,882,1820` | 620×370 px, gray |
+| `figures/fig4-9.png` | 49 | `1015,1515,1655,1908` | 640×393 px, gray |
+
+裁后逐张 ViewImage 核对：4-8a 仅含刻度尺/括线/两根腿骨，无上方正文、无下方 4-8a 图注；
+4-8b 仅一根骨头，无相邻图注；4-9 含大小两根骨，无正文、无 4-9 图注；三张均未切掉主体边缘、
+灰度层次保留未二值化。
+
+## ③ 看不清／存疑处
+
+**无需黄底标注、无凭常识补的数字。** 4-7 的五个分母（4/9/16/25）与 0–50 刻度经 p.46 400/600 dpi
+放大逐字确认，与章内表格（§4-3 的 distance/intensity 表）互证；4-7 纵轴顶端只标 `1`、底端 `0`，
+按扫描照录，未补写 1/4、1/9 等纵轴刻度数字（原书无）。照片内手写体（4 inches、1770）为位图原样，
+不作录入也不"纠正"。
+
+## ④ 单章编译与核对结果
+
+- 复用 `build/agents/fig-ch04/main.typ`（`#counter(heading).update(3)`）。
+- `typst compile … --root . --font-path fonts --ignore-system-fonts`：**EXIT=0，无错误、无警告**。
+- 文本层（pymupdf `get_text()`）：`Intensity`、`Distance (m)`、`1/25` 均可搜
+  （`1/25` 亦见于 §4-3 表格，图区实测 `Distance (m)` 单独命中第 13 页，证实 CeTZ 图中文字为真文字）；
+  四个图题 `Fig. 4-7`/`4-8a`/`4-8b`/`4-9` 均可搜。
+- 导出含图页 PNG 逐图核对：p13=4-7（坐标轴方向、刻度、曲线陡降趋平走向、5 点标注齐全不重叠、无出界）、
+  p16=4-8a、p17=4-8b、p18=4-9（位图完整、无正文混入、图题正确显示于图下）。四图均通过。
+
+## ⑤ 未完成或障碍
+
+**4 处全部完成，无未完成项、无阻断障碍，无黄底 TODO。**
+改动文件仅：`chapters/ch04.typ`、`figures/ch04-figures.typ`（追加 fig-4-7）、
+`figures/fig4-8a.png`/`fig4-8b.png`/`fig4-9.png`（新建）、本报告、`build/agents/fig-ch04/` 临时文件。
+未改 `common/`、`main.typ`、其它章与其它报告、`original/`；未执行 git 操作。

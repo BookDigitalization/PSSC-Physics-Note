@@ -1,7 +1,7 @@
 // Ch.4 插图（figures/ch04-figures.typ）
-// 6 张全部为线条图／坐标图，一律 CeTZ 矢量重绘；图中文字均为真文字。
+// 线条图／坐标图一律 CeTZ 矢量重绘；图中文字均为真文字。照片另存 fig4-*.png。
 // 抽象坐标 x∈[0,w]、y∈[0,h]（y 向上），样式常量统一取自 common/series.typ。
-// 图来源：原书扫描 p.41–p.45（逐页看图核对，见章文件 // FIG 注释）。
+// 图来源：原书扫描 p.41–p.46（逐页看图核对，见章文件 // FIG 注释）。
 #import "/common/series.typ": fig-canvas, fig-ink, fig-stroke, fig-thin-stroke, fig-font-size
 
 // Fig. 4-1（p.41）：重量对体积的正比例直线，过 (1,440)、(2,880)、(3,1320)。
@@ -211,4 +211,49 @@
   content((62, 47), text(size: fig-font-size)[4 m²])
   line((124, 51), (126, 49), (129, 47), (133, 45.5), (138, 44), stroke: fig-thin-stroke, mark: (end: ">"))
   content((124, 54), text(size: fig-font-size)[16 m²])
+})
+
+// Fig. 4-7（p.46）：反平方关系的坐标曲线图，强度 I 对距离 d。
+// 扫描页有浅灰方格底纹；这里用细线重绘网格。纵轴 0–1（顶部 1 即 d=10 m 处的 I₁），
+// 横轴 Distance (m) 0/10/20/30/40/50。五个实心数据点：
+// (10 m, I₁)、(20 m, 1/4 I₁)、(30 m, 1/9 I₁)、(40 m, 1/16 I₁)、(50 m, 1/25 I₁)。
+#let fig-4-7() = fig-canvas(180, 96, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+  // 方格纸网格（横向每格 0.1 强度，纵向每格 10 m）
+  for gx in (44, 68, 92, 116, 140) {
+    line((gx, 14), (gx, 88), stroke: fig-thin-stroke)
+  }
+  for gy in (21.4, 28.8, 36.2, 43.6, 51, 58.4, 65.8, 73.2, 80.6) {
+    line((20, gy), (140, gy), stroke: fig-thin-stroke)
+  }
+  // 坐标轴（带箭头）
+  line((20, 14), (148, 14), stroke: fig-stroke, mark: (end: ">"))
+  line((20, 14), (20, 92), stroke: fig-stroke, mark: (end: ">"))
+  // 反平方曲线 I/I₁ = (10/d)²
+  let curve = ()
+  for i in range(0, 81) {
+    let d = 10 + i * 0.5
+    curve.push((20 + 2.4 * d, 14 + 74 * (100 / (d * d))))
+  }
+  line(..curve, stroke: fig-stroke)
+  // 数据点（实心）
+  for dd in (10, 20, 30, 40, 50) {
+    circle((20 + 2.4 * dd, 14 + 74 * (100 / (dd * dd))), radius: 1.1, fill: fig-ink)
+  }
+  // 数据点标注
+  content((48, 84), text(size: fig-font-size)[$I_1$])
+  content((72, 35), text(size: fig-font-size)[$1/4 I_1$])
+  content((96, 24), text(size: fig-font-size)[$1/9 I_1$])
+  content((120, 20), text(size: fig-font-size)[$1/16 I_1$])
+  content((144, 18), text(size: fig-font-size)[$1/25 I_1$])
+  // 刻度数字
+  for pr in ((20, "0"), (44, "10"), (68, "20"), (92, "30"), (116, "40"), (140, "50")) {
+    content((pr.at(0), 10), text(size: fig-font-size)[#pr.at(1)])
+  }
+  content((15, 14), text(size: fig-font-size)[0])
+  content((15, 88), text(size: fig-font-size)[1])
+  // 轴标
+  content((6, 50), angle: 90deg, text(size: fig-font-size)[Intensity])
+  content((80, 4), text(size: fig-font-size)[Distance (m)])
 })

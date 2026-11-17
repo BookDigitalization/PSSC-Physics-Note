@@ -374,3 +374,1144 @@
     line((xb, ya), (xb, yb), stroke: fig-thin-stroke)
   }
 })
+
+// ===========================================================================
+// 以下为插图批次新增（5-9 … 5-44），按图号顺序。5-44 为照片，见章文件位图版。
+// ===========================================================================
+
+// ---------------------------------------------------------------------------
+// Fig. 5-9 (p.60) 曲线速度-时间图；阴影为 0.020–0.080 hr 曲线下面积（正文 p.60 明确）。
+// 纵轴 Velocity (mi/hr)：0/10/20/30/40；横轴 Time (hours)：0.000/0.040/0.080。
+// 曲线自 (0,20) 平滑上升（凹向下）至 (0.080,40)。
+// ---------------------------------------------------------------------------
+#let fig-5-9() = fig-canvas(100, 58, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((15, 10), (96, 10), stroke: fig-stroke, mark: (end: ">"))
+  line((15, 10), (15, 53), stroke: fig-stroke, mark: (end: ">"))
+  for v in (0, 10, 20, 30, 40) {
+    let yy = 10 + v
+    line((14.2, yy), (15, yy), stroke: fig-thin-stroke)
+    content((11.5, yy), text(size: fig-font-size)[#v])
+  }
+  for (idx, lbl) in ("0.000", "0.040", "0.080").enumerate() {
+    let xx = 15 + idx * 40
+    line((xx, 10), (xx, 11.4), stroke: fig-thin-stroke)
+    content((xx, 6.5), text(size: fig-font-size)[#lbl])
+  }
+  content((4, 31), rot(90deg, text(size: fig-font-size)[Velocity (mi/hr)]))
+  content((55, 2.5), text(size: fig-font-size)[Time (hours)])
+
+  let curve = ((15, 30), (25, 34.5), (35, 38.2), (45, 40.9), (55, 43.1), (65, 44.8), (75, 46.2), (85, 47.4), (95, 48.5))
+  line((35, 10), (95, 10), (95, 48.5), (85, 47.4), (75, 46.2), (65, 44.8), (55, 43.1), (45, 40.9), (35, 38.2), close: true, fill: shade, stroke: none)
+  line(..curve, stroke: fig-stroke)
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-10 (p.60) 同 5-9，叠加 Car A / Car B 两辆假想车的三级阶梯速度线。
+// ---------------------------------------------------------------------------
+#let fig-5-10() = fig-canvas(100, 58, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((15, 10), (96, 10), stroke: fig-stroke, mark: (end: ">"))
+  line((15, 10), (15, 53), stroke: fig-stroke, mark: (end: ">"))
+  for v in (0, 10, 20, 30, 40) {
+    let yy = 10 + v
+    line((14.2, yy), (15, yy), stroke: fig-thin-stroke)
+    content((11.5, yy), text(size: fig-font-size)[#v])
+  }
+  for (idx, lbl) in ("0.000", "0.040", "0.080").enumerate() {
+    let xx = 15 + idx * 40
+    line((xx, 10), (xx, 11.4), stroke: fig-thin-stroke)
+    content((xx, 6.5), text(size: fig-font-size)[#lbl])
+  }
+  content((4, 31), rot(90deg, text(size: fig-font-size)[Velocity (mi/hr)]))
+  content((55, 2.5), text(size: fig-font-size)[Time (hours)])
+
+  line((35, 10), (95, 10), (95, 48.5), (85, 47.4), (75, 46.2), (65, 44.8), (55, 43.1), (45, 40.9), (35, 38.2), close: true, fill: shade, stroke: none)
+  line((15, 30), (25, 34.5), (35, 38.2), (45, 40.9), (55, 43.1), (65, 44.8), (75, 46.2), (85, 47.4), (95, 48.5), stroke: fig-stroke)
+
+  line((35, 43), (55, 43), (55, 45), (75, 45), (75, 47), (95, 47), stroke: fig-thin-stroke)
+  line((35, 38), (55, 38), (55, 40), (75, 40), (75, 42), (95, 42), stroke: fig-thin-stroke)
+  content((50, 54), text(size: fig-font-size)[Car A])
+  line((49, 52), (43, 45), stroke: fig-thin-stroke, mark: (end: ">"))
+  content((56, 33), text(size: fig-font-size)[Car B])
+  line((55, 35), (47, 39), stroke: fig-thin-stroke, mark: (end: ">"))
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-11 (p.60) 同 5-10，但阶梯更细密（七级）。
+// ---------------------------------------------------------------------------
+#let fig-5-11() = fig-canvas(100, 58, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((15, 10), (96, 10), stroke: fig-stroke, mark: (end: ">"))
+  line((15, 10), (15, 53), stroke: fig-stroke, mark: (end: ">"))
+  for v in (0, 10, 20, 30, 40) {
+    let yy = 10 + v
+    line((14.2, yy), (15, yy), stroke: fig-thin-stroke)
+    content((11.5, yy), text(size: fig-font-size)[#v])
+  }
+  for (idx, lbl) in ("0.000", "0.040", "0.080").enumerate() {
+    let xx = 15 + idx * 40
+    line((xx, 10), (xx, 11.4), stroke: fig-thin-stroke)
+    content((xx, 6.5), text(size: fig-font-size)[#lbl])
+  }
+  content((4, 31), rot(90deg, text(size: fig-font-size)[Velocity (mi/hr)]))
+  content((55, 2.5), text(size: fig-font-size)[Time (hours)])
+
+  line((35, 10), (95, 10), (95, 48.5), (85, 47.4), (75, 46.2), (65, 44.8), (55, 43.1), (45, 40.9), (35, 38.2), close: true, fill: shade, stroke: none)
+  line((15, 30), (25, 34.5), (35, 38.2), (45, 40.9), (55, 43.1), (65, 44.8), (75, 46.2), (85, 47.4), (95, 48.5), stroke: fig-stroke)
+
+  for i in range(7) {
+    let xa = 35 + i * (60 / 7)
+    let xb = 35 + (i + 1) * (60 / 7)
+    line((xa, 39 + i * 1.6), (xb, 39 + i * 1.6), stroke: fig-thin-stroke)
+    line((xb, 39 + i * 1.6), (xb, 39 + (i + 1) * 1.6), stroke: fig-thin-stroke)
+    line((xa, 44 + i * 0.9), (xb, 44 + i * 0.9), stroke: fig-thin-stroke)
+    line((xb, 44 + i * 0.9), (xb, 44 + (i + 1) * 0.9), stroke: fig-thin-stroke)
+  }
+  content((50, 54), text(size: fig-font-size)[Car A])
+  line((49, 52), (43, 45), stroke: fig-thin-stroke, mark: (end: ">"))
+  content((56, 33), text(size: fig-font-size)[Car B])
+  line((55, 35), (47, 39), stroke: fig-thin-stroke, mark: (end: ">"))
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-12 (p.61) 匀速直线 position-time：过原点，(60 s, 30 m)。
+// 纵轴 Position x (meters)：0/10/20/30；横轴 Time (seconds)：0/20/40/60。
+// ---------------------------------------------------------------------------
+#let fig-5-12() = fig-canvas(100, 54, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 8), (16, 49), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 8), (95, 8), stroke: fig-stroke, mark: (end: ">"))
+  for v in (0, 10, 20, 30) {
+    let yy = 8 + v * 1.3
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#v])
+  }
+  for t in (0, 20, 40, 60) {
+    let xx = 16 + t * 1.3
+    line((xx, 8), (xx, 9.4), stroke: fig-thin-stroke)
+    content((xx, 4.5), text(size: fig-font-size)[#t])
+  }
+  content((4, 28), rot(90deg, text(size: fig-font-size)[Position x (meters)]))
+  content((55, 1), text(size: fig-font-size)[Time (seconds)])
+  line((16, 8), (94, 47), stroke: fig-stroke)
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-13 (p.62) 同速但初位置 +10 m：直线 (0,10)→(60,42)。
+// ---------------------------------------------------------------------------
+#let fig-5-13() = fig-canvas(100, 58, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 8), (16, 53), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 8), (95, 8), stroke: fig-stroke, mark: (end: ">"))
+  for v in (0, 10, 20, 30, 40) {
+    let yy = 8 + v * 1.1
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#v])
+  }
+  for t in (0, 20, 40, 60) {
+    let xx = 16 + t * 1.3
+    line((xx, 8), (xx, 9.4), stroke: fig-thin-stroke)
+    content((xx, 4.5), text(size: fig-font-size)[#t])
+  }
+  content((4, 30), rot(90deg, text(size: fig-font-size)[Position x (meters)]))
+  content((55, 1), text(size: fig-font-size)[Time (seconds)])
+  line((16, 19), (94, 54), stroke: fig-stroke)
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-14 (p.62) 负方向匀速：直线 (0,+10)→(60,-25)。横轴刻度标在上方（照原书）。
+// 纵轴 Position x (meters)：+10/0/-10/-20；横轴 Time (seconds)：0/20/40/60。
+// ---------------------------------------------------------------------------
+#let fig-5-14() = fig-canvas(100, 56, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 6), (16, 50), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 34), (95, 34), stroke: fig-stroke, mark: (end: ">"))
+  for v in (10, 0, -10, -20) {
+    let yy = 34 + v * 1.2
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    let lbl = if v > 0 { "+" + str(v) } else { str(v) }
+    content((11.5, yy), text(size: fig-font-size)[#lbl])
+  }
+  for t in (0, 20, 40, 60) {
+    let xx = 16 + t * 1.3
+    line((xx, 34), (xx, 35.4), stroke: fig-thin-stroke)
+    content((xx, 38), text(size: fig-font-size)[#t])
+  }
+  content((4, 30), rot(90deg, text(size: fig-font-size)[Position x (meters)]))
+  content((55, 43), text(size: fig-font-size)[Time (seconds)])
+  line((16, 46), (94, 4), stroke: fig-stroke)
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-15 (p.62) A、B 两物体 position-time 图，t=40 s 处 A 追上 B（x=20 m）。
+// 纵轴 Position x (meters)：0/5/10/15/20/25；横轴 Time (seconds)：0…50。
+// 虚线：t=10 竖线，x=5、x=12.5 两条水平线（照原书）。
+// ---------------------------------------------------------------------------
+#let fig-5-15() = fig-canvas(100, 56, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 10), (16, 50), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 10), (94, 10), stroke: fig-stroke, mark: (end: ">"))
+  for v in (0, 5, 10, 15, 20, 25) {
+    let yy = 10 + v * 1.5
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#v])
+  }
+  for t in (0, 10, 20, 30, 40, 50) {
+    let xx = 16 + t * 1.5
+    line((xx, 10), (xx, 11.4), stroke: fig-thin-stroke)
+    content((xx, 6.5), text(size: fig-font-size)[#t])
+  }
+  content((4, 30), rot(90deg, text(size: fig-font-size)[Position x (meters)]))
+  content((55, 2), text(size: fig-font-size)[Time (seconds)])
+
+  line((31, 10), (31, 28.75), stroke: dashy)
+  line((16, 17.5), (31, 17.5), stroke: dashy)
+  line((16, 28.75), (31, 28.75), stroke: dashy)
+  line((16, 10), (91, 47.5), stroke: fig-stroke)
+  line((16, 25), (91, 47.5), stroke: fig-stroke)
+
+  content((53, 36), text(size: fig-font-size)[B])
+  line((50, 35), (41, 33), stroke: fig-thin-stroke, mark: (end: ">"))
+  content((52, 22), text(size: fig-font-size)[A])
+  line((49, 23), (41, 26), stroke: fig-thin-stroke, mark: (end: ">"))
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-16 (p.63) 斜率越大图越陡：实线 2.5 m/sec、虚线 5.0 m/sec，均自 (0,10) 出发。
+// 纵轴 Position x (meters)：10/20/30；横轴 Time (seconds)：0…5.0。
+// 右侧双箭头标注 20 meters（虚线增量）与 10 meters（实线增量）；底部 4.0 sec elapsed。
+// ---------------------------------------------------------------------------
+#let fig-5-16() = fig-canvas(100, 62, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 8), (16, 58), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 8), (94, 8), stroke: fig-stroke, mark: (end: ">"))
+  for v in (10, 20, 30) {
+    let yy = 8 + (v - 10) * 2.4 + 12
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#v])
+  }
+  for t in (0, 1, 2, 3, 4, 5) {
+    let xx = 16 + t * 14
+    line((xx, 8), (xx, 9.4), stroke: fig-thin-stroke)
+    content((xx, 4.5), text(size: fig-font-size)[#t])
+  }
+  content((4, 32), rot(90deg, text(size: fig-font-size)[Position x (meters)]))
+  content((55, 1), text(size: fig-font-size)[Time (seconds)])
+
+  line((16, 24), (72, 40), stroke: fig-stroke)
+  line((16, 24), (72, 56), stroke: dashy)
+  content((40, 33), text(size: fig-font-size)[2.5 m/sec])
+  content((38, 46), text(size: fig-font-size)[5.0 m/sec])
+
+  line((76, 24), (76, 40), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  content((80, 32), text(size: fig-font-size)[10 meters])
+  line((87, 24), (87, 56), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  content((72, 58), text(size: fig-font-size)[20 meters])
+  content((36, 6), text(size: fig-font-size)[4.0 sec elapsed])
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-17 (p.64) 斜率 = (x2-x1)/(t2-t1)：直线上两点 A、B 及直角三角形虚线。
+// ---------------------------------------------------------------------------
+#let fig-5-17() = fig-canvas(100, 54, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 10), (16, 48), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 10), (92, 10), stroke: fig-stroke, mark: (end: ">"))
+  content((4, 30), rot(90deg, text(size: fig-font-size)[Position x]))
+  content((62, 2), text(size: fig-font-size)[Time (t)])
+
+  line((20, 18), (86, 48), stroke: fig-stroke)
+  line((16, 26), (38, 26), stroke: dashy)
+  line((16, 42), (70, 42), stroke: dashy)
+  line((38, 10), (38, 26), stroke: dashy)
+  line((70, 10), (70, 42), stroke: dashy)
+  line((38, 20), (70, 20), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  content((54, 17), text(size: fig-font-size)[$t_2 - t_1$])
+  line((78, 26), (78, 42), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  content((84, 35), text(size: fig-font-size)[$x_2 - x_1$])
+
+  content((37, 24), text(size: fig-font-size)[$x_1$])
+  content((9, 42), text(size: fig-font-size)[$x_2$])
+  content((38, 7.5), text(size: fig-font-size)[$t_1$])
+  content((70, 7.5), text(size: fig-font-size)[$t_2$])
+  content((33, 28), text(size: fig-font-size)[A])
+  content((68, 44), text(size: fig-font-size)[B])
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-18 (p.64) 同一直线上两组相似三角形（A-C-B 与 A'-C'-B'），斜率处处相同。
+// ---------------------------------------------------------------------------
+#let fig-5-18() = fig-canvas(100, 54, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 10), (16, 48), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 10), (92, 10), stroke: fig-stroke, mark: (end: ">"))
+  content((4, 30), rot(90deg, text(size: fig-font-size)[Position x]))
+  content((62, 2), text(size: fig-font-size)[Time (t)])
+
+  line((20, 16), (90, 48), stroke: fig-stroke)
+  line((34, 22), (72, 22), stroke: dashy)
+  line((72, 22), (72, 40), stroke: dashy)
+  line((48, 29), (62, 29), stroke: dashy)
+  line((62, 29), (62, 36), stroke: dashy)
+
+  for (p, lbl) in (((34, 22), [A]), ((72, 22), [C]), ((72, 40), [B]), ((48, 29), [$A'$]), ((62, 29), [$C'$]), ((62, 36), [$B'$])) {
+    content((p.at(0) - 1, p.at(1) + 2), text(size: fig-font-size)[#lbl])
+  }
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-19 (p.65) 两幅并排：斜率都是 5.0 m/sec，但横轴比例不同故外观陡缓不同。
+// ---------------------------------------------------------------------------
+#let fig-5-19() = fig-canvas(100, 58, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  // (a) 左图：横轴 0…3.0 s
+  line((12, 10), (12, 52), stroke: fig-stroke, mark: (end: ">"))
+  line((12, 10), (62, 10), stroke: fig-stroke, mark: (end: ">"))
+  for v in (5, 10, 15, 20) {
+    let yy = 10 + v * 2
+    line((11.2, yy), (12, yy), stroke: fig-thin-stroke)
+    content((8.5, yy), text(size: fig-font-size)[#v])
+  }
+  for t in (0, 1, 2, 3) {
+    let xx = 12 + t * 16
+    line((xx, 10), (xx, 11.4), stroke: fig-thin-stroke)
+    content((xx, 6.5), text(size: fig-font-size)[#t])
+  }
+  content((3, 31), rot(90deg, text(size: fig-font-size)[Position x (meters)]))
+  content((36, 2), text(size: fig-font-size)[Time (seconds)])
+  line((12, 20), (60, 50), stroke: fig-stroke)
+  for (t, v) in ((1, 10), (2, 15), (3, 20)) {
+    let xx = 12 + t * 16
+    let yy = 10 + v * 2
+    line((12, yy), (xx, yy), stroke: dashy)
+    line((xx, 10), (xx, yy), stroke: dashy)
+  }
+  content((28, 54), text(size: fig-font-size)[Slope = 5.0 m/sec])
+
+  // (b) 右图：横轴压缩到 0…3.0 s（更陡）
+  line((68, 10), (68, 52), stroke: fig-stroke, mark: (end: ">"))
+  line((68, 10), (97, 10), stroke: fig-stroke, mark: (end: ">"))
+  for v in (5, 10, 15, 20) {
+    let yy = 10 + v * 2
+    line((67.2, yy), (68, yy), stroke: fig-thin-stroke)
+    content((64.5, yy), text(size: fig-font-size)[#v])
+  }
+  for t in (0, 3) {
+    let xx = 68 + t * 9
+    line((xx, 10), (xx, 11.4), stroke: fig-thin-stroke)
+    content((xx, 6.5), text(size: fig-font-size)[#t])
+  }
+  content((59, 31), rot(90deg, text(size: fig-font-size)[Position x (meters)]))
+  line((68, 20), (95, 50), stroke: fig-stroke)
+  line((68, 50), (95, 50), stroke: dashy)
+  line((95, 10), (95, 50), stroke: dashy)
+  content((80, 54), text(size: fig-font-size)[Slope = 5.0 m/sec])
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-20 (p.65) 一次完整行车：0–0.20 hr 匀速前进至 6 mi，0.20–0.50 hr 停止，
+// 0.50–0.80 hr 匀速返回原点。纵轴 Position x (miles)：0/2/4/6/8。
+// ---------------------------------------------------------------------------
+#let fig-5-20() = fig-canvas(100, 52, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 8), (16, 46), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 8), (96, 8), stroke: fig-stroke, mark: (end: ">"))
+  for v in (0, 2, 4, 6, 8) {
+    let yy = 8 + v * 4
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#v])
+  }
+  for (idx, lbl) in ("0.00", "0.20", "0.40", "0.60", "0.80").enumerate() {
+    let xx = 16 + idx * 20
+    line((xx, 8), (xx, 9.4), stroke: fig-thin-stroke)
+    content((xx, 4.5), text(size: fig-font-size)[#lbl])
+  }
+  content((4, 27), rot(90deg, text(size: fig-font-size)[Position x (miles)]))
+  content((55, 1), text(size: fig-font-size)[Time (hours)])
+
+  line((16, 8), (36, 32), (66, 32), (96, 8), stroke: fig-stroke)
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-21 (p.66) 由 5-20 导出的速度-时间图：0–0.20 hr 为 +30 mi/hr，
+// 0.20–0.50 hr 为 0，0.50–0.80 hr 为 -20 mi/hr。纵轴 -20/0/20/40；横轴 0.20/0.40/0.60。
+// ---------------------------------------------------------------------------
+#let fig-5-21() = fig-canvas(100, 56, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 8), (16, 52), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 28), (96, 28), stroke: fig-stroke, mark: (end: ">"))
+  for v in (40, 20, 0, -20) {
+    let yy = 28 + v * 0.7
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#v])
+  }
+  for (idx, lbl) in ("0.20", "0.40", "0.60").enumerate() {
+    let xx = 36 + idx * 20
+    line((xx, 28), (xx, 29.4), stroke: fig-thin-stroke)
+    content((xx, 24.5), text(size: fig-font-size)[#lbl])
+  }
+  content((4, 30), rot(90deg, text(size: fig-font-size)[Velocity (mi/hr)]))
+  content((70, 22), text(size: fig-font-size)[Time (hours)])
+
+  line((16, 49), (36, 49), (36, 28), (66, 28), (66, 14), (96, 14), (96, 28), stroke: fig-stroke)
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-22 (p.67，通栏) 连续变化速度的 position-time 图，S 形曲线；
+// 虚线矩形框标出 t=50 s 附近放大区，圈出切点。纵轴 0…50 m，横轴 0…100 s。
+// ---------------------------------------------------------------------------
+#let fig-5-22() = fig-canvas(100, 60, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 10), (16, 55), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 10), (96, 10), stroke: fig-stroke, mark: (end: ">"))
+  for v in (0, 10, 20, 30, 40, 50) {
+    let yy = 10 + v * 0.9
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#v])
+  }
+  for t in (0, 20, 40, 60, 80, 100) {
+    let xx = 16 + t * 0.8
+    line((xx, 10), (xx, 11.4), stroke: fig-thin-stroke)
+    content((xx, 6.5), text(size: fig-font-size)[#t])
+  }
+  content((4, 33), rot(90deg, text(size: fig-font-size)[Position x (meters)]))
+  content((60, 2), text(size: fig-font-size)[Time (seconds)])
+
+  line((16, 15.4), (24, 16.3), (32, 18.1), (40, 21.7), (48, 28), (52, 37), (56, 44.2), (60, 46), (64, 46.5), (80, 47.8), (88, 54.1), stroke: fig-stroke)
+  line((52, 38.8), (60, 38.8), (60, 46), (52, 46), close: true, stroke: dashy)
+  circle((56, 44.2), radius: 0.9, stroke: fig-stroke, fill: white)
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-23 (p.67，通栏) 虚线框区域放大十倍：横轴 45–55 s（每 2 s），
+// 纵轴 33.0–40.0 m（每 1.0 m），曲线凹向下，圈出 t=50 s 的点。
+// ---------------------------------------------------------------------------
+#let fig-5-23() = fig-canvas(100, 60, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 10), (16, 56), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 10), (96, 10), stroke: fig-stroke, mark: (end: ">"))
+  for v in range(33, 41) {
+    let yy = 10 + (v - 33) * 5.75
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#(str(v) + ".0")])
+  }
+  for t in (45, 47, 49, 51, 53, 55) {
+    let xx = 16 + (t - 45) * 8
+    line((xx, 10), (xx, 11.4), stroke: fig-thin-stroke)
+    content((xx, 6.5), text(size: fig-font-size)[#t])
+  }
+  content((4, 34), rot(90deg, text(size: fig-font-size)[Position x (meters)]))
+  content((60, 2), text(size: fig-font-size)[Time (seconds)])
+
+  line((16, 12.3), (32, 24), (48, 35.2), (64, 43), (80, 49), (96, 53), stroke: fig-stroke)
+  circle((56, 40.9), radius: 0.9, stroke: fig-stroke, fill: white)
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-24 (p.68，通栏) 放大一百倍：横轴 49.5–50.5 s，纵轴 38.2–38.7 m。
+// 近乎直线的一段曲线，取点 1（t=49.86, x=38.42）与点 2（t=50.16, x=38.58），
+// 虚线直角三角形标出 Δt 与 Δx。
+// ---------------------------------------------------------------------------
+#let fig-5-24() = fig-canvas(100, 60, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 10), (16, 55), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 10), (96, 10), stroke: fig-stroke, mark: (end: ">"))
+  for v in (38.2, 38.3, 38.4, 38.5, 38.6, 38.7) {
+    let yy = 10 + (v - 38.2) * 72
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#(str(v))])
+  }
+  for t in (49.5, 50.0, 50.5) {
+    let xx = 16 + (t - 49.5) * 80
+    line((xx, 10), (xx, 11.4), stroke: fig-thin-stroke)
+    content((xx, 6.5), text(size: fig-font-size)[#(str(t))])
+  }
+  content((4, 33), rot(90deg, text(size: fig-font-size)[Position x (meters)]))
+  content((60, 2), text(size: fig-font-size)[Time (seconds)])
+
+  line((16, 10), (56, 27.8), (96, 46), stroke: fig-stroke)
+  let p1 = (44.8, 25.8)
+  let p2 = (68.8, 37.4)
+  circle(p1, radius: 0.9, stroke: fig-stroke, fill: white)
+  circle(p2, radius: 0.9, stroke: fig-stroke, fill: white)
+  circle((56, 29.8), radius: 0.8, stroke: fig-stroke, fill: white)
+  line((p1.at(0), p1.at(1)), (p2.at(0), p1.at(1)), stroke: fig-thin-stroke)
+  line((p2.at(0), p1.at(1)), (p2.at(0), p2.at(1)), stroke: fig-thin-stroke)
+  content((50, 22.5), text(size: fig-font-size)[Point 1])
+  content((71, 40.5), text(size: fig-font-size)[Point 2])
+  content((56, 24), text(size: fig-font-size)[$Delta t$])
+  content((70, 31), text(size: fig-font-size)[$Delta x$])
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-25 (p.69，通栏) 同 5-22 的 S 形曲线，在 t=50 s 处作切线；
+// 切线上取点 1（t≈10, x≈16）与点 2（t≈70, x=50），虚线读出 Δt=60 s、Δx=32 m。
+// ---------------------------------------------------------------------------
+#let fig-5-25() = fig-canvas(100, 60, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 10), (16, 55), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 10), (96, 10), stroke: fig-stroke, mark: (end: ">"))
+  for v in (0, 10, 20, 30, 40, 50) {
+    let yy = 10 + v * 0.9
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#v])
+  }
+  for t in (0, 20, 40, 60, 80, 100) {
+    let xx = 16 + t * 0.8
+    line((xx, 10), (xx, 11.4), stroke: fig-thin-stroke)
+    content((xx, 6.5), text(size: fig-font-size)[#t])
+  }
+  content((4, 33), rot(90deg, text(size: fig-font-size)[Position x (meters)]))
+  content((60, 2), text(size: fig-font-size)[Time (seconds)])
+
+  line((16, 15.4), (24, 16.3), (32, 18.1), (40, 21.7), (48, 28), (52, 37), (56, 44.2), (60, 46), (64, 46.5), (80, 47.8), (88, 54.1), stroke: fig-stroke)
+  line((24, 24.4), (72, 55), stroke: fig-stroke)
+  line((16, 24.4), (24, 24.4), stroke: dashy)
+  line((24, 10), (24, 24.4), stroke: dashy)
+  line((16, 55), (72, 55), stroke: dashy)
+  line((72, 10), (72, 55), stroke: dashy)
+  circle((24, 24.4), radius: 0.9, stroke: fig-stroke, fill: white)
+  circle((72, 55), radius: 0.9, stroke: fig-stroke, fill: white)
+  content((17, 27), text(size: fig-font-size)[Point 1])
+  content((73, 56), text(size: fig-font-size)[Point 2])
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-26 (p.70，通栏) 一百倍放大：曲线与切线在切点附近几乎重合。
+// ---------------------------------------------------------------------------
+#let fig-5-26() = fig-canvas(100, 60, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 10), (16, 55), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 10), (96, 10), stroke: fig-stroke, mark: (end: ">"))
+  for v in (38.2, 38.3, 38.4, 38.5, 38.6, 38.7) {
+    let yy = 10 + (v - 38.2) * 72
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#(str(v))])
+  }
+  for t in (49.5, 50.0, 50.5) {
+    let xx = 16 + (t - 49.5) * 80
+    line((xx, 10), (xx, 11.4), stroke: fig-thin-stroke)
+    content((xx, 6.5), text(size: fig-font-size)[#(str(t))])
+  }
+  content((4, 33), rot(90deg, text(size: fig-font-size)[Position x (meters)]))
+  content((60, 2), text(size: fig-font-size)[Time (seconds)])
+
+  line((16, 10), (56, 27.8), (96, 46), stroke: fig-stroke)
+  line((16, 9), (96, 47), stroke: fig-thin-stroke)
+  circle((56, 28.8), radius: 0.9, stroke: fig-stroke, fill: white)
+  content((24, 41), text(size: fig-font-size)[Tangent])
+  line((33, 40), (44, 35), stroke: fig-thin-stroke, mark: (end: ">"))
+  content((66, 33), text(size: fig-font-size)[Point of tangency])
+  line((65, 32), (58, 29.5), stroke: fig-thin-stroke, mark: (end: ">"))
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-27 (p.70) 平均速度是端点连线（弦）的斜率：曲线上两点间的弦，
+// 虚线标出 Δx 与 Δt。纵轴 Position x (meters)：0/10/20/30；横轴 Time (seconds)：0/20/40。
+// ---------------------------------------------------------------------------
+#let fig-5-27() = fig-canvas(100, 56, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 8), (16, 50), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 8), (95, 8), stroke: fig-stroke, mark: (end: ">"))
+  for v in (0, 10, 20, 30) {
+    let yy = 8 + v * 1.3
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#v])
+  }
+  for t in (0, 20, 40) {
+    let xx = 16 + t * 1.9
+    line((xx, 8), (xx, 9.4), stroke: fig-thin-stroke)
+    content((xx, 4.5), text(size: fig-font-size)[#t])
+  }
+  content((4, 29), rot(90deg, text(size: fig-font-size)[Position x (meters)]))
+  content((58, 1), text(size: fig-font-size)[Time (seconds)])
+
+  line((16, 17), (30, 24), (40, 38), (54, 45), (70, 49), (92, 52), stroke: fig-stroke)
+  line((30, 25), (77, 49), stroke: fig-stroke)
+  circle((30, 25), radius: 0.9, stroke: fig-stroke, fill: white)
+  circle((77, 49), radius: 0.9, stroke: fig-stroke, fill: white)
+  line((28, 25), (28, 49), stroke: dashy)
+  line((28, 49), (77, 49), stroke: dashy)
+  content((20, 37), rot(90deg, text(size: fig-font-size)[$Delta x$]))
+  content((52, 11), text(size: fig-font-size)[$Delta t$])
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-28 (p.71) 从静止匀加速：直线 (0,0)→(10 s,50 mi/hr)，虚线标末点。
+// ---------------------------------------------------------------------------
+#let fig-5-28() = fig-canvas(100, 56, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 10), (16, 52), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 10), (95, 10), stroke: fig-stroke, mark: (end: ">"))
+  for v in (0, 10, 20, 30, 40, 50) {
+    let yy = 10 + v * 0.8
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#v])
+  }
+  for t in (0, 2, 4, 6, 8, 10) {
+    let xx = 16 + t * 7.6
+    line((xx, 10), (xx, 11.4), stroke: fig-thin-stroke)
+    content((xx, 6.5), text(size: fig-font-size)[#t])
+  }
+  content((4, 31), rot(90deg, text(size: fig-font-size)[Velocity (mi/hr)]))
+  content((60, 2), text(size: fig-font-size)[Time (seconds)])
+
+  line((16, 10), (92, 50), stroke: fig-stroke)
+  line((16, 50), (92, 50), stroke: dashy)
+  line((92, 10), (92, 50), stroke: dashy)
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-29 (p.71) 汽车在 t=0 已有 10 mi/hr，30 s 后达 55 mi/hr。
+// ---------------------------------------------------------------------------
+#let fig-5-29() = fig-canvas(100, 56, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 10), (16, 52), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 10), (96, 10), stroke: fig-stroke, mark: (end: ">"))
+  for v in (0, 10, 20, 30, 40, 50) {
+    let yy = 10 + v * 0.8
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#v])
+  }
+  for t in (0, 10, 20, 30, 40) {
+    let xx = 16 + t * 2
+    line((xx, 10), (xx, 11.4), stroke: fig-thin-stroke)
+    content((xx, 6.5), text(size: fig-font-size)[#t])
+  }
+  content((4, 31), rot(90deg, text(size: fig-font-size)[Velocity (mi/hr)]))
+  content((62, 2), text(size: fig-font-size)[Time (seconds)])
+
+  line((16, 18), (76, 54), stroke: fig-stroke)
+  line((16, 54), (76, 54), stroke: dashy)
+  line((76, 10), (76, 54), stroke: dashy)
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-30 (p.71) 减速：直线 (0,40)→(60 s,-10 mi/hr)，负斜率。
+// ---------------------------------------------------------------------------
+#let fig-5-30() = fig-canvas(100, 58, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 32), (16, 54), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 32), (95, 32), stroke: fig-stroke, mark: (end: ">"))
+  for v in (-20, -10, 0, 10, 20, 30, 40, 50) {
+    let yy = 32 + v * 0.55
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#v])
+  }
+  for t in (0, 10, 20, 30, 40, 50, 60) {
+    let xx = 16 + t * 1.3
+    line((xx, 32), (xx, 33.4), stroke: fig-thin-stroke)
+    content((xx, 28.5), text(size: fig-font-size)[#t])
+  }
+  content((4, 44), rot(90deg, text(size: fig-font-size)[Velocity (mi/hr)]))
+  content((62, 24), text(size: fig-font-size)[Time (seconds)])
+
+  line((16, 54), (94, 26.5), stroke: fig-stroke)
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-31 (p.72) (a)(b) 上下两幅：速度曲线上取两点作切线，Δt=20 s、Δv=30 m/sec。
+// (a) 切点处切线正斜率（加速）；(b) 负斜率（减速）。
+// ---------------------------------------------------------------------------
+#let fig-5-31() = fig-canvas(100, 116, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  // (a) 正加速度
+  line((16, 64), (16, 110), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 68), (95, 68), stroke: fig-stroke, mark: (end: ">"))
+  for v in (0, 10, 20, 30, 40, 50) {
+    let yy = 68 + v * 0.7
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#v])
+  }
+  for t in (0, 10, 20, 30, 40) {
+    let xx = 16 + t * 1.8
+    line((xx, 68), (xx, 69.4), stroke: fig-thin-stroke)
+    content((xx, 64.5), text(size: fig-font-size)[#t])
+  }
+  content((4, 89), rot(90deg, text(size: fig-font-size)[Velocity (m/sec)]))
+  content((60, 60), text(size: fig-font-size)[Time (seconds)])
+  line((34, 82), (70, 103), stroke: fig-stroke)
+  line((28, 70), (40, 74), (52, 84), (64, 90), (88, 98), stroke: fig-stroke)
+  line((34, 82), (34, 68), stroke: dashy)
+  line((16, 103), (70, 103), stroke: dashy)
+  line((78, 82), (78, 103), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  content((80, 93), text(size: fig-font-size)[$Delta v$ = 30 m/sec])
+  line((34, 113), (70, 113), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  content((39, 116), text(size: fig-font-size)[$Delta t$ = 20 sec])
+  content((31, 84), text(size: fig-font-size)[1])
+  content((70, 104), text(size: fig-font-size)[2])
+
+  // (b) 负加速度
+  line((16, 14), (16, 56), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 14), (95, 14), stroke: fig-stroke, mark: (end: ">"))
+  for v in (0, 10, 20, 30, 40, 50) {
+    let yy = 14 + v * 0.7
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#v])
+  }
+  for t in (0, 10, 20, 30, 40) {
+    let xx = 16 + t * 1.8
+    line((xx, 14), (xx, 15.4), stroke: fig-thin-stroke)
+    content((xx, 10.5), text(size: fig-font-size)[#t])
+  }
+  content((4, 35), rot(90deg, text(size: fig-font-size)[Velocity (m/sec)]))
+  content((60, 6), text(size: fig-font-size)[Time (seconds)])
+  line((52, 49), (88, 28), stroke: fig-stroke)
+  line((40, 46), (52, 44), (64, 40), (76, 32), (88, 24), stroke: fig-stroke)
+  line((16, 49), (52, 49), stroke: dashy)
+  line((52, 14), (52, 49), stroke: dashy)
+  line((44, 28), (44, 49), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  content((46, 39), text(size: fig-font-size)[$Delta v$ = 30 m/sec])
+  line((52, 54), (88, 54), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  content((56, 57), text(size: fig-font-size)[$Delta t$ = 20 sec])
+  content((51, 50), text(size: fig-font-size)[1])
+  content((87, 29), text(size: fig-font-size)[2])
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-32 (p.73) 匀加速 v-t 图：梯形阴影为位移，右侧标 v_f - v_i，底部标 t。
+// ---------------------------------------------------------------------------
+#let fig-5-32() = fig-canvas(100, 56, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 10), (16, 50), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 10), (94, 10), stroke: fig-stroke, mark: (end: ">"))
+  content((4, 30), rot(90deg, text(size: fig-font-size)[Velocity]))
+  content((62, 2), text(size: fig-font-size)[Time (t)])
+
+  line((20, 18), (85, 48), stroke: fig-stroke)
+  line((38, 10), (70, 10), (70, 42), (38, 26), close: true, fill: shade, stroke: none)
+  line((16, 26), (38, 26), stroke: dashy)
+  line((16, 42), (70, 42), stroke: dashy)
+  line((38, 10), (38, 26), stroke: dashy)
+  line((70, 10), (70, 42), stroke: dashy)
+  line((38, 19), (70, 19), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  content((54, 16), text(size: fig-font-size)[t])
+  line((79, 26), (79, 42), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  content((82, 35), text(size: fig-font-size)[$v_f - v_i$])
+  content((10, 26), text(size: fig-font-size)[$v_i$])
+  content((10, 42), text(size: fig-font-size)[$v_f$])
+  content((38, 7.5), text(size: fig-font-size)[$t_i$])
+  content((70, 7.5), text(size: fig-font-size)[$t_f$])
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-33 (p.74) v-t 图两种用途：t_i 到 t_f 曲线下面积为位移；t 处切线斜率为瞬时加速度。
+// 曲线先缓升、过峰、下谷后直线上升；虚线标 v1/v2 与 t1/t/t2；阴影在 ti 到 tf 之间。
+// ---------------------------------------------------------------------------
+#let fig-5-33() = fig-canvas(100, 56, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 10), (16, 50), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 10), (96, 10), stroke: fig-stroke, mark: (end: ">"))
+  content((4, 30), rot(90deg, text(size: fig-font-size)[Velocity]))
+  content((60, 2), text(size: fig-font-size)[Time])
+
+  line((16, 17), (28, 25), (40, 36), (50, 39), (62, 33), (75, 23), (86, 33), (96, 50), stroke: fig-stroke)
+  line((75, 10), (94, 10), (94, 50), (75, 23), close: true, fill: shade, stroke: none)
+  line((28, 26), (70, 44), stroke: fig-stroke)
+  line((16, 26), (28, 26), stroke: dashy)
+  line((16, 44), (70, 44), stroke: dashy)
+  line((28, 10), (28, 26), stroke: dashy)
+  line((45, 10), (45, 35), stroke: dashy)
+  line((70, 10), (70, 44), stroke: dashy)
+  content((10, 26), text(size: fig-font-size)[$v_1$])
+  content((10, 44), text(size: fig-font-size)[$v_2$])
+  for (x, lbl) in ((28, [$t_1$]), (45, [t]), (70, [$t_2$]), (75, [$t_i$]), (94, [$t_f$])) {
+    content((x, 7), text(size: fig-font-size)[#lbl])
+  }
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-34 (p.75) position-time 曲线：端点连线（弦）的斜率即速度 v=(x2-x1)/(t2-t1)。
+// ---------------------------------------------------------------------------
+#let fig-5-34() = fig-canvas(100, 52, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 8), (16, 46), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 8), (96, 8), stroke: fig-stroke, mark: (end: ">"))
+  content((4, 27), rot(90deg, text(size: fig-font-size)[Position x]))
+  content((60, 1), text(size: fig-font-size)[Time])
+
+  line((16, 16), (30, 30), (45, 34), (58, 28), (70, 30), (86, 42), (96, 48), stroke: fig-stroke)
+  line((58, 28), (90, 46), stroke: fig-stroke)
+  line((16, 28), (58, 28), stroke: dashy)
+  line((16, 46), (90, 46), stroke: dashy)
+  line((58, 8), (58, 28), stroke: dashy)
+  line((90, 8), (90, 46), stroke: dashy)
+  content((10, 28), text(size: fig-font-size)[$x_1$])
+  content((10, 46), text(size: fig-font-size)[$x_2$])
+  content((58, 4.5), text(size: fig-font-size)[$t_1$])
+  content((90, 4.5), text(size: fig-font-size)[$t_2$])
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-35 (p.76, For Problem 5) (a)(b)(c) 三幅速度-时间小图，轴上只有 +/0/- 与 tf。
+// (a) 速度由正穿零变负；(b) 三角脉冲（正）；(c) V 形速度（恒正）。
+// ---------------------------------------------------------------------------
+#let fig-5-35() = fig-canvas(100, 46, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  // (a)
+  line((16, 6), (16, 42), stroke: fig-stroke, mark: (end: ">"))
+  line((12, 24), (42, 24), stroke: fig-stroke, mark: (end: ">"))
+  content((16, 44), text(size: fig-font-size)[+])
+  content((12, 24), text(size: fig-font-size)[0])
+  content((16, 5), text(size: fig-font-size)[-])
+  content((40, 20), text(size: fig-font-size)[$t_f$])
+  line((16, 37), (40, 10), stroke: fig-stroke)
+  content((3, 26), rot(90deg, text(size: fig-font-size)[Velocity]))
+  content((26, 2), text(size: fig-font-size)[Time])
+  content((28, 44), text(size: fig-font-size)[(a)])
+
+  // (b)
+  line((50, 6), (50, 42), stroke: fig-stroke, mark: (end: ">"))
+  line((46, 24), (76, 24), stroke: fig-stroke, mark: (end: ">"))
+  content((50, 44), text(size: fig-font-size)[+])
+  content((46, 24), text(size: fig-font-size)[0])
+  content((50, 5), text(size: fig-font-size)[-])
+  content((74, 20), text(size: fig-font-size)[$t_f$])
+  line((50, 24), (62, 38), (74, 24), stroke: fig-stroke)
+  content((37, 26), rot(90deg, text(size: fig-font-size)[Velocity]))
+  content((60, 2), text(size: fig-font-size)[Time])
+  content((62, 44), text(size: fig-font-size)[(b)])
+
+  // (c)
+  line((84, 6), (84, 42), stroke: fig-stroke, mark: (end: ">"))
+  line((80, 24), (98, 24), stroke: fig-stroke, mark: (end: ">"))
+  content((84, 44), text(size: fig-font-size)[+])
+  content((80, 24), text(size: fig-font-size)[0])
+  content((84, 5), text(size: fig-font-size)[-])
+  content((96, 20), text(size: fig-font-size)[$t_f$])
+  line((84, 37), (91, 24), (98, 37), stroke: fig-stroke)
+  content((71, 26), rot(90deg, text(size: fig-font-size)[Velocity]))
+  content((90, 2), text(size: fig-font-size)[Time])
+  content((91, 44), text(size: fig-font-size)[(c)])
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-36 (p.76, For Problem 7) 网格纸上的速度曲线，趋向 70 mi/hr。
+// 纵轴 Velocity (mi/hr)：0…80（每 10）；横轴 Time (hours)：0.00…0.18（每 0.02）。
+// ---------------------------------------------------------------------------
+#let fig-5-36() = fig-canvas(100, 58, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  for v in (0, 10, 20, 30, 40, 50, 60, 70, 80) {
+    let yy = 10 + v * 0.5
+    line((16, yy), (95, yy), stroke: fig-thin-stroke)
+    content((13, yy), text(size: fig-font-size)[#v])
+  }
+  for (idx, t) in (0.00, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.14, 0.16, 0.18).enumerate() {
+    let xx = 16 + idx * 8.8
+    line((xx, 10), (xx, 50), stroke: fig-thin-stroke)
+    content((xx, 6.5), text(size: fig-font-size)[#(str(t))])
+  }
+  line((16, 10), (16, 52), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 10), (96, 10), stroke: fig-stroke, mark: (end: ">"))
+  content((4, 30), rot(90deg, text(size: fig-font-size)[Velocity (mi/hr)]))
+  content((58, 2), text(size: fig-font-size)[Time (hours)])
+
+  line((16, 12.5), (26.4, 25), (36.8, 35), (47.2, 41), (57.6, 44), (68, 45), (95, 45), stroke: fig-stroke)
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-37 (p.76, For Problem 8) car A 从静止加速至 60 mi/hr 后匀速；car B 恒 40 mi/hr。
+// 纵轴 Velocity (mi/hr)：0…80（每 10）；横轴 Time (hours)：0…0.018（每 0.002）。
+// ---------------------------------------------------------------------------
+#let fig-5-37() = fig-canvas(100, 58, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 10), (16, 52), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 10), (96, 10), stroke: fig-stroke, mark: (end: ">"))
+  for v in (0, 10, 20, 30, 40, 50, 60, 70, 80) {
+    let yy = 10 + v * 0.5
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#v])
+  }
+  for (idx, t) in (0.000, 0.002, 0.004, 0.006, 0.008, 0.010, 0.012, 0.014, 0.016, 0.018).enumerate() {
+    let xx = 16 + idx * 8.8
+    line((xx, 10), (xx, 11.4), stroke: fig-thin-stroke)
+    content((xx, 6.5), text(size: fig-font-size)[#(str(t))])
+  }
+  content((4, 30), rot(90deg, text(size: fig-font-size)[Velocity (mi/hr)]))
+  content((58, 2), text(size: fig-font-size)[Time (hours)])
+
+  line((16, 10), (60, 40), (95, 40), stroke: fig-stroke)
+  line((16, 30), (95, 30), stroke: fig-stroke)
+  content((66, 45), text(size: fig-font-size)[car A])
+  line((65, 43), (61, 40), stroke: fig-thin-stroke, mark: (end: ">"))
+  content((66, 27), text(size: fig-font-size)[car B])
+  line((65, 28), (60, 30), stroke: fig-thin-stroke, mark: (end: ">"))
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-38 (p.77, For Problem 10) 平行四边形状 position-time 折线（右斜边向左下，时间为倒退的疑点）。
+// 纵轴 Position (miles)：0/25/50；横轴 Time (hours)：0/1/2/3。
+// ---------------------------------------------------------------------------
+#let fig-5-38() = fig-canvas(100, 56, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 10), (16, 50), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 10), (95, 10), stroke: fig-stroke, mark: (end: ">"))
+  for v in (0, 25, 50) {
+    let yy = 10 + v * 0.7
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#v])
+  }
+  for t in (0, 1, 2, 3) {
+    let xx = 16 + t * 25
+    line((xx, 10), (xx, 11.4), stroke: fig-thin-stroke)
+    content((xx, 6.5), text(size: fig-font-size)[#t])
+  }
+  content((4, 30), rot(90deg, text(size: fig-font-size)[Position (miles)]))
+  content((60, 2), text(size: fig-font-size)[Time (hours)])
+
+  line((16, 10), (41, 45), (73.5, 45), (66, 10), (16, 10), stroke: fig-stroke)
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-39 (p.78, For Problem 12) (a)(b)(c)(d) 四幅小图，求斜率。
+// (a) Position-Time（miles/hours）；(b) Position-Time（无单位标，0–6/0–6）；
+// (c) Position-Gasoline consumed（miles/gallons）；(d) Weight-Weeks of dieting（pounds/weeks）。
+// ---------------------------------------------------------------------------
+#let fig-5-39() = fig-canvas(100, 108, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  // (a)
+  line((14, 58), (14, 103), stroke: fig-stroke, mark: (end: ">"))
+  line((14, 58), (54, 58), stroke: fig-stroke, mark: (end: ">"))
+  for v in (0, 10, 20, 30, 40, 50, 60) {
+    let yy = 58 + v * 0.7
+    line((13.2, yy), (14, yy), stroke: fig-thin-stroke)
+    content((11, yy), text(size: fig-font-size)[#v])
+  }
+  for (idx, t) in ("0.00", "0.20", "0.40", "0.60", "0.80", "1.00").enumerate() {
+    let xx = 14 + idx * 7.6
+    line((xx, 58), (xx, 59.4), stroke: fig-thin-stroke)
+  }
+  content((4, 82), rot(90deg, text(size: fig-font-size)[Position (miles)]))
+  content((33, 55), text(size: fig-font-size)[Time (hours)])
+  line((14, 58), (52, 99), stroke: fig-stroke)
+  line((14, 99), (52, 99), stroke: dashy)
+  line((52, 58), (52, 99), stroke: dashy)
+  content((34, 105), text(size: fig-font-size)[(a)])
+
+  // (b)
+  line((62, 58), (62, 103), stroke: fig-stroke, mark: (end: ">"))
+  line((62, 58), (96, 58), stroke: fig-stroke, mark: (end: ">"))
+  for v in range(1, 7) {
+    let yy = 58 + v * 7
+    line((61.2, yy), (62, yy), stroke: fig-thin-stroke)
+    content((59, yy), text(size: fig-font-size)[#v])
+  }
+  for t in range(1, 7) {
+    let xx = 62 + t * 5.3
+    line((xx, 58), (xx, 59.4), stroke: fig-thin-stroke)
+    content((xx, 54.5), text(size: fig-font-size)[#t])
+  }
+  content((79, 102), text(size: fig-font-size)[Position])
+  line((62, 72), (94, 100), stroke: fig-stroke)
+  line((62, 100), (94, 100), stroke: dashy)
+  line((94, 58), (94, 100), stroke: dashy)
+  content((94, 106), text(size: fig-font-size)[(b)])
+
+  // (c)
+  line((14, 8), (14, 53), stroke: fig-stroke, mark: (end: ">"))
+  line((14, 8), (54, 8), stroke: fig-stroke, mark: (end: ">"))
+  for v in (0, 10, 20, 30, 40, 50) {
+    let yy = 8 + v * 0.85
+    line((13.2, yy), (14, yy), stroke: fig-thin-stroke)
+    content((11, yy), text(size: fig-font-size)[#v])
+  }
+  for t in range(0, 4) {
+    let xx = 14 + t * 12.5
+    line((xx, 8), (xx, 9.4), stroke: fig-thin-stroke)
+    content((xx, 4.5), text(size: fig-font-size)[#t])
+  }
+  content((4, 32), rot(90deg, text(size: fig-font-size)[Position (miles)]))
+  content((32, 2), text(size: fig-font-size)[Gasoline consumed (gallons)])
+  line((14, 8), (51.5, 46.25), stroke: fig-stroke)
+  line((14, 46.25), (51.5, 46.25), stroke: dashy)
+  line((51.5, 8), (51.5, 46.25), stroke: dashy)
+  content((50, 56), text(size: fig-font-size)[(c)])
+
+  // (d)
+  line((62, 8), (62, 53), stroke: fig-stroke, mark: (end: ">"))
+  line((62, 8), (96, 8), stroke: fig-stroke, mark: (end: ">"))
+  for v in (190, 195, 200) {
+    let yy = 8 + (v - 190) * 1.5
+    line((61.2, yy), (62, yy), stroke: fig-thin-stroke)
+    content((58, yy), text(size: fig-font-size)[#v])
+  }
+  for t in range(0, 5) {
+    let xx = 62 + t * 6.8
+    line((xx, 8), (xx, 9.4), stroke: fig-thin-stroke)
+    content((xx, 4.5), text(size: fig-font-size)[#t])
+  }
+  content((79, 52), text(size: fig-font-size)[Weight (pounds)])
+  content((78, 2), text(size: fig-font-size)[Weeks of dieting])
+  line((62, 23), (79, 8), stroke: fig-stroke)
+  content((94, 56), text(size: fig-font-size)[(d)])
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-40 (p.78, For Problem 13) position-time 折线：0–0.50 hr 缓升，0.50–1.00 hr 变陡。
+// ---------------------------------------------------------------------------
+#let fig-5-40() = fig-canvas(100, 54, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  line((16, 10), (16, 50), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 10), (96, 10), stroke: fig-stroke, mark: (end: ">"))
+  for v in (0, 10, 20, 30, 40, 50, 60) {
+    let yy = 10 + v * 0.6
+    line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
+    content((12.5, yy), text(size: fig-font-size)[#v])
+  }
+  for (idx, lbl) in ("0.00", "0.10", "0.20", "0.30", "0.40", "0.50", "0.60", "0.70", "0.80", "0.90", "1.00").enumerate() {
+    let xx = 16 + idx * 7.8
+    if calc.rem(idx, 2) == 0 {
+      content((xx, 6.5), text(size: fig-font-size)[#lbl])
+    }
+  }
+  content((4, 30), rot(90deg, text(size: fig-font-size)[Position (miles)]))
+  content((58, 2), text(size: fig-font-size)[Time (hours)])
+
+  line((16, 10), (55, 19), (94, 37), stroke: fig-stroke)
+  line((16, 19), (55, 19), stroke: dashy)
+  line((55, 10), (55, 19), stroke: dashy)
+  line((16, 37), (94, 37), stroke: dashy)
+  line((94, 10), (94, 37), stroke: dashy)
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-41 (p.79, For Problem 14) 网格上自行车往返 position-time 折线，峰值 5 miles。
+// ---------------------------------------------------------------------------
+#let fig-5-41() = fig-canvas(100, 60, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  for v in range(0, 6) {
+    let yy = 10 + v * 7
+    line((16, yy), (96, yy), stroke: fig-thin-stroke)
+    content((13, yy), text(size: fig-font-size)[#v])
+  }
+  for (idx, t) in (0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6).enumerate() {
+    let xx = 16 + idx * 10
+    line((xx, 10), (xx, 45), stroke: fig-thin-stroke)
+    content((xx, 6.5), text(size: fig-font-size)[#(str(t))])
+  }
+  line((16, 10), (16, 47), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 10), (96, 10), stroke: fig-stroke, mark: (end: ">"))
+  content((4, 28), rot(90deg, text(size: fig-font-size)[Position (miles)]))
+  content((60, 2), text(size: fig-font-size)[Time (hours)])
+
+  line((16, 10), (35.2, 31), (42.4, 45), (54.4, 45), (78.4, 31), (88, 10), stroke: fig-stroke)
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-42 (p.79, For Problem 16) 网格上 position-time 曲线（求最大速度等）。
+// 纵轴 Position (miles)：0…60（每 10）；横轴 Time (hours)：0…2.0（每 0.2）。
+// ---------------------------------------------------------------------------
+#let fig-5-42() = fig-canvas(100, 58, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  for v in (0, 10, 20, 30, 40, 50, 60) {
+    let yy = 10 + v * 0.6
+    line((16, yy), (94, yy), stroke: fig-thin-stroke)
+    content((13, yy), text(size: fig-font-size)[#v])
+  }
+  for (idx, t) in (0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0).enumerate() {
+    let xx = 16 + idx * 7.8
+    line((xx, 10), (xx, 46), stroke: fig-thin-stroke)
+    content((xx, 6.5), text(size: fig-font-size)[#(str(t))])
+  }
+  line((16, 10), (16, 48), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 10), (95, 10), stroke: fig-stroke, mark: (end: ">"))
+  content((4, 28), rot(90deg, text(size: fig-font-size)[Position (miles)]))
+  content((58, 2), text(size: fig-font-size)[Time (hours)])
+
+  line((16, 10), (27, 14), (32.6, 25), (36.4, 30), (53, 34), (75, 40.6), (80.8, 40.6), (84, 40.6), stroke: fig-stroke)
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 5-43 (p.80, For Problem 21) 网格上速度-时间曲线，用于推导加速度-时间图。
+// 纵轴 Velocity (m/sec)：0…120（每 20）；横轴 Time (seconds)：0…100（每 10）。
+// ---------------------------------------------------------------------------
+#let fig-5-43() = fig-canvas(100, 58, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+
+  for v in (0, 20, 40, 60, 80, 100, 120) {
+    let yy = 10 + v * 0.3
+    line((16, yy), (94, yy), stroke: fig-thin-stroke)
+    content((13, yy), text(size: fig-font-size)[#v])
+  }
+  for (idx, t) in (0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100).enumerate() {
+    let xx = 16 + idx * 7.8
+    line((xx, 10), (xx, 46), stroke: fig-thin-stroke)
+    content((xx, 6.5), text(size: fig-font-size)[#t])
+  }
+  line((16, 10), (16, 48), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 10), (95, 10), stroke: fig-stroke, mark: (end: ">"))
+  content((4, 28), rot(90deg, text(size: fig-font-size)[Velocity (m/sec)]))
+  content((58, 2), text(size: fig-font-size)[Time (seconds)])
+
+  line((16, 10), (31.6, 31), (47.2, 38.5), (55, 39.1), (70.6, 29.5), (78.4, 30.1), (94, 34), stroke: fig-stroke)
+})

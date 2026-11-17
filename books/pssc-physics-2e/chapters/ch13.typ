@@ -1,5 +1,6 @@
 = Refraction
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/ch13-figures.typ": *
 
 // p.220
 == Refraction
@@ -9,14 +10,16 @@ In order to make an experimental study of reflection we set up apparatus to obse
 Let us see if a similar study will give us simple explanations of the second group of optical phenomena we discussed in Chapter 11. There we noted that light penetrates the surface of certain materials and in doing so often changes its direction. This bending of a light beam as it passes from one material into another we called _refraction_. We saw some examples of refraction in the floating-coin illusion (Fig. 11-2) and in the bent-stick illusion (Fig. 11-1). Although the effect of the bending of light is clearly shown by/* p.221 */ such observations, they tell us little about what happens to individual pencils of light. We can simplify our study by isolating a single refracted pencil of light as shown in Fig. 13-1. This photograph shows a rather broad pencil of light passing through air, and entering the water in an aquarium. Notice that the direction of the pencil changes abruptly at the water surface and some of the light is reflected from the surface, back into the air.
 
 // FIG 13-1: 照片（水槽中光束折射，圆形刻度盘），印刷页 p.220 右栏下方；原书图注全文（照片上方）：13-1 Light passing from air into water.
-#todofig("13-1")[Light passing from air into water.]
+// 图来源：扫描裁剪 p.220
+#fig("13-1", image("/books/pssc-physics-2e/figures/fig13-1.png", width: 100%))[Light passing from air into water.]
 
 We may call the incoming pencil of light the _incident pencil_, as we did in our study of reflection. In Fig. 13-1 the angle between this pencil and the normal to the surface is the _angle of incidence_. The light pencil after bending at the water surface is called the _refracted pencil_, and the angle that it makes with the normal is the _angle of refraction_.
 
 By inserting a white plastic protractor into the aquarium, as in the figure, we can learn more about the direction taken by these rays. When we place the protractor perpendicular to the water surface so that the incident rays just glance along the protractor surface, the refracted rays just glance along the protractor surface also. We may repeat this experiment with different angles of incidence and different pairs of materials. For most materials we find the same result. It is summarized in the first law of refraction:
 
 // FIG 13-2: 照片（四幅：光进入玻璃的折射，量角器刻度盘），印刷页 p.221 下部；原书图注全文（照片上方）：13-2 The refraction of light entering glass at different angles of incidence.
-#todofig("13-2")[The refraction of light entering glass at different angles of incidence.]
+// 图来源：扫描裁剪 p.221
+#fig("13-2", image("/books/pssc-physics-2e/figures/fig13-2.png", width: 100%))[The refraction of light entering glass at different angles of incidence.]
 
 // p.222
 _The incident ray, the refracted ray, and the normal to the surface are all in the same plane._#footnote[In some crystalline substances the incident ray, the normal to the surface, and the refracted ray are not in the same plane.]
@@ -74,7 +77,8 @@ Certainly, angle $r$ is always smaller than the corresponding angle $i$. We migh
 
 // p.223
 // FIG 13-3: 曲线图（$r$ 对 $i$：air 直线、water 虚线、glass 实线带实验点），印刷页 p.223 顶部通栏；原书图注全文（图下方）：13-3 Graph of r versus i.
-#todofig("13-3")[Graph of $r$ versus $i$.]
+// 图来源：CeTZ 重绘
+#fig("13-3", fig-13-3())[Graph of $r$ versus $i$.]
 
 We can use the graph to predict what the angle of refraction would be for any given angle of incidence. For example, we can be quite sure what angle of refraction we shall find when the angle of incidence is 45°. From the graph we get 27.8°. A measurement taken with the same apparatus with which we got our original data gave the value 27.6°, in close agreement with our expectation.
 
@@ -89,7 +93,8 @@ We have already tried the relation $i\/r = "constant"$ and found that it does no
 One way to look for a convenient representation of the relation of $r$ to $i$ is to try to extend the constancy of the ratio $i\/r$ by finding simple functions of $i$ and $r$ that maintain the constant ratio at all angles. Following this program we would look for functions which are proportional to the angles when they are small and which compensate for the rise in $i\/r$ when the angles get large. That we shall find such functions is not clear before we start; in fact, data on refraction/* p.224 */ were known to Ptolemy and used for a thousand years before an adequate simple law of refraction was stated. Finally in 1621 Willebrord Snell found a beautiful way to describe the relation of $i$ and $r$. The same relation was published by Descartes in 1638 in the form we now use.
 
 // FIG 13-4: 曲线图（$i\/r$ 对 $i$：air to glass 实线、air to water 虚线），印刷页 p.224 顶部通栏；原书图注全文（图下方，斜体）：13-4 Graph of i/r versus i.
-#todofig("13-4")[Graph of $i\/r$ versus $i$.]
+// 图来源：CeTZ 重绘
+#fig("13-4", fig-13-4())[Graph of $i\/r$ versus $i$.]
 
 We can explain the discovery of Snell and Descartes with the aid of Fig. 13-5. In the figure a ray of light is indicated coming in from the upper left. It enters the glass at the point $P$ where it is refracted. A circle has been drawn in the plane of the rays with its center at $P$; and the normal to the surface of the glass is shown. The arcs $A B$ and $E D$ on the circumference of the circle are proportional to the angles $i$ and $r$. Therefore
 
@@ -153,10 +158,12 @@ $ (sin i)/(sin r) = 1.50 $
 according to our experiments. Because the sines of all angles have been tabulated, this form of our result is often more convenient than the expression in terms of the ratio $A C\/F D$. We need not construct and measure the semichords on a set of drawings; we only look up the values of sines in the tables. (See Appendix.)
 
 // FIG 13-5: 线条图（折射几何：圆、法线、入射线与折射线，标注 B、A、C、P、r、F、D、air、glass），印刷页 p.225 右栏上部；原书图注全文：13-5 The geometry of refraction from which Snell's law is found.
-#todofig("13-5")[The geometry of refraction from which Snell's law is found.]
+// 图来源：CeTZ 重绘
+#fig("13-5", fig-13-5())[The geometry of refraction from which Snell's law is found.]
 
 // FIG 13-6: 线条图（直角三角形，顶点 A、B、C，边 a、b、c，直角在 C），印刷页 p.225 右栏中部；原书图注全文：13-6 The sine of angle A is a/c.
-#todofig("13-6")[The sine of angle $A$ is $a/c$.]
+// 图来源：CeTZ 重绘
+#fig("13-6", fig-13-6())[The sine of angle $A$ is $a/c$.]
 
 The use of the sines of $i$ and $r$ in place of the angles has allowed us to carry through our idea of trying to find a function that gives a constant ratio at all angles, large angles as well as small. We have thus found a simple law of refraction describing the passage of light from air to glass at any angle.
 
@@ -196,10 +203,12 @@ The index of refraction of any substance in a vacuum is called its absolute inde
 )
 
 // FIG 13-7: 照片（光通过平行面玻璃砖），印刷页 p.226 右栏中部；原书图注全文：13-7 Light passing through a block of glass with parallel faces.
-#todofig("13-7")[Light passing through a block of glass with parallel faces.]
+// 图来源：扫描裁剪 p.226
+#fig("13-7", image("/books/pssc-physics-2e/figures/fig13-7.png", width: 100%))[Light passing through a block of glass with parallel faces.]
 
 // FIG 13-8: 线条图（光通过平行面玻璃砖的光路图，标注 theta_air、theta_glass、theta_glass、theta_air），印刷页 p.226 右栏下部；原书图注全文：13-8 The angles and their relations for light passing through a block of glass with parallel faces.
-#todofig("13-8")[The angles and their relations for light passing through a block of glass with parallel faces.]
+// 图来源：CeTZ 重绘
+#fig("13-8", fig-13-8())[The angles and their relations for light passing through a block of glass with parallel faces.]
 
 // p.227
 == The Passage of Light from Glass (or Water) to Air: Reversibility
@@ -235,7 +244,8 @@ regardless of whether $theta_a$ or $theta_w$ is the angle of incidence; thus the
 
 // p.228
 // FIG 13-9: 插图（潜水员与栈桥上持卡片的人互视，标注 (c)、theta_air、theta_water），印刷页 p.228 左栏上部；原书图注全文：13-9 The reversibility of light paths.
-#todofig("13-9")[The reversibility of light paths.]
+// 图来源：扫描裁剪 p.228
+#fig("13-9", image("/books/pssc-physics-2e/figures/fig13-9.png", height: 16cm))[The reversibility of light paths.]
 
 == The Passage of Light from Glass to Water
 
@@ -264,7 +274,8 @@ $ sin i/sin r = (sin theta_1)/(sin theta_2) = n_2/n_1. $
 It still says that the ratio of the sines of the angle of incidence and refraction is a constant since $n_2\/n_1$ is constant. This constant is called the _relative_ index of the two materials or the index of refraction of light passing from material 1 into material 2. It is often written $n_(12)$ (read $n_"one two"$).
 
 // FIG 13-10: 线条图（光经空气层从玻璃进入水的光路图，分层标注 glass、air、water，角度 theta_glass、theta_air、theta_air、theta_water），印刷页 p.228 右栏下部；原书图注全文：13-10 Light passing from glass to water through a layer of air.
-#todofig("13-10")[Light passing from glass to water through a layer of air.]
+// 图来源：CeTZ 重绘
+#fig("13-10", fig-13-10())[Light passing from glass to water through a layer of air.]
 
 // p.229
 The statement
@@ -316,19 +327,24 @@ When we send light through a slab of glass having parallel faces, the rays emerg
 Furthermore, a careful examination shows that, even when the incident beam is made of parallel pencils of light, the beam emerging from the prism diverges, or spreads out (Fig. 13-14). To investigate this spreading, which does not seem to be quite consistent with the laws of refraction, we shall allow the light to travel a considerable distance from the prism and then examine it. We shall use a very narrow incident pencil so that the spreading will be large compared to the pencil width. A simple arrangement for doing this is shown in Fig. 13-15 (a). Light from a distant white source, such as the sun or an incandescent light bulb, is allowed to pass through a narrow aperture in an opaque barrier. This aperture produces a/* p.231 */ narrow beam of light. A screen is set up at some distance from the prism. It is found that the light falling on the screen is no longer "white." Instead, a brilliant spectrum of colors—violet, blue, green, yellow, orange, and red—is spread across the screen. The colors are like those that we see in a rainbow, with red at one end and violet at the other. The red deviates least from its original direction, and the violet most.
 
 // FIG 13-11: 照片（多束光进入玻璃棱镜，部分全反射），印刷页 p.229 右栏下部；原书图注全文：13-11 Pencils of light entering a glass prism from the lower left. The two pencils entering nearest the bottom of the prism are totally reflected at the horizontal glass-to-air surface; the other four pencils are partially reflected and partially refracted at this surface.
-#todofig("13-11")[Pencils of light entering a glass prism from the lower left. The two pencils entering nearest the bottom of the prism are totally reflected at the horizontal glass-to-air surface; the other four pencils are partially reflected and partially refracted at this surface.]
+// 图来源：扫描裁剪 p.229
+#fig("13-11", image("/books/pssc-physics-2e/figures/fig13-11.png", width: 100%))[Pencils of light entering a glass prism from the lower left. The two pencils entering nearest the bottom of the prism are totally reflected at the horizontal glass-to-air surface; the other four pencils are partially reflected and partially refracted at this surface.]
 
 // FIG 13-12: 线条图（鱼看岸上树与水中人的虚像光路图），印刷页 p.230 下部通栏；原书图注全文：13-12 The effect of refraction and total reflection on the images seen by a fish. The rays of light from the tree appear to be coming from the virtual image up in the sky. Because this image is far away, the fish may not notice that the trunk stretches off toward infinite distance. From his point of view it is foreshortened. The fish can hardly see any of the ground, because it is compressed into such a small angle in the image. (The images of the swimmer and of the tree were drawn by following more than one ray from each of several points, such as the top of the tree, its base, and so on. Only one of the rays is shown from each point.)
-#todofig("13-12")[The effect of refraction and total reflection on the images seen by a fish. The rays of light from the tree appear to be coming from the virtual image up in the sky. Because this image is far away, the fish may not notice that the trunk stretches off toward infinite distance. From his point of view it is foreshortened. The fish can hardly see any of the ground, because it is compressed into such a small angle in the image. (The images of the swimmer and of the tree were drawn by following more than one ray from each of several points, such as the top of the tree, its base, and so on. Only one of the rays is shown from each point.)]
+// 图来源：CeTZ 重绘
+#fig("13-12", fig-13-12())[The effect of refraction and total reflection on the images seen by a fish. The rays of light from the tree appear to be coming from the virtual image up in the sky. Because this image is far away, the fish may not notice that the trunk stretches off toward infinite distance. From his point of view it is foreshortened. The fish can hardly see any of the ground, because it is compressed into such a small angle in the image. (The images of the swimmer and of the tree were drawn by following more than one ray from each of several points, such as the top of the tree, its base, and so on. Only one of the rays is shown from each point.)]
 
 // FIG 13-13: 照片（四幅：光通过非平行面玻璃块后的偏折），印刷页 p.231 左栏上部；原书图注全文（图下方）：13-13 Light bent by passing through a glass block with non-parallel faces.
-#todofig("13-13")[Light bent by passing through a glass block with non-parallel faces.]
+// 图来源：扫描裁剪 p.231
+#fig("13-13", image("/books/pssc-physics-2e/figures/fig13-13.png", width: 100%))[Light bent by passing through a glass block with non-parallel faces.]
 
 // FIG 13-14: 照片（白光束经棱镜后发散，标注 incident beam、refracted beam），印刷页 p.231 左栏中部；原书图注全文：13-14 A beam of white light diverging as a result of passing through a prism. The divergence is exaggerated.
-#todofig("13-14")[A beam of white light diverging as a result of passing through a prism. The divergence is exaggerated.]
+// 图来源：扫描裁剪 p.231
+#fig("13-14", image("/books/pssc-physics-2e/figures/fig13-14.png", width: 100%))[A beam of white light diverging as a result of passing through a prism. The divergence is exaggerated.]
 
 // FIG 13-15: 照片+线条图（(a) Aperture—棱镜—Screen，屏上光谱标 VIOLET、BLUE、GREEN、YELLOW、ORANGE、RED；(b) white 经棱镜分出 violet、green、red 三束），印刷页 p.231 左栏下部；原书图注全文：13-15 The dispersion of white light by a prism into a colored spectrum.
-#todofig("13-15")[The dispersion of white light by a prism into a colored spectrum.]
+// 图来源：扫描裁剪 p.231
+#fig("13-15", image("/books/pssc-physics-2e/figures/fig13-15.png", width: 100%))[The dispersion of white light by a prism into a colored spectrum.]
 
 The deviation produced by a prism is determined by the angle between the surfaces through which the light passes, by the direction of incidence on the first face, and by the index of refraction of the prism. Of these, the only quantity that can differ for the different colors of light is the index of refraction. We are thus forced to conclude that we must give up some of the simplicity achieved in our earlier experiments. Having decided that we could describe the refractive properties of any substance in terms of a single number, its refractive index, we now find that the refractive index appears to depend on the color of the light! Apparently white light is made up of light of different colors; and a material such as glass has different refractive indices for the different colors.
 
@@ -356,7 +372,8 @@ The difference between the index of refraction for violet and for red light is s
 The spreading out of light into a spectrum is called _dispersion_. It was first studied in the seventeenth century by René Descartes and Sir Isaac Newton. Newton performed the additional experiment of trying to break up one portion of the spectrum by inserting a prism in light of a particular color, say red. All that happens is that the red is slightly further spread out but it remains red [Fig. 13-16 (a)]. Unlike the original white light, it does not split into a complete colored spectrum.
 
 // FIG 13-16: 照片（三组棱镜实验 (a)(b)(c)：(a) white 分解后各色再经棱镜仍为同色；(b) 同一色光经相同棱镜偏折角相同；(c) 第二棱镜使各色重新会聚成 white），印刷页 p.232 下部通栏；原书图注全文：13-16 Experiments with a prism. (a) Light of one spectral color remains the same color on further analysis with a prism. (b) Light of one spectral color is always deviated through the same angle when passing on similar paths through identical prisms. (c) The spectral colors combine to make white light.
-#todofig("13-16")[Experiments with a prism. (a) Light of one spectral color remains the same color on further analysis with a prism. (b) Light of one spectral color is always deviated through the same angle when passing on similar paths through identical prisms. (c) The spectral colors combine to make white light.]
+// 图来源：扫描裁剪 p.232
+#fig("13-16", image("/books/pssc-physics-2e/figures/fig13-16.png", width: 100%))[Experiments with a prism. (a) Light of one spectral color remains the same color on further analysis with a prism. (b) Light of one spectral color is always deviated through the same angle when passing on similar paths through identical prisms. (c) The spectral colors combine to make white light.]
 
 You will recall from Section 7-8 that not all sources emit light of all colors. What will we see on the screen if we send the yellow light from sodium through a narrow slit and then a prism? Only a yellow image of the slit will appear on the screen. By sufficient spreading out of the spectrum, we can see greater detail. For example, if the dispersion is great enough, this yellow image proves to be made up of two bright lines. (See Fig. 7-9.) But no matter how much we spread the yellow lines we do not change their color or analyze them into anything except finer detail. The individual colors of the spectrum cannot be decomposed; they are simple and basic in a way that white light is not. Yellow light from a spectrum will always/* p.233 */ deviate the same way through a prism. It will deviate less than green and more than red [Fig. 13-16 (b)], no matter how many prisms we use. A color-blind man can use the deviation to identify the kind of light.
 
@@ -365,7 +382,8 @@ Our conclusions are supported by a further experiment of Newton's proving that w
 == The Convergence of Light by a Set of Prisms
 
 // FIG 13-17: 线条图（三组 (a)(b)(c)：平行光经中央平板与上下两棱镜后交叉会聚，(c) 为曲面透镜极限情形，图中画出阴影会聚区），印刷页 p.233 右栏；原书图注全文：13-17 Construction of a lens by the process of subdividing prismatic sections.
-#todofig("13-17")[Construction of a lens by the process of subdividing prismatic sections.]
+// 图来源：CeTZ 重绘
+#fig("13-17", fig-13-17())[Construction of a lens by the process of subdividing prismatic sections.]
 
 We found in Chapter 12 that we could control and redirect light beams by the use of curved mirrors. Devices that can accomplish similar purposes through refraction, instead of reflection, are called lenses. To understand how a lens operates, let us examine the behavior of light in passing through the combination of a plate of glass with parallel sides and the two triangular prisms shown in Fig. 13-17 (a). If a parallel beam of light falls on this system from the left, so that it is normally incident on the plate of glass, it will behave as indicated by the rays shown in the figure. The light that passes through the plate in the center will continue along its original direction, since the angle of incidence is 0°. Light striking the upper prism will be deviated downward by an amount depending on the opening angle of the prism and on its index of refraction. Similarly, light striking the lower prism will be deviated upward. As a result, there is a region, shown shaded in the figure, through which passes almost all of/* p.234 */ the light that falls on the plate and the prisms.
 
@@ -374,13 +392,16 @@ The convergence of a parallel beam of light into a limited region by this system
 If we continue the process of removing parts of the prisms and replacing them by sections having smaller opening angles, we come closer and closer to a piece of glass with the smoothly curved surface shown in Fig. 13-17 (c). This device is the limit that is approached as we increase the number of prisms indefinitely, just as the parabolic mirror of Fig. 12-16 was the limit approached as we used more and more plane mirrors to converge parallel light. In Fig. 13-18 we have actually carried out the construction indicated in Fig. 13-17. The lens produced by the process that we have outlined converges all of the parallel light that strikes it to a line, as shown in Fig. 13-19.
 
 // FIG 13-18: 照片（三幅：平行光经不同透镜会聚，示实验装置与光路），印刷页 p.234 右栏上部；原书图注全文：13-18 The experiments diagramed in Fig. 13-17.
-#todofig("13-18")[The experiments diagramed in Fig. 13-17.]
+// 图来源：扫描裁剪 p.234
+#fig("13-18", image("/books/pssc-physics-2e/figures/fig13-18.png", width: 100%))[The experiments diagramed in Fig. 13-17.]
 
 // FIG 13-19: 照片（柱面透镜把光会聚成一条线），印刷页 p.234 右栏中部；原书图注全文：13-19 Convergence of light by a cylindrical lens like the one shown in Fig. 13-17. Note that the light is brought to a focus along a line.
-#todofig("13-19")[Convergence of light by a cylindrical lens like the one shown in Fig. 13-17. Note that the light is brought to a focus along a line.]
+// 图来源：扫描裁剪 p.234
+#fig("13-19", image("/books/pssc-physics-2e/figures/fig13-19.png", width: 100%))[Convergence of light by a cylindrical lens like the one shown in Fig. 13-17. Note that the light is brought to a focus along a line.]
 
 // FIG 13-20: 线条图（两球面半径不等的透镜，右侧半径较大；标焦距离 f），印刷页 p.234 右栏下部；原书图注全文：13-20 A lens with surfaces of unequal radii.
-#todofig("13-20")[A lens with surfaces of unequal radii.]
+// 图来源：CeTZ 重绘
+#fig("13-20", fig-13-20())[A lens with surfaces of unequal radii.]
 
 == Lenses
 
@@ -403,10 +424,12 @@ where $R_1$ and $R_2$ are the radii of the opposing spherical surfaces and $n$ i
 From this equation, we can also see that when $R_1$ and $R_2$ are small, the lens will have a short focal length. This is illustrated in Fig. 13-22, where we see that the paths of light rays through the lens in (b) are bent more sharply, so that the focal length is shorter than in (a).
 
 // FIG 13-21: 线条图（(a) 小半径面朝左、(b) 大半径面朝左的薄透镜，平行光会聚于焦点，标 axis 与 f），印刷页 p.235 右栏上部；原书图注全文：13-21 The principal foci of a lens. For thin lenses the focal distance is the same for parallel light entering either the side with a small radius (a) or the side with a larger radius (b).
-#todofig("13-21")[The principal foci of a lens. For thin lenses the focal distance is the same for parallel light entering either the side with a small radius (a) or the side with a larger radius (b).]
+// 图来源：CeTZ 重绘
+#fig("13-21", fig-13-21())[The principal foci of a lens. For thin lenses the focal distance is the same for parallel light entering either the side with a small radius (a) or the side with a larger radius (b).]
 
 // FIG 13-22: 线条图（(a) 两球面半径 R = 9、R = 6；(b) R = 6、R = 3，标焦距离 f，(b) 的焦距更短），印刷页 p.235 右栏中部；原书图注全文：13-22 The shorter the radius of the surface of a lens, the shorter the focal length.
-#todofig("13-22")[The shorter the radius of the surface of a lens, the shorter the focal length.]
+// 图来源：CeTZ 重绘
+#fig("13-22", fig-13-22())[The shorter the radius of the surface of a lens, the shorter the focal length.]
 
 == Real Images Formed by Lenses
 
@@ -415,7 +438,8 @@ We have thus far concentrated our attention on the focusing of light by a lens w
 Figure 13-23 shows a lens, an object of height $H_o$, and its image of height $H_i$. To find the location of this image, we draw the two principal rays from the top of the object, one ray parallel to the axis and the other through the principal focus $F_2$. The ray parallel to the axis is bent by the lens so as to pass through the principal focus $F_1$. We also know that rays coming from the right and parallel to the axis would be deviated to pass through the other principal focus $F_2$. It follows from the reversibility of light/* p.236 */ paths that the ray from the top of the object that passes through $F_2$ from the left must travel parallel to the axis after it has passed through the lens. All rays starting from the top of the object will converge very close to the point at which these two bent rays intersect. This point is therefore the real image of the top of the object.
 
 // FIG 13-23: 线条图（会聚透镜成实像的光路：物高 H_o、两焦点 F_2 与 F_1、物距 S_o、焦距 f、像距 S_i、像高 H_i，阴影为相似三角形），印刷页 p.236 顶部通栏；原书图注全文：13-23 The formation of a real image by a converging lens.
-#todofig("13-23")[The formation of a real image by a converging lens.]
+// 图来源：CeTZ 重绘
+#fig("13-23", fig-13-23())[The formation of a real image by a converging lens.]
 
 We could have chosen any other point on the object and located its image in the same way. Had we done so for a number of points, we would have found that the image falls along the line that is shown in the figure.
 
@@ -440,7 +464,8 @@ Optical instruments of all sorts—cameras, projectors, telescopes, microscopes�
   + #short-problem("13-1")[Which is the angle of incidence in the drawing in Fig. 13-24? Which is the angle of refraction? (Section 1.)]
 
     // FIG 13-24: 线条图（题目图：界面 surface 与法线，界面上下各两条射线，标 1、2、3、4，交点处直角记号），印刷页 p.237 左栏；原书图注全文：13-24 For Problem 1.
-    #todofig("13-24")[For Problem 1.]
+// 图来源：CeTZ 重绘
+    #fig("13-24", fig-13-24())[For Problem 1.]
 
   + #short-problem("13-1")[Compare Fig. 13-1 with the upper right-hand photo of Fig. 13-2. In which is the light bent more? (Section 1.)]
 
@@ -449,7 +474,8 @@ Optical instruments of all sorts—cameras, projectors, telescopes, microscopes�
   + #short-problem("13-2")[Figure 13-25 shows the path of light traveling from air into glass. Is the glass on the right or the left in the drawing? (Section 2.)]
 
     // FIG 13-25: 线条图（题目图：一条折射线在界面处偏折，标 surface），印刷页 p.237 左栏下部；原书图注全文：13-25 For Problem 4.
-    #todofig("13-25")[For Problem 4.]
+// 图来源：CeTZ 重绘
+    #fig("13-25", fig-13-25())[For Problem 4.]
 
   + #short-problem("13-2")[In the nearly straight portion of the curve for water (Fig. 13-3), what is the approximate relation between $r$ and $i$? (Section 2.)]
 
@@ -460,7 +486,8 @@ Optical instruments of all sorts—cameras, projectors, telescopes, microscopes�
   + #short-problem("13-3")[In Fig. 13-26, what is the index of refraction for light going from air into substance $X$? (Section 3.)]
 
     // FIG 13-26: 线条图（题目图：substance X 与 air 的界面，射线与法线间标 45°、45°、30°、60°），印刷页 p.237 右栏；原书图注全文：13-26 For Problem 7.
-    #todofig("13-26")[For Problem 7.]
+// 图来源：CeTZ 重绘
+    #fig("13-26", fig-13-26())[For Problem 7.]
 
   + #short-problem("13-3")[Check Fig. 13-1. Do the incident and refracted pencils correspond to what they should be if the refractive material really is water? _Must_ it be water? (Section 3.)]
 
@@ -486,7 +513,8 @@ Optical instruments of all sorts—cameras, projectors, telescopes, microscopes�
   + #short-problem("13-6")[In Fig. 13-27, is the relative index for light going from medium $A$ into medium $B$ greater or less than 1? (Section 6.)]
 
     // FIG 13-27: 线条图（题目图：分界两侧标 A、B，折线穿过界面后斜率变大），印刷页 p.238 左栏；原书图注全文：13-27 For Problem 16.
-    #todofig("13-27")[For Problem 16.]
+// 图来源：CeTZ 重绘
+    #fig("13-27", fig-13-27())[For Problem 16.]
 
   + If the _relative_ index for light going from glass into diamond is 1.61 and the _absolute_ index of glass is 1.50, what is the _absolute_ index of diamond?
 
@@ -505,7 +533,8 @@ Optical instruments of all sorts—cameras, projectors, telescopes, microscopes�
   + In Fig. 13-28, continue the light ray until it comes out of the glass.
 
     // FIG 13-28: 线条图（题目图：水／玻璃／空气三层，射线在水与玻璃界面处标 60°，玻璃层画斜线阴影），印刷页 p.238 右栏；原书图注全文：13-28 For Problem 22.
-    #todofig("13-28")[For Problem 22.]
+// 图来源：CeTZ 重绘
+    #fig("13-28", fig-13-28())[For Problem 22.]
 
   + Carbon disulfide (refractive index 1.63) is poured into a large jar to a depth of 10.0 cm. There is a very small light source at the center of the bottom of the jar. Calculate the area of the surface of carbon disulfide through which the light passes.
 
@@ -516,19 +545,22 @@ Optical instruments of all sorts—cameras, projectors, telescopes, microscopes�
   + In Fig. 13-29, a parallel beam of monochromatic light enters each box from the left. Draw what/* p.239 */ could be in each box to produce the effects shown. The single and double arrows on the emerging beams show the corresponding edges of the entering beam. The lines without arrows show the other edges of the emerging beam.
 
     // FIG 13-29: 线条图（题目图：(a)–(d) 四个方框与出射光束，(b) 光从上下两面射出，(c)(d) 出射光偏折／分成两束；箭头示对应边），印刷页 p.239 顶部通栏；原书图注全文：13-29 For Problem 26.
-    #todofig("13-29")[For Problem 26.]
+// 图来源：CeTZ 重绘
+    #fig("13-29", fig-13-29())[For Problem 26.]
 
   + A crude converging lens can be constructed by placing two 30°-60°-90° glass prisms together with a glass block as shown in Fig. 13-30. \
     #h(1em)\(a) What is the focal length of this "lens" to one significant figure? \
     #h(1em)\(b) Would such a lens form a clear image? Explain.
 
     // FIG 13-30: 线条图（题目图：玻璃块与两个 30°-60°-90° 棱镜拼合，左侧三段各标 5 cm），印刷页 p.239 右栏；原书图注全文：13-30 For Problem 27.
-    #todofig("13-30")[For Problem 27.]
+// 图来源：CeTZ 重绘
+    #fig("13-30", fig-13-30())[For Problem 27.]
 
   + If two 45° prisms of glass (index = 1.50) are arranged as in Fig. 13-31 they will not converge parallel light. Why not? What will happen to the light?
 
     // FIG 13-31: 线条图（题目图：四条平行射线射入一个 45° 棱镜的竖直面），印刷页 p.239 右栏下部；原书图注全文：13-31 For Problem 28.
-    #todofig("13-31")[For Problem 28.]
+// 图来源：CeTZ 重绘
+    #fig("13-31", fig-13-31())[For Problem 28.]
 
   + #short-problem("13-10")[What focal length does the lensmaker's formula predict for a lens whose index of refraction is very close to that of the medium the lens is in? (Section 10.)]
 
@@ -547,7 +579,8 @@ Optical instruments of all sorts—cameras, projectors, telescopes, microscopes�
   + In Fig. 13-32, a parallel beam of monochromatic light enters each box from the left. Draw what could be in each box to produce the effects shown. The single and double arrows on the emerging beam show the corresponding edges of the entering beam.
 
     // FIG 13-32: 线条图（题目图：(a)–(d) 四个方框与出射光束，(a) 会聚后再发散，(b) 大幅发散，(c)(d) 平行射出；箭头示对应边），印刷页 p.240 顶部通栏；原书图注全文：13-32 For Problem 34.
-    #todofig("13-32")[For Problem 34.]
+// 图来源：CeTZ 重绘
+    #fig("13-32", fig-13-32())[For Problem 34.]
 ]
 
 === FURTHER READING

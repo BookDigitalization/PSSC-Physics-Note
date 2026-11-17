@@ -123,8 +123,9 @@ $ d = frac(20 "mi/hr" + 40 "mi/hr", 2)(0.020 "hr") = 0.60 "mi". $
 
 In general, even for more complicated velocity-time graphs, such as that of Fig. 5-9, the displacement is still given by the area under the graph. For example, for the time interval 0.020 hr to 0.080 hr, the displacement is given by the shaded area of Fig. 5-9. A proof of this is given in the box.
 
-#todofig("5-9")[In general, the displacement is given by the area under the velocity-time graph, no matter how the velocity changes.]
+#fig("5-9", fig-5-9())[In general, the displacement is given by the area under the velocity-time graph, no matter how the velocity changes.]
 // FIG 5-9: 线条图、印刷页 p.60、图题全文：In general, the displacement is given by the area under the velocity-time graph, no matter how the velocity changes.
+// 图来源：CeTZ 重绘 p.60
 
 Even when we are not able to compute the area from a formula, we can arrive at an approximate answer for the displacement in other ways. For instance, we can often approximate the motion fairly well by a collection of narrow rectangles, similar to the approximation we used in Fig. 5-8, and then calculate the area of the collection of rectangles. Another way is to divide the area into small squares, count the squares under the graph (making approximations when you come to only parts of squares), and then multiply the number of squares counted by the displacement that is represented by the area of one square. Either of these methods, or the method suggested in the box, will give you a very good approximation to the displacement during the interval.
 
@@ -138,11 +139,13 @@ Even when we are not able to compute the area from a formula, we can arrive at a
   Now make the steps smaller and more frequent, as in Fig. 5-11. If you calculate the displacement of $B$ and $A$ in the same 0.060-hr interval by finding the area under the graphs, you will find they are 2.12 mi and 2.22 mi, respectively. This gives a smaller difference between the upper and lower limits than we obtained before. We can continue to decrease the difference between the upper and lower limits for the displacement by making the cars change velocity in shorter and shorter time intervals. The area representing the upper limit of the displacement and the area representing the lower limit become more and more nearly the same, and both of these areas get nearer and nearer to the area under the sloping curve. Mentally continuing this process to a very great number of very small steps, we prove that the "area" under the velocity-time graph does give the displacement of the original car.
 ]
 
-#todofig("5-10")[We can "bracket" the displacement of the car in Fig. 5-9 by imagining two other cars, $A$ and $B$, that travel with different velocities as shown in this figure.]
+#fig("5-10", fig-5-10())[We can "bracket" the displacement of the car in Fig. 5-9 by imagining two other cars, $A$ and $B$, that travel with different velocities as shown in this figure.]
 // FIG 5-10: 线条图、印刷页 p.60、图题全文：We can "bracket" the displacement of the car in Fig. 5-9 by imagining two other cars, A and B, that travel with different velocities as shown in this figure.
+// 图来源：CeTZ 重绘 p.60
 
-#todofig("5-11")[If the two cars of Fig. 5-10 change their velocities more frequently, they approximate the motion of the real car more closely.]
+#fig("5-11", fig-5-11())[If the two cars of Fig. 5-10 change their velocities more frequently, they approximate the motion of the real car more closely.]
 // FIG 5-11: 线条图、印刷页 p.60、图题全文：If the two cars of Fig. 5-10 change their velocities more frequently, they approximate the motion of the real car more closely.
+// 图来源：CeTZ 重绘 p.60
 
 == Analysis of Position-Time Graphs
 
@@ -165,21 +168,25 @@ We have seen that for motion at constant velocity the displacement is proportion
 
 Then the graph of position versus time is shown in Fig. 5-12. Like all direct proportions, it is a straight line. What makes this line correspond to +0.60 m/sec is its steepness. How steeply the line rises depends on the velocity but not on the initial position. For example, if the velocity were greater, say +0.80 m/sec, the/* p.62 */ straight line would be steeper; it would rise the same amount in a shorter time interval. In Fig. 5-13, on the other hand, is shown the position-time graph of an object which also has a velocity of +0.60 m/sec, but which has an initial position of +10 meters at the time $t = 0$. This second object moves along the $x$ coordinate line at the same velocity as the object of Fig. 5-12. The two graphs have equal steepness. If they start their motions at the same time, the second object will always be just 10 m ahead of the first, never catching up and never falling behind.
 
-#todofig("5-12")[The position-time graph for a steady velocity is a straight line.]
+#fig("5-12", fig-5-12())[The position-time graph for a steady velocity is a straight line.]
 // FIG 5-12: 线条图、印刷页 p.61、图题全文：The position-time graph for a steady velocity is a straight line.
+// 图来源：CeTZ 重绘 p.61
 
-#todofig("5-13")[The velocity is the same as in Fig. 5-12, but the initial position is different.]
+#fig("5-13", fig-5-13())[The velocity is the same as in Fig. 5-12, but the initial position is different.]
 // FIG 5-13: 线条图、印刷页 p.62、图题全文：The velocity is the same as in Fig. 5-12, but the initial position is different.
+// 图来源：CeTZ 重绘 p.62
 
 In Fig. 5-14 we have a different situation. The graph starts at +10 meters at $t = 0$ sec and _falls_ instead of rises at the rate of 6.0 meters every 10 seconds. Thus, at $t = 10$ sec, the position is +4 meters; at $t = 20$ sec, the position is $-2$ meters; and so on. This represents motion in the negative direction along the $x$ coordinate line; the velocity is $-0.60 "m/sec"$.
 
-#todofig("5-14")[Motion in the negative direction along the coordinate line.]
+#fig("5-14", fig-5-14())[Motion in the negative direction along the coordinate line.]
 // FIG 5-14: 线条图、印刷页 p.62、图题全文：Motion in the negative direction along the coordinate line.
+// 图来源：CeTZ 重绘 p.62
 
 Now let us study the situation of Fig. 5-15. How can we tell from the graph which object has the larger velocity? The answer is simple. One curve climbs more steeply than the other. For a given time interval, the steeper curve gives a greater change of position. Since it is the object with the larger velocity that has a greater displacement in any given time interval, the larger velocity corresponds to the more steeply rising graph. Object $A$, therefore, has a larger/* p.63 */ velocity than object $B$. In fact, we can see from the graph that at $t = 40$ sec, object $A$ overtakes object $B$ and passes it.
 
-#todofig("5-15")[At what time will object $A$ overtake object $B$?]
+#fig("5-15", fig-5-15())[At what time will object $A$ overtake object $B$?]
 // FIG 5-15: 线条图、印刷页 p.62、图题全文：At what time will object A overtake object B?
+// 图来源：CeTZ 重绘 p.62
 
 From the graph we can calculate the velocities of the two objects. In 10 sec, for example, $A$ goes from the position $x_1 = 0.0 "m"$ to $x_2 = 5.0 "m"$. Its displacement is $+5.0 "m"$ and its velocity is therefore 0.50 m/sec. In the next 10 sec, it again changes position by 5.0 m, from $x_2 = 5.0 "m"$ to $x_3 = 10.0 "m"$; its velocity is still 0.50 m/sec. Because the graph is a straight line, the displacement of $A$ is the same for every 10 sec; therefore, the velocity of $A$ is 0.50 m/sec all the time. Object $B$ also has constant velocity. In each 10 sec its position changes by 2.5 m, from $x_1 = 10.0 "m"$ to $x_2 = 12.5 "m"$ in the first 10 sec; from 12.5 m to 15.0 m in the next 10 sec, and so on. Its velocity is therefore always 0.25 m/sec.
 
@@ -189,8 +196,9 @@ In Section 5-2, we saw that on a graph of velocity versus time we could tell at 
 
 Figure 5-16 emphasizes the relationship between steepness and velocity. The solid line is drawn for an object traveling at 2.5 m/sec. We see that it has traveled a distance of 10 m during the first 4.0 sec. An object going 5.0 m/sec travels 20 m during the 4.0-sec interval and is described by the steeper dashed line of the graph.
 
-#todofig("5-16")[Larger velocities give steeper graphs of position versus time.]
+#fig("5-16", fig-5-16())[Larger velocities give steeper graphs of position versus time.]
 // FIG 5-16: 线条图、印刷页 p.63、图题全文：Larger velocities give steeper graphs of position versus time.
+// 图来源：CeTZ 重绘 p.63
 
 == Slope
 
@@ -200,18 +208,21 @@ $ v = frac(x_2 - x_1, t_2 - t_1). $
 
 We can give this equation a precise geometrical meaning. In Fig. 5-17, if $A$ and $B$ are any two points on the graph, then the vertical interval between these points is obviously $x_2 - x_1$, and the horizontal interval is $t_2 - t_1$. These two intervals, $(x_2 - x_1)$ and $(t_2 - t_1)$, completely define the steepness of the graph, for they tell how far "up" and how far "over" one point on the line is from another. As we have already discovered, the velocity depends upon the steepness of the position-time graph; and the steepness of the graph depends upon how far up the graph goes for a certain interval over. The ratio of "up" to "over" is such a useful measure of the steepness that we give it a special name. We call it the _slope_ of the line. For the position-time/* p.64 */ graph, as Fig. 5-17 shows, the slope is $(x_2 - x_1)$ "up" divided by $(t_2 - t_1)$ "over." The slope of the position-time graph is the velocity of the car, as we see from the last equation.
 
-#todofig("5-17")[The slope of a straight line is found by dividing $(x_2 - x_1)$ "up" by $(t_2 - t_1)$ "over."]
+#fig("5-17", fig-5-17())[The slope of a straight line is found by dividing $(x_2 - x_1)$ "up" by $(t_2 - t_1)$ "over."]
 // FIG 5-17: 线条图、印刷页 p.64、图题全文：The slope of a straight line is found by dividing (x2 − x1) "up" by (t2 − t1) "over."
+// 图来源：CeTZ 重绘 p.64
 
 We determined the slope of the line in Fig. 5-17 from the ratio of "up" to "over" in going between the two points $A$ and $B$. If we take any other two points such as $A'$ and $B'$ (Fig. 5-18), we can see from the similar triangles dotted in the figure that the ratio of "up" to "over" in the one case is exactly equal to the ratio of "up" to "over" in the other. Therefore, we can use any pair of points on a straight line to compute its slope.
 
-#todofig("5-18")[A straight line has the same slope all along its length.]
+#fig("5-18", fig-5-18())[A straight line has the same slope all along its length.]
 // FIG 5-18: 线条图、印刷页 p.64、图题全文：A straight line has the same slope all along its length.
+// 图来源：CeTZ 重绘 p.64
 
 It is important to recognize that although the slope is related to the "steepness" of a graph, the angle between the graphed line and the horizontal has no particular significance, since we could change the angle by replotting the data on a different scale, as shown in Fig. 5-19. It is only when we are comparing lines on the same graph, as in Fig. 5-15, or on graphs plotted to the same scale, that the angle between the line and the horizontal axis helps us compare slopes. In general, we must measure the vertical and horizontal intervals between two points on the graph and compute their ratio in the appropriate units---m/sec, for instance---as in Fig. 5-19.
 
-#todofig("5-19")[The slopes of the two graphs are the same, although their appearances differ. They will appear the same only when plotted to the same scale or on the same graph.]
+#fig("5-19", fig-5-19())[The slopes of the two graphs are the same, although their appearances differ. They will appear the same only when plotted to the same scale or on the same graph.]
 // FIG 5-19: 线条图（两幅并排）、印刷页 p.65、图题全文：The slopes of the two graphs are the same, although their appearances differ. They will appear the same only when plotted to the same scale or on the same graph.
+// 图来源：CeTZ 重绘 p.65
 
 Our discussion of slope applies to other graphs: nothing restricts us to the graph of distance versus time. We shall shortly see the significance of the slope of a graph of velocity versus time. In fact, we shall be dealing with slopes so often that it will be worthwhile to introduce a shorthand notation to indicate the process used in finding them. For instance, the slope of the position-time graph is always equal to the ratio of an interval of position $(x_2 - x_1)$ to an interval of time $(t_2 - t_1)$. The Greek letter delta, written as $Delta$, is often used as an abbreviation for the phrase "an interval of." The symbol $Delta$ is a Greek capital D chosen to stand for "difference," or "change" or "increase of," or "an interval of." Thus, $Delta x$ means "an interval of position" and $Delta t$ means "an interval of time." We read them "delta ex" and "delta tee."
 
@@ -230,8 +241,9 @@ To illustrate the usefulness of the slope in connecting together the position-ti
 
 $ v_1 = frac(Delta x, Delta t) = frac(6.0 "mi" - 0.0 "mi", 0.20 "hr" - 0.00 "hr") = 30 "mi/hr". $
 
-#todofig("5-20")[Position-time graph of a complete trip made by a car. Between which times was the car going the fastest?]
+#fig("5-20", fig-5-20())[Position-time graph of a complete trip made by a car. Between which times was the car going the fastest?]
 // FIG 5-20: 线条图、印刷页 p.65、图题全文：Position-time graph of a complete trip made by a car. Between which times was the car going the fastest?
+// 图来源：CeTZ 重绘 p.65
 
 Between the times 0.20 hr and 0.50 hr the position was not changing, so $Delta x$ is zero; hence the slope is zero, and the velocity is zero. The car was stopped. From 0.50 hr to 0.80 hr the slope is
 
@@ -239,15 +251,17 @@ $ v_2 = frac(Delta x, Delta t) = frac(0.0 "mi" - 6.0 "mi", 0.80 "hr" - 0.50 "hr"
 
 The velocity of the car was negative, so it was headed back again toward the starting point. In fact, at $t = 0.80 "hr"$ it reached the starting point again, so its displacement at that time was zero, even though it had traveled a total distance of 12.0 miles. We now have the data needed to plot a velocity-time graph for this motion. It is shown in Fig. 5-21. You will see that in this figure the positive area between 0.00 hr and 0.20 hr (which represents the positive displacement occurring during that time interval) is just equal to the negative area between 0.50 and 0.80 hr (which represents the negative displacement occurring during that time interval). Thus again we see that the total displacement of the trip was zero.
 
-#todofig("5-21")[Velocity-time graph of the motion shown in Fig. 5-20. The portion of the graph below the horizontal axis indicates that the car is traveling in the direction opposite to its original direction.]
+#fig("5-21", fig-5-21())[Velocity-time graph of the motion shown in Fig. 5-20. The portion of the graph below the horizontal axis indicates that the car is traveling in the direction opposite to its original direction.]
 // FIG 5-21: 线条图、印刷页 p.66、图题全文：Velocity-time graph of the motion shown in Fig. 5-20. The portion of the graph below the horizontal axis indicates that the car is traveling in the direction opposite to its original direction.
+// 图来源：CeTZ 重绘 p.66
 
 == Instantaneous Velocity---the Slope of the Tangent Line
 
 We have been considering motions in which the velocity was constant, either for the entire time or for different portions of the time. The position-time graphs we drew were therefore made of straight lines. Obviously, many motions do not occur at constant velocity. Figure 5-22 is a position-time graph of a more realistic situation in which the velocity is continually changing. How can we find the velocity of the object at any particular time?
 
-#todofig("5-22")[Position-time graph for an object with continually changing velocity.]
+#fig("5-22", fig-5-22())[Position-time graph for an object with continually changing velocity.]
 // FIG 5-22: 线条图、印刷页 p.67（整页通栏）、图题全文：Position-time graph for an object with continually changing velocity.
+// 图来源：CeTZ 重绘 p.67
 
 Here there are no straight lines, and it is not obvious how to apply the methods we have used before. All that we can determine easily from the graph is the direction of the velocity. Since the position values are increasing with time, the object is traveling in the positive direction along the line; the slope is positive. (Of course, if the position values were decreasing as time increased, we would have a negative slope and the motion would be in the negative direction.) Our problem is to decide how to get the magnitude of the velocity from the graph. Let us consider the time 50 sec after the start of the motion.
 
@@ -262,11 +276,13 @@ $ frac(Delta x, Delta t) = frac(x_2 - x_1, t_2 - t_1) = frac(+0.16 "m", 0.30 "se
 
 and the velocity at the point 50 sec from the start is very close to +0.53 m/sec. Thus, we can say that the velocity of the car at $t = 50$ sec is 0.53 m/sec in the positive direction.
 
-#todofig("5-23")[In this figure, the part of the graph enclosed in the dashed rectangle of Fig. 5-22 is enlarged ten times.]
+#fig("5-23", fig-5-23())[In this figure, the part of the graph enclosed in the dashed rectangle of Fig. 5-22 is enlarged ten times.]
 // FIG 5-23: 线条图、印刷页 p.67（整页通栏）、图题全文：In this figure, the part of the graph enclosed in the dashed rectangle of Fig. 5-22 is enlarged ten times.
+// 图来源：CeTZ 重绘 p.67
 
-#todofig("5-24")[At a magnification of 100, a small portion of the graph within the dashed rectangle of Fig. 5-22 appears to be almost straight.]
+#fig("5-24", fig-5-24())[At a magnification of 100, a small portion of the graph within the dashed rectangle of Fig. 5-22 appears to be almost straight.]
 // FIG 5-24: 线条图、印刷页 p.68（整页通栏）、图题全文：At a magnification of 100, a small portion of the graph within the dashed rectangle of Fig. 5-22 appears to be almost straight.
+// 图来源：CeTZ 重绘 p.68
 
 // p.67：整页仅含 Fig. 5-22、Fig. 5-23 两幅通栏图及图题，无正文；两图占位已置于上文首次引用段之后。
 The magnified part of a graph looks straighter than the whole graph because in the magnified/* p.68 */ picture we look at only a small portion of the unmagnified graph. When we magnify sufficiently, we look at only a small interval of $x$ and $t$. In effect, therefore, we find the slope of a small portion of the curve by taking the ratio
@@ -289,11 +305,13 @@ $ frac(x_2 - x_1, t_2 - t_1) = frac(+32 "m", 60 "sec") ~= +0.53 "m/sec". $
 
 Therefore, when 50 sec has elapsed, the object has a velocity of 0.53 m/sec in the direction of increasing $x$.
 
-#todofig("5-25")[To find the velocity at any instant, draw a line tangent to the curve at the point being considered. Then, by taking any two points on the tangent line, find the slope. The value of the slope is the velocity.]
+#fig("5-25", fig-5-25())[To find the velocity at any instant, draw a line tangent to the curve at the point being considered. Then, by taking any two points on the tangent line, find the slope. The value of the slope is the velocity.]
 // FIG 5-25: 线条图、印刷页 p.69（整页通栏）、图题全文：To find the velocity at any instant, draw a line tangent to the curve at the point being considered. Then, by taking any two points on the tangent line, find the slope. The value of the slope is the velocity.
+// 图来源：CeTZ 重绘 p.69
 
-#todofig("5-26")[With 100-times magnification of Fig. 5-25, the curve and its tangent are indistinguishable near the point of tangency.]
+#fig("5-26", fig-5-26())[With 100-times magnification of Fig. 5-25, the curve and its tangent are indistinguishable near the point of tangency.]
 // FIG 5-26: 线条图、印刷页 p.70（整页通栏）、图题全文：With 100-times magnification of Fig. 5-25, the curve and its tangent are indistinguishable near the point of tangency.
+// 图来源：CeTZ 重绘 p.70
 
 The velocity at a given instant is called the _instantaneous velocity_. It is the magnitude of this instantaneous velocity that we read on a speedometer. Also it is the instantaneous velocity that we have calculated by using the slope method on our graphs:
 
@@ -305,8 +323,9 @@ $ v_"ave" = frac(Delta x, Delta t). $
 
 Graphically, it is the slope of the straight line/* p.70 */ connecting the two points on the position-time graph at the ends of the time interval $Delta t$ (see Fig. 5-27). The average velocity is that constant velocity which would change the position by the actual amount $Delta x$ in the actual time interval $Delta t$.
 
-#todofig("5-27")[The slope of the straight line = $v_"ave" = Delta x \/ Delta t$.]
+#fig("5-27", fig-5-27())[The slope of the straight line = $v_"ave" = Delta x \/ Delta t$.]
 // FIG 5-27: 线条图、印刷页 p.70、图题全文：The slope of the straight line = v_ave = Δx / Δt.
+// 图来源：CeTZ 重绘 p.70
 
 In general, the value of the average velocity depends on which time interval $Delta t$ we are examining. In Fig. 5-25, the average velocity during the time interval 0 sec to 60 sec is not the same as the average velocity during the time interval 40 sec to 60 sec.
 
@@ -319,13 +338,15 @@ We have already studied the case in which the instantaneous velocity equals the 
 
 A driver might observe that his car can reach 50 mi/hr in 10 seconds starting "from a standstill." He would be talking about the _acceleration_ of his car, how fast its velocity changes. Let us suppose that Fig. 5-28 is the graph of the velocity versus time for the car. For simplicity we start with a straight-line graph; for a real car the graph might not be straight, but we shall consider more complicated graphs shortly. Figure 5-28 says that the car speeds up to 50 mi/hr in 10 seconds, or 5.0 mi/hr in each second. (We write this as 5.0 mi/hr/sec or 5.0 mi/hr-sec and read it "5.0 miles per hour per second.") The quantity 50 mi/hr in 10 seconds or 5.0 miles per hour per second is a measure of the _acceleration_.
 
-#todofig("5-28")[A velocity-time graph for an acceleration of 5.0 _mi/hr-sec_.]
+#fig("5-28", fig-5-28())[A velocity-time graph for an acceleration of 5.0 _mi/hr-sec_.]
 // FIG 5-28: 线条图、印刷页 p.71、图题全文：A velocity-time graph for an acceleration of 5.0 mi/hr-sec.（图题中 mi/hr-sec 为斜体）
+// 图来源：CeTZ 重绘 p.71
 
 Figure 5-29 is the graph of the velocity versus time for another car. Notice that at "zero" time the car is going 10 mi/hr and that 30 seconds later it is going 55 mi/hr. The velocity has therefore increased 45 mi/hr in 30 seconds. The acceleration is therefore given by $a$ = 45 mi/hr in 30 seconds or $a$ = 1.5 mi/hr-sec.
 
-#todofig("5-29")[Graph of velocity vs. time for a car that is in motion at $t$ = 0. What is the car's acceleration?]
+#fig("5-29", fig-5-29())[Graph of velocity vs. time for a car that is in motion at $t$ = 0. What is the car's acceleration?]
 // FIG 5-29: 线条图、印刷页 p.71、图题全文：Graph of velocity vs. time for a car that is in motion at t = 0. What is the car's acceleration?
+// 图来源：CeTZ 重绘 p.71
 
 If we represent the quantities by symbols, we can use them in writing an algebraic expression for this calculation. Call the two times $t_1$ and $t_2$, and use $v_1$ and $v_2$ for the corresponding velocities at these two times. The acceleration is then given by the relation
 
@@ -339,8 +360,9 @@ If a graph of velocity vs. time is of the type shown in Fig. 5-30, we see that t
 
 $ a = frac(-30 "mi/hr", 50 "sec") = -0.60 "mi/hr-sec". $
 
-#todofig("5-30")[Deceleration is shown by a negative slope on the velocity vs. time graph.]
+#fig("5-30", fig-5-30())[Deceleration is shown by a negative slope on the velocity vs. time graph.]
 // FIG 5-30: 线条图、印刷页 p.71、图题全文：Deceleration is shown by a negative slope on the velocity vs. time graph.
+// 图来源：CeTZ 重绘 p.71
 
 // p.72
 When $Delta v \/ Delta t$ has a minus sign, it means that the motion is backward, in the negative direction. What does a minus sign mean here for the acceleration? In this case the minus sign tells us that during the interval 0 to 67 sec, the car is moving in the positive direction but is slowing down; and from 67 sec to 80 sec it is moving in the negative direction and speeding up. In general, the minus sign means that the change in velocity $Delta v$ is in the negative direction. This happens either when an object which is moving in the positive direction along the $x$ coordinate line slows down, or when an object which is moving in the negative direction speeds up. Indeed, if an object is moving in the positive direction but has a negative acceleration, it will slow down, stop momentarily, and then go backward, retracing its path at an increasing pace.
@@ -355,8 +377,9 @@ The notation m/sec² means "meters per second per second." In Fig. 5-31 (b), the
 
 $ a = frac(20 "m/sec" - 50 "m/sec", 40 "sec" - 20 "sec") = -1.5 thin "m/sec"^2 "at " t = 30 "sec". $
 
-#todofig("5-31")[To find the instantaneous acceleration, find the slope of the tangent line at the point being considered. (a) Positive acceleration. (b) Negative acceleration.]
+#fig("5-31", fig-5-31())[To find the instantaneous acceleration, find the slope of the tangent line at the point being considered. (a) Positive acceleration. (b) Negative acceleration.]
 // FIG 5-31: 线条图（(a)(b) 两幅上下排布）、印刷页 p.72、图题全文：To find the instantaneous acceleration, find the slope of the tangent line at the point being considered. (a) Positive acceleration. (b) Negative acceleration.
+// 图来源：CeTZ 重绘 p.72
 
 We can also express the instantaneous acceleration in the language of Section 5-6 as
 
@@ -408,8 +431,9 @@ We find its acceleration from Equation (1):
 
 $ a = frac(v_f - v_i, t_f - t_i) = frac(28 "m/sec" - 10 "m/sec", 6.0 "sec" - 0.0 "sec") = +3.0 thin "m/sec"^2. $
 
-#todofig("5-32")[The velocity vs. time graph of a motion with constant acceleration. The slope $(v_f - v_i) \/ (t_f - t_i)$ of the graph is the acceleration, and the area under the graph is the displacement.]
+#fig("5-32", fig-5-32())[The velocity vs. time graph of a motion with constant acceleration. The slope $(v_f - v_i) \/ (t_f - t_i)$ of the graph is the acceleration, and the area under the graph is the displacement.]
 // FIG 5-32: 线条图、印刷页 p.73、图题全文：The velocity vs. time graph of a motion with constant acceleration. The slope (v_f − v_i)/(t_f − t_i) of the graph is the acceleration, and the area under the graph is the displacement.
+// 图来源：CeTZ 重绘 p.73
 
 // p.74
 We find the displacement from Equation (4):
@@ -452,8 +476,9 @@ This graph can do more for us. By drawing a tangent to the graph at any particul
 
 $ a = lim_(Delta t -> 0) frac(Delta v, Delta t) = frac(v_2 - v_1, t_2 - t_1). $
 
-#todofig("5-33")[Uses of the velocity vs. time graph.]
+#fig("5-33", fig-5-33())[Uses of the velocity vs. time graph.]
 // FIG 5-33: 线条图、印刷页 p.74、图题全文：Uses of the velocity vs. time graph.
+// 图来源：CeTZ 重绘 p.74
 
 // p.75
 When the curve is a straight line, as at the right of Fig. 5-33, the acceleration remains constant. Under such circumstances, it is very easy to compute the "area" under the graph, and we have been able to arrive at algebraic equations that tell the full story of motion at constant acceleration. The use of graphs is not limited to this simple case, however. They furnish a quite general way of studying motion.
@@ -464,8 +489,9 @@ $ v = lim_(Delta t -> 0) frac(Delta x, Delta t) = frac(x_2 - x_1, t_2 - t_1). $
 
 Although we have gone far in our study of motion, there are still questions we cannot answer. In the next chapter we shall get away from the restriction of motion along a straight line. We shall extend our ideas so that we can consider motion in all directions: up-down, north-south, east-west. We shall then be able to describe many of the real motions that we found in nature.
 
-#todofig("5-34")[Velocity can be determined from the position-time graph.]
+#fig("5-34", fig-5-34())[Velocity can be determined from the position-time graph.]
 // FIG 5-34: 线条图、印刷页 p.75、图题全文：Velocity can be determined from the position-time graph.
+// 图来源：CeTZ 重绘 p.75
 
 // p.76：整页仅含 Fig. 5-35、Fig. 5-36、Fig. 5-37 三幅图及图题（For Problem 5 / 7 / 8），无正文；三图占位已置于对应习题之后。
 // p.77
@@ -503,7 +529,7 @@ Although we have gone far in our study of motion, there are still questions we c
   + #short-problem("5-3")[Which graph in Fig. 5-35 is closest to the velocity versus time graph of a stone which is thrown straight up into the air at time $t = 0$ and returns to the earth at $t = t_f$? (Section 3.)]
 
     // FIG 5-35: 线条图（(a)(b)(c) 三幅小图并排，各为 velocity-time 折线）、印刷页 p.76、图题全文：For Problem 5.
-    #todofig("5-35")[For Problem 5.]
+    #fig("5-35", fig-5-35())[For Problem 5.]
 
   + The accompanying data show the instantaneous velocity of a car at intervals of 1 second. Plot the velocity versus time, and use your graph to answer the following questions. \
     #h(1em)\(a) How fast is the car going at 2.6 sec? At 4.8 sec? \
@@ -524,7 +550,7 @@ Although we have gone far in our study of motion, there are still questions we c
   + A train speeds up according to the velocity-time graph shown in Fig. 5-36. How far does it travel in the first six minutes?
 
     // FIG 5-36: 线条图（坐标图，速度趋近 70 mi/hr）、印刷页 p.76、图题全文：For Problem 7.
-    #todofig("5-36")[For Problem 7.]
+    #fig("5-36", fig-5-36())[For Problem 7.]
 
   + Car $A$ is stopped at a traffic light. The light turns green and $A$ starts up. Just as it does so, car $B$ passes it, going at a steady velocity. Their velocity-time curves are shown in Fig. 5-37. \
     #h(1em)\(a) How long does it take car $A$ to be going as fast as car $B$? \
@@ -534,14 +560,14 @@ Although we have gone far in our study of motion, there are still questions we c
     #h(1em)\(e) How far have they traveled from the traffic light by the time car $A$ catches up?
 
     // FIG 5-37: 线条图（car A 加速曲线与 car B 水平线）、印刷页 p.76、图题全文：For Problem 8.
-    #todofig("5-37")[For Problem 8.]
+    #fig("5-37", fig-5-37())[For Problem 8.]
 
   + A car is traveling along a road at a steady velocity. It passes an unmarked police car parked beside the road. The police car accelerates, overtakes the speeding car, passes it, and signals it to a stop. Sketch a graph showing the velocities of the two cars plotted against time.
 
   + #short-problem("5-4")[Does the graph of a car trip in Fig. 5-38 represent a real situation? Explain. (Section 4.)]
 
     // FIG 5-38: 线条图（position-time 平行四边形状折线）、印刷页 p.77、图题全文：For Problem 10.
-    #todofig("5-38")[For Problem 10.]
+    #fig("5-38", fig-5-38())[For Problem 10.]
 
 // p.78：整页仅含 Fig. 5-39、Fig. 5-40 两幅图及图题（For Problem 12 / 13），无正文；两图占位已置于对应习题之后。
 // p.79
@@ -550,17 +576,17 @@ Although we have gone far in our study of motion, there are still questions we c
   + Find the slopes of the graphs in Fig. 5-39. State the units in each case.
 
     // FIG 5-39: 线条图（(a)(b)(c)(d) 四幅小图）、印刷页 p.78、图题全文：For Problem 12.
-    #todofig("5-39")[For Problem 12.]
+    #fig("5-39", fig-5-39())[For Problem 12.]
 
   + The position-time graph of a car traveling along a road is shown in Fig. 5-40. Make a graph of its velocity versus time.
 
     // FIG 5-40: 线条图（position-time 折线，0.50 hr 处变陡）、印刷页 p.78、图题全文：For Problem 13.
-    #todofig("5-40")[For Problem 13.]
+    #fig("5-40", fig-5-40())[For Problem 13.]
 
   + John rode his bicycle as fast as he could from his house to Tom's house. After a short time he rode back as fast as he could. Figure 5-41 shows a position-time graph of his trip. Plot the velocity-time graph of John's trip. From the information given and your graph, what would you give as a plausible description of the road between John's and Tom's houses?
 
     // FIG 5-41: 线条图（position-time 曲线，峰值 5 miles）、印刷页 p.79、图题全文：For Problem 14.
-    #todofig("5-41")[For Problem 14.]
+    #fig("5-41", fig-5-41())[For Problem 14.]
 
   + #short-problem("5-6")[What is the average velocity over the first 90 sec in the graph of Fig. 5-25? (Section 6.)]
 
@@ -571,7 +597,7 @@ Although we have gone far in our study of motion, there are still questions we c
     #h(1em)\(d) What is the average velocity for the first 0.70 hour?
 
     // FIG 5-42: 线条图（position-time 曲线，带网格）、印刷页 p.79、图题全文：For Problem 16.
-    #todofig("5-42")[For Problem 16.]
+    #fig("5-42", fig-5-42())[For Problem 16.]
 
 // p.80
   + A train travels 60 mi/hr for 0.52 hr, 30 mi/hr for the next 0.24 hr, and then 70 mi/hr for the next 0.71 hr. What is its average velocity for the trip?
@@ -585,7 +611,7 @@ Although we have gone far in our study of motion, there are still questions we c
   + From the graph of velocity versus time for a car shown in Fig. 5-43, deduce the graph of acceleration versus time.
 
     // FIG 5-43: 线条图（velocity-time 曲线，带网格）、印刷页 p.80、图题全文：For Problem 21.
-    #todofig("5-43")[For Problem 21.]
+    #fig("5-43", fig-5-43())[For Problem 21.]
 
   + Make a graph of position versus time for the car of Problem 21.
 
@@ -612,7 +638,7 @@ Although we have gone far in our study of motion, there are still questions we c
     #h(1em)\(c) What does your velocity-time graph tell you about the acceleration of the moving ball?
 
     // FIG 5-44: 照片（多次闪光摄影的滚球与标尺）、印刷页 p.80、图题全文：For Problem 28. The scale is measured in meters.
-    #todofig("5-44")[For Problem 28. The scale is measured in meters.]
+    #fig("5-44", image("/books/pssc-physics-2e/figures/fig5-44.png", width: 100%))[For Problem 28. The scale is measured in meters.]
 
 // p.81
   + A rocket which placed a satellite in orbit attained a velocity of $2.90 times 10^4$ km/hr in 2.05 minutes. \

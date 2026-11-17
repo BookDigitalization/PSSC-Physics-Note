@@ -1,5 +1,6 @@
 = Introduction to Waves
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/ch15-figures.typ": *
 
 // 原书 p.254 章首页；章名大字作 “Introduction / to waves”，按目录 Title Case 录为 Introduction to Waves。
 
@@ -25,7 +26,8 @@ Just how fast the starting pulse travels back depends on how fast the various dr
 What is alike in all of these examples? In each case the disturbance travels through some medium—through the water, the cloth of a flag, the billiard balls, or the line of cars; but the medium does not go along with the disturbance. Disturbances which travel through media are what we mean by waves. We can now answer the question we asked at the beginning of this section: is there anything except a particle that can move from one point to another? A wave, a thing which is not itself a particle of matter, can go from one place to another.
 
 // FIG 15-1: 照片（10 幅连续画面：脉冲沿螺旋弹簧传播，电影摄影），印刷页 p.255 右栏；原书图注全文：15-1 The generation and motion of a pulse along a spring shown by a series of pictures taken with a movie camera.
-#todofig("15-1")[The generation and motion of a pulse along a spring shown by a series of pictures taken with a movie camera.]
+// 图来源：扫描裁剪 p.255
+#fig("15-1", image("/books/pssc-physics-2e/figures/fig15-1.png", width: 100%))[The generation and motion of a pulse along a spring shown by a series of pictures taken with a movie camera.]
 
 // p.256
 == Waves on Coil Springs
@@ -39,17 +41,20 @@ We see that the shape of the pulse does not change as it moves along. Except for
 The spring as a whole is not permanently changed by the passage of the pulse. But what happens to each small piece of spring as the pulse goes by? To help us fix our attention on one piece, we can mark the spot by tying on a bit of white string or ribbon as shown in Fig. 15-2. If we then shake the spring to start a pulse moving along it, we can see how the marked spot is displaced. We find that it moves at right angles to the spring as the pulse passes it.
 
 // FIG 15-2: 照片（弹簧上一段脉冲，标出白丝带位置的多幅连续画面），印刷页 p.256 左栏；原书图注全文：15-2 The motion of a pulse from right to left along a spring with a ribbon around one point. The ribbon moves up and down as the pulse goes by, but does not move in the direction of motion of the pulse.
-#todofig("15-2")[The motion of a pulse from right to left along a spring with a ribbon around one point. The ribbon moves up and down as the pulse goes by, but does not move in the direction of motion of the pulse.]
+// 图来源：扫描裁剪 p.256
+#fig("15-2", image("/books/pssc-physics-2e/figures/fig15-2.png", width: 100%))[The motion of a pulse from right to left along a spring with a ribbon around one point. The ribbon moves up and down as the pulse goes by, but does not move in the direction of motion of the pulse.]
 
 Other pieces of the spring, as well as the marked spot, also move. We can see which pieces are moving and which way they go if we look at two pictures, one of which is taken shortly after the other. Here we shall use two successive pictures taken from Fig. 15-2. We have printed these two pictures together in Fig. 15-3 so that we see the pulse in two successive positions just as we would see it in a rapid double exposure. Below the photo in Fig. 15-3 we have traced the pulse in its earlier position, and the gray line shows the later position. As the arrows show, while the pulse moved from/* p.257 */ right to left, each piece of the coil in the right-hand half of the pulse moved down and each piece of coil in the left-hand half moved up.
 
 // FIG 15-3: 照片＋线条图（脉冲两次叠加曝光照片，下方为示意曲线与运动箭头），印刷页 p.257 左栏上部；原书图注全文：15-3 The relation between the motion of a pulse traveling from right to left and the motion of the coil. The photograph shows the pulse in two successive positions. The arrows in the diagram indicate how the coil moves as the pulse passes. The large, open arrow shows the direction of the motion of the pulse.
-#todofig("15-3")[The relation between the motion of a pulse traveling from right to left and the motion of the coil. The photograph shows the pulse in two successive positions. The arrows in the diagram indicate how the coil moves as the pulse passes. The large, open arrow shows the direction of the motion of the pulse.]
+// 图来源：扫描裁剪 p.257
+#fig("15-3", image("/books/pssc-physics-2e/figures/fig15-3.png", width: 100%))[The relation between the motion of a pulse traveling from right to left and the motion of the coil. The photograph shows the pulse in two successive positions. The arrows in the diagram indicate how the coil moves as the pulse passes. The large, open arrow shows the direction of the motion of the pulse.]
 
 If the pulse were moving from left to right, just the reverse would be true, as we show in Fig. 15-4. Here we use a schematic pulse because it is a little easier to work with and we can make the time interval between positions as short as we wish. In this way we can determine the instantaneous motion of the coil. Thus, if we know in which direction the pulse is moving, we can determine how each point of the spring moves at any particular stage in the passage of the pulse. On the other hand, if we know how the parts of the spring move, we can determine the direction in which the pulse is traveling.
 
 // FIG 15-4: 线条图（脉冲两次位置的示意曲线，标注 pulse / the same pulse an instant later，箭头示传播方向），印刷页 p.257 左栏下部；原书图注印作 “5-4”（首位数字 15 被裁去，正文引用为 Fig. 15-4）；图题全文：5-4 The relation between the motion of a pulse traveling from left to right and the motion of the spring.
-#todofig("15-4")[The relation between the motion of a pulse traveling from left to right and the motion of the spring.]
+// 图来源：CeTZ 重绘 p.257
+#fig("15-4", fig-15-4())[The relation between the motion of a pulse traveling from left to right and the motion of the spring.]
 
 We now have a good notion of how the pieces of spring move, even though there is no visible motion in any one of our pictures. Really, what we have done is to observe (1) that any pulse moves undistorted at constant speed along the spring and (2) that the spring itself moves only at right angles to the motion of the pulse. We can combine these two pieces of information to learn how each part of the spring moves at any time. Of course, we have looked only at the simplest waves, and the statement we have just made may not be true of all waves. Even in the cases we have examined, a sharp eye may detect slight deviations from our description. Nevertheless we have formed a useful first picture. With slight changes it applies to many other waves.
 
@@ -63,30 +68,36 @@ The fact that two pulses pass through each other without either being altered is
 
 // p.258
 // FIG 15-5: 照片（10 幅连续画面：两列形状不同的脉冲在弹簧上相向而行并互相穿过），印刷页 p.258 左栏；原书图注全文：15-5 Two pulses crossing each other. Notice that the two pulses have different shapes. Thus we can see that the one which was on the left at the beginning is on the right after the crossing, and vice versa.
-#todofig("15-5")[Two pulses crossing each other. Notice that the two pulses have different shapes. Thus we can see that the one which was on the left at the beginning is on the right after the crossing, and vice versa.]
+// 图来源：扫描裁剪 p.258
+#fig("15-5", image("/books/pssc-physics-2e/figures/fig15-5.png", width: 100%))[Two pulses crossing each other. Notice that the two pulses have different shapes. Thus we can see that the one which was on the left at the beginning is on the right after the crossing, and vice versa.]
 
 // FIG 15-6: 线条图（6 幅叠加示意图，两脉冲相向而行、相交、分离），印刷页 p.258 右栏；原书图注全文：15-6 The superposition of two pulses. The displacement of the combined pulse is the sum of the separate displacements.
-#todofig("15-6")[The superposition of two pulses. The displacement of the combined pulse is the sum of the separate displacements.]
+// 图来源：CeTZ 重绘 p.258
+#fig("15-6", fig-15-6())[The superposition of two pulses. The displacement of the combined pulse is the sum of the separate displacements.]
 
 Let us now take a closer look at the two pulses crossing each other (Fig. 15-5). Often the shape of the combined pulse does not resemble the shape of either of the original pulses. We can see its relation to them, however, if we visualize each of the original pulses at the position it would occupy if alone; then we add up the displacements of the original pulses to get a new pulse. We find that the total displacement of any point on the spring at any instant is exactly equal to the sum of the displacements that would have been produced by the two pulses independently. The method is illustrated in Fig. 15-6. It works for any two pulses. As a/* p.259 */ matter of fact, it also works for more than two pulses—the displacements due to any number of pulses can be added.
 
 We can summarize the whole situation as follows. To find the form of the total wave disturbance at any time, we add at each point the displacements belonging to each pulse that is passing through the medium. That this simple addition gives the actual displacement of the medium is called the _Superposition Principle_.
 
 // FIG 15-7: 照片（10 幅连续画面：两个等大反向脉冲在螺旋弹簧上叠加、几乎完全抵消），印刷页 p.259 左栏；原书图注印作 “-7”（首位 “15” 被裁去，正文引用为 Fig. 15-7）；图题全文：-7 The superposition of two equal and opposite pulses on a coil spring. In the fifth picture they almost cancel each other.
-#todofig("15-7")[The superposition of two equal and opposite pulses on a coil spring. In the fifth picture they almost cancel each other.]
+// 图来源：扫描裁剪 p.259
+#fig("15-7", image("/books/pssc-physics-2e/figures/fig15-7.png", width: 100%))[The superposition of two equal and opposite pulses on a coil spring. In the fifth picture they almost cancel each other.]
 
 // FIG 15-8: 线条图（两幅：A 未完全抵消、B 完全抵消时的叠加），印刷页 p.259 右栏；图内标注 A、B；原书图注全文：15-8 The superposition of two equal and opposite pulses. (A) Before complete cancellation. (B) At complete cancellation.
-#todofig("15-8")[The superposition of two equal and opposite pulses. (A) Before complete cancellation. (B) At complete cancellation.]
+// 图来源：CeTZ 重绘 p.259
+#fig("15-8", fig-15-8())[The superposition of two equal and opposite pulses. (A) Before complete cancellation. (B) At complete cancellation.]
 
 Let us apply the Superposition Principle to two special cases. First, let us consider the experiment shown in the sequence of pictures of Fig. 15-7. We consider the combination of a pulse that displaces the spring downward and travels along the spring from the right-hand end with one that displaces the spring upward and travels from the left. Suppose that the two pulses have exactly the same shape and size and that each is symmetrical. Notice that in one picture the addition of equal displacements upward (plus) and downward (minus) leaves us with a net displacement of zero. There is clearly a moment, as the pulses pass each other, when the whole spring appears undisplaced. (See also the drawing of Fig. 15-8.) Why does the picture not look exactly like a spring at rest? Let us consider the difference between an undisplaced spring carrying two equal and opposite/* p.260 */ wave pulses and an undisplaced spring carrying no wave at all. When the spring carries no wave, all the various pieces of spring stand still at all times. On the other hand, when two equal and opposite waves are passing, there is only one instant when the spring is passing through its rest position, and at that instant the spring is moving. The motion shows up as a blur in the pictures, just as a snapshot of a rapidly moving airplane appears blurred.
 
 Our second special case is shown in Fig. 15-9. Here we have two similar pulses, one coming from the right and one from the left. In one the displacements are upward and in the other they are downward. These pulses differ from those of Fig. 15-7 in that neither is symmetrical, although the two are alike in shape and size.
 
 // FIG 15-9: 线条图（5 幅叠加示意，两不对称脉冲相向而行，中点 P 始终静止），印刷页 p.260 左栏；图内标注 P；原书图注全文：15-9 The superposition of two asymmetrical but similar pulses. Notice that the point midway between them remains at rest at all times.
-#todofig("15-9")[The superposition of two asymmetrical but similar pulses. Notice that the point midway between them remains at rest at all times.]
+// 图来源：CeTZ 重绘 p.260
+#fig("15-9", fig-15-9())[The superposition of two asymmetrical but similar pulses. Notice that the point midway between them remains at rest at all times.]
 
 // FIG 15-10: 照片（10 幅连续画面：脉冲在固定端反射，反射脉冲上下颠倒），印刷页 p.260 右栏；原书图注全文：15-10 Reflection of a pulse from a fixed end. The reflected pulse is upside down.
-#todofig("15-10")[Reflection of a pulse from a fixed end. The reflected pulse is upside down.]
+// 图来源：扫描裁剪 p.260
+#fig("15-10", image("/books/pssc-physics-2e/figures/fig15-10.png", width: 100%))[Reflection of a pulse from a fixed end. The reflected pulse is upside down.]
 
 // p.261
 Because neither of the pulses is symmetrically shaped, they never completely cancel each other. But there is always one point _P_ on the spring which will stand still. That point is exactly halfway between the two pulses. As the pulses come together, they pass simultaneously through that halfway point in such a way that the highest point of one pulse and the lowest point of the other just cancel each other out. The same argument applies to any other pair of corresponding points on the pulses. They always arrive at the midpoint of the spring together, one on top and one at the bottom. Consequently, the midpoint stands still.
@@ -98,7 +109,8 @@ When a pulse moving on a spring comes to an end that is held fixed, it bounces b
 You may wonder why the reflected pulse is upside down. The reason for this behavior is that one point on the spring, in this case the end point held by the hand, does not move. We have already met a situation where a point on the spring remained at rest; this was the point _P_ in Fig. 15-9. Cover the right-hand half of Fig. 15-9 and you will see an upward pulse moving to the right, "flattening out" as it approaches _P_, and finally being reflected upside down. Now, at the front of an upward pulse, the spring itself moves upward (Fig. 15-3). When the front of the pulse in Fig. 15-9 gets to _P_, the point _P_ should move upward. But since _P_ remains at rest, the upward motion of the spring must be canceled by a downward motion. The only difference between the situations shown in Figs. 15-9 and 15-10 is that in Fig. 15-9 we supply the necessary downward motion by sending a downward pulse from the right, whereas in Fig. 15-10 we supply the downward motion by simply holding the end point fixed.
 
 // FIG 15-11: 照片（10 幅连续画面：脉冲由轻弹簧射入重弹簧，在接头处部分透射、部分反射），印刷页 p.261 右栏；原书图注全文：15-11 A pulse passing from a light spring (right) to a heavy spring. At the junction the pulse is partially transmitted and partially reflected. You will note that the reflected pulse is upside down.
-#todofig("15-11")[A pulse passing from a light spring (right) to a heavy spring. At the junction the pulse is partially transmitted and partially reflected. You will note that the reflected pulse is upside down.]
+// 图来源：扫描裁剪 p.261
+#fig("15-11", image("/books/pssc-physics-2e/figures/fig15-11.png", width: 100%))[A pulse passing from a light spring (right) to a heavy spring. At the junction the pulse is partially transmitted and partially reflected. You will note that the reflected pulse is upside down.]
 
 // p.262
 Forcing the end point to remain at rest is just another way of supplying the downward motion which cancels the motion of the spring due to the original pulse, and then propagates to the right in the form of an upside-down pulse.
@@ -108,12 +120,14 @@ Imagine now that instead of fixing our coil spring at one end, we connect it to 
 What happens when a pulse goes the other way, traveling along the heavier spring and arriving at the junction between it and the light spring? This is not so easy to foresee. We no longer can bracket the behavior between two situations in which we know the answer. But experiment tells us what takes place. In Fig. 15-12 we see a pulse moving from the left, from a heavy toward a light spring. Here, as in the opposite case, illustrated in Fig. 15-11, part of the pulse is transmitted and part is reflected, but this time the reflected pulse is right-side up.
 
 // FIG 15-12: 照片（13 幅连续画面：脉冲由重弹簧射入轻弹簧，反射脉冲不倒置），印刷页 p.262 左栏；原书图注全文：15-12 A pulse passing from a heavy spring (left) to a light spring. At the junction the pulse is partially transmitted and partially reflected. The reflected pulse is right side up.
-#todofig("15-12")[A pulse passing from a heavy spring (left) to a light spring. At the junction the pulse is partially transmitted and partially reflected. The reflected pulse is right side up.]
+// 图来源：扫描裁剪 p.262
+#fig("15-12", image("/books/pssc-physics-2e/figures/fig15-12.png", width: 100%))[A pulse passing from a heavy spring (left) to a light spring. At the junction the pulse is partially transmitted and partially reflected. The reflected pulse is right side up.]
 
 In summary, then, when a pulse is sent along a spring toward a junction with a second spring, we observe that the whole pulse is reflected upside down whenever the second spring is very much heavier than the first. As the second spring is replaced by lighter and lighter springs, the reflected pulse becomes small and a larger and larger transmitted pulse is observed to go on beyond the junction. When the second spring is only as massive as the first, no reflected pulse is left and the original pulse is completely transmitted. Then if the second spring is made/* p.263 */ still lighter, reflection sets in again, this time with the reflected pulse right-side up. The lighter the second spring, the larger is the reflected pulse. When the second spring is negligible the reflected pulse is nearly the same size as the pulse sent in. This can be demonstrated with a heavy spring tied to a thin nylon thread (Fig. 15-13).
 
 // FIG 15-13: 照片（14 幅连续画面：脉冲在弹簧与极细尼龙线接头处反射），印刷页 p.263 左栏；原书图注印作 “-13”（首位 “15” 被裁去，正文引用为 Fig. 15-13）；图题全文：-13 A pulse on a spring reflected from a junction with a very light thread. The whole pulse returns right side up. The blurring of the thread in the middle frames of the sequence of pictures indicates that the particles of the thread are moving at high speed as the pulse passes. Can you determine the direction of this motion in each of the frames?
-#todofig("15-13")[A pulse on a spring reflected from a junction with a very light thread. The whole pulse returns right side up. The blurring of the thread in the middle frames of the sequence of pictures indicates that the particles of the thread are moving at high speed as the pulse passes. Can you determine the direction of this motion in each of the frames?]
+// 图来源：扫描裁剪 p.263
+#fig("15-13", image("/books/pssc-physics-2e/figures/fig15-13.png", width: 100%))[A pulse on a spring reflected from a junction with a very light thread. The whole pulse returns right side up. The blurring of the thread in the middle frames of the sequence of pictures indicates that the particles of the thread are moving at high speed as the pulse passes. Can you determine the direction of this motion in each of the frames?]
 
 == Idealizations and Approximations
 
@@ -157,7 +171,8 @@ These two wave properties which appear in light lead us to go on exploring a wav
   + Sketch the motion of the spring for the pulse in Fig. 15-14.
 
     // FIG 15-14: 线条图（一段向右传播的脉冲），印刷页 p.265 左栏；图内标注：向右的空心大箭头；原书图注印作 “i-14”（即 15-14，首位数字被裁去）；图题全文：i-14 For Problem 6. A pulse moving to the right.
-    #todofig("15-14")[For Problem 6. A pulse moving to the right.]
+    // 图来源：CeTZ 重绘 p.265
+    #fig("15-14", fig-15-14())[For Problem 6. A pulse moving to the right.]
 
   + #short-problem("15-3")[If two pulses traveling toward each other on a coil have displacements in the same direction, can they cancel each other when they cross? (Section 3.)]
 
@@ -166,7 +181,8 @@ These two wave properties which appear in light lead us to go on exploring a wav
   + Using the two pulses shown in Fig. 15-15, determine the size and shape of the combined pulse at this moment. Do the same thing for several other positions of the pulses.
 
     // FIG 15-15: 线条图（两个相等的脉冲上下并列、相向而行），印刷页 p.265 右栏；原书图注印作 “5-15”（即 15-15，首位数字被裁去）；图题全文：15-15 For Problem 9. Two equal pulses moving in opposite directions.
-    #todofig("15-15")[For Problem 9. Two equal pulses moving in opposite directions.]
+    // 图来源：CeTZ 重绘 p.265
+    #fig("15-15", fig-15-15())[For Problem 9. Two equal pulses moving in opposite directions.]
 
   + The seventh picture from the top in Fig. 15-5 shows two pulses at the moment of crossing. Specify the pieces of spring that are moving and their direction of motion.
 
@@ -175,14 +191,16 @@ These two wave properties which appear in light lead us to go on exploring a wav
   + #short-problem("15-3")[A pulse, shown in Fig. 15-16, is sent along a coil toward the right. Draw the pulse traveling to the left which could momentarily cancel the pulse shown. (Section 3.)]
 
     // FIG 15-16: 线条图（一段向右传播的不对称脉冲），印刷页 p.265 右栏；图内标注：向右的空心大箭头；原书图注全文：15-16 For Problem 12.
-    #todofig("15-16")[For Problem 12.]
+    // 图来源：CeTZ 重绘 p.265
+    #fig("15-16", fig-15-16())[For Problem 12.]
 
   + /* p.266 */ In the sixth picture, Fig. 15-17, we see the superposition of two equal pulses, each of which is symmetrical about its center line. \
     #h(1em)\(a) The absence of blur indicates that there is no motion at this instant. Show that this is true by using the principle of superposition. \
     #h(1em)\(b) Assume that you deform the coil spring in the same manner as shown in the sixth picture. What will happen when it is released?
 
     // FIG 15-17: 照片（13 幅连续画面：两等大对称脉冲在弹簧上叠加），印刷页 p.266 左栏；原书图注全文：15-17 For Problem 13. Superposition of two equal and symmetric pulses.
-    #todofig("15-17")[For Problem 13. Superposition of two equal and symmetric pulses.]
+    // 图来源：扫描裁剪 p.266
+    #fig("15-17", image("/books/pssc-physics-2e/figures/fig15-17.png", width: 100%))[For Problem 13. Superposition of two equal and symmetric pulses.]
 
   + The sixth picture of Fig. 15-10 shows the spring at an instant when the spring is almost straight. Explain why there is an instant when this happens.
 
@@ -197,7 +215,8 @@ These two wave properties which appear in light lead us to go on exploring a wav
   + Diagram (a) in Fig. 15-18 shows a pulse moving along a rope which has sections of different densities. Diagrams (b) and (c) show the same rope at equal intervals of time later. Where are the junctions, and what are the relative densities of the rope between them?
 
     // FIG 15-18: 线条图（三幅 (a)(b)(c)：脉冲在不同密度绳段上传播），印刷页 p.266 右栏；图内标注 (a)(b)(c)；原书图注全文：15-18 For Problem 19.
-    #todofig("15-18")[For Problem 19.]
+    // 图来源：CeTZ 重绘 p.266
+    #fig("15-18", fig-15-18())[For Problem 19.]
 
   + When light passes from air to water or vice versa, part of it is reflected. If this situation resembles that of a pulse crossing from one coil spring to another, in which case will you expect the light pulse to be reflected upside down?
 

@@ -30,13 +30,16 @@ Does the thickness of a transparent body have any effect on the amount of light 
 Such materials have another important effect on light. When light enters or leaves them, the direction of its motion changes in an interesting way. Figure 11-1 shows a straight stick extending into a tank of clean water. The apparent bending of the stick at the point at which it enters the water certainly indicates that something happens to the light which passes from the stick to the camera. Another illustration of the same effect is shown in Fig. 11-2(a). The coin on the right is in an empty container, and an identical coin is in a water-filled container on the left. The coins were photographed simultaneously with the apparatus shown in Fig. 11-2(b). The coin in the water looks nearer to the camera and bigger than the other/* p.190 */ one. This "floating" coin effect and the illusion of the "bent" stick occur because light changes direction when it goes from one material, such as glass or water, into another material, such as air. This bending of a light path is called _refraction_. A detailed study of refraction contributes greatly to our understanding of what light is. We shall return to it several times.
 
 // FIG 11-1: 照片（米尺斜插入水中的弯折现象），印刷页 p.190 左栏上部；原书图注全文：11-1 This photograph shows the apparent bending of a meter stick at the point where it enters water. The gray shape sloping down from the stick is a reflection.
-#todofig("11-1")[This photograph shows the apparent bending of a meter stick at the point where it enters water. The gray shape sloping down from the stick is a reflection.]
+// 图来源：扫描裁剪 p.190
+#fig("11-1", image("/books/pssc-physics-2e/figures/fig11-1.png", width: 100%))[This photograph shows the apparent bending of a meter stick at the point where it enters water. The gray shape sloping down from the stick is a reflection.]
 
 // FIG 11-2(a): 照片（"漂浮"硬币：右为空容器中的硬币，左为水容器中的硬币），印刷页 p.190 左栏中部；原书图注全文：11-2a The "floating" coin. See Fig. 11-2(b).
-#todofig("11-2(a)")[The "floating" coin. See Fig. 11-2(b).]
+// 图来源：扫描裁剪 p.190
+#fig("11-2(a)", image("/books/pssc-physics-2e/figures/fig11-2a.png", width: 100%))[The "floating" coin. See Fig. 11-2(b).]
 
 // FIG 11-2(b): 照片（拍摄"漂浮"硬币的相机与容器装置），印刷页 p.190 左栏下部；原书图注全文：11-2b The position of camera and containers used in photographing the "floating" coin in Fig. 11-2(a).
-#todofig("11-2(b)")[The position of camera and containers used in photographing the "floating" coin in Fig. 11-2(a).]
+// 图来源：扫描裁剪 p.190
+#fig("11-2(b)", image("/books/pssc-physics-2e/figures/fig11-2b.png", width: 100%))[The position of camera and containers used in photographing the "floating" coin in Fig. 11-2(a).]
 
 // 原书图注编号作 11-2a / 11-2b，正文引用作 Fig. 11-2(a) / Fig. 11-2(b)；todofig 编号取正文引用写法，图题照录。
 
@@ -51,7 +54,8 @@ What is the "something" that is subtracted from white light to give color? This 
 Red and green glass together subtract almost everything from white light. Most common materials go further and either reflect or absorb everything in white light, allowing no light to be transmitted. We cannot see through even quite thin pieces of metals, wood, cardboard, or heavy cloth. Such materials are opaque. Opaque materials reflect some of the light that falls on them and absorb the rest, so that no light passes through them.
 
 // FIG 11-3: 照片（蜡烛、白卡纸、平面镜的规则反射与漫反射对比，通栏），印刷页 p.191 下部；原书图注全文：11-3 Regular and diffuse reflection. The white cardboard (far left) sends more of the light from the lamp toward the camera than does the mirror.
-#todofig("11-3")[Regular and diffuse reflection. The white cardboard (far left) sends more of the light from the lamp toward the camera than does the mirror.]
+// 图来源：扫描裁剪 p.191
+#fig("11-3", image("/books/pssc-physics-2e/figures/fig11-3.png", width: 100%))[Regular and diffuse reflection. The white cardboard (far left) sends more of the light from the lamp toward the camera than does the mirror.]
 
 == Reflection
 
@@ -66,11 +70,13 @@ What can you learn about images by simple observation? Look at yourself in a mir
 In Chapter 12 we shall try to see if we can find something about the laws of reflection that will allow us to discuss "why," as well as "what" happens when images are formed by mirrors or other smooth reflecting surfaces.
 
 // FIG 11-4: 照片（水边船坞与倒影，通栏，原书要求倒置审视），印刷页 p.192 下部；原书图注全文：11-4 Nearly perfect reflection. Is the picture right-side up? Which are the actual boats? Which are their reflections?
-#todofig("11-4")[Nearly perfect reflection. Is the picture right-side up? Which are the actual boats? Which are their reflections?]
+// 图来源：扫描裁剪 p.192
+#fig("11-4", image("/books/pssc-physics-2e/figures/fig11-4.png", width: 100%))[Nearly perfect reflection. Is the picture right-side up? Which are the actual boats? Which are their reflections?]
 
 // p.193
 // FIG 11-5: 照片（暗室中用特殊胶片拍出的熨斗"自发光"照片），印刷页 p.193 左栏上部；原书图注全文：11-5 Photograph of a flatiron taken by its own invisible "light." What is the name of this invisible "light"?
-#todofig("11-5")[Photograph of a flatiron taken by its own invisible "light." What is the name of this invisible "light"?]
+// 图来源：扫描裁剪 p.193
+#fig("11-5", image("/books/pssc-physics-2e/figures/fig11-5.png", width: 100%))[Photograph of a flatiron taken by its own invisible "light." What is the name of this invisible "light"?]
 
 == Light-Sensitive Devices
 
@@ -95,15 +101,18 @@ The sun and the stars are so familiar that we seldom think of the vast stretches
 As familiar as the sun itself are the shadows it casts. What can we learn from them about light? As we walk or run along on a sunny day, our shadows keep pace with us. This simple experience shows that light must travel much faster than we can run, for the shadows of our heads must lag behind us by the distance we move while light goes from our heads to the ground. Shadow shapes, too, reveal information about the nature of light. In Fig. 11-6 a set of lines connects various points on a shadow to the corresponding points on the object which/* p.195 */ casts the shadow. The lines are almost parallel and they all point to the source of the light. Evidently light travels in straight lines.
 
 // FIG 11-6: 照片（细杆与影子的直线连接示意照片），印刷页 p.194 右栏下部；原书图注全文：11-6 The formation of shadows. Lines connecting points on the shadow to points on the object casting the shadow are nearly parallel; all point to the light source.
-#todofig("11-6")[The formation of shadows. Lines connecting points on the shadow to points on the object casting the shadow are nearly parallel; all point to the light source.]
+// 图来源：扫描裁剪 p.194
+#fig("11-6", image("/books/pssc-physics-2e/figures/fig11-6.png", width: 100%))[The formation of shadows. Lines connecting points on the shadow to points on the object casting the shadow are nearly parallel; all point to the light source.]
 
 To learn more about how light travels, let us examine the behavior of light beams within a darkened room or box. Figure 11-7 shows a light source which is pointed at a piece of paper. We know that the light comes from the source and we see it reflected from the paper, but we do not see it between the two objects. Common sense suggests, however, that the light must travel between the two. In Fig. 11-8 fine smoke particles have been introduced into the air and now the beam shows clearly all the way. The straight edges of the beam connect the source with the edges of the illuminated spot, confirming our belief that light travels in straight lines. The fact that we saw nothing of the beam until the smoke was introduced tells us that light enters our eyes only when we are looking directly toward a source or when there are illuminated bodies that can reflect light directly to our eyes. In this case the light was reflected from the paper and from smoke particles, making them act like new sources to send the light on new straight-line paths toward our eyes.
 
 // FIG 11-7: 照片（暗室中光源照向纸屏，光路不可见），印刷页 p.195 右栏上部；原书图注全文：11-7 Light beams are invisible. Here we see the light source and the reflection from the white cardboard, but nothing in between source and target.
-#todofig("11-7")[Light beams are invisible. Here we see the light source and the reflection from the white cardboard, but nothing in between source and target.]
+// 图来源：扫描裁剪 p.195
+#fig("11-7", image("/books/pssc-physics-2e/figures/fig11-7.png", width: 100%))[Light beams are invisible. Here we see the light source and the reflection from the white cardboard, but nothing in between source and target.]
 
 // FIG 11-8: 照片（引入烟粒后光路全程可见），印刷页 p.195 右栏中部；原书图注全文：11-8 If fine particles are introduced into the air, as above, the light beam shows clearly all the way from the source to the cardboard target. Compare with Fig. 11-7.
-#todofig("11-8")[If fine particles are introduced into the air, as above, the light beam shows clearly all the way from the source to the cardboard target. Compare with Fig. 11-7.]
+// 图来源：扫描裁剪 p.195
+#fig("11-8", image("/books/pssc-physics-2e/figures/fig11-8.png", width: 100%))[If fine particles are introduced into the air, as above, the light beam shows clearly all the way from the source to the cardboard target. Compare with Fig. 11-7.]
 
 == Diffraction
 
@@ -112,10 +121,12 @@ We have seen evidence that light generally travels in straight lines, yet it is 
 These happenings can be partially explained if we suppose that light bends slightly as it passes the edge of an obstacle. We would then expect the edges of _all_ shadows to be slightly fuzzy, rather than perfectly sharp. When the sources of light are large and the openings through which light passes are large, this fuzziness is insignificant in comparison with the whole pattern of light and we do not notice it. When the source is far away and the openings are small, as are those in a piece of window screen, or between two fingers, the effect of the bending becomes important. This explanation, however, is not complete. We shall have to add/* p.196 */ more to it before it accounts for the dark and light bands.
 
 // FIG 11-9(a): 照片（两指间细缝观察衍射的男子），印刷页 p.196 左栏下部；原书图注全文：11-9a A simple way to observe diffraction.
-#todofig("11-9(a)")[A simple way to observe diffraction.]
+// 图来源：扫描裁剪 p.196
+#fig("11-9(a)", image("/books/pssc-physics-2e/figures/fig11-9a.png", width: 100%))[A simple way to observe diffraction.]
 
 // FIG 11-9(b): 照片（蓝光源经双指细缝的衍射条纹），印刷页 p.196 右栏上部；原书图注全文：11-9b A diffraction pattern similar to one seen through a slit formed by two fingers. This picture of a blue light source was taken with blue-sensitive film. The black lines are supports holding the filament.
-#todofig("11-9(b)")[A diffraction pattern similar to one seen through a slit formed by two fingers. This picture of a blue light source was taken with blue-sensitive film. The black lines are supports holding the filament.]
+// 图来源：扫描裁剪 p.196
+#fig("11-9(b)", image("/books/pssc-physics-2e/figures/fig11-9b.png", width: 100%))[A diffraction pattern similar to one seen through a slit formed by two fingers. This picture of a blue light source was taken with blue-sensitive film. The black lines are supports holding the filament.]
 
 // 原书图注编号作 11-9a / 11-9b，正文引用作 Fig. 11-9 (a) / Fig. 11-9(b)；todofig 编号取正文引用写法，图题照录。
 
@@ -126,7 +137,8 @@ The pattern shown in Fig. 11-9(b) is but one of the many odd shadow pictures tha
 Diffraction accounts in part for the fact that the images of stars in telescopes appear as small blurs of light instead of sharp points. The blurs arise from the bending of light as it goes through the smallest "hole" in the telescope. Figure 11-10 shows the shadow of a small hole.
 
 // FIG 11-10: 照片（小孔影子的衍射条纹），印刷页 p.197 左栏上部；原书图注全文：11-10 Shadow of a small hole. The lack of sharply defined edges and the presence of the light and dark bands are caused by the diffraction of light.
-#todofig("11-10")[Shadow of a small hole. The lack of sharply defined edges and the presence of the light and dark bands are caused by the diffraction of light.]
+// 图来源：扫描裁剪 p.197
+#fig("11-10", image("/books/pssc-physics-2e/figures/fig11-10.png", width: 100%))[Shadow of a small hole. The lack of sharply defined edges and the presence of the light and dark bands are caused by the diffraction of light.]
 
 == The Speed of Light
 

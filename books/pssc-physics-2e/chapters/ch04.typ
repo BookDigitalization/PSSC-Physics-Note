@@ -227,7 +227,8 @@ _Intensity of a Lamp versus Distance from Lamp_
 
 The graph of this table is shown in Fig. 4-7.
 
-#todofig("4-7")[Graphic representation of an inverse-square relation—the intensity of light versus the distance from the lamp.]
+#fig("4-7", fig-4-7())[Graphic representation of an inverse-square relation—the intensity of light versus the distance from the lamp.]
+// 图来源：CeTZ 重绘 p.46
 // FIG 4-7: 线条图（坐标曲线图，灰色底纹网格，照片式印刷）、印刷页 p.46、图题全文：Graphic representation of an inverse-square relation—the intensity of light versus the distance from the lamp. 图中标注：纵轴 Intensity（刻度 0、1），横轴 Distance (m)（刻度 0、10、20、30、40、50），数据点 I₁（10 m）、¼ I₁（20 m）、1/9 I₁（30 m）、1/16 I₁（40 m）、1/25 I₁（50 m）。
 
 The method used to find the relative distances of the two street lamps can be used to find the distances of stars so far away that their distances cannot be measured by the geometric methods using the diameter of the earth’s orbit as a base line. The measurement is made by comparing the intensity of the faint image of a faraway star on a photographic plate with the intensity of a nearby star which appears to give off the same amount of light. The measurement is at best a rough one, because we do not expect that the two stars are really equally strong sources of light. But in this rough way we can go far beyond the possibilities of triangulation methods and at least determine the order of magnitude of the distance to far-off stars.
@@ -267,10 +268,12 @@ In reality, of course, Lilliput and Brobdingnag do not exist. But we can see rea
 // p.49
 Galileo wrote very clearly on this very point, disproving the possibility of Brobdingnag, or of any normal-looking giants: “. . . if one wishes to maintain in a great giant the same proportion of limb as that found in an ordinary man he must either use a harder and stronger material for making the bones, or he must admit a diminution of strength in comparison with men of medium stature; for if his height be increased inordinately he will fall and be crushed under his own weight. Whereas, if the size of a body be diminished, the strength of that body is not diminished in the same proportion; indeed, the smaller the body the greater its relative strength. Thus a small dog could probably carry on his back two or three dogs of his own size; but I believe that a horse could not carry even one of his own size.” The sketch of Fig. 4-9 is taken from Galileo, who drew it to illustrate the paragraph just quoted.
 
-#todofig("4-8a")[The front leg bones of a bison and a gazelle. The animals are related, but the gazelle is much smaller. The photos show the approximate relative sizes of the bones.]
+#fig("4-8a", image("/books/pssc-physics-2e/figures/fig4-8a.png", width: 100%))[The front leg bones of a bison and a gazelle. The animals are related, but the gazelle is much smaller. The photos show the approximate relative sizes of the bones.]
+// 图来源：扫描裁剪 p.49
 // FIG 4-8a: 照片（半色调，灰度裁剪）、印刷页 p.49、图题全文：The front leg bones of a bison and a gazelle. The animals are related, but the gazelle is much smaller. The photos show the approximate relative sizes of the bones. 图上部有刻度尺，中段有手写体标注 “4 inches”（括线）。
 
-#todofig("4-8b")[The leg bone of a gazelle enlarged to the same length as the bison bone. Note that the bone of the larger animal is much thicker in comparison to its length than that of the gazelle. The small deer is generally more lightly and gracefully built. Can you visualize how much different Lilliputians must have been from men of normal size?]
+#fig("4-8b", image("/books/pssc-physics-2e/figures/fig4-8b.png", width: 100%))[The leg bone of a gazelle enlarged to the same length as the bison bone. Note that the bone of the larger animal is much thicker in comparison to its length than that of the gazelle. The small deer is generally more lightly and gracefully built. Can you visualize how much different Lilliputians must have been from men of normal size?]
+// 图来源：扫描裁剪 p.49
 // FIG 4-8b: 照片（半色调，灰度裁剪）、印刷页 p.49、图题全文：The leg bone of a gazelle enlarged to the same length as the bison bone. Note that the bone of the larger animal is much thicker in comparison to its length than that of the gazelle. The small deer is generally more lightly and gracefully built. Can you visualize how much different Lilliputians must have been from men of normal size?
 
 An elephant is already so large that his limbs are clumsily thickened. However, a whale, the largest of all animals, may weigh forty times as much as an elephant; yet the whale’s bones are not proportionately thickened. They are strong enough because the whale is supported by water. What is the fate of a stranded whale? His ribs break. Some of the dinosaurs of old were animals of whalelike size; how did _they_ get along?
@@ -279,7 +282,8 @@ Following Galileo, we have investigated the problems of scaling up to giants. No
 
 When you climb dripping wet out of a pool there is a thin film of water on your skin. Your fingers are no less wet than your forearm; the thickness of the water film is much the same over most of your body. Roughly, at least, the amount of water you bring out is proportional to the surface area of your body. Perhaps you carry out of the pool a glassful or so, which amounts to about a 1 percent increase in what you have to move about. A Lilliputian who is $frac(1,12)$ times as tall as you and exactly similar will have a weight only $(frac(1,12))^3$ times as great as yours.
 
-#todofig("4-9")[Galileo’s drawing illustrating scaling. Over 300 years ago, Galileo wrote concerning the fact that a bone of greater length must be increased in thickness in greater proportion in order to be comparably strong.]
+#fig("4-9", image("/books/pssc-physics-2e/figures/fig4-9.png", width: 100%))[Galileo’s drawing illustrating scaling. Over 300 years ago, Galileo wrote concerning the fact that a bone of greater length must be increased in thickness in greater proportion in order to be comparably strong.]
+// 图来源：扫描裁剪 p.49
 // FIG 4-9: 雕版版画（Galileo 骨骼示意图，灰度裁剪）、印刷页 p.49、图题全文：Galileo's drawing illustrating scaling. Over 300 years ago, Galileo wrote concerning the fact that a bone of greater length must be increased in thickness in greater proportion in order to be comparably strong. 图中为一大一小两根骨骼，无数字标注。
 
 // p.50

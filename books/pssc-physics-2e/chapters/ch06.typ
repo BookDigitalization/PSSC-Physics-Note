@@ -134,7 +134,8 @@ In an airplane, the same thing happens. The/* p.88 */ airplane is supported by t
 Let us find the displacement of the airplane _relative to the ground_. In Fig. 6-11 (a) the airplane is shown headed north at $A$. _If there were no wind_, the airplane would move in the direction in which it is pointed and would later be located at $B$. But during a short time interval $Delta t$, while the plane would advance the distance $(250 "km/hr")(Delta t)$ from $A$ to $B$, the air has moved east by an amount $(50 "km/hr")(Delta t)$, and so the plane arrives at the position $C$.
 
 // FIG 6-11: 线条图（(a) 位移矢量图 + (b) 速度矢量图）、印刷页 p.88、图题全文：6-11 Part (a) shows the addition of the displacement vector AB, which represents the airplane's motion through the air, and BC, which represents the displacement of the air. Their sum is the vector AC, the displacement of the airplane relative to the ground. When the displacements are divided by the elapsed time, the velocity vectors are found as shown in part (b). The velocity of the airplane relative to the ground is the vector sum of its velocity relative to the air and the velocity of the wind relative to the ground. 可确认的图中标注：(a) A、B、C、(250 km/hr)(Δt)、(50 km/hr)(Δt)；(b) v⃗_w = 50 km/hr east、v⃗_a = 250 km/hr north、v⃗_g（图中下标似作大写 G，与正文 v_g 略异，留待重绘批次核对）、比例尺 0 100 200 km/hr、(a)、(b)。
-#todofig("6-11")[Part (a) shows the addition of the displacement vector $arrow(bold("AB"))$, which represents the airplane's motion through the air, and $arrow(bold("BC"))$, which represents the displacement of the air. Their sum is the vector $arrow(bold("AC"))$, the displacement of the airplane relative to the ground. When the displacements are divided by the elapsed time, the velocity vectors are found as shown in part (b). The velocity of the airplane relative to the ground is the vector sum of its velocity relative to the air and the velocity of the wind relative to the ground.]
+// 图来源：CeTZ 重绘 p.88
+#fig("6-11", fig-6-11())[Part (a) shows the addition of the displacement vector $arrow(bold("AB"))$, which represents the airplane's motion through the air, and $arrow(bold("BC"))$, which represents the displacement of the air. Their sum is the vector $arrow(bold("AC"))$, the displacement of the airplane relative to the ground. When the displacements are divided by the elapsed time, the velocity vectors are found as shown in part (b). The velocity of the airplane relative to the ground is the vector sum of its velocity relative to the air and the velocity of the wind relative to the ground.]
 
 The addition of the two displacement vectors $arrow(bold("AB"))$ and $arrow(bold("BC"))$ leads to the vector $arrow(bold("AC"))$, the displacement of the plane relative to the ground. These three vectors form a triangle. Each vector is _proportional_ to a speed in a particular direction; $arrow(bold("AB"))$ to the speed north, $arrow(bold("BC"))$ to the speed east, and $arrow(bold("AC"))$ to the speed of the plane in the direction of motion with respect to the ground. On dividing each of these displacements by the elapsed time, $Delta t$, we get a similar triangle representing the corresponding velocities (since vectors divided by scalars are still quantities in the same direction, even though these may have different lengths and different units). We now see that these velocities add exactly as the displacements, so we have proved that velocity is a vector.
 
@@ -173,21 +174,25 @@ What is the best plan to follow?
 Suppose that you swim so as to keep your body always pointed at right angles to the bank. You will then be moving through the water perpendicular to the current, which will carry you steadily downstream. What will your velocity be with respect to the bank of the river? If we represent your velocity through the water by $arrow(v)_("w")$ and that of the current by $arrow(v)_("c")$, your velocity with respect to the bank is $arrow(v)_("b")$ in Fig. 6-12.
 
 // FIG 6-12: 线条图（(a) 河流示意图 + (b) 速度矢量三角形）、印刷页 p.89、图题全文：6-12 If you swim across a river with a velocity v_w through the water at right angles to the current v_c, your velocity relative to the bank will be v_b. Does the current help you reach the other side? 可确认的图中标注：(a) Current（箭头）、河岸点描；(b) v⃗_c ½ mi/hr（水平）、v⃗_w 1 mi/hr（竖直）、v⃗_b（斜边）、(a)、(b)。
-#todofig("6-12")[If you swim across a river with a velocity $arrow(v)_("w")$ through the water at right angles to the current $arrow(v)_("c")$, your velocity relative to the bank will be $arrow(v)_("b")$. Does the current help you reach the other side?]
+// 图来源：CeTZ 重绘 p.89
+#fig("6-12", fig-6-12())[If you swim across a river with a velocity $arrow(v)_("w")$ through the water at right angles to the current $arrow(v)_("c")$, your velocity relative to the bank will be $arrow(v)_("b")$. Does the current help you reach the other side?]
 
 You can see that the magnitude of $arrow(v)_("b")$ is greater than that of $arrow(v)_("w")$, but does this get you across the river faster? No, your motion perpendicular to the banks of the river (which determines the time of crossing) is still the same. You will just make it. The velocity $arrow(v)_("b")$ tells us only that you will reach the other side downstream from the starting point.
 
 The velocity $arrow(v)_("b")$ is made up of two parts, perpendicular to each other; these are called the _rectangular components_ of $arrow(v)_("b")$. In this case, only the component $arrow(v)_("w")$, perpendicular to the bank affects the time of crossing. The other component $arrow(v)_("c")$ does not affect your progress to the other shore. Such rectangular components are mutually independent; they do not affect each other.
 
 // FIG 6-13: 线条图（速度矢量图）、印刷页 p.89、图题全文：6-13 If you swim so that the rectangular component of v_w parallel to the banks is equal in magnitude but opposite in direction to v_c, then v_b will be at right angles to the bank. 可确认的图中标注：v⃗_c ½ mi/hr（水平）、v⃗_w 1 mi/hr（斜向）、v⃗_b .86 mi/hr（竖直向下）。
-#todofig("6-13")[If you swim so that the rectangular component of $arrow(v)_("w")$ parallel to the banks is equal in magnitude but opposite in direction to $arrow(v)_("c")$, then $arrow(v)_("b")$ will be at right angles to the bank.]
+// 图来源：CeTZ 重绘 p.89
+#fig("6-13", fig-6-13())[If you swim so that the rectangular component of $arrow(v)_("w")$ parallel to the banks is equal in magnitude but opposite in direction to $arrow(v)_("c")$, then $arrow(v)_("b")$ will be at right angles to the bank.]
 
 // p.90
 // FIG 6-14: 线条图（坐标图/矢量分解）、印刷页 p.90、图题全文：6-14 How to construct the rectangular components of a vector in a plane. 可确认的图中标注：轴 x、y、原点 O、A⃗、"Component of A in the y direction"（引线）、"Component of A in the x direction"（引线）。
-#todofig("6-14")[How to construct the rectangular components of a vector in a plane.]
+// 图来源：CeTZ 重绘 p.90
+#fig("6-14", fig-6-14())[How to construct the rectangular components of a vector in a plane.]
 
 // FIG 6-15: 线条图（矢量分解，含 (a)(b)(c) 三幅）、印刷页 p.90、图题全文：6-15 Examples of rectangular components of a vector along various directions. (a) B is the rectangular component of A along line EF. (b) C is the rectangular component of A along line PQ. (c) The rectangular component of A along line MN is zero. 可确认的图中标注：(a) A⃗、B⃗、E、F；(b) A⃗、C⃗、P、Q；(c) A⃗、M、N；(a)、(b)、(c)。图题中 B⃗、C⃗、A⃗ 为粗体带箭头，E F、P Q、M N 为斜体。
-#todofig("6-15")[Examples of rectangular components of a vector along various directions. (a) $arrow(bold(B))$ is the rectangular component of $arrow(bold(A))$ along line _EF_. (b) $arrow(bold(C))$ is the rectangular component of $arrow(bold(A))$ along line _PQ_. (c) The rectangular component of $arrow(bold(A))$ along line _MN_ is zero.]
+// 图来源：CeTZ 重绘 p.90
+#fig("6-15", fig-6-15())[Examples of rectangular components of a vector along various directions. (a) $arrow(bold(B))$ is the rectangular component of $arrow(bold(A))$ along line _EF_. (b) $arrow(bold(C))$ is the rectangular component of $arrow(bold(A))$ along line _PQ_. (c) The rectangular component of $arrow(bold(A))$ along line _MN_ is zero.]
 
 No matter what the $arrow(v)_("c")$ is, you would still make it in 15 min.
 
@@ -204,10 +209,12 @@ We can always build a vector from its components. To say that a ship moves 20 mi
 In Section 6-1 we described the position of a/* p.91 */
 
 // FIG 6-16: 线条图（速度矢量分解图）、印刷页 p.91、图题全文：6-16 Finding a vector whose components are known. The velocity is 22 mi/hr, 27° east of north. 可确认的图中标注："north component 20 mi/hr north"（竖直分量）、"east component 10 mi/hr east"（水平分量）、"velocity"（沿斜矢量标注）。
-#todofig("6-16")[Finding a vector whose components are known. The velocity is 22 mi/hr, $27 degree$ east of north.]
+// 图来源：CeTZ 重绘 p.91
+#fig("6-16", fig-6-16())[Finding a vector whose components are known. The velocity is 22 mi/hr, $27 degree$ east of north.]
 
 // FIG 6-17: 线条图（三维矢量分解图）、印刷页 p.91、图题全文：6-17 R_e, R_n, and R_v are the east, north, and vertical components of vector R. 可确认的图中标注：R⃗、R⃗_v（竖直）、R⃗_n（北向）、R⃗_e（东向）、原点 O、虚线（图中下标为小写，与图题一致）。
-#todofig("6-17")[$arrow(bold(R))_("e")$, $arrow(bold(R))_("n")$, and $arrow(bold(R))_("v")$ are the east, north, and vertical components of vector $arrow(bold(R))$.]
+// 图来源：CeTZ 重绘 p.91
+#fig("6-17", fig-6-17())[$arrow(bold(R))_("e")$, $arrow(bold(R))_("n")$, and $arrow(bold(R))_("v")$ are the east, north, and vertical components of vector $arrow(bold(R))$.]
 
 point on a plane either by giving the two coordinate values of the point $(x_1, y_1)$ or by drawing a position vector from the origin to the point. When we give the coordinates of the point, we are telling how far over $(x_1)$ and how far up $(y_1)$ we must go from the origin to locate the point. But this is exactly what the rectangular components of the position vector do. We see, therefore, that the $x$ and $y$ components of the position vector describing a point are just the $x$ and $y$ coordinates of that point.
 
@@ -222,14 +229,16 @@ Figure 6-18 is a multiple-flash photograph of two balls started in motion togeth
 We can get the average velocity vector for a given time interval by measuring the distance between two images of the ball and dividing by the time between the flashes which made those images. This gives us the length of the average velocity vector; its direction is the direction of the displacement of the ball from one image to/* p.92 */
 
 // FIG 6-18: 照片（频闪照片，两列高尔夫球）、印刷页 p.92、图题全文：6-18 A flash photograph of two golf balls released simultaneously from the mechanism shown. One of the balls was allowed to drop freely, and the other was projected horizontally with an initial velocity of 2.00 m/sec. The light flashes were 1/30 second apart. The white lines in the figure are a series of parallel strings placed behind the golf balls, 15 cm apart. Why do the strings appear to be in the foreground?
-#todofig("6-18")[A flash photograph of two golf balls released simultaneously from the mechanism shown. One of the balls was allowed to drop freely, and the other was projected horizontally with an initial velocity of 2.00 m/sec. The light flashes were $1/30$ second apart. The white lines in the figure are a series of parallel strings placed behind the golf balls, 15 cm apart. Why do the strings appear to be in the foreground?]
+// 图来源：扫描裁剪 p.92
+#fig("6-18", image("/books/pssc-physics-2e/figures/fig6-18.png", width: 100%))[A flash photograph of two golf balls released simultaneously from the mechanism shown. One of the balls was allowed to drop freely, and the other was projected horizontally with an initial velocity of 2.00 m/sec. The light flashes were $1/30$ second apart. The white lines in the figure are a series of parallel strings placed behind the golf balls, 15 cm apart. Why do the strings appear to be in the foreground?]
 
 the other. In Fig. 6-19 we have measured off the successive displacements and put them side by side. The white strings in Fig. 6-18 are 15 cm apart and the interval between flashes is $1/30$ of a second. Using these facts, we have computed a scale so that we can read these vectors directly as the average velocities.
 
 Figure 6-19 shows that the average velocity vector of the left-hand ball changes steadily. In each successive interval it increases by the same amount. The rate of change of the average velocity is therefore constant. Because the rate of change of average velocity is constant throughout the motion, we can be almost certain that the rate of change of instantaneous velocity is also constant throughout the motion and of the same size. To confirm this, of course, we might want to take additional strobe photographs of the falling balls, using shorter and shorter time intervals to approach the limit as $Delta t -> 0$. But even without this, we can be pretty certain of our conclusion. Consequently, for
 
 // FIG 6-19: 线条图（矢量序列图 + 比例尺）、印刷页 p.92、图题全文：6-19 These arrows were drawn 2½ times as long as the displacements of the left-hand ball in Fig. 6-18 during the last eight successive intervals of 1/30 of a second. Because we know the actual separations of the white lines in Fig. 6-18 and the time intervals, we can turn these arrows into average velocities for each time interval. The scale enables you to read the lengths of the arrows directly in units of cm/sec. 可确认的图中标注：v⃗、v⃗ + Δv⃗、Δv⃗（引线）、"velocity scale cm/sec"、比例尺 0 100 300 500。
-#todofig("6-19")[These arrows were drawn $2 1/2$ times as long as the displacements of the left-hand ball in Fig. 6-18 during the last eight successive intervals of $1/30$ of a second. Because we know the actual separations of the white lines in Fig. 6-18 and the time intervals, we can turn these arrows into average velocities for each time interval. The scale enables you to read the lengths of the arrows directly in units of cm/sec.]
+// 图来源：CeTZ 重绘 p.92
+#fig("6-19", fig-6-19())[These arrows were drawn $2 1/2$ times as long as the displacements of the left-hand ball in Fig. 6-18 during the last eight successive intervals of $1/30$ of a second. Because we know the actual separations of the white lines in Fig. 6-18 and the time intervals, we can turn these arrows into average velocities for each time interval. The scale enables you to read the lengths of the arrows directly in units of cm/sec.]
 
 // p.93
 the instant of the $n$th flash, we can write the instantaneous velocity as $arrow(v)_("n") = arrow(v)_("i") + n Delta arrow(bold(v))$. Here $arrow(v)_("i")$ is the instantaneous velocity vector with which we started and $Delta arrow(bold(v))$ is the constant change that occurs in each interval. By adding $n$ of these changes to the original velocity, we get the velocity $n$ intervals further along.
@@ -240,10 +249,12 @@ $ arrow(v)_("n") &= arrow(v)_("i") + n Delta t (Delta arrow(bold(v)))/(Delta t) 
   &= arrow(v)_("i") + arrow(bold(a)) t. $
 
 // FIG 6-20: 线条图（路径 + 速度矢量构造图，灰底）、印刷页 p.93、图题全文：6-20 How to find the instantaneous velocity vector. It is tangent to the path and of such length that its horizontal component is equal to the initial horizontal velocity of the projectile. 可确认的图中标注：path（两处）、"horizontal component 2 m/sec"、"instantaneous velocity"、v⃗_1。
-#todofig("6-20")[How to find the instantaneous velocity vector. It is tangent to the path and of such length that its horizontal component is equal to the initial horizontal velocity of the projectile.]
+// 图来源：CeTZ 重绘 p.93
+#fig("6-20", fig-6-20())[How to find the instantaneous velocity vector. It is tangent to the path and of such length that its horizontal component is equal to the initial horizontal velocity of the projectile.]
 
 // FIG 6-21: 线条图（抛体位置与速度合成图，含速度/距离两把比例尺）、印刷页 p.93、图题全文：6-21 The position and velocity of the "thrown" golf ball in Fig. 6-18 are shown here on a single graph. 可确认的图中标注："Velocity scale"、"0 2 4 6 m/sec"、"Distance scale"、"0.0 0.2 0.4 0.6 meters"。
-#todofig("6-21")[The position and velocity of the "thrown" golf ball in Fig. 6-18 are shown here on a single graph.]
+// 图来源：CeTZ 重绘 p.93
+#fig("6-21", fig-6-21())[The position and velocity of the "thrown" golf ball in Fig. 6-18 are shown here on a single graph.]
 
 // p.94
 In the last line of this equation, we have replaced $n Delta t$ by $t$, the time during which the velocity has changed from its initial value $arrow(v)_("i")$ to its value when the $n$th flash occurs.
@@ -263,7 +274,8 @@ $ arrow(v)_("v") = (9.8 "m/sec"^2)t, quad "downward", $
 where $t$ is the time in seconds.
 
 // FIG 6-22: 线条图（速度矢量序列 + 比例尺）、印刷页 p.94、图题全文：6-22 A sequence that shows only the velocity vectors of Fig. 6-21. Successive vectors are found by adding a constant vector directed vertically downward. 可确认的图中标注：0.00 sec、0.10 sec、0.20 sec、0.30 sec、0.40 sec、"Velocity Scale"、比例尺 0 1 2 3 m/sec。
-#todofig("6-22")[A sequence that shows only the velocity vectors of Fig. 6-21. Successive vectors are found by adding a constant vector directed vertically downward.]
+// 图来源：CeTZ 重绘 p.94
+#fig("6-22", fig-6-22())[A sequence that shows only the velocity vectors of Fig. 6-21. Successive vectors are found by adding a constant vector directed vertically downward.]
 
 With the two rectangular velocity components identified, we can now use the graphical methods of Chapter 5 to find the components of the acceleration and displacement vectors. These are shown in Fig. 6-23.
 
@@ -277,7 +289,8 @@ We can put our equation for the motion of the ball thrown to the right into just
 In Chapter 5 we found that $v_("t") = v_("i") + a t$ described the velocity at any time for straight-line motion in which there was constant acceleration along the path. The equation $arrow(v)_("t") = arrow(v)_("i") + arrow(bold(a)) t$ describes the velocity vector at any time for motion along any path, as long as the acceleration vector is constant in both magnitude and direction. Notice that the acceleration vector need not point along the path, as in the example of the right-hand ball in Fig. 6-18. Furthermore, $arrow(bold(a))$ can be any constant vector of the right units. The $9.8 "m/sec"^2$, downward,
 
 // FIG 6-23: 线条图（六面板坐标图：Horizontal Components / Vertical Components 各三幅）、印刷页 p.95、图题全文：6-23 The horizontal and vertical components of the motion of the right-hand ball of Fig. 6-18 are analyzed using the graphical methods of Chapter 5. The positive x coordinate line is chosen to the right; the positive y coordinate line downward. As functions of time, we find that the horizontal component of position is x = (2.00 m/sec)t; the vertical component of position is y = ½(9.8 m/sec²)t². If we eliminated t from these two equations, we would obtain an equation for the path in space, y as a function of x. 可确认的图中标注：Horizontal Components：a_h = 0 m/sec²、v_h = +2.00 m/sec、x = (+2.00 m/sec)t；Vertical Components：a_v = +9.8 m/sec²、v_v = (+9.8 m/sec²)t、y = ½(+9.8 m/sec²)t²；纵轴 a_h (m/sec²)、a_v (m/sec²)、v_h (m/sec)、v_v (m/sec)、x (m)、y (m)；横轴 t (sec)，刻度 0 0.5 1.0 1.5。
-#todofig("6-23")[The horizontal and vertical components of the motion of the right-hand ball of Fig. 6-18 are analyzed using the graphical methods of Chapter 5. The positive $x$ coordinate line is chosen to the right; the positive $y$ coordinate line downward. As functions of time, we find that the horizontal component of position is $x = (2.00 "m/sec")t$; the vertical component of position is $y = 1/2 (9.8 "m/sec"^2)t^2$. If we eliminated $t$ from these two equations, we would obtain an equation for the path in space, $y$ as a function of $x$.]
+// 图来源：CeTZ 重绘 p.95
+#fig("6-23", fig-6-23())[The horizontal and vertical components of the motion of the right-hand ball of Fig. 6-18 are analyzed using the graphical methods of Chapter 5. The positive $x$ coordinate line is chosen to the right; the positive $y$ coordinate line downward. As functions of time, we find that the horizontal component of position is $x = (2.00 "m/sec")t$; the vertical component of position is $y = 1/2 (9.8 "m/sec"^2)t^2$. If we eliminated $t$ from these two equations, we would obtain an equation for the path in space, $y$ as a function of $x$.]
 
 // p.96
 which we found for the balls, is just a special value that occurs when balls move freely near the surface of the earth. In studying other motion, we shall find other constant values of $arrow(bold(a))$—and also acceleration vectors that change as time goes on. For instance, by pushing a ball we can get any $arrow(bold(a))$ we wish.
@@ -291,7 +304,8 @@ The vector acceleration we have just defined is the average acceleration over th
 As the speedboat moves on, its acceleration may change. In fact, we do not expect that it has remained constant even over the time interval from $t_1$ to $t_2$. In such situations we need to know the instantaneous vector acceleration at various times $t$ rather than only the average acceleration vector over various intervals.
 
 // FIG 6-24: 线条图（(a) 路径 + 速度矢量、(b) 矢量三角形 + 加速度构造）、印刷页 p.96、图题全文：6-24 To find the average acceleration in the interval Δt = t₂ − t₁, first find the vector difference Δv = v₂ − v₁ and divide this by Δt. The result is the average acceleration vector a, which can now be plotted with an appropriate scale as shown above. 可确认的图中标注：(a) t₁、t₂、v⃗₁、v⃗₂、"velocity" 比例尺 0 5 10 15 20 m/sec；(b) v⃗₁、v⃗₂、Δv⃗ = a⃗Δt、方框 a⃗ = Δv⃗/Δt、"acceleration"、比例尺 0 2.5 5.0 m/sec²、(a)、(b)。
-#todofig("6-24")[To find the average acceleration in the interval $Delta t = t_2 - t_1$, first find the vector difference $Delta arrow(bold(v)) = arrow(v)_2 - arrow(v)_1$ and divide this by $Delta t$. The result is the average acceleration vector $arrow(bold(a))$, which can now be plotted with an appropriate scale as shown above.]
+// 图来源：CeTZ 重绘 p.96
+#fig("6-24", fig-6-24())[To find the average acceleration in the interval $Delta t = t_2 - t_1$, first find the vector difference $Delta arrow(bold(v)) = arrow(v)_2 - arrow(v)_1$ and divide this by $Delta t$. The result is the average acceleration vector $arrow(bold(a))$, which can now be plotted with an appropriate scale as shown above.]
 
 To find the instantaneous acceleration vector at any particular time $t$, we determine the average acceleration vector for shorter and shorter time intervals which include the time $t$. We define the instantaneous acceleration at a given time as the limit of the average acceleration $Delta arrow(bold(v)) \/ Delta t$ as the interval $Delta t$ becomes smaller and smaller. Usually this limiting vector has a definite size and direction.
 
@@ -300,13 +314,16 @@ Suppose, for example, that Fig. 6-25 shows the successive velocity vectors of ou
 If, instead of using 10-second intervals, we/* p.97 */
 
 // FIG 6-25: 线条图（相隔 10 秒的相继速度矢量链）、印刷页 p.97、图题全文：6-25 Successive velocity vectors of the speedboat at 10-second time intervals. 可确认的图中标注：v⃗₀、v⃗₁、v⃗₂、v⃗₃、v⃗₄。
-#todofig("6-25")[Successive velocity vectors of the speedboat at 10-second time intervals.]
+// 图来源：CeTZ 重绘 p.97
+#fig("6-25", fig-6-25())[Successive velocity vectors of the speedboat at 10-second time intervals.]
 
 // FIG 6-26: 线条图（(a) 共起点速度矢量扇形 + (b) Δv 矢量折线）、印刷页 p.97、图题全文：6-26 The vectors of Fig. 6-25 are shown here drawn from the same origin. The acceleration is not constant in direction or magnitude, as shown in (b). 可确认的图中标注：(a) v⃗₀…v⃗₄；(b) Δv⃗ = v⃗₁ − v⃗₀、Δv⃗ = v⃗₂ − v⃗₁；(a)、(b)。
-#todofig("6-26")[The vectors of Fig. 6-25 are shown here drawn from the same origin. The acceleration is not constant in direction or magnitude, as shown in (b).]
+// 图来源：CeTZ 重绘 p.97
+#fig("6-26", fig-6-26())[The vectors of Fig. 6-25 are shown here drawn from the same origin. The acceleration is not constant in direction or magnitude, as shown in (b).]
 
 // FIG 6-27: 线条图（2 秒间隔的共起点速度矢量，(a)(b) 两幅，(b) 为淡色）、印刷页 p.97、图题全文：6-27 If we take 2-sec time intervals, the motion described in Fig. 6-25 looks like this when the vectors are drawn from the same origin. By taking a shorter time interval, the changes of velocity become more nearly equal. 可确认的图中标注：v⃗₂、v⃗₄、(a)、(b)。
-#todofig("6-27")[If we take 2-sec time intervals, the motion described in Fig. 6-25 looks like this when the vectors are drawn from the same origin. By taking a shorter time interval, the changes of velocity become more nearly equal.]
+// 图来源：CeTZ 重绘 p.97
+#fig("6-27", fig-6-27())[If we take 2-sec time intervals, the motion described in Fig. 6-25 looks like this when the vectors are drawn from the same origin. By taking a shorter time interval, the changes of velocity become more nearly equal.]
 
 had used 2-second intervals, we would have gotten the pictures shown in Fig. 6-27. Since it is difficult to see the details of Fig. 6-27, a magnified portion of the first 10 seconds is shown in Fig. 6-28, using fivefold magnification. Notice that all five of the velocity changes have more nearly the same magnitude and direction than those of Fig. 6-26 (b).
 
@@ -317,12 +334,14 @@ $ arrow(bold(a)) = lim_(Delta t -> 0) frac(Delta arrow(bold(v)), Delta t). $
 The really new thing that we learn by considering vector acceleration as compared with acceleration along a straight line is that _changes in the direction_ of the velocity indicate that there is an acceleration. Even if a body moves along/* p.98 */
 
 // FIG 6-28: 线条图（共起点速度矢量扇形）、印刷页 p.98、图题全文：6-28 When the time intervals become very short, the successive velocity changes are nearly equal in magnitude and direction. Here are the first 10 sec from Fig. 6-27. The vectors are magnified 5 times.
-#todofig("6-28")[When the time intervals become very short, the successive velocity changes are nearly equal in magnitude and direction. Here are the first 10 sec from Fig. 6-27. The vectors are magnified 5 times.]
+// 图来源：CeTZ 重绘 p.98
+#fig("6-28", fig-6-28())[When the time intervals become very short, the successive velocity changes are nearly equal in magnitude and direction. Here are the first 10 sec from Fig. 6-27. The vectors are magnified 5 times.]
 
 a curved path at constant speed, it is accelerated. The simplest and most important example of this is a body moving in a circular path at constant speed. This is accelerated motion and the acceleration is a changing one. In Fig. 6-29, the circular path is shown and on it a sequence of velocity vectors at equal time intervals. These vectors are all of the same length, but each points in a direction different from any other. If we construct a velocity diagram, as in Fig. 6-29 (b), in which the velocity vectors are plotted from a common origin, we see that the successive changes $Delta arrow(bold(v))$ in velocity are also all of the same length but different in direction one from the other. Because the successive changes in velocity are not parallel to each other, the vector acceleration which measures the change of velocity with time cannot be constant. By taking smaller and smaller time intervals, as in Fig. 6-29 (c), we can see that the instantaneous acceleration vector is directed perpendicular to the velocity vector at each instant of time. The fact that the magnitude of the acceleration vector is constant _and_ the angle between the
 
 // FIG 6-29: 线条图（(a) 圆周路径 + 相切速度矢量、(b) 共起点速度扇形 + Δv、(c) 短间隔速度扇形）、印刷页 p.98、图题全文：6-29 Part (a) shows the velocity of a body moving at constant speed in a circular path. In (b) the velocity vectors are drawn from a common origin, showing that the changes in velocity are in different directions. When shorter time intervals are taken, as in (c), the instantaneous acceleration vector is seen to be perpendicular to the velocity vector. 可确认的图中标注：(a) v⃗₁…v⃗₅；(b) v⃗₁…v⃗₅、Δv⃗ = v⃗₃ − v⃗₂、Δv⃗ = v⃗₂ − v⃗₁；(c) v⃗₁、v⃗₃、Δv⃗ = a⃗Δt（两处引线）；(a)、(b)、(c)。
-#todofig("6-29")[Part (a) shows the velocity of a body moving at constant speed in a circular path. In (b) the velocity vectors are drawn from a common origin, showing that the changes in velocity are in different directions. When shorter time intervals are taken, as in (c), the instantaneous acceleration vector is seen to be perpendicular to the velocity vector.]
+// 图来源：CeTZ 重绘 p.98
+#fig("6-29", fig-6-29())[Part (a) shows the velocity of a body moving at constant speed in a circular path. In (b) the velocity vectors are drawn from a common origin, showing that the changes in velocity are in different directions. When shorter time intervals are taken, as in (c), the instantaneous acceleration vector is seen to be perpendicular to the velocity vector.]
 
 // p.99
 acceleration and velocity vectors is always $90 degree$ means that they rotate at the same uniform rate.
@@ -330,10 +349,12 @@ acceleration and velocity vectors is always $90 degree$ means that they rotate a
 In the general case, when a body moves on a curved path and the speed is not constant, the acceleration vector will stand at some angle to the velocity vector at any instant. This is shown in Fig. 6-30. If the acceleration vector is broken into two components, one along the path and
 
 // FIG 6-30: 线条图（弯曲路径 + 速度与加速度矢量，灰底）、印刷页 p.99、图题全文：6-30 The acceleration vector stands at some angle to the velocity vector in the case of motion along a curved path at nonconstant speed. 可确认的图中标注：path（两处）、v⃗₁、a⃗Δt。
-#todofig("6-30")[The acceleration vector stands at some angle to the velocity vector in the case of motion along a curved path at nonconstant speed.]
+// 图来源：CeTZ 重绘 p.99
+#fig("6-30", fig-6-30())[The acceleration vector stands at some angle to the velocity vector in the case of motion along a curved path at nonconstant speed.]
 
 // FIG 6-31: 线条图（(a) a⃗Δt 的两个分量 + (b) v⃗₁、v⃗₂ 矢量图）、印刷页 p.99、图题全文：6-31 (a) Breaking the vector aΔt into components allows us to separate the two independent effects of acceleration on the velocity vector shown in Fig. 6-30, during the very brief time interval Δt. The component of aΔt along v₁ is the change in magnitude of v; the component perpendicular to v₁ changes the direction of v. (b) The new velocity v₂ at the end of the time interval equals v₁ + aΔt. 可确认的图中标注：(a) v⃗₁、"component of a⃗Δt along v⃗₁"、"component of a⃗Δt perpendicular to v⃗₁"、a⃗Δt；(b) v⃗₁、v⃗₂；(a)、(b)。
-#todofig("6-31")[(a) Breaking the vector $arrow(bold(a)) Delta t$ into components allows us to separate the two independent effects of acceleration on the velocity vector shown in Fig. 6-30, during the very brief time interval $Delta t$. The component of $arrow(bold(a)) Delta t$ along $arrow(v)_1$ is the change in magnitude of $arrow(v)$; the component perpendicular to $arrow(v)_1$ changes the direction of $arrow(v)$. (b) The new velocity $arrow(v)_2$ at the end of the time interval equals $arrow(v)_1 + arrow(bold(a)) Delta t$.]
+// 图来源：CeTZ 重绘 p.99
+#fig("6-31", fig-6-31())[(a) Breaking the vector $arrow(bold(a)) Delta t$ into components allows us to separate the two independent effects of acceleration on the velocity vector shown in Fig. 6-30, during the very brief time interval $Delta t$. The component of $arrow(bold(a)) Delta t$ along $arrow(v)_1$ is the change in magnitude of $arrow(v)$; the component perpendicular to $arrow(v)_1$ changes the direction of $arrow(v)$. (b) The new velocity $arrow(v)_2$ at the end of the time interval equals $arrow(v)_1 + arrow(bold(a)) Delta t$.]
 
 the other perpendicular to the path as in Fig. 6-31 (a), we can then separate their effects on the velocity during a very short time interval $Delta t$. The component of $arrow(bold(a)) Delta t$ along the path is the change in the speed, while the component perpendicular gives the change in direction of the velocity vector. We can therefore predict both the magnitude and the direction of the velocity vector at the end of the very short time interval $Delta t$ (Fig. 6-31 (b)). Of course, since the acceleration vector is also changing with time in the general case, we must use only small time intervals, or the prediction of the new velocity vector will be very inaccurate.
 
@@ -346,8 +367,8 @@ We have studied vectors largely in order to describe motion, to describe the suc
 The simplest and most fundamental motion is the motion of a single object, whose parts we do not find it necessary to distinguish, either because we cannot observe them or because they remain fixed relative to one another. A planet, such as Jupiter, moves in the sky. We can represent its position at each instant of time by a vector which we imagine drawn from the earth to the planet Jupiter. An airplane drones on its course toward some destination; its positions can also be represented by vectors (Fig. 6-32). Neither the planet nor the airplane is a tiny point; and, if we wish to know what happens within them, we would need much more information than is given by these position vectors. But for many of the needs of astronomy or of navigation, it is sufficient to think of each as a point at the tip of a vector. As the planet or airplane moves, the vector moves, changing in magnitude and direction.
 
 // FIG 6-32: 线条图（飞机与三条位置矢量）、印刷页 p.100 右栏上；图中标注：present position、future position、past position、P、$\arrow(bold(R))_1$（past 方向）、$\arrow(bold(R))_2$（present 方向）、$\arrow(bold(R))_3$（future 方向）；原书图注全文：6-32 The positions of an airplane with respect to a point may be shown by position vectors giving distance and direction.
-// 图来源：待插图批次重绘（本批次只占位）
-#todofig("6-32")[The positions of an airplane with respect to a point may be shown by position vectors giving distance and direction.]
+// 图来源：CeTZ 重绘 p.100
+#fig("6-32", fig-6-32())[The positions of an airplane with respect to a point may be shown by position vectors giving distance and direction.]
 
 In each of our examples the position vector extends from some identifiable point called the origin to the moving object, from the earth to Jupiter, from the control tower to the airplane. Furthermore, motion is always measured with respect to some frame of reference, and so are positions. The airplane's motion is described with respect to the earth's surface, for example, and so is the motion of the falling balls in Fig. 6-18.
 
@@ -356,8 +377,8 @@ The motion of the airplane with respect to another airplane may be very differen
 In general, we wish to view motion in such a way as to make it appear simple. We therefore place ourselves mentally in a frame of reference in which the motions are easy to describe, and draw the position vectors locating the object from the most convenient point. Another example will show what we mean. Suppose we stand on the earth again and look at the motion of a point on the edge of a slowly moving wheel of a car. The point moves through the curve illustrated in Fig. 6-33, a complicated curve known as a cycloid. A position vector from us/* p.101 */ as origin to a point on the wheel performs an extremely complicated motion. But a point on the earth is not always the most convenient origin for position vectors. We are far better off if we get in the car and hang out of the window to look at the wheel. The point on the wheel then moves steadily around a circle, and the motion of the position vector looks far simpler.
 
 // FIG 6-33: 照片（长曝光：滚动车轮轮缘一点的光迹形成摆线，轮心另一点的光迹为直线）、印刷页 p.100 底部通栏；原书图注全文：6-33 Path of a point on the rim of a rolling wheel. This curve, a cycloid, shows the path as it appears to an observer standing alongside. One small light was mounted on the rim of a wheel, and another light at the center. The camera shutter was held open while the wheel rolled.
-// 图来源：待插图批次裁剪或判定
-#todofig("6-33")[Path of a point on the rim of a rolling wheel. This curve, a cycloid, shows the path as it appears to an observer standing alongside. One small light was mounted on the rim of a wheel, and another light at the center. The camera shutter was held open while the wheel rolled.]
+// 图来源：扫描裁剪 p.100
+#fig("6-33", image("/books/pssc-physics-2e/figures/fig6-33.png", width: 100%))[Path of a point on the rim of a rolling wheel. This curve, a cycloid, shows the path as it appears to an observer standing alongside. One small light was mounted on the rim of a wheel, and another light at the center. The camera shutter was held open while the wheel rolled.]
 
 In describing motion we try to put the origin in the most convenient place even though we are sometimes physically unable to go there. The motions of the planets, for example, look very complicated when we describe them with position vectors whose origin is in the earth. Copernicus pointed out that the planetary motions are much simpler to describe when we assume that the sun is the center of the solar system, and move the origin of the position vectors to the sun. Ever since Copernicus pointed out the importance of placing the origin in a convenient place, the proper choice of origin has been an important technique used by physicists to describe motion in simple terms.
 
@@ -368,8 +389,11 @@ What we have been discussing is the branch of physics called _kinematics_ (after
 Motion can be simple or complex. The method of physics is to analyze first the simpler cases, to extract what we can from them, and to go forward to more and more complicated cases. It would be a mistake to think that a quick elementary study of physics can explain/* p.102 */ the breaking of the surf on a shore, the path of a jet plane in the sky, or the intricate rhythms of a diesel engine. But these motions and many more can be handled by pursuing the same methods of analysis that we have outlined here in simple cases. When, instead of a single separate object like a pebble or a car, a whole fluid like air or water is in motion, even the kinematics may become difficult. The eddies behind a spinning propeller and a flying baseball (Fig. 6-34) are complex indeed. Their study is a specialized kind of unraveling, requiring enormous "bookkeeping" operations to keep track of every small bit of the moving air. Powerful mathematical methods are needed, but the basic ideas used in solving such problems flow out of the discussion we have given; the underlying laws are not different. One may well be wary, though, of too simple an explanation of what is obviously kinematically complex. You cannot design airplanes or understand the weather without checking theories with experiments or without interpreting experimental results in terms of theories. We must go back and forth between theory and the experimental study of the real complex motions. Nevertheless, great progress has been and will be made with such a process. Nowhere in the whole domain of the motions of the natural world, here on earth or in the skies, in our large-scale machines or in our means of transport, have we yet found any case to which the analysis of mechanics does not apply. Where the kinematics is hard, progress is slow; where the kinematics is less demanding, progress is fast. In this course, where we are trying to learn fundamentals, we do not want to produce the false impression that there are no complex cases of interest; there are, especially in technology. In engineering and technology, the aim is to get something done for people to use; in a science such as physics, the aim is to understand and hence to predict and to control. In physics we seek out the simple and examine it, even if it is costly and difficult to attain. In engineering the orderly methods developed in this research are painstakingly and often brilliantly applied to more and more complex cases, which have clear usefulness for men. The complicated, trial-and-error extension always rests on the foundation of the simple and the well understood.
 
 // FIG 6-34: 照片（上下两幅半色调：上＝快速旋转的球把气流带走（棒球曲线球）；下＝4080 rpm 螺旋桨后的涡流）、印刷页 p.101 右栏（两幅叠置，占满整栏高）；原书图注全文：6-34 (Above) The motion imparted to air particles by a rapidly spinning ball, such as a pitcher throws for a curve, is an example of a very complex form of motion. (Below) Eddies formed behind a propeller spinning at 4080 rpm. This is another example of a highly complex motion. (Courtesy: F. N. M. Brown.)
-// 图来源：待插图批次裁剪
-#todofig("6-34")[(Above) The motion imparted to air particles by a rapidly spinning ball, such as a pitcher throws for a curve, is an example of a very complex form of motion. (Below) Eddies formed behind a propeller spinning at 4080 rpm. This is another example of a highly complex motion. (Courtesy: F. N. M. Brown.)]
+// 图来源：扫描裁剪 p.101（上下两幅）
+#fig("6-34", [
+  #image("/books/pssc-physics-2e/figures/fig6-34a.png", width: 100%)
+  #image("/books/pssc-physics-2e/figures/fig6-34b.png", width: 100%)
+])[(Above) The motion imparted to air particles by a rapidly spinning ball, such as a pitcher throws for a curve, is an example of a very complex form of motion. (Below) Eddies formed behind a propeller spinning at 4080 rpm. This is another example of a highly complex motion. (Courtesy: F. N. M. Brown.)]
 
 == The Speed of Light
 

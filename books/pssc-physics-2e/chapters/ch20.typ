@@ -1,5 +1,6 @@
 = Motion at the Earth's Surface
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/ch20-figures.typ": *
 
 // 章首页 p.335 右半为装饰大字 "chapter 20" / "Motion at the earth's surface"（小写）；
 // 按项目规则章标题取目录 Title Case，正文只占左半栏，装饰不录。

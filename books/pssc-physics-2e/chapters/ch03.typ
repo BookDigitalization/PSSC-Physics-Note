@@ -143,12 +143,12 @@ But not even the Palomar telescope shows up any such clear discs for the stars. 
 )
 
 // 图来源：扫描裁剪 p.28
-#todofig("3-7")[The globular star cluster in the constellation Hercules is so far from the earth that its distance cannot be measured by geometric methods. This photograph, made with the 200-in. Palomar telescope, shows one of the finest examples of a globular cluster in the northern sky. It is visible to the naked eye, under good conditions, as a small hazy patch of light. Its diameter subtends an angle of about 18 minutes at the eye. Actually, as you can see in the photograph, it consists of thousands of stars, most of which are larger and more brilliant than the sun. Although they seem to be crowding one another, in reality they are separated from each other by an average distance that is about 50,000 times the distance from the earth to the sun. The great distance between the cluster and the earth makes the stars appear close together. How could we go about measuring how far from the earth these stars are located?]
+#fig("3-7", image("/books/pssc-physics-2e/figures/fig3-7.png", width: 100%))[The globular star cluster in the constellation Hercules is so far from the earth that its distance cannot be measured by geometric methods. This photograph, made with the 200-in. Palomar telescope, shows one of the finest examples of a globular cluster in the northern sky. It is visible to the naked eye, under good conditions, as a small hazy patch of light. Its diameter subtends an angle of about 18 minutes at the eye. Actually, as you can see in the photograph, it consists of thousands of stars, most of which are larger and more brilliant than the sun. Although they seem to be crowding one another, in reality they are separated from each other by an average distance that is about 50,000 times the distance from the earth to the sun. The great distance between the cluster and the earth makes the stars appear close together. How could we go about measuring how far from the earth these stars are located?]
 // FIG 3-7: 照片（200-in. Palomar 望远镜拍摄的武仙座球状星团）、印刷页 p.28、图题全文「3-7 The globular star cluster in the constellation Hercules is so far from the earth that its distance cannot be measured by geometric methods. … How could we go about measuring how far from the earth these stars are located?」
 
 // p.29
 // 图来源：扫描裁剪 p.29
-#todofig("3-8")[The Great Nebula in the constellation Andromeda. This enormous island universe of stars, which is similar to our own galaxy, is visible to the unaided eye under favorable conditions as a hazy patch of light, subtending an angle of about 3 degrees. It is the most remote object that is visible to the unaided eye. It is of the same order of size as the Milky Way, about 100,000 light-years in diameter. This photograph, made with the 48-in. Schmidt telescope at Mt. Palomar in California, also shows two satellite galaxies of the Great Nebula (center right and center left).]
+#fig("3-8", image("/books/pssc-physics-2e/figures/fig3-8.png", width: 100%))[The Great Nebula in the constellation Andromeda. This enormous island universe of stars, which is similar to our own galaxy, is visible to the unaided eye under favorable conditions as a hazy patch of light, subtending an angle of about 3 degrees. It is the most remote object that is visible to the unaided eye. It is of the same order of size as the Milky Way, about 100,000 light-years in diameter. This photograph, made with the 48-in. Schmidt telescope at Mt. Palomar in California, also shows two satellite galaxies of the Great Nebula (center right and center left).]
 // FIG 3-8: 照片（48-in. Schmidt 望远镜拍摄的仙女座大星云）、印刷页 p.29、图题全文「3-8 The Great Nebula in the constellation Andromeda. … also shows two satellite galaxies of the Great Nebula (center right and center left).」
 
 Table 1 shows the range of distances, from our own size to larger and smaller sizes, that can be measured with rulers, geometry, and light.
@@ -177,21 +177,21 @@ A collection of a hundred billion distant suns makes up what is known as our gal
 
 // p.30
 // 图来源：扫描裁剪 p.30
-#todofig("3-9")[Cluster of galaxies in the constellation Coma Berenices. This photograph was made with Palomar's 200-in. Hale telescope. If we examine closely the light specks visible in this picture, we note that some of the images have a shape that resembles that of the Andromeda Nebula or one of its satellite galaxies in Fig. 3-8. These are indeed nebulae. They show different shapes and orientations. From the size of these images, this cluster of galaxies can be estimated to be about 200 or 300 times farther away from us than the Great Nebula in Andromeda. To an observer in one of these galaxies, the Andromeda Nebula and our own galaxy, the Milky Way, would appear as two neighboring members of a distant cluster.]
+#fig("3-9", image("/books/pssc-physics-2e/figures/fig3-9.png", width: 100%))[Cluster of galaxies in the constellation Coma Berenices. This photograph was made with Palomar's 200-in. Hale telescope. If we examine closely the light specks visible in this picture, we note that some of the images have a shape that resembles that of the Andromeda Nebula or one of its satellite galaxies in Fig. 3-8. These are indeed nebulae. They show different shapes and orientations. From the size of these images, this cluster of galaxies can be estimated to be about 200 or 300 times farther away from us than the Great Nebula in Andromeda. To an observer in one of these galaxies, the Andromeda Nebula and our own galaxy, the Milky Way, would appear as two neighboring members of a distant cluster.]
 // FIG 3-9: 照片（Palomar 200-in. Hale 望远镜拍摄的后发座星系团）、印刷页 p.30、图题全文「3-9 Cluster of galaxies in the constellation Coma Berenices. … would appear as two neighboring members of a distant cluster.」
 
 This page-thickness example shows how we can extend the basic idea of counting or spacing off to small distances. Another extension of counting to small distances is found in the use of a screw thread. If a screw is turned through one revolution in a fixed nut, it advances only by the distance between successive threads, the pitch of the screw. By dividing the turn into, say, a hundred parts, you can divide the advance of the screw into a hundred equal parts as well.
 
 // 图来源：扫描裁剪 p.30
-#todofig("3-10a")[A micrometer caliper. Very small lengths, such as the thickness of a piece of paper, can be measured with this instrument.]
+#fig("3-10a", image("/books/pssc-physics-2e/figures/fig3-10a.png", width: 100%))[A micrometer caliper. Very small lengths, such as the thickness of a piece of paper, can be measured with this instrument.]
 // FIG 3-10a: 照片（千分卡尺与直尺）、印刷页 p.30 右栏、图题全文「3-10a A micrometer caliper. Very small lengths, such as the thickness of a piece of paper, can be measured with this instrument.」
 
 == Small Distances
 
 If we go in the other direction toward the very small, we can still use straightforward geometrical methods. It is not hard to measure the thickness of a thin sheet of paper, if you have many of them. Stack up a hundred sheets, use a ruler to measure the stack; then you have marked off on the ruler a hundred times the thickness of one sheet. This obvious indirect method is similar to what is often done in physics. Of course if the sheets of paper are very different in thickness, the result will refer not to any real sheet, but to an average of the thicknesses present. For many purposes this is good enough. What we obtain is the thickness of a sheet, assuming them all to be alike.
 
-// 图来源：扫描裁剪 p.30
-#todofig("3-10b")[The basic part of the micrometer caliper, as shown in the simplified version sketched here, is a screw. The disc corresponds to the scale around the barrel in Fig. 3-10(a), which enables us to measure a fraction of a turn. How does a screw help us to measure a small distance accurately?]
+// 图来源：CeTZ 重绘 / 扫描 p.30
+#fig("3-10b", fig-3-10b())[The basic part of the micrometer caliper, as shown in the simplified version sketched here, is a screw. The disc corresponds to the scale around the barrel in Fig. 3-10(a), which enables us to measure a fraction of a turn. How does a screw help us to measure a small distance accurately?]
 // FIG 3-10b: 线条图（千分卡尺简化结构示意，图内标注 Pitch）、印刷页 p.30 右栏、图题全文「3-10b The basic part of the micrometer caliper, as shown in the simplified version sketched here, is a screw. The disc corresponds to the scale around the barrel in Fig. 3-10(a), which enables us to measure a fraction of a turn. How does a screw help us to measure a small distance accurately?」
 
 // p.31
@@ -221,11 +221,11 @@ The atom and its subunits are so small that the ordinary microscope is no longer
 )
 
 // 图来源：扫描裁剪 p.31
-#todofig("3-11a")[The size of a human hair. In this photograph a hair has been placed across a millimeter scale. It is barely visible. How many hairs would have to be placed side by side to fill the space between two adjacent millimeter marks on the scale?]
+#fig("3-11a", image("/books/pssc-physics-2e/figures/fig3-11a.png", width: 100%))[The size of a human hair. In this photograph a hair has been placed across a millimeter scale. It is barely visible. How many hairs would have to be placed side by side to fill the space between two adjacent millimeter marks on the scale?]
 // FIG 3-11a: 照片（毫米刻度尺上的人发，图内标注 mm）、印刷页 p.31 右栏、图题全文「3-11a The size of a human hair. In this photograph a hair has been placed across a millimeter scale. … to fill the space between two adjacent millimeter marks on the scale?」
 
 // 图来源：扫描裁剪 p.31
-#todofig("3-11b")[Here the hair has been photographed on a very small ruler with the aid of a microscope. Each of the smallest divisions on the ruler is one hundredth of a millimeter. The microscope has made it possible for us to measure the diameter of the hair more accurately. How accurate was your estimate from Fig. 3-11 (a) of the number of hairs that would be required to cover a millimeter?]
+#fig("3-11b", image("/books/pssc-physics-2e/figures/fig3-11b.png", width: 100%))[Here the hair has been photographed on a very small ruler with the aid of a microscope. Each of the smallest divisions on the ruler is one hundredth of a millimeter. The microscope has made it possible for us to measure the diameter of the hair more accurately. How accurate was your estimate from Fig. 3-11 (a) of the number of hairs that would be required to cover a millimeter?]
 // FIG 3-11b: 照片（显微镜下小刻度尺上的人发，图内标注 0.1–0.6）、印刷页 p.31 右栏、图题全文「3-11b Here the hair has been photographed on a very small ruler with the aid of a microscope. … to cover a millimeter?」
 
 // p.32
@@ -241,8 +241,8 @@ If you now take the line, and move it perpendicular to its length, you generate 
 
 In the engine of your car there are cylinders and pistons. The piston head is a surface. As it moves up and down from one position to another inside the cylinder, it sweeps out a volume. To find a point in this volume, we need three figures—two to define a point on the piston head, and a third to tell how far the piston is from one end of its stroke. [See Fig. 3-12 (b).]
 
-// 图来源：扫描裁剪 p.32
-#todofig("3-12")[(a) Locating a point on a surface. (b) Locating a point in a volume.]
+// 图来源：CeTZ 重绘 / 扫描 p.32
+#fig("3-12", fig-3-12())[(a) Locating a point on a surface. (b) Locating a point in a volume.]
 // FIG 3-12: 线条图（(a) 扇形刻度盘上定位一点；(b) 圆柱体积内定位一点，图内数字 0–10、0–8、0–9）、印刷页 p.32 右栏、图题全文「3-12 (a) Locating a point on a surface. (b) Locating a point in a volume.」
 
 Having now seen how a moving point generates a line, how a moving line generates a surface, how a moving surface generates a volume, what happens if we take the next step? What if we move a volume? The result is not what we might expect. A volume only sweeps out another volume, no different in kind from the volume swept out by a surface. We have run/* p.33 */ out of dimensions. Space, it seems, offers us only three upon which to work. Space is apparently three-dimensional, and no more.
@@ -267,8 +267,8 @@ The convenient unit always used for surfaces is a square whose edge is a standar
 
 We can measure volume in the same way, fitting little cubes into every portion of the volume to be measured, until it is filled up. Here the unit we shall use is the cubic meter ($"m"^3$).
 
-// 图来源：扫描裁剪 p.33
-#todofig("3-13")[Measurement of a surface. In measuring the area of an irregular surface, such as the hand pictured above, we use the same method that we used in measuring a distance. First we lay off our units on the surface. To measure areas smaller than our unit area, we subdivide our unit. In the illustration, the unit is being subdivided to measure small irregularities. As you can see, there are additional small areas that will not fit these subdivisions. In such cases, we can subdivide the units as many times as we wish until we reach a point beyond which it is useless to go because the subdivisions become too small to see.]
+// 图来源：CeTZ 重绘 / 扫描 p.33
+#fig("3-13", fig-3-13())[Measurement of a surface. In measuring the area of an irregular surface, such as the hand pictured above, we use the same method that we used in measuring a distance. First we lay off our units on the surface. To measure areas smaller than our unit area, we subdivide our unit. In the illustration, the unit is being subdivided to measure small irregularities. As you can see, there are additional small areas that will not fit these subdivisions. In such cases, we can subdivide the units as many times as we wish until we reach a point beyond which it is useless to go because the subdivisions become too small to see.]
 // FIG 3-13: 线条图（手掌网格面积测量图，部分格子带阴影）、印刷页 p.33 右栏、图题全文「3-13 Measurement of a surface. In measuring the area of an irregular surface, such as the hand pictured above, … the subdivisions become too small to see.」
 
 // p.34
@@ -295,7 +295,7 @@ Another assumption involved in measuring by triangulation is that the laws of ge
 We noted earlier that we must do our best to understand the limitations of our instruments, including our senses. The problem of measuring the sizes of planets and stars illustrates this point. When we look through a telescope at various planets, they have various sizes; they appear as discs of various diameters. Stars seen in telescopes also appear to have some diameter, but the diameter does not change as we look from star to star. Instead it depends on which telescope we use and on which way we point it. The apparent size of stars seen in telescopes arises from the behavior of telescopes, not from the real size of stars. (See Fig. 3-14.)
 
 // 图来源：扫描裁剪 p.35
-#todofig("3-14")[This illustration, an enlargement of a small section of Fig. 3-7, shows two star images in detail. The images of the two brightest stars display four rays, while the smaller stars appear as small, irregular shapes. The four neat rays on the bright stars are due to the out-of-focus image of a four-armed support within the telescope. Even the roundish shapes of the images of the fainter stars do not depend on the stars, but on the nature of the telescope, the atmosphere, the photographic plate, and the light. These cause the light from a distant star to blur rather than focus to a sharp point. The true star image in each case would be considerably smaller than the blurry spot. For this reason, the star images of Fig. 3-7 appear much more crowded than the stars which make them. In the same way, the stars that form our Milky Way cannot be separated by the unaided eye.]
+#fig("3-14", image("/books/pssc-physics-2e/figures/fig3-14.png", width: 100%))[This illustration, an enlargement of a small section of Fig. 3-7, shows two star images in detail. The images of the two brightest stars display four rays, while the smaller stars appear as small, irregular shapes. The four neat rays on the bright stars are due to the out-of-focus image of a four-armed support within the telescope. Even the roundish shapes of the images of the fainter stars do not depend on the stars, but on the nature of the telescope, the atmosphere, the photographic plate, and the light. These cause the light from a distant star to blur rather than focus to a sharp point. The true star image in each case would be considerably smaller than the blurry spot. For this reason, the star images of Fig. 3-7 appear much more crowded than the stars which make them. In the same way, the stars that form our Milky Way cannot be separated by the unaided eye.]
 // FIG 3-14: 照片（图 3-7 局部放大：两颗亮星星像有四芒）、印刷页 p.35 左栏、图题全文「3-14 This illustration, an enlargement of a small section of Fig. 3-7, … cannot be separated by the unaided eye.」
 
 We have run into a limitation of our instrument, one which we can later understand, and we must get the information about the size of stars some other way. All indirect methods of measurement have limitations, and no one method works for all cases.
@@ -389,7 +389,8 @@ Every physical quantity must have: a unit, to tell what was counted; an order of
     Suppose that you are the observer riding in this boat. The skipper is holding a clear, straight, and steady course at 6 meters per second. What observations and calculations must you make to determine your shortest distance to a house on shore?
 
     // FIG 3-15: 线条图（小艇俯视图，艇上的人与三支箭头视线）、印刷页 p.38 左栏；原书图注全文：3-15 For Problem 12.
-    #todofig("3-15")[For Problem 12.]
+    // 图来源：CeTZ 重绘 / 扫描 p.38
+    #fig("3-15", fig-3-15())[For Problem 12.]
 
   + Star _A_ is measured by parallax to be $2.5 times 10^17$ meters distant from the earth. It appears to be $10^8$ times as bright as star _B_ of the same apparent color. (The color of a star is an indication of its light-producing ability.) What is a good value for the distance to star _B_?
 

@@ -1,5 +1,6 @@
 = Time and Measurement
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/ch02-figures.typ": *
 
 // p.7
 == The Starting Point—the Senses
@@ -92,7 +93,8 @@ To see how this device allows us to measure short time intervals, consider first
 Now suppose that we spin the stroboscope so that the slit goes all the way around in exactly the time of rotation of the turntable. Then, each/* p.13 */ time that we can see through the slit the arrow on the turntable will be in the same position. It will appear to stand still even though it is really rotating. In this instance, then, the time for one rotation of the stroboscope measures the time for one rotation of the turntable. On the other hand, if the stroboscope spins faster than the turntable, the arrow on the turntable will not get all the way around between glimpses, so it will not seem to stand still. Also, if the stroboscope goes too slowly, the arrow will move around by more than one rotation between glimpses; so again it will appear to move. Consequently, by adjusting the speed of the stroboscope to make the arrow appear to stand still, we automatically set the times of rotation equal; and we can use the stroboscope speed—at our control—to measure an unknown time of rotation.
 
 // FIG 2-7: 线条图（三幅小图：观察者透过转盘看转盘上的箭头），印刷页 p.13 左栏；原书图注全文：2-7 The principle of the stroboscope. When the disc in front of the observer's eye is rotating at the same rate as the turntable, the observer will see the arrow only when it is in a particular position. The motion is then "stopped." What are the limitations of this device?
-#todofig("2-7")[The principle of the stroboscope. When the disc in front of the observer's eye is rotating at the same rate as the turntable, the observer will see the arrow only when it is in a particular position. The motion is then "stopped." What are the limitations of this device?]
+// 图来源：CeTZ 重绘 p.13
+#fig("2-7", fig-2-7())[The principle of the stroboscope. When the disc in front of the observer's eye is rotating at the same rate as the turntable, the observer will see the arrow only when it is in a particular position. The motion is then "stopped." What are the limitations of this device?]
 
 The stroboscope can also be used to measure the time of rotation of an object that is turning much faster than you can conveniently turn the stroboscope disc. For example, if the disc has twelve equally spaced viewing slits, then the viewer gets twelve glimpses for each rotation of the disc. This means that a stroboscope with many slits can measure a time interval much shorter than the disc's rotation time—as many times shorter as there are equally spaced slits in the disc.
 
@@ -269,7 +271,8 @@ There are many cases in physics, however, where time does seem to have an inevit
   + Compare the apparent heights of columns 1, 2, and 3 in Fig. 2-8. What is the actual relationship of heights? Did you use a device to check up on your senses?
 
     // FIG 2-8: 线条图（三根柱子与斜线背景的视错觉图），印刷页 p.18 右栏；原书图注全文：2-8 For Problem 1.
-    #todofig("2-8")[For Problem 1.]
+    // 图来源：CeTZ 重绘 p.18
+    #fig("2-8", fig-2-8())[For Problem 1.]
 
   + Check your time sense by trying to estimate when an interval of $1 / 2$, 1, or 3 minutes has elapsed. \
     #h(1em)\(a) Record your error in each case. \
@@ -305,7 +308,8 @@ There are many cases in physics, however, where time does seem to have an inevit
     (b) The device shown in Fig. 2-9 was made to measure the time it takes a ball to fall 6 inches. Describe how you could use it on a 78 rpm turntable to determine the time.
 
     // FIG 2-9: 线条图（落球计时装置：铁架台、试管夹、圆盘、复写纸、唱机转盘），印刷页 p.19 右栏；图中标注：tube clamp to drop ball through slot / ring stand / disc of carbon paper over white paper to give coordinate pattern / machine discs fastened to two ends of wood block 6 inches between dropping slit / cut to get disc around turntable / tape / phonograph turntable；原书图注全文：2-9 For Problem 14.
-    #todofig("2-9")[For Problem 14.]
+    // 图来源：CeTZ 重绘 p.19（原 FIG 注释中 "machine discs … dropping slit" 依扫描更正为 "masonite discs … top of discs"，见 notes）
+    #fig("2-9", fig-2-9())[For Problem 14.]
 
   + #short-problem("2-5")[A rotating disc with a radius marked on it is seen through a revolving strobe with one slit which rotates at nearly the same rate. If the radius appears to move slowly backward, is the strobe rotating at a higher or lower rate than the disc does? (Section 5.)]
 
@@ -319,7 +323,8 @@ There are many cases in physics, however, where time does seem to have an inevit
     #h(1em)\(b) What is the time interval from the middle of one light pulse to the middle of the next?
 
     // FIG 2-10: 线条图（光源、狭缝、旋转塑料圆盘、屏），印刷页 p.20 左栏；图中标注：light source / slit / plastic disc / screen；原书图注全文：2-10 For Problem 18.
-    #todofig("2-10")[For Problem 18.]
+    // 图来源：CeTZ 重绘 p.20
+    #fig("2-10", fig-2-10())[For Problem 18.]
 
   + A stroboscope is constructed by making 10 slits in an otherwise opaque disc. Find the number of revolutions per second of the stroboscope which are required to "stop" a loaded doorbell clapper which executes 10 back-and-forth swings per second.
 

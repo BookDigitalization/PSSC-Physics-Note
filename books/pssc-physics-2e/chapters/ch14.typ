@@ -1,5 +1,6 @@
 = The Particle Model of Light
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/ch14-figures.typ": *
 
 // p.241
 In Chapter 9 we built a molecular model of a gas. That model accounted for the fundamental properties of a gas and put them into a consistent picture. Let us try now to construct a model or theory of light which will account for the properties of light we have thus far studied. Like the model of a gas, this model will allow us to draw conclusions and make predictions which in turn can be checked by further experiments. In doing so, we shall retrace ideas that were developed over several centuries. The main architect of the model we shall study in this chapter was Sir Isaac Newton.
@@ -14,12 +15,14 @@ Of course, light particles must be quite different from baseballs. In particular
 We know that light is reflected when it strikes a surface. Do particles such as steel balls behave in the same way? To answer this question, we merely need to throw some ball bearings onto various surfaces. The balls thrown onto a clean, smooth steel plate bounce off regularly at an angle of reflection approximately the same as their angle of incidence (Fig. 14-1). The paths of incidence and reflection are in a plane normal to the surface; also, the speed after collision with the surface is about as great as before. If either the balls or the smooth surfaces are less resilient than steel, reflection does not take place with equal angles of incidence and reflection. Also, in such cases the speed of the balls after reflection is less than before—unlike light, which does not change its speed on reflection. To account for the specular reflection of light from smooth surfaces, therefore, we have to assume that light particles reflect like ideal ball bearings bouncing off resilient surfaces. By restricting our model to such elastic particles and using only surfaces which are elastic for the particles of light, we can explain specular reflection.
 
 // FIG 14-1: 照片（小球从钢板反弹的长时间曝光照片），印刷页 p.242 左栏下部；原书图注全文：14-1 A time exposure of a ball being reflected from a steel plate. The angle of reflection equals the angle of incidence.
-#todofig("14-1")[A time exposure of a ball being reflected from a steel plate. The angle of reflection equals the angle of incidence.]
+// 图来源：扫描裁剪 p.242，rect (250,1325,825,1965) @200dpi
+#fig("14-1", image("/books/pssc-physics-2e/figures/fig14-1.png", width: 100%))[A time exposure of a ball being reflected from a steel plate. The angle of reflection equals the angle of incidence.]
 
 We have now seen that our particle model can account quite satisfactorily for the specular reflection of light. It can also account for the fact that light is sometimes reflected diffusely.
 
 // FIG 14-2: 线条图（粒子在粗糙表面的漫反射示意图），印刷页 p.242 右栏上部；原书图注全文：14-2 The diffuse reflection of particles. This occurs when a surface has irregularities larger than the size of the particles.
-#todofig("14-2")[The diffuse reflection of particles. This occurs when a surface has irregularities larger than the size of the particles.]
+// 图来源：CeTZ 重绘（扫描 p.242 右栏）
+#fig("14-2", fig-14-2())[The diffuse reflection of particles. This occurs when a surface has irregularities larger than the size of the particles.]
 
 Figure 14-2 indicates how. Individual particles bounce off with equal angles of incidence and reflection; but if the surface is uneven, the reflected particles will be traveling in a variety of directions so that the surface as a whole scatters the light diffusely. We might ask just how smooth a "smooth" surface must be to show specular reflection on a large scale. The answer is that the bumps in it must be very small compared with the size of the particles that strike it. A surface that appears quite smooth when ball bearings are bounced from it may be very rough and uneven when the small light particles are reflected. We can therefore see why metals must be highly polished before they become good mirror surfaces.
 
@@ -30,7 +33,8 @@ Can our particle model of light account for refraction as well as for reflection
 Suppose a ball rolls along a level surface and then down a steep slope onto a lower level surface. While the ball rolls on the upper level surface, it moves in a straight line at a constant speed. This upper surface, let us assume, corresponds to the region of air through which a particle of light moves in a straight line at a constant speed. When the ball comes to the steep slope, it is shoved in a direction perpendicular to the edge of the slope. The sloping region,/* p.243 */ therefore, can model the surface region of a refractive medium such as glass. In this surface region in the glass, the particles of light are supposed to be given a shove perpendicular to the boundary and toward the inside of the glass. To find out what happens to the particles of light as they pass through this region we need only look at the photograph in Fig. 14-3, which shows what happens to a ball as it rolls down the slope. There we see that the ball is speeded up in the direction perpendicular to the edge, and the direction of its path is changed. If the ball rolling along the upper surface meets the slope at an angle, it rolls out from the slope along the lower surface in a different direction, closer to the normal. In the same way, light passing through a surface region in which it is shoved toward the inside of the refractive material should speed up and bend toward the normal as it enters the refractive material. The lower level surface on which the ball rolls corresponds to the inside of the refractive material. Here again the ball goes at a constant speed in a straight line like light inside of a piece of glass.
 
 // FIG 14-3: 照片（小球从高台滚落到低台的长时间曝光照片），印刷页 p.243 右栏中部；原书图注全文：14-3 A time exposure of a ball bearing rolling from a higher to a lower surface. The change in direction of the ball shows "refraction."
-#todofig("14-3")[A time exposure of a ball bearing rolling from a higher to a lower surface. The change in direction of the ball shows "refraction."]
+// 图来源：扫描裁剪 p.243，rect (980,898,1622,1881) @200dpi
+#fig("14-3", image("/books/pssc-physics-2e/figures/fig14-3.png", width: 100%))[A time exposure of a ball bearing rolling from a higher to a lower surface. The change in direction of the ball shows "refraction."]
 
 We can use the rolling-ball model to investigate the relation of the angles of refraction to the angles of incidence. If refraction is caused by a shove that occurs when the light passes from the outside to the inside of a refractive medium, then the relation that we find in the rolling-ball model should be the same as the relation for light. To carry out this investigation in the rolling-ball model, we always roll the balls across the upper plane at the same speed, because in a vacuum the light particles always travel at the same speed. Measurements of many pairs of angles show that the refraction of the balls agrees with Snell's law
 
@@ -43,7 +47,8 @@ In discussing the rolling-ball model we do not mean that light is made of rollin
 So far this model is successful. We therefore examine it further. We can find the relation between the speeds of a ball on the upper and lower levels by taking stroboscopic pictures (Fig. 14-4). Analyzing many paths of many balls hitting the slope at different angles shows that, for the same $v_u$ on the upper plane, the ball always attains a definite speed $v_l$ on the lower plane. The angle of incidence on the boundary does not influence $v_l$. Furthermore, just as in the elastic specular reflection of balls, the component of the velocity along the boundary does not change in the refraction. Only the perpendicular component of the velocity is changed; it is increased upon going onto the lower level, which is the refractive region in our model.
 
 // FIG 14-4: 照片（两幅小球滚下斜坡的频闪照片），印刷页 p.244 右栏；原书图注全文：14-4 Two stroboscopic pictures of the ball bearing shown in Fig. 14-3. The speed on the upper level is the same in both pictures, since the ball bearing is released from the same height each time. Notice that the speeds on the lower level are also the same, although the angles of incidence are different in the two pictures.
-#todofig("14-4")[Two stroboscopic pictures of the ball bearing shown in Fig. 14-3. The speed on the upper level is the same in both pictures, since the ball bearing is released from the same height each time. Notice that the speeds on the lower level are also the same, although the angles of incidence are different in the two pictures.]
+// 图来源：扫描裁剪 p.244，rect (980,195,1613,1831) @200dpi（上下两幅连拍）
+#fig("14-4", image("/books/pssc-physics-2e/figures/fig14-4.png", width: 100%))[Two stroboscopic pictures of the ball bearing shown in Fig. 14-3. The speed on the upper level is the same in both pictures, since the ball bearing is released from the same height each time. Notice that the speeds on the lower level are also the same, although the angles of incidence are different in the two pictures.]
 
 These observations of the speeds in the two materials are related to Snell's law. In fact, from them we can show that Snell's law follows logically. The component of the velocity along the boundary is $v_u sin theta_u$ in the upper region and $v_l sin theta_l$ in the lower region (Fig. 14-5). Because this component does not change when a ball passes from one region to the other, we have
 
@@ -52,7 +57,8 @@ $ v_u sin theta_u = v_l sin theta_l "or" $
 $ frac(sin theta_u, sin theta_l) = frac(v_l, v_u). $
 
 // FIG 14-5: 线条图（速度矢量图：上表面 v_u、θ_u，下表面 v_l、θ_l，沿界面的分量相等），印刷页 p.245 左上；图中标注：upper surface / lower surface / v_u / θ_u / v_u sin θ_u / θ_l / v_l / v_l sin θ_l；原书图注全文：14-5 A vector diagram illustrating what happens in Fig. 14-3 and 14-4. The two velocity components v_u sin θ_u and v_l sin θ_l, parallel to the boundary, are equal.
-#todofig("14-5")[A vector diagram illustrating what happens in Fig. 14-3 and 14-4. The two velocity components $v_u sin theta_u$ and $v_l sin theta_l$, parallel to the boundary, are equal.]
+// 图来源：CeTZ 重绘（扫描 p.245 左上）
+#fig("14-5", fig-14-5())[A vector diagram illustrating what happens in Fig. 14-3 and 14-4. The two velocity components $v_u sin theta_u$ and $v_l sin theta_l$, parallel to the boundary, are equal.]
 
 Snell's law therefore holds, and the index of refraction must be $v_l \/ v_u$. From the speeds $v_u$ and $v_l$ measured with the stroboscope, and the measured angles, we then get a successful cross-check on the model.
 
@@ -110,13 +116,15 @@ The third column shows the product of the intensity and the square of the distan
 #align(center)[_The intensity of illumination at different distances from a source._]
 
 // FIG 14-6: 坐标图（两幅并排：左为 I 随距离 r 的反平方曲线，右为 I 随 1/r² 的直线），印刷页 p.246 下方通栏；左图轴标注：Intensity, I / Distance from source, r in m，刻度 0、0.40、0.80、1.2 与 0、10、20、30、40，图例 experimental points、I = k/r²；右图轴标注：Intensity, I / 1/r² in m⁻²，刻度 0、10、20、30 与 0、10、20、30、40；原书图注全文：14-6 The graph on the left shows the intensity of illumination at different distances from a source. The experimental values agree closely with points computed, assuming an inverse-square relation. The graph on the right, where intensity is plotted against 1/r², shows close agreement with a straight line.
-#todofig("14-6")[The graph on the left shows the intensity of illumination at different distances from a source. The experimental values agree closely with points computed, assuming an inverse-square relation. The graph on the right, where intensity is plotted against $1 \/ r^2$, shows close agreement with a straight line.]
+// 图来源：CeTZ 重绘（扫描 p.246 下方，数据取自本章 Table 1）
+#fig("14-6", fig-14-6())[The graph on the left shows the intensity of illumination at different distances from a source. The experimental values agree closely with points computed, assuming an inverse-square relation. The graph on the right, where intensity is plotted against $1 \/ r^2$, shows close agreement with a straight line.]
 
 // p.247
 The data from Table 1 are plotted in Fig. 14-6.
 
 // FIG 14-7: 线条图（点光源向各方向辐射的直线，两个同心圆，外圆标注 2r），印刷页 p.247 左上；原书图注全文：14-7 The particles which are spread over the area 4πr² at radius r will be spread over the area 16πr² at the radius 2r. Thus the intensity will be only one fourth as great at distance 2r as it was at distance r from the point source.
-#todofig("14-7")[The particles which are spread over the area $4 pi r^2$ at radius $r$ will be spread over the area $16 pi r^2$ at the radius $2r$. Thus the intensity will be only one fourth as great at distance $2r$ as it was at distance $r$ from the point source.]
+// 图来源：CeTZ 重绘（扫描 p.247 左上，同心圆内标 r、外标 2r）
+#fig("14-7", fig-14-7())[The particles which are spread over the area $4 pi r^2$ at radius $r$ will be spread over the area $16 pi r^2$ at the radius $2r$. Thus the intensity will be only one fourth as great at distance $2r$ as it was at distance $r$ from the point source.]
 
 The result that the illumination varies inversely with the square of the distance from the point source is just what we would expect according to the particle theory of light. We suppose that illumination is directly proportional to the number of particles hitting a unit area in one second. The particles move outward in all directions from the source, traveling in straight lines, and we assume that none of them are lost as they travel. At a distance $r$ from the point source, the particles will be spread over a sphere of radius $r$ and of area $4 pi r^2$. (See Fig. 14-7.) At a distance $2r$ from the source, the same total number of particles must be spread over an area $4 pi (2r)^2$ or $16 pi r^2$. Thus the number of particles per unit area at $2r$, and hence the illumination at $2r$, will be only one-fourth as great as the number of particles per unit area, or illumination, at $r$.
 
@@ -169,10 +177,12 @@ For a stroboscope with a single opening in the disc, the disc must rotate at lea
 Of course, no ordinary stroboscope will turn fast enough. But, by designing a special high-speed stroboscope with many holes, Fizeau succeeded in measuring the speed of light in air. Other physicists improved Fizeau's method, among them the French physicist Cornu. His stroboscope had 200 openings and could turn at 54,000 revolutions per minute. As he increased its speed from zero to the maximum he measured twenty-eight successive eclipses and brightenings of the light coming back through the disc from a mirror 23 km away. By using a rotating mirror to replace the rotating disc of/* p.250 */ the stroboscope, Foucault in France and later Michelson in the United States increased the accuracy of this method still further (Fig. 14-9). Michelson was able to determine the speed of light to an accuracy of about 3 km/sec (1 part in $10^5$).
 
 // FIG 14-8: 线条图（Fizeau 频闪盘测光速装置：光源、玻璃片、频闪盘、远处平面镜、观察者），印刷页 p.250 上部通栏；图中标注：light source / glass plate / strobe disc / distant mirror；原书图注全文：14-8 Timing a light pulse with a stroboscope. Light from the source reflects from the glass plate and goes through the hole in the strobe disc to a distant mirror. The returning pulse passes through the strobe disc and through the glass plate to the eye of an observer.
-#todofig("14-8")[Timing a light pulse with a stroboscope. Light from the source reflects from the glass plate and goes through the hole in the strobe disc to a distant mirror. The returning pulse passes through the strobe disc and through the glass plate to the eye of an observer.]
+// 图来源：CeTZ 重绘（扫描 p.250 上部）
+#fig("14-8", fig-14-8())[Timing a light pulse with a stroboscope. Light from the source reflects from the glass plate and goes through the hole in the strobe disc to a distant mirror. The returning pulse passes through the strobe disc and through the glass plate to the eye of an observer.]
 
 // FIG 14-9: 线条图（Michelson 八面转镜测光速装置：光源、八面转镜、远处平面镜，光程标注 22 miles），印刷页 p.250 中部通栏；图中标注：light source / octagonal mirror / distant mirror / 22 miles；原书图注全文：14-9 Michelson reflected light from an eight-sided rotating mirror. With this equipment he made precise measurements of the speed of light.
-#todofig("14-9")[Michelson reflected light from an eight-sided rotating mirror. With this equipment he made precise measurements of the speed of light.]
+// 图来源：CeTZ 重绘（扫描 p.250 中部）
+#fig("14-9", fig-14-9())[Michelson reflected light from an eight-sided rotating mirror. With this equipment he made precise measurements of the speed of light.]
 
 For this accurate measurement Michelson used a long path. But the same method can be used over short paths to find the speed of light in liquids, such as water, though with lower accuracy. In 1862, Foucault measured the speed of light in water and found it to be close to $2.23 times 10^8$ m/sec. This is almost exactly three-fourths of its speed in air. Some years later, Michelson determined the speed of light in carbon disulfide, a liquid with an index of refraction of 1.63, and found it to be $1.71 times 10^8$ m/sec.
 
@@ -193,7 +203,8 @@ We are now in a situation in which physicists often find themselves. From time t
   + Consider the box shown in Fig. 14-10, whose inside walls are perfectly reflecting. What do you predict will happen when you shine a beam of light into the box? (Use the particle model of light to arrive at your answer.)
 
     // FIG 14-10: 线条图（内壁为不规则漫反射轮廓的盒子、会聚透镜与点光源，盒内为波浪形壁面），印刷页 p.251 下方通栏；图中标注：light source；原书图注全文：14-10 For Problem 2.
-    #todofig("14-10")[For Problem 2.]
+    // 图来源：CeTZ 重绘（扫描 p.251 下方）
+    #fig("14-10", fig-14-10())[For Problem 2.]
 
   + #short-problem("14-2")[In Fig. 14-4, if you keep the speed of the ball bearing on the upper level constant by launching the ball always in the same manner, at what angle of incidence to the hill will you get the highest speed on the lower level? (Section 2.)]
 
@@ -227,7 +238,8 @@ We are now in a situation in which physicists often find themselves. From time t
   + #short-problem("14-3")[In Fig. 14-11, how far to the left of $A$ is the light source, if it gives an intensity of 8 foot-candles at $A$ and $1/2$ foot-candle at $B$? (Section 3.)]
 
     // FIG 14-11: 线条图（点光源、水平线、A、B 两点，光源到 A 标 "?"，A 到 B 标 "6m"），印刷页 p.252 右栏；图中标注：A / B / ? / 6m；原书图注全文：14-11 For Problem 14.
-    #todofig("14-11")[For Problem 14.]
+    // 图来源：CeTZ 重绘（扫描 p.252 右栏）
+    #fig("14-11", fig-14-11())[For Problem 14.]
 
   + A light meter calibrated in foot candles is 2.0 feet from a mirror. A very small 25-candle-power source is placed midway between them. What is the reading of the meter if the mirror is \
     #h(1em)\(a) a plane mirror? \
