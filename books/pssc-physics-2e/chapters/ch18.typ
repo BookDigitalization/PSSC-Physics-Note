@@ -50,7 +50,8 @@ Today we can do this experiment more easily. We replace the sunlight and pinhole
 A permanent record of the interference pattern produced by this system can be made by putting a camera in place of the white screen to record the result on film. Such a picture is reproduced in Fig. 18-A opposite page 302.
 
 // FIG 18-A: 彩色图版，PDF 325–326，不占印刷页码，留插图批次。正文 p.298 首次引用（"Such a picture is reproduced in Fig. 18-A opposite page 302."）；图版页图题全文照录。
-#todofig("18-A")[Interference pattern produced by white light passing through two narrow slits.]
+// 图来源：PDF p.325 彩色裁剪（保留彩色，未灰度化/二值化）
+#plate("18-A", image("/books/pssc-physics-2e/figures/plate18-A.png", width: 100%))[Interference pattern produced by white light passing through two narrow slits.]
 
 == The Phase of Light Sources: Atoms
 
@@ -130,7 +131,8 @@ The experiments we have been describing are ones that you can do yourself. Indee
 $ (lambda_("red"))/(lambda_("b-v")) = (6.5 times 10^(-7) "m")/(4.5 times 10^(-7) "m") approx 1.4. $
 
 // FIG 18-B: 彩色图版，PDF 325–326，不占印刷页码，留插图批次。正文 p.300 首次引用（"by making some measurements of Fig. 18-B"），p.300 Fig. 18-5 图注亦引用；图版页图题全文照录。
-#todofig("18-B")[Interference patterns of red light and blue-violet light made with exactly the same setup used to make the white light interference pattern in Fig. 18-A.]
+// 图来源：PDF p.325 彩色裁剪（保留彩色，未灰度化/二值化）
+#plate("18-B", image("/books/pssc-physics-2e/figures/plate18-B.png", width: 100%))[Interference patterns of red light and blue-violet light made with exactly the same setup used to make the white light interference pattern in Fig. 18-A.]
 
 // FIG 18-5: 照片（红光干涉条纹，竖条纹），印刷页 p.300 左栏下部；原书图注全文：18-5 Interference pattern produced with red light. This is shown in color in the upper part of Fig. 18-B, opposite page 302.
 #todofig("18-5")[Interference pattern produced with red light. This is shown in color in the upper part of Fig. 18-B, opposite page 302.]
@@ -149,10 +151,12 @@ A much more efficient spectroscope that sorts out the colors of light by interfe
 If you scratch only one slit with a razor blade (or a needle to make a slightly wider opening) and look through it at a white light source, you will see something like the photograph in Fig. 18-C. There is a bright, broad central region surrounded by colored regions of lower intensity. In light of one color the pattern is similar. Figure 18-D shows what you find if you use a red light source—a bright center, then dark regions alternating with progressively less intense regions of light.
 
 // FIG 18-C: 彩色图版，PDF 325–326，不占印刷页码，留插图批次。正文 p.301 节 18-5 首次引用（"the photograph in Fig. 18-C"）；图版页图题全文照录。
-#todofig("18-C")[White light passing through a single slit produced this pattern.]
+// 图来源：PDF p.325 彩色裁剪（保留彩色，未灰度化/二值化）
+#plate("18-C", image("/books/pssc-physics-2e/figures/plate18-C.png", width: 100%))[White light passing through a single slit produced this pattern.]
 
 // FIG 18-D: 彩色图版，PDF 325–326，不占印刷页码，留插图批次。正文 p.301 节 18-5 首次引用（"Figure 18-D shows..."），p.305 节 18-7 亦引用；图版页图题全文照录。
-#todofig("18-D")[With the same setup as in Fig. 18-C, red light produced this pattern. Both patterns are called diffraction patterns.]
+// 图来源：PDF p.325 彩色裁剪（保留彩色，未灰度化/二值化）
+#plate("18-D", image("/books/pssc-physics-2e/figures/plate18-D.png", width: 100%))[With the same setup as in Fig. 18-C, red light produced this pattern. Both patterns are called diffraction patterns.]
 
 Although the pattern of light and dark differs from Young's pattern, it looks suspiciously like an interference pattern. There are nodes and maxima in light of one color, and color effects/* p.302 */ when white light is employed. Because this interference effect takes place with only one slit, it may seem to make our interpretation of Young's pattern questionable. To clarify the situation we shall study more carefully the behavior of light passing through a single slit.
 
@@ -239,13 +243,16 @@ Telescopes also are subject to diffraction. The greater the size of the objectiv
 Of the many interference patterns we can see, among the most common are those we observe when light is incident on a thin soap film. When white light falls on a thin film it gives striking color effects (Fig. 18-E opposite page 302).
 
 // FIG 18-E: 彩色图版，PDF 325–326，不占印刷页码，留插图批次。正文 p.307 节 18-9 首次引用（"color effects (Fig. 18-E opposite page 302)"）；图版页图题全文照录。
-#todofig("18-E")[Interference seen in white light reflected by a thin soap film. The film fills a circular aperture. The picture was taken shortly after the film had drained enough so that the upper region is less than $lambda/4$ thick for all wavelengths of visible light.]
+// 图来源：PDF p.325 彩色裁剪（保留彩色，未灰度化/二值化）
+#plate("18-E", image("/books/pssc-physics-2e/figures/plate18-E.png", width: 100%))[Interference seen in white light reflected by a thin soap film. The film fills a circular aperture. The picture was taken shortly after the film had drained enough so that the upper region is less than $lambda/4$ thick for all wavelengths of visible light.]
 
 // FIG 18-F: 彩色图版，PDF 325–326，不占印刷页码，留插图批次。正文 p.307 节 18-9 引用（"(Fig. 18-F opposite page 302)"），p.308、p.313 题 27 再引用；图版页图题全文照录。
-#todofig("18-F")[Bright interference seen in red light reflected from the same soap film. Top: at almost the same time that Fig. 18-E was photographed. Below: at a later time. Because the film has drained more, the dark region extends farther down at the top.]
+// 图来源：PDF p.325 彩色裁剪（保留彩色，未灰度化/二值化）
+#plate("18-F", image("/books/pssc-physics-2e/figures/plate18-F.png", height: 20cm))[Bright interference seen in red light reflected from the same soap film. Top: at almost the same time that Fig. 18-E was photographed. Below: at a later time. Because the film has drained more, the dark region extends farther down at the top.]
 
 // FIG 18-G: 彩色图版，PDF 325–326，不占印刷页码，留插图批次。正文 p.307 节 18-9 引用（"(Fig. 18-G opposite page 303)"），p.313 题 23/26/28 再引用；图版页图题全文照录。
-#todofig("18-G")[An interference pattern produced when light of one spectral color is reflected from the two sides of an air wedge made by separating two pieces of plate glass by a thin sheet inserted at the left end.]
+// 图来源：PDF p.326 彩色裁剪（保留彩色，未灰度化/二值化）
+#plate("18-G", image("/books/pssc-physics-2e/figures/plate18-G.png", width: 100%))[An interference pattern produced when light of one spectral color is reflected from the two sides of an air wedge made by separating two pieces of plate glass by a thin sheet inserted at the left end.]
 
 To study this effect we shall examine the pattern obtained with a single color (Fig. 18-F opposite page 302). In the reflected light from the film there is a wide dark region at the top. In this region the soap film is very thin, because the water has drained down toward the bottom, leaving only a few clinging molecular layers behind. If we look farther down the film, the thickness increases, until finally we come to a thickness at which reflected light is clearly visible. Still lower down, at a greater thickness, a dark bar appears in the photograph; the reflection is absent. Then continuing farther, bright and dark bars succeed one another as the thickness gets greater.
 
@@ -298,7 +305,8 @@ On the other hand, when there is a maximum reflection, at the thickness $1/4 lam
 In explaining interference patterns we have concentrated on those produced by light of a single spectral color. We can now go back to the interference pattern of white light, shown opposite pages 302 and 303, and explain the many bright colors in those patterns. We consider the interference pattern of each spectral color separately; then, by noting which spectral colors are present and which are absent at a given place, we can predict the color that we shall see at that place in the white light pattern. For example, if at one place blue light is absent but red light is intense, we shall see a color belonging to the red end of the spectrum---yellow or red. If at another place only blue and red light are present, we shall see purple. The procedure is illustrated in Fig. 18-H and in the accompanying text opposite page 303. There it is applied to the white light diffraction pattern of a single slit. You can apply the same procedure to Young's interference pattern, to thin film interference patterns, and in fact to any other interference pattern.
 
 // FIG 18-H: 彩色图版，PDF 325–326，不占印刷页码，留插图批次。正文 p.310 节 18-11 引用（"The procedure is illustrated in Fig. 18-H"），p.312 题 10 再引用；图版页图题全文照录。
-#todofig("18-H")[Formation of a white light diffraction pattern from the diffraction patterns of the spectral colors.]
+// 图来源：PDF p.326 彩色裁剪（保留彩色，未灰度化/二值化）
+#plate("18-H", image("/books/pssc-physics-2e/figures/plate18-H.png", height: 20cm))[Formation of a white light diffraction pattern from the diffraction patterns of the spectral colors.]
 
 // p.311
 == Conclusion

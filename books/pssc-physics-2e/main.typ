@@ -53,8 +53,9 @@
 #include "/books/pssc-physics-2e/chapters/ch34.typ"
 
 #include "/books/pssc-physics-2e/back-matter/appendix.typ"
+#include "/books/pssc-physics-2e/back-matter/index.typ"
+#include "/books/pssc-physics-2e/back-matter/answers.typ"
 
-// 后续批次：ch30–ch33 全章完结；ch34 p.651–662（p.650 末句 "…the standing" 断句，
-// p.651 起接 "wave as a pattern of oscillation…"，并补 Fig. 34-8 占位）；
-// 图版插页 18-A…18-H，书末 Index（p.669–678）与 Answers to Short Problems（p.679–686）。
-// back matter 的一级标题不编号，照原书写全称。
+// 书末 Appendix / Index / Answers 均已接入，一级标题不编号、照原书写全称。
+// 剩余事项：正文插图占位（#todofig）的后续插图批次；书末 4 幅无编号习题图（AN-1…AN-4）。
+// ch34 p.660 空白、p.661 分隔页、p.662 空白，正文 p.638–659 已录完。
