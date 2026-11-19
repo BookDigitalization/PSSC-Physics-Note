@@ -60,7 +60,8 @@ where $arrow(bold(g))$ is the proportionality factor between the gravitational f
 The factor $arrow(bold(g))$ is the gravitational force per unit mass. It is a vector with the dimensions of newtons per kilogram. We can measure and tabulate it for a large number of locations on the surface of the earth. Such a collection of physical quantities depending on position is called a field, and in particular the gravitational force per unit gravitational mass at different locations relative to the earth is called the gravitational field of the earth. Figure 20-1 represents part of the gravitational field around the earth, and Table 1 gives its magnitude at a number of different places.
 
 // FIG 20-1: 线条示意图（地球引力场：地表内圈向心箭头、高空两组箭头，圆内标注 "the earth"），印刷页 p.336 右栏；图题全文：20-1 The gravitational field of the earth. The inner vectors represent the magnitude and direction of the field on the earth's surface. The middle set gives values for a height of 3 × 10^6 meters. The outer vectors are for a height of 6 × 10^6 meters. (The radius of the earth is 6 × 10^6 meters.)
-#todofig("20-1")[The gravitational field of the earth. The inner vectors represent the magnitude and direction of the field on the earth's surface. The middle set gives values for a height of $3 times 10^6$ meters. The outer vectors are for a height of $6 times 10^6$ meters. (The radius of the earth is $6 times 10^6$ meters.)]
+// 图来源：CeTZ 矢量重绘（扫描 p.336）
+#fig("20-1", fig-20-1())[The gravitational field of the earth. The inner vectors represent the magnitude and direction of the field on the earth's surface. The middle set gives values for a height of $3 times 10^6$ meters. The outer vectors are for a height of $6 times 10^6$ meters. (The radius of the earth is $6 times 10^6$ meters.)]
 
 == Free Fall
 
@@ -121,7 +122,8 @@ _[
 ]_
 
 // FIG 20-2: 频闪照片（下落台球，竖直位置刻度 cm，球位置编号 1–11），印刷页 p.337 右栏；图题全文：20-2 A flash photograph of a falling billiard ball. The position scale is in centimeters, and the time interval between successive positions of the ball is 1/30 second. This motion is analyzed in Table 2.
-#todofig("20-2")[A flash photograph of a falling billiard ball. The position scale is in centimeters, and the time interval between successive positions of the ball is $1/30$ second. This motion is analyzed in Table 2.]
+// 图来源：扫描裁剪 p.337（灰度 PNG）
+#fig("20-2", image("/books/pssc-physics-2e/figures/fig20-2.png", height: 18cm))[A flash photograph of a falling billiard ball. The position scale is in centimeters, and the time interval between successive positions of the ball is $1/30$ second. This motion is analyzed in Table 2.]
 
 We have limited our attention to compact, dense objects carefully selected to minimize the frictional resistance of the air. But if you drop a Ping-Pong ball it falls only a short distance before the force of air resistance balances the force of gravity, and the ball moves at constant velocity. In general, air resistance becomes greater with higher velocity. Therefore, if an/* p.338 */ object falls far enough, it will gain so much velocity that the air resistance becomes equal to the weight. Then the body continues to fall with constant velocity. This final constant velocity is called the terminal velocity of the falling body. (Problem: What happens if you throw a light bulb down faster than its terminal velocity?)
 
@@ -136,7 +138,8 @@ $ d = 1/2 g t^2 $
 given by the area under the graph of velocity versus time (Fig. 20-3). By using the flash photo of Fig. 20-2 again, you can show that the distance $d$ moved from rest increases as $1/2 g t^2$.
 
 // FIG 20-3: 坐标图（速度-时间图，斜直线下三角形阴影，纵轴 Velocity (m/sec) 0–30、横轴 Time (seconds) 0–3，标注 t、gt），印刷页 p.338 右栏上部；图题全文：20-3 A velocity-time graph of a freely falling body. The vertical displacement, or distance fallen, is given by the area under the curve—the area of the triangle with base t and height gt. This area is 1/2 gt².
-#todofig("20-3")[A velocity-time graph of a freely falling body. The vertical displacement, or distance fallen, is given by the area under the curve—the area of the triangle with base $t$ and height $g t$. This area is $1/2 g t^2$.]
+// 图来源：CeTZ 矢量重绘（扫描 p.338）
+#fig("20-3", fig-20-3())[A velocity-time graph of a freely falling body. The vertical displacement, or distance fallen, is given by the area under the curve—the area of the triangle with base $t$ and height $g t$. This area is $1/2 g t^2$.]
 
 == Projectile Motion: the Vector Nature of Newton's Law of Motion
 
@@ -154,7 +157,8 @@ In studying the motion of a projectile we encounter a new problem. Previously in
 If we know the position and velocity of an object at one moment, the path it follows as a function of time can be found from the force on the object and Newton's law of motion. For the projectile, however, we do not need to go all the way back to Newton's law and the gravitational force. We can find the path by combining the known vertical and horizontal motions. (As we saw in the last section, they go on independently in agreement with Newton's law and the known gravitational force.) For this purpose we choose a horizontal axis of reference (the x axis) and a vertical reference axis (the y axis) so placed that the origin (x = 0, y = 0) is at the point where the body is projected (Fig. 20-5). When the ball is projected with horizontal velocity $v_0$, we know that it continues to move along the x direction at this velocity. After a time t, the x coordinate of the position of the ball is therefore x = $v_0 t$. We also know that the vertical motion is the same as free fall. The y coordinate at the same time t is therefore y = $-1/2 g t^2$. (The minus sign just tells us that the
 
 // FIG 20-4: 频闪照片（两个高尔夫球，一球水平抛出、一球同时自由下落，横串线），印刷页 p.339 右栏；图题全文：20-4 A flash photograph of two golf balls, one projected horizontally at the same time that the other was dropped. The strings are 15 cm apart, and the interval between flashes was 1/30 second. This photograph is the same as Fig. 6-18.
-#todofig("20-4")[A flash photograph of two golf balls, one projected horizontally at the same time that the other was dropped. The strings are 15 cm apart, and the interval between flashes was $1/30$ second. This photograph is the same as Fig. 6-18.]
+// 图来源：扫描裁剪 p.339（灰度 PNG）
+#fig("20-4", image("/books/pssc-physics-2e/figures/fig20-4.png", width: 100%))[A flash photograph of two golf balls, one projected horizontally at the same time that the other was dropped. The strings are 15 cm apart, and the interval between flashes was $1/30$ second. This photograph is the same as Fig. 6-18.]
 
 ball goes down rather than up.) These equations contain all the information about bodies projected horizontally with an initial velocity equal to $v_0$. The common value of the time $t$ in the equations relates them to the motion of one single body rather than to the motion of two different bodies.
 
@@ -164,7 +168,8 @@ $ y = -1/2 g t^2 = -1/2 g (x/v_0)^2 = - g/(2 v_0^2) x^2. $
 
 // p.340
 // FIG 20-5: 坐标图（抛物线轨迹，坐标轴 x-axis/y-axis，刻度 +1.0/+0.5/−0.5/−1.0，虚线示 t=0.38 sec 时 x、y），印刷页 p.340 左栏上部；图题全文：20-5 The path of the second ball in Fig. 20-4 is plotted on a pair of coordinate axes. The scales on the figure measure the distance along the coordinate axes in meters. The x coordinate of the ball at any time t is v₀t (where v₀ = 2 m/sec), and its y coordinate is −1/2 gt². For example, when t = 0.38 sec, then x = 0.75 m and y = −0.7 m.
-#todofig("20-5")[The path of the second ball in Fig. 20-4 is plotted on a pair of coordinate axes. The scales on the figure measure the distance along the coordinate axes in meters. The x coordinate of the ball at any time $t$ is $v_0 t$ (where $v_0 = 2$ m/sec), and its y coordinate is $-1/2 g t^2$. For example, when $t = 0.38$ sec, then $x = 0.75$ m and $y = -0.7$ m.]
+// 图来源：CeTZ 矢量重绘（扫描 p.340）
+#fig("20-5", fig-20-5())[The path of the second ball in Fig. 20-4 is plotted on a pair of coordinate axes. The scales on the figure measure the distance along the coordinate axes in meters. The x coordinate of the ball at any time $t$ is $v_0 t$ (where $v_0 = 2$ m/sec), and its y coordinate is $-1/2 g t^2$. For example, when $t = 0.38$ sec, then $x = 0.75$ m and $y = -0.7$ m.]
 
 The equation $ y = - (g x^2)/(2 v_0^2) $ is the equation of the path of the object. As shown in Fig. 20-5, the path is a parabola with its vertex at the place where the object is moving horizontally.
 
@@ -191,15 +196,18 @@ The direction of motion is the direction of its velocity vector. The simplest ex
 How is such uniform rotation produced? Suppose we push steadily on a body, always pushing at right angles to its motion. Because there is never a component of force in the direction of motion, there is no acceleration along the path; the speed of the body stays constant while the direction of motion changes. Now if we keep the magnitude of the force constant, the direction of the path will change the same amount in every equal time interval, and the path must be a circle. Each time the body moves at constant speed around the circle, the velocity vector rotates uniformly through 360 degrees.
 
 // FIG 20-6: 坐标图（同一初速方向不同 v₀ 的多条抛物线，x-axis/y-axis 刻度 −0.5…+3.5，标注 v₀ = 10 m/sec、5 m/sec、2 m/sec、1 m/sec），印刷页 p.341 左栏上部；图题全文：20-6 Several possible paths for a body projected horizontally. Note that the parabola's shape depends on the horizontal velocity v₀.
-#todofig("20-6")[Several possible paths for a body projected horizontally. Note that the parabola's shape depends on the horizontal velocity $v_0$.]
+// 图来源：CeTZ 矢量重绘（扫描 p.341）
+#fig("20-6", fig-20-6())[Several possible paths for a body projected horizontally. Note that the parabola's shape depends on the horizontal velocity $v_0$.]
 
 // FIG 20-7: 线条图（速度矢量变化：v、v′、Δv = (F/m)Δt 箭头），印刷页 p.341 左栏中部；图题全文：20-7 The change in the velocity of a body when a force acts perpendicular to its path. Such a force changes the direction of the motion, but not the speed. The magnitude of v′, the velocity after the force F has acted for the very short time Δt, is the same as that of v.
-#todofig("20-7")[The change in the velocity of a body when a force acts perpendicular to its path. Such a force changes the direction of the motion, but not the speed. The magnitude of $arrow(bold(v))'$, the velocity after the force $arrow(bold(F))$ has acted for the very short time $Delta t$, is the same as that of $arrow(bold(v))$.]
+// 图来源：CeTZ 矢量重绘（扫描 p.341）
+#fig("20-7", fig-20-7())[The change in the velocity of a body when a force acts perpendicular to its path. Such a force changes the direction of the motion, but not the speed. The magnitude of $arrow(bold(v))'$, the velocity after the force $arrow(bold(F))$ has acted for the very short time $Delta t$, is the same as that of $arrow(bold(v))$.]
 
 Thus we have reached the important conclusion that a deflecting force of constant size/* p.342 */ perpendicular to the motion makes a body move in a circle with constant speed. The force and the acceleration of the body are directed toward the center of the circle, and the velocity vector is tangent to the circle at every point. The position vector drawn from the center of the circle is of constant length and equal to the radius of the circle (Fig. 20-8).
 
 // FIG 20-8: 线条示意图（圆周运动 (a)(b)(c)(d) 四幅：位置矢量 R、速度矢量 v、加速度矢量 a、ΔvΔt、aΔt 等标注），印刷页 p.342 左栏；图题全文：20-8 (a) The path of a body moving in a circle at constant speed. Its position vector R rotates uniformly. During a complete period T, the body moves around the circle a distance vT = 2πR. (b) The changing velocity vector of the body. v rotates at the same speed as R, but at an angle of 90° to it. In a short time interval Δt, the velocity changes an amount aΔt. In one revolution, the tip of v moves once around the circle so aT = 2πv. Part (c) shows the changing acceleration vector, which is always perpendicular to the velocity. Part (d) again shows the circular path of the body. Here we have drawn the acceleration vectors in the same direction as in (c), but with their tails on the body. The acceleration vector always points from the body toward the center of the circle in which it moves.
-#todofig("20-8")[(a) The path of a body moving in a circle at constant speed. Its position vector $arrow(bold(R))$ rotates uniformly. During a complete period $T$, the body moves around the circle a distance $v T = 2 pi R$. (b) The changing velocity vector of the body. $arrow(bold(v))$ rotates at the same speed as $arrow(bold(R))$, but at an angle of $90 degree$ to it. In a short time interval $Delta t$, the velocity changes an amount $a Delta t$. In one revolution, the tip of $arrow(bold(v))$ moves once around the circle so $a T = 2 pi v$. Part (c) shows the changing acceleration vector, which is always perpendicular to the velocity. Part (d) again shows the circular path of the body. Here we have drawn the acceleration vectors in the same direction as in (c), but with their tails on the body. The acceleration vector always points from the body toward the center of the circle in which it moves.]
+// 图来源：CeTZ 矢量重绘（扫描 p.342）
+#fig("20-8", fig-20-8())[(a) The path of a body moving in a circle at constant speed. Its position vector $arrow(bold(R))$ rotates uniformly. During a complete period $T$, the body moves around the circle a distance $v T = 2 pi R$. (b) The changing velocity vector of the body. $arrow(bold(v))$ rotates at the same speed as $arrow(bold(R))$, but at an angle of $90 degree$ to it. In a short time interval $Delta t$, the velocity changes an amount $a Delta t$. In one revolution, the tip of $arrow(bold(v))$ moves once around the circle so $a T = 2 pi v$. Part (c) shows the changing acceleration vector, which is always perpendicular to the velocity. Part (d) again shows the circular path of the body. Here we have drawn the acceleration vectors in the same direction as in (c), but with their tails on the body. The acceleration vector always points from the body toward the center of the circle in which it moves.]
 
 We shall now obtain two useful mathematical formulas for the acceleration in this circular motion. Since the motion occurs with constant speed v, and the body goes around the circumference $2 pi R$ of the circle in the time T,
 
@@ -228,7 +236,8 @@ $ arrow(bold(a)) = - (4 pi^2 arrow(bold(R)))/(T^2). $
 If we imagine $arrow(bold(a))$ with its tail on the body, we shall see that it points from the body toward the center of the curve around which the body moves. For this reason the acceleration is called _centripetal_ (_center-seeking_) _acceleration._
 
 // FIG 20-9: 照片（测量向心力的装置：Dry Ice puck 静置于水平玻璃桌面，中心轴承与弹簧环，刻度带），印刷页 p.343 顶部跨栏；原书照片说明无编号前缀，正文 "Figure 20-9 shows an apparatus designed to do this with a Dry Ice puck." 指明为 Fig. 20-9；图题全文：An arrangement for measuring the centripetal force acting on a body moving in a circular path. The puck is at rest; no force is acting; the loop on the puck is not extended.
-#todofig("20-9")[An arrangement for measuring the centripetal force acting on a body moving in a circular path. The puck is at rest; no force is acting; the loop on the puck is not extended.]
+// 图来源：扫描裁剪 p.343（灰度 PNG）
+#fig("20-9", image("/books/pssc-physics-2e/figures/fig20-9.png", width: 100%))[An arrangement for measuring the centripetal force acting on a body moving in a circular path. The puck is at rest; no force is acting; the loop on the puck is not extended.]
 
 Now let's go back to the force that produces this acceleration. Newton's law $arrow(bold(F)) = m arrow(bold(a))$ tells us how the force and acceleration are related. Therefore, with our mathematical expression for the acceleration in terms of the radius R of the motion and its period T, we can relate the force to the circular motion it produces. The result is
 
@@ -251,14 +260,16 @@ In this time the puck moved through a measured angle of $286 degree$. Therefore 
 $ F = (m 4 pi^2 R)/(T^2) = ((3.9 thin "kg") 4 pi^2 (.44 thin "m"))/(5.2 thin "sec")^2 = 2.5 thin "nt". $
 
 // FIG 20-10: 频闪照片（puck 沿圆周匀速运动，多处位置弹簧环等量伸长，左侧刻度尺），印刷页 p.344 下部跨栏；图题全文：20-10 A puck moving in a circle at uniform speed. Note that the loop is extended the same amount at each position, indicating that a constant force is acting.
-#todofig("20-10")[A puck moving in a circle at uniform speed. Note that the loop is extended the same amount at each position, indicating that a constant force is acting.]
+// 图来源：扫描裁剪 p.344（灰度 PNG）
+#fig("20-10", image("/books/pssc-physics-2e/figures/fig20-10.png", width: 100%))[A puck moving in a circle at uniform speed. Note that the loop is extended the same amount at each position, indicating that a constant force is acting.]
 
 We see that this experiment confirms our expression for the centripetal force to within the accuracy of our measurements.
 
 Suppose the string breaks. The puck no longer moves in a circle, since the centripetal force has been removed. Since no external force now acts on the puck, _it moves in a straight line at constant speed._ This motion is shown in Fig. 20-11, where the string was burned through/* p.345 */ by a gas torch. Notice that after the string breaks, the puck moves along a tangent to the original circle; it does not move out along a radius.
 
 // FIG 20-11: 频闪照片（puck 先沿圆周运动，绳被火把烧断后沿切线直线离去，左侧刻度尺），印刷页 p.345 下部跨栏；图题全文：20-11 A puck in circular motion photographed at a flash rate of 2.4 per second. When the puck reached the top of the photograph, the string attached to it was burned with a torch. The puck continued to move in a straight line with the velocity it had when the string broke.
-#todofig("20-11")[A puck in circular motion photographed at a flash rate of 2.4 per second. When the puck reached the top of the photograph, the string attached to it was burned with a torch. The puck continued to move in a straight line with the velocity it had when the string broke.]
+// 图来源：扫描裁剪 p.345（灰度 PNG）
+#fig("20-11", image("/books/pssc-physics-2e/figures/fig20-11.png", width: 100%))[A puck in circular motion photographed at a flash rate of 2.4 per second. When the puck reached the top of the photograph, the string attached to it was burned with a torch. The puck continued to move in a straight line with the velocity it had when the string broke.]
 
 == Earth Satellites
 
@@ -273,7 +284,8 @@ Let us compute the period of revolution of a satellite moving around the earth. 
 $ v^2/R = g quad "or" quad v^2 = g R, $
 
 // FIG 20-12: 版画（牛顿 "System of the World" 图：地球与同心圆轨道，山顶 V，轨迹终点 D、E、F、G，字母 A、B、C），印刷页 p.346 左栏下部；图题全文：20-12 A drawing from Newton's "System of the World" (attached to later editions of the "Principia"), showing the paths a body would follow if projected with various speeds from a high mountain. As you can see, Newton was aware that a body would go into an orbit around the earth if its speed was great enough. The orbits from V ending at D, E, F, and G are for projectiles thrown with higher and higher horizontal velocities. Newton recognized that air resistance would prevent the motion of satellites close to the earth from following his ideal paths or from continuing for a long time. He pointed out that satellites could move permanently in the outer orbits.
-#todofig("20-12")[A drawing from Newton's "System of the World" (attached to later editions of the "Principia"), showing the paths a body would follow if projected with various speeds from a high mountain. As you can see, Newton was aware that a body would go into an orbit around the earth if its speed was great enough. The orbits from V ending at D, E, F, and G are for projectiles thrown with higher and higher horizontal velocities. Newton recognized that air resistance would prevent the motion of satellites close to the earth from following his ideal paths or from continuing for a long time. He pointed out that satellites could move permanently in the outer orbits.]
+// 图来源：扫描裁剪 p.346（灰度 PNG）
+#fig("20-12", image("/books/pssc-physics-2e/figures/fig20-12.png", width: 100%))[A drawing from Newton's "System of the World" (attached to later editions of the "Principia"), showing the paths a body would follow if projected with various speeds from a high mountain. As you can see, Newton was aware that a body would go into an orbit around the earth if its speed was great enough. The orbits from V ending at D, E, F, and G are for projectiles thrown with higher and higher horizontal velocities. Newton recognized that air resistance would prevent the motion of satellites close to the earth from following his ideal paths or from continuing for a long time. He pointed out that satellites could move permanently in the outer orbits.]
 
 where R is the radius of the circle and g is the value of the acceleration of gravity where the satellite is. Suppose the satellite is 400 km above the earth. Then R = radius of earth + 400 km = $6.8 times 10^6$ meters; and g is about 8.6 m/sec² out there. Therefore
 
@@ -312,10 +324,12 @@ When we stretch a spring, it pulls back with a force proportional to the stretch
 $ arrow(bold(F)) = -k arrow(bold(x)). $
 
 // FIG 20-13: 坐标图（弹簧力-形变曲线，纵轴 force，左侧 compression、右侧 stretch，实线曲线与两端虚线切线），印刷页 p.347 右栏中部；图题全文：20-13 The force exerted by a spring as a function of its stretch, or of its compression. When the distortion of the spring is not too great, the force is directly proportional to the distortion. The curve in this region can be approximated by a straight line, the ends of which are shown dashed.
-#todofig("20-13")[The force exerted by a spring as a function of its stretch, or of its compression. When the distortion of the spring is not too great, the force is directly proportional to the distortion. The curve in this region can be approximated by a straight line, the ends of which are shown dashed.]
+// 图来源：CeTZ 矢量重绘（扫描 p.347）
+#fig("20-13", fig-20-13())[The force exerted by a spring as a function of its stretch, or of its compression. When the distortion of the spring is not too great, the force is directly proportional to the distortion. The curve in this region can be approximated by a straight line, the ends of which are shown dashed.]
 
 // FIG 20-14: 线条示意图（弹簧振子与圆形转盘对照：水平弹簧两端固定、中间质量块；上方同心圆转盘，标注 V-8cm 等，虚线对应），印刷页 p.347 下部跨栏；图题全文：20-14 The to-and-fro motion of a mass on a spring can be matched by one component of the motion of a mass on a circular turntable. We must choose an appropriate radius for the turntable and turn it at the right speed.
-#todofig("20-14")[The to-and-fro motion of a mass on a spring can be matched by one component of the motion of a mass on a circular turntable. We must choose an appropriate radius for the turntable and turn it at the right speed.]
+// 图来源：CeTZ 矢量重绘（扫描 p.347）
+#fig("20-14", fig-20-14())[The to-and-fro motion of a mass on a spring can be matched by one component of the motion of a mass on a circular turntable. We must choose an appropriate radius for the turntable and turn it at the right speed.]
 
 // p.348
 Here $k$ is a positive constant, and $arrow(bold(x))$ is the displacement of the mass from the position of no distortion of the spring (chosen positive for stretch, negative for compression). The minus sign in the equation indicates that $arrow(bold(F))$ is in the opposite direction from $arrow(bold(x))$; thus it is a restoring force which pulls the system back toward its equilibrium position.
@@ -327,10 +341,12 @@ To study this motion, we once again return to the fundamental property of vector
 Figure 20-15 shows a circle around which a body of mass $m$ is moving with constant speed; let us examine the horizontal component of this motion. In Fig. 20-16 we have drawn a right triangle with the position vector $arrow(bold(R))$ and its vector component $arrow(bold(x))$ in the horizontal direction. We have also drawn the similar right triangle with the centripetal force $arrow(bold(F))$ and its vector component $arrow(bold(F))_x$. From these similar triangles we see that the magnitudes of $arrow(bold(F))_x$ and $arrow(bold(x))$ are in the same ratio as those of $arrow(bold(F))$ and $arrow(bold(R))$ and that $arrow(bold(F))_x$ and $arrow(bold(x))$ point in opposite directions.
 
 // FIG 20-15: 坐标图（圆周运动：y-axis／x-axis、圆、位置矢量 R⃗、水平矢量分量 x⃗、圆周上质点 m），印刷页 p.348 右栏中部；图题全文：20-15 A mass m is moving around a circle at constant speed. This motion can be thought of as consisting of two components at right angles—a horizontal and a vertical component. We shall look closely at the horizontal x component.
-#todofig("20-15")[A mass $m$ is moving around a circle at constant speed. This motion can be thought of as consisting of two components at right angles—a horizontal and a vertical component. We shall look closely at the horizontal x component.]
+// 图来源：CeTZ 矢量重绘（扫描 p.348）
+#fig("20-15", fig-20-15())[A mass $m$ is moving around a circle at constant speed. This motion can be thought of as consisting of two components at right angles—a horizontal and a vertical component. We shall look closely at the horizontal x component.]
 
 // FIG 20-16: 线条图（两个相似直角三角形：R⃗ 与其水平分量 x⃗；F⃗ = −(m4π²/T²)R⃗ 与其水平分量 F⃗_x），印刷页 p.348 右栏下部；图题全文：20-16 A right triangle is formed by the position vector R⃗ and its horizontal vector component x⃗. The centripetal force F⃗ and its horizontal component F⃗_x form another right triangle. The triangles are similar because the angle between R⃗ and x⃗ is equal to the angle between F⃗ and F⃗_x (since R⃗ is parallel to F⃗, and x⃗ is parallel to F⃗_x).
-#todofig("20-16")[A right triangle is formed by the position vector $arrow(bold(R))$ and its horizontal vector component $arrow(bold(x))$. The centripetal force $arrow(bold(F))$ and its horizontal component $arrow(bold(F))_x$ form another right triangle. The triangles are similar because the angle between $arrow(bold(R))$ and $arrow(bold(x))$ is equal to the angle between $arrow(bold(F))$ and $arrow(bold(F))_x$ (since $arrow(bold(R))$ is parallel to $arrow(bold(F))$, and $arrow(bold(x))$ is parallel to $arrow(bold(F))_x$).]
+// 图来源：CeTZ 矢量重绘（扫描 p.348）
+#fig("20-16", fig-20-16())[A right triangle is formed by the position vector $arrow(bold(R))$ and its horizontal vector component $arrow(bold(x))$. The centripetal force $arrow(bold(F))$ and its horizontal component $arrow(bold(F))_x$ form another right triangle. The triangles are similar because the angle between $arrow(bold(R))$ and $arrow(bold(x))$ is equal to the angle between $arrow(bold(F))$ and $arrow(bold(F))_x$ (since $arrow(bold(R))$ is parallel to $arrow(bold(F))$, and $arrow(bold(x))$ is parallel to $arrow(bold(F))_x$).]
 
 Since $arrow(bold(F)) = - (m 4 pi^2 arrow(bold(R)))/(T^2)$ (see Section 20-5), the relation between $arrow(bold(x))$ and $arrow(bold(F))_x$ is therefore
 
@@ -345,10 +361,12 @@ $ arrow(bold(F))_x = -k arrow(bold(x)), $
 where the factor $k = m 4 pi^2 / T^2$ is the constant of proportionality between $arrow(bold(F))_x$ and $arrow(bold(x))$. This shows that the force $arrow(bold(F))_x = -k arrow(bold(x))$ is the force that/* p.349 */ produces the to-and-fro motion of $arrow(bold(x))$. Because the motion along the $x$ axis depends only on the force along the $x$ direction, any such force produces a motion exactly like the motion of point $N$ at the end of $arrow(bold(x))$ in Fig. 20-17 when the point $P$ in the figure goes steadily around the circle.
 
 // FIG 20-17: 坐标图（圆、x／y 轴、圆周上点 P、x 轴上点 N、位置矢量 R⃗、水平分量 x⃗），印刷页 p.349 左栏中部；图题全文：20-17 The mass at N was originally displaced from the origin by a distance R along the x axis. If it is acted on by a force such that F⃗ = −kx⃗, then it will move back and forth along the x axis; its motion will be the same as the x component of the motion of a point P moving uniformly in a circle of radius R.
-#todofig("20-17")[The mass at $N$ was originally displaced from the origin by a distance $R$ along the $x$ axis. If it is acted on by a force such that $arrow(bold(F)) = -k arrow(bold(x))$, then it will move back and forth along the $x$ axis; its motion will be the same as the x component of the motion of a point $P$ moving uniformly in a circle of radius $R$.]
+// 图来源：CeTZ 矢量重绘（扫描 p.349）
+#fig("20-17", fig-20-17())[The mass at $N$ was originally displaced from the origin by a distance $R$ along the $x$ axis. If it is acted on by a force such that $arrow(bold(F)) = -k arrow(bold(x))$, then it will move back and forth along the $x$ axis; its motion will be the same as the x component of the motion of a point $P$ moving uniformly in a circle of radius $R$.]
 
 // FIG 20-18: 线条图（单摆：vertical 虚线、绳长 l、摆球 m、equilibrium position 虚线弧），印刷页 p.349 左栏下部；图题全文：20-18 A simple pendulum: a mass m on a string of length l moves along the arc of a circle.
-#todofig("20-18")[A simple pendulum: a mass $m$ on a string of length $l$ moves along the arc of a circle.]
+// 图来源：CeTZ 矢量重绘（扫描 p.349）
+#fig("20-18", fig-20-18())[A simple pendulum: a mass $m$ on a string of length $l$ moves along the arc of a circle.]
 
 We have now linked up the $x$ component of circular motion with the motion of any mass $m$ when acted on by a restoring force $arrow(bold(F)) = -k arrow(bold(x))$ no matter what provides the force, and this link enables us to calculate the period. If we have a mass $m$ moving under a force $arrow(bold(F)) = -k arrow(bold(x))$, we can always imagine a suitable circular motion that will match the motion of $m$. The period of the actual motion of $m$ is the same as that of this matching circular motion.
 
@@ -364,10 +382,12 @@ The motion of the mass $m$ is very nearly simple harmonic motion. To show this, 
 
 // p.350
 // FIG 20-19: 线条图（单摆小位移：vertical 虚线、绳长 l、实际位移 s⃗、水平分量 d⃗、摆球 m、equilibrium position），印刷页 p.350 左栏上部；图题全文：20-19 When the mass is displaced only a little way from its equilibrium position, there is very little difference between the actual displacement s⃗ and the horizontal component of the displacement d⃗. Imagine that the displacement is much smaller than it is shown here, compared with the length of the string.
-#todofig("20-19")[When the mass is displaced only a little way from its equilibrium position, there is very little difference between the actual displacement $arrow(bold(s))$ and the horizontal component of the displacement $arrow(bold(d))$. Imagine that the displacement is much smaller than it is shown here, compared with the length of the string.]
+// 图来源：CeTZ 矢量重绘（扫描 p.350）
+#fig("20-19", fig-20-19())[When the mass is displaced only a little way from its equilibrium position, there is very little difference between the actual displacement $arrow(bold(s))$ and the horizontal component of the displacement $arrow(bold(d))$. Imagine that the displacement is much smaller than it is shown here, compared with the length of the string.]
 
 // FIG 20-20: 线条图（左右两个直角三角形：左为重力 m g⃗ 分解为沿绳虚线分量与垂直绳的 F⃗_s，右为绳长 l、水平位移 d、vertical 虚线），印刷页 p.350 左栏下部；图题全文：20-20 In the left-hand triangle the weight mg⃗ has been broken into components along the string (dashed line) and perpendicular to the string (F⃗_s). The other triangle shows the string of length l, the horizontal displacement d of the mass from the vertical, and the vertical center line. The two right triangles are similar, since F⃗_s is perpendicular to l and mg⃗ is perpendicular to d.
-#todofig("20-20")[In the left-hand triangle the weight $m arrow(bold(g))$ has been broken into components along the string (dashed line) and perpendicular to the string ($arrow(bold(F))_s$). The other triangle shows the string of length $l$, the horizontal displacement $d$ of the mass from the vertical, and the vertical center line. The two right triangles are similar, since $arrow(bold(F))_s$ is perpendicular to $l$ and $m arrow(bold(g))$ is perpendicular to $d$.]
+// 图来源：CeTZ 矢量重绘（扫描 p.350）
+#fig("20-20", fig-20-20())[In the left-hand triangle the weight $m arrow(bold(g))$ has been broken into components along the string (dashed line) and perpendicular to the string ($arrow(bold(F))_s$). The other triangle shows the string of length $l$, the horizontal displacement $d$ of the mass from the vertical, and the vertical center line. The two right triangles are similar, since $arrow(bold(F))_s$ is perpendicular to $l$ and $m arrow(bold(g))$ is perpendicular to $d$.]
 
 $ (F_s)/(m g) = d/l quad "or" quad F_s = (m g)/l d. $
 
@@ -403,7 +423,8 @@ To answer these questions we start by looking at a simple experiment. We take a 
 Now we perform the same experiment on a frictionless table located on a large, rotating merry-go-round. Our whole laboratory rotates uniformly with respect to the earth. Now what do we observe when we let the puck go? The puck does _not_ stay at rest but moves _relative to us_—that is, relative to the merry-go-round—in a curve of the sort seen in Fig. 20-21. It is called an involute. Now we are really in trouble! Here our observations show that, in the absence of forces, a body moves in an involute, not in a straight line with constant speed. What a contradiction of Galileo's principle of inertia! How can we properly reconcile our observations with Galileo's law? We might say: we are mistaken to think that no force acts on the puck; such a motion shows that there _is_ a complicated force.
 
 // FIG 20-21: 线条图／灰色底照片（一条 involute 渐开线曲线），印刷页 p.351 右栏上部；图题全文：20-21 If we release a puck on a frictionless table when we are in a room on a large merry-go-round, it seems to move on a curved path. Such a path is called an involute.
-#todofig("20-21")[If we release a puck on a frictionless table when we are in a room on a large merry-go-round, it seems to move on a curved path. Such a path is called an involute.]
+// 图来源：扫描裁剪 p.351（灰度 PNG）
+#fig("20-21", image("/books/pssc-physics-2e/figures/fig20-21.png", width: 100%))[If we release a puck on a frictionless table when we are in a room on a large merry-go-round, it seems to move on a curved path. Such a path is called an involute.]
 
 // p.352
 But what exerts this force? Nothing of which we are aware. So we are right back in the quandary from which we started.
@@ -437,7 +458,8 @@ When we perform this experiment in the laboratory we find that a pendulum does p
 These experiments show that the earth is indeed a rotating frame of reference in which Newton's law is not exactly valid. But for all except the most precise experiments we may ignore effects of the earth's rotation. If we want to be as accurate as possible, however, we must use Newton's law in the frame of reference of the fixed stars rather than in that provided by the earth.
 
 // FIG 20-22: 线条图（北极上空的傅科摆，地球与摆动平面示意，箭头示地球自转），印刷页 p.353 右栏下部；图题全文：20-22 A Foucault pendulum at the North Pole. The pendulum swings in nearly straight-line motion while the earth rotates beneath it. To a man standing on the earth, the plane of the pendulum's motion would seem to rotate.
-#todofig("20-22")[A Foucault pendulum at the North Pole. The pendulum swings in nearly straight-line motion while the earth rotates beneath it. To a man standing on the earth, the plane of the pendulum's motion would seem to rotate.]
+// 图来源：CeTZ 矢量重绘（扫描 p.353）
+#fig("20-22", fig-20-22())[A Foucault pendulum at the North Pole. The pendulum swings in nearly straight-line motion while the earth rotates beneath it. To a man standing on the earth, the plane of the pendulum's motion would seem to rotate.]
 
 // p.354
 #sidebar[
@@ -541,7 +563,8 @@ These experiments show that the earth is indeed a rotating frame of reference in
     #h(1em)\(d) What is the new amplitude of the puck?
 
     // FIG 20-23: 线条图（水平面上冰块 puck 与四根相同弹簧，左右固定墙，销 A、B 与位移 d），印刷页 p.355 下部跨栏；图题全文：20-23 For Problem 33.
-    #todofig("20-23")[For Problem 33.]
+    // 图来源：CeTZ 矢量重绘（扫描 p.355）
+    #fig("20-23", fig-20-23())[For Problem 33.]
 
 // p.356
   + A ball is thrown vertically upward with a velocity of 24 meters/sec from a railroad flatcar moving horizontally with a velocity of 4 meters/sec. Describe the path of the ball as seen by an observer (a) on the flatcar, and (b) by the observer on the ground nearby.
@@ -555,7 +578,8 @@ These experiments show that the earth is indeed a rotating frame of reference in
     #h(1em)\(d) Make use of the diagram constructed for (c) to construct a diagram which will show the motion of the puck on the table, as seen by $H'$ and $I'$. (Hint: Construct this moving-frame diagram on tracing paper which can be laid over the diagram of the fixed-frame motion. Plot the position of the puck for each $15 degree$ rotation of the moving frame. These points can be connected to give a picture of the motion in the moving frame.)
 
     // FIG 20-24: 线条图（旋转平台 ROTATING PLATFORM，上方观察者 J，平台桌旁两人 H′、I′，桌面圆轨迹标注 A′/B′/C′/D′，地面参考 A/C/B/D），印刷页 p.356 顶部跨栏；图题全文：20-24 For Problem 36.
-    #todofig("20-24")[For Problem 36.]
+    // 图来源：CeTZ 矢量重绘（扫描 p.356）
+    #fig("20-24", fig-20-24())[For Problem 36.]
 
   + With the same situation as in Problem 36: \
     #h(1em)\(a) Suppose that $H'$ launches the puck as he passes $A$ so that $I'$ will catch the puck as he passes $D$. Construct a diagram which shows the motion of the puck in $J$'s frame of reference. What is the speed of the puck in this frame of reference? \

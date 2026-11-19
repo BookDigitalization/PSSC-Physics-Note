@@ -1,5 +1,6 @@
 = Heat, Molecular Motion, and Conservation of Energy
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/ch25-figures.typ": *
 
 // 本章脚注原书用 * 编号（同 ch23 的处理）。
 #set footnote(numbering: "*")
@@ -55,7 +56,7 @@ In order to simplify our computations, we have assumed that molecules stop when 
 We can now improve our model of a gas by considering the molecules leaving the wall as well as those that come toward it. For every molecule that brings momentum $m overline(v)$ to the wall, another molecule leaves with a momentum that is exactly equal in magnitude but opposite in direction. Consequently, the impulse on the wall is twice what we have assumed; and, therefore, compared with our first calculation, the pressure is also twice as great. At the same time, however, the number of molecules per unit volume in the gas must also be twice what we computed. In a little volume of the gas next to the wall, in addition to the
 
 // FIG 25-1: 线条图（(a) 分子射向墙面 A 的箭头群与虚线轨迹，标 "area A of wall"；(b) 墙前虚线矩形内的点群与箭头，下方标 vt 距离），印刷页 p.446 右栏（(a) 在左栏下部）；原书图题全文：25-1 (a) The molecules move toward the wall with velocity v. From what volume do the molecules come that reach the area A of the wall in time t? (b) The dots show the original positions of the molecules. The arrows show how far they get in time t—unless they hit the wall. Notice that all the molecules starting within the distance vt of the wall hit it. All those starting farther away do not get to the wall in time t. Therefore those molecules reaching the wall come from a volume of base A and height vt.
-#todofig("25-1")[(a) The molecules move toward the wall with velocity $v$. From what volume do the molecules come that reach the area $A$ of the wall in time $t$? (b) The dots show the original positions of the molecules. The arrows show how far they get in time $t$—unless they hit the wall. Notice that all the molecules starting within the distance $v t$ of the wall hit it. All those starting farther away do not get to the wall in time $t$. Therefore those molecules reaching the wall come from a volume of base $A$ and height $v t$.]
+#fig("25-1", fig-25-1())[(a) The molecules move toward the wall with velocity $v$. From what volume do the molecules come that reach the area $A$ of the wall in time $t$? (b) The dots show the original positions of the molecules. The arrows show how far they get in time $t$—unless they hit the wall. Notice that all the molecules starting within the distance $v t$ of the wall hit it. All those starting farther away do not get to the wall in time $t$. Therefore those molecules reaching the wall come from a volume of base $A$ and height $v t$.]
 
 // p.447
 molecules we have considered which are coming toward the wall, there is an equal number of molecules now leaving the wall. In all there are twice as many molecules per unit volume.
@@ -93,7 +94,7 @@ In a gas it is the random thermal motions of the molecules that bring them to th
   In the gas the velocities of the molecules must point equally often in all directions. We must therefore find the relation of the average of the square of the particular component $v_z$ to the square of the vector $v$ when the vector points equally often in every direction. This can be done by expressing $v^2$ in terms of the squares of its components along three rectangular directions, say $x$, $y$, and $z$, where we have chosen $z$ as the direc-
 
   // FIG 25-2: 线条图（三维直角坐标 x、y、z 与速度矢量 v 的分量分解：v_x 沿 x、v_y 沿 y、v_z 竖直虚线，v_∥ 在 xy 面内，阴影直角三角形带竖直细线填充），印刷页 p.448 框内右部；原书图题全文：25-2 By the Pythagorean theorem, in the shaded right triangle v² = v∥² + vz². And v∥² = vx² + vy² by using the same theorem on the right triangle with sides vx, vy, and v∥. Therefore, v² = vx² + vy² + vz².
-  #todofig("25-2")[By the Pythagorean theorem, in the shaded right triangle $v^2 = v_parallel^2 + v_z^2$. And $v_parallel^2 = v_x^2 + v_y^2$ by using the same theorem on the right triangle with sides $v_x$, $v_y$, and $v_parallel$. Therefore, $v^2 = v_x^2 + v_y^2 + v_z^2$.]
+  #fig("25-2", fig-25-2())[By the Pythagorean theorem, in the shaded right triangle $v^2 = v_parallel^2 + v_z^2$. And $v_parallel^2 = v_x^2 + v_y^2$ by using the same theorem on the right triangle with sides $v_x$, $v_y$, and $v_parallel$. Therefore, $v^2 = v_x^2 + v_y^2 + v_z^2$.]
 
   tion perpendicular to the wall. As Fig. 25-2 shows, $v^2 = v_x^2 + v_y^2 + v_z^2$. Now, when $v$ points equally often in all directions, the average values of $v_x^2$, $v_y^2$, and $v_z^2$ must all be the same: that is, $overline(v_x^2) = overline(v_y^2) = overline(v_z^2)$, where the bar means "average." Thus
 
@@ -160,7 +161,7 @@ where $E_K$ is measured in joules per molecule and $T$ is measured in °K. At ro
 
 // p.450
 // FIG 25-3: 线条图（三幅并列：(a) 单原子分子沿轴运动的立体示意；(b)(c) 双原子分子绕质心转动/振动的立体示意，各带三轴与虚线轨迹），印刷页 p.450 上部跨全宽；原书图题全文：25-3 All the energy fed into a gas of monatomic molecules goes into center-of-mass motion of the molecules, as indicated in (a). Complex molecules, like those in (b), can also rotate and vibrate. Therefore, part of the incoming energy goes into rotation and vibration, and not all of it raises the temperature.
-#todofig("25-3")[All the energy fed into a gas of monatomic molecules goes into center-of-mass motion of the molecules, as indicated in (a). Complex molecules, like those in (b), can also rotate and vibrate. Therefore, part of the incoming energy goes into rotation and vibration, and not all of it raises the temperature.]
+#fig("25-3", fig-25-3())[All the energy fed into a gas of monatomic molecules goes into center-of-mass motion of the molecules, as indicated in (a). Complex molecules, like those in (b), can also rotate and vibrate. Therefore, part of the incoming energy goes into rotation and vibration, and not all of it raises the temperature.]
 
 $10^(-21)$ joule of kinetic energy on the average in its center-of-mass motion.
 
@@ -241,7 +242,7 @@ If mechanical energy and internal energy are equivalent energy forms, we shall a
 
 // p.454
 // FIG 25-4: 钢笔线条画（Joule 实验装置：支架上两个滑轮与重物、绝缘容器中桨轮），印刷页 p.454 上部跨全宽；原书图题全文：25-4 The apparatus for a Joule experiment, to observe the conversion of mechanical energy into internal energy. As the masses go down the paddle wheel turns, churning up the water. When the masses have fallen the distance h, gravitational potential energy mgh has disappeared and the water has become warmer. (m = the total mass that goes down.) Note that the masses go down without attaining much speed, so their kinetic energy is small.
-#todofig("25-4")[The apparatus for a Joule experiment, to observe the conversion of mechanical energy into internal energy. As the masses go down the paddle wheel turns, churning up the water. When the masses have fallen the distance $h$, gravitational potential energy $m g h$ has disappeared and the water has become warmer. ($m$ = the total mass that goes down.) Note that the masses go down without attaining much speed, so their kinetic energy is small.]
+#fig("25-4", fig-25-4())[The apparatus for a Joule experiment, to observe the conversion of mechanical energy into internal energy. As the masses go down the paddle wheel turns, churning up the water. When the masses have fallen the distance $h$, gravitational potential energy $m g h$ has disappeared and the water has become warmer. ($m$ = the total mass that goes down.) Note that the masses go down without attaining much speed, so their kinetic energy is small.]
 
 == Heat Flow
 
@@ -298,7 +299,7 @@ All physical happenings, from the evolution of a star to the life of a firefly, 
 Here is one of the live scientific questions of today. Cosmologists are working hard to find out whether energy _is_ completely conserved over the whole universe. And just now, for the first time, there is a possibility of actual experiments to decide between the rival theories.
 
 // FIG 25-5: 照片（半色调，带全反射壁的圆柱容器剖面画：内有 hot 与 cold 两个物体，右下角伸出管子标 "to vacuum pump"），印刷页 p.457 右栏底部；原书图题全文：25-5 A hot object and a cold object are placed in a container with reflecting walls. There is a good vacuum in the container, so that energy is not transferred by the air molecules. Even so, the warm body cools off and the cold body warms up as energy is transferred by radiation.
-#todofig("25-5")[A hot object and a cold object are placed in a container with reflecting walls. There is a good vacuum in the container, so that energy is not transferred by the air molecules. Even so, the warm body cools off and the cold body warms up as energy is transferred by radiation.]
+#fig("25-5", image("/books/pssc-physics-2e/figures/fig25-5.png", width: 100%))[A hot object and a cold object are placed in a container with reflecting walls. There is a good vacuum in the container, so that energy is not transferred by the air molecules. Even so, the warm body cools off and the cold body warms up as energy is transferred by radiation.]
 
 // FOR HOME, DESK, AND LAB 栏目原书印于 p.458 左栏下部至 p.460（页眉均为 FOR HOME, DESK, AND LAB），全部编号题即本章习题，按 ch23 先例并入 #sidebar；带 * 的题用 #short-problem（节号照题末括注）。
 #sidebar[

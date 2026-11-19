@@ -1,5 +1,6 @@
 = Potential Energy
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/ch24-figures.typ": *
 
 // 本章脚注原书用 * 编号（同 ch21/ch23 的处理）。
 #set footnote(numbering: "*")
@@ -19,21 +20,21 @@ What happens to this lost kinetic energy? Because it all comes back, it must be 
 Here is a simple example of energy being stored. Consider a mass $m$ sliding with constant velocity on a horizontal frictionless table (Fig. 24-1). The mass collides with a spring bumper attached to a large body so massive that it hardly moves. When the moving mass hits the spring, the spring is compressed. It exerts a force back on the moving mass, slowing it down. The kinetic energy of the moving body decreases until the speed is zero. At this point the kinetic energy of the moving body has disappeared, and the spring is compressed a maximum amount. All the energy is stored as potential energy. After that the mass picks up speed in/* p.423 */ the opposite direction. Finally it leaves the spring with its original speed and kinetic energy. All the kinetic energy lost during the compression has been regained. At intermediate compressions the energy was partly kinetic and partly potential.
 
 // FIG 24-1: 线条画序列（灰度，7 幅小图：质量块 m 逼近、压缩、反弹弹簧 bumper，左栏配文字说明，标注 v₀、x = 0、v、v = 0、x、s），印刷页 p.423 上部跨全宽；原书图题全文：24-1 A collision between a mass m and a spring attached to a mass so large that it does not move appreciably.
-#todofig("24-1")[A collision between a mass $m$ and a spring attached to a mass so large that it does not move appreciably.]
+#fig("24-1", fig-24-1())[A collision between a mass $m$ and a spring attached to a mass so large that it does not move appreciably.]
 
 In the last chapter we saw that kinetic energy will be completely regenerated if the force depends only on separation. Here compression plays the same role as separation. When the kinetic energy is stored and can be recovered completely, we suspect that the force exerted by the spring is the same on the way in, while the spring is being compressed, as on the way out, when it is expanding.
 
 Measurements of the force as a function of compression confirm our suspicion. As we saw in Chapter 20, a typical curve for the restoring/* p.424 */ force exerted by a good spring looks like Fig. 24-2. The force exerted does not depend on the past history. It has the same value at a given compression if we have just pushed the spring in that far or if we have pushed it in farther and then let it expand. Furthermore, the force does not depend on the speed of the mass. Since the force is always the same at the same compression, we can represent force by a single curve, as we have done in Fig. 24-2.
 
 // FIG 24-2: 线条图（Force—Compression 曲线，纵轴 Force、横轴 Compression、原点 0），印刷页 p.424 左栏上部；原书图题全文：24-2 A graph of the restoring force F exerted by a good spring, as a function of its compression.
-#todofig("24-2")[A graph of the restoring force $F$ exerted by a good spring, as a function of its compression.]
+#fig("24-2", fig-24-2())[A graph of the restoring force $F$ exerted by a good spring, as a function of its compression.]
 
 On the other hand, for a poor spring—a copper coil, for instance—the history matters. The forces on the way in and on the way out differ. When such a coil is hit by a moving mass, the mass bounces away, moving more slowly than when it came in. A copper coil is inelastic like putty and warms up when it is moved in and out. Therefore, we do not get a single curve of force versus compression.
 
 When a mass hits a spring, compressing it and losing kinetic energy, the transfer of energy from the kinetic energy of the mass into potential energy stored in the compressed spring is measured by the work. This work is represented by the area under the force-compression curve from zero (when the spring is uncompressed) to $x$ (the distance through which the end of the spring has moved; Fig. 24-3). When we are dealing with a good spring, one with a single force-compression curve, this work is always the same when the same compression is reached. The _loss_ of kinetic energy by the moving mass is therefore always the same. It does not matter what the original kinetic energy of the mass is. If $m$ comes in with higher kinetic energy, it will have higher kinetic energy as it is passing $x$; but the change $Delta E_K$ between zero and $x$ is the same. This _loss_ of kinetic energy, this work done in compressing the spring, is the potential energy stored in the spring.
 
 // FIG 24-3: 线条图（Force—Compression 曲线下阴影三角形，标注 0 与 x），印刷页 p.424 左栏下部；原书图题全文：24-3 The work done in compressing a spring is measured by the area under the F versus x curve from zero to any compression x. This represents the potential energy stored in the spring at the compression x.
-#todofig("24-3")[The work done in compressing a spring is measured by the area under the $F$ versus $x$ curve from zero to any compression $x$. This represents the potential energy stored in the spring at the compression $x$.]
+#fig("24-3", fig-24-3())[The work done in compressing a spring is measured by the area under the $F$ versus $x$ curve from zero to any compression $x$. This represents the potential energy stored in the spring at the compression $x$.]
 
 It does not matter whether a moving mass compresses the spring or whether we compress it. If we compress the spring a distance $x$ by hand, place the mass at its end, and let go, the spring will flip the mass off with kinetic energy equal to the work we did by hand. The potential energy of the spring is again given by the area under the force-compression curve, and it is a property of the compression of the spring without any reference to the moving mass.
 
@@ -41,7 +42,7 @@ It does not matter whether a moving mass compresses the spring or whether we com
 For a spring with a given force-compression curve we can evaluate the potential energy as a function of the compression $x$ by finding the areas under the curve between zero and various values of $x$. If we plot these areas against $x$, we obtain a graph of the potential energy $U$. Figure 24-4 is such a graph of $U$ versus $x$ for the spring with the force-compression curve of Fig. 24-2.
 
 // FIG 24-4: 线条图（Potential energy—Compression 曲线，纵轴 Potential energy、横轴 Compression、原点 0），印刷页 p.425 右栏上部；原书图题全文：24-4 The graph of potential energy versus compression for the spring with the force-compression curve of Fig. 24-2.
-#todofig("24-4")[The graph of potential energy versus compression for the spring with the force-compression curve of Fig. 24-2.]
+#fig("24-4", fig-24-4())[The graph of potential energy versus compression for the spring with the force-compression curve of Fig. 24-2.]
 
 If the force-compression curve is simple enough, we can find a formula for the potential energy $U$ as a function of $x$. In Fig. 24-5 we see that when the force is proportional to the compression, $F = k x$, the area under the curve is a triangle with base $x$ and altitude $k x$. The potential energy is therefore
 
@@ -51,7 +52,7 @@ $ U &= 1/2 ("altitude")("base") \
 This formula gives the potential energy for a spring with a linear restoring force.
 
 // FIG 24-5: 线条图（Force—Compression 直线三角形阴影，纵轴 Force、横轴 Compression，标注 F、x、F = kx），印刷页 p.425 右栏下部；原书图题全文：24-5 The graph of F versus x for a spring, when F = kx. The area under the curve is the triangle with base x and height kx. The area, and thus the potential energy, is given by ½kx².
-#todofig("24-5")[The graph of $F$ versus $x$ for a spring, when $F = k x$. The area under the curve is the triangle with base $x$ and height $k x$. The area, and thus the potential energy, is given by $1/2 k x^2$.]
+#fig("24-5", fig-24-5())[The graph of $F$ versus $x$ for a spring, when $F = k x$. The area under the curve is the triangle with base $x$ and height $k x$. The area, and thus the potential energy, is given by $1/2 k x^2$.]
 
 The graph of $U$ versus $x$ can be checked experimentally (whether it was obtained from a formula or from the areas under the force-compression curve). Compress the spring by different amounts $x$ and let it go, each time accelerating a known mass. Measure the kinetic energy with which the mass ends up. Its value should be the same as $U$ at compression $x$.
 
@@ -70,7 +71,7 @@ enables us to calculate the speed $v$ from the potential energy $U$ at any stage
 $ 1/2 m v^2 + 1/2 k x^2 = E. $
 
 // FIG 24-6: 线条图（抛物线 U 与虚线 ½mv² 及水平虚线 E，纵轴 Energy、横轴 Expansion—Compression，标注 E = ½mv² + U、mv₀²/2、½mv²、U、x₂、0、x₁），印刷页 p.426 左栏上部；原书图题全文：24-6 A graph of the potential energy curve U of a spring and the kinetic energy curve ½mv² of a mass attached to the end of the spring. The sum E is represented by a horizontal line, indicating that the sum of the energies is constant. The mass has just enough energy to compress the spring to x = x₁ or expand it to x = x₂.
-#todofig("24-6")[A graph of the potential energy curve $U$ of a spring and the kinetic energy curve $1/2 m v^2$ of a mass attached to the end of the spring. The sum $E$ is represented by a horizontal line, indicating that the sum of the energies is constant. The mass has just enough energy to compress the spring to $x = x_1$ or expand it to $x = x_2$.]
+#fig("24-6", fig-24-6())[A graph of the potential energy curve $U$ of a spring and the kinetic energy curve $1/2 m v^2$ of a mass attached to the end of the spring. The sum $E$ is represented by a horizontal line, indicating that the sum of the energies is constant. The mass has just enough energy to compress the spring to $x = x_1$ or expand it to $x = x_2$.]
 
 For example, suppose we have a spring of force constant $k = 2$ newtons/meter. We attach a mass $m = 8$ kg to it and pull it out 1 meter from its rest position. Then we let the mass go. What will be its speed as it passes through the rest position? With what period will the mass oscillate back and forth? To answer the first question, we first notice that the mass is not in motion when we let it go. The kinetic energy $1/2 m v^2$ is therefore zero, and the constant total energy $E$ is equal to the potential energy $1/2 k x^2$. Therefore, when we let the mass go
 
@@ -104,12 +105,12 @@ Whenever the two masses are held at a given separation, there is a definite pote
 Actually we should say things the other way around. In a spring the potential energy is really stored in the force fields of interactions between its atoms. The visible shape of the spring merely tells us where its atoms are.
 
 // FIG 24-7: 线条画（灰度，两质量 m_A 与 m_B 相互作用及轻笼的序列图，标注 m_A、m_B、d、interaction starts、minimum separation — equal velocities、cage put on、cage removed），印刷页 p.427 下部跨全宽；原书图题全文：24-7 An interaction between two masses, which begins when their separation is d. At their closest approach, when their velocities are the same, we enclose them in a very light cage. They will continue to move along together at the same velocity, with minimum kinetic energy. We can remove the cage at any time; the masses will move apart again and regain the original kinetic energy.
-#todofig("24-7")[An interaction between two masses, which begins when their separation is $d$. At their closest approach, when their velocities are the same, we enclose them in a very light cage. They will continue to move along together at the same velocity, with minimum kinetic energy. We can remove the cage at any time; the masses will move apart again and regain the original kinetic energy.]
+#fig("24-7", fig-24-7())[An interaction between two masses, which begins when their separation is $d$. At their closest approach, when their velocities are the same, we enclose them in a very light cage. They will continue to move along together at the same velocity, with minimum kinetic energy. We can remove the cage at any time; the masses will move apart again and regain the original kinetic energy.]
 
 To understand more fully what happens to the atoms, consider what happens when two large masses hit with a bang. As they come into "contact" atoms of one body approach the nearest atoms of the other so closely that large interaction forces arise and energy is stored in the interatomic force fields of both masses. We might picture the collision of two freight cars/* p.428 */ as compressing interatomic springs [Fig. 24-8 (a) and (b)]. A better picture would show the atoms with no real springs, but only their force fields to store energy [Fig. 24-8 (c)].
 
 // FIG 24-8: 线条画（灰度，(a) 两节货车相撞、(b) 原子间小弹簧阵列、(c) 无弹簧只有力场的原子阵列，各幅标箭头），印刷页 p.428 上部跨全宽；原书图题全文：24-8 In (a) two freight cars are colliding. How is the energy stored to make them rebound? We might imagine that the crash compresses a very large number of small springs between the atoms (b). A better picture (c) would show no interatomic springs, but energy is stored in the force fields between the atoms.
-#todofig("24-8")[In (a) two freight cars are colliding. How is the energy stored to make them rebound? We might imagine that the crash compresses a very large number of small springs between the atoms (b). A better picture (c) would show no interatomic springs, but energy is stored in the force fields between the atoms.]
+#fig("24-8", fig-24-8())[In (a) two freight cars are colliding. How is the energy stored to make them rebound? We might imagine that the crash compresses a very large number of small springs between the atoms (b). A better picture (c) would show no interatomic springs, but energy is stored in the force fields between the atoms.]
 
 Obviously only some "contact" collisions (for example, those of rubber or steel balls) can store the energy in returnable form. Others leave the atomic systems in a jangle of motion; the large masses are left hotter and move apart with less visible kinetic energy. The collision is inelastic. When we look at one large mass colliding inelastically with another, we see that the forces are not the same on the outward trip after collision as on the inward trip. Some of the visible kinetic energy of the motion of the large masses disappears permanently. (We calculate it by using $1/2 m v^2$ for each large mass and do not go into atomic details.) Because this lost kinetic energy is not directly returnable, we do not regard it as potential energy.
 
@@ -120,10 +121,10 @@ The potential energy is useful because it is a function of the state of the syst
 Let's look at such a collision in somewhat more detail. The motion of each mass during a short time interval $Delta t$ can be split into two components, one along the line joining them and one perpendicularly across it (Fig. 24-10). One of these components is in the direction of the force acting on the mass and the other is perpendicular to it. From Chapter 23 we know that when force and motion are perpendicular to each other, no work is done. So the components of the motions perpendicular to the forces are not involved in any transfer of energy. On the other hand, when force and motion are in the same direction work is done, energy is transferred. Consequently (since the forces are equal in magnitude and along the displacements $Delta arrow(bold(s))_A$ and $Delta arrow(bold(s))_B$), the magnitude of the forces of interaction times the net change in separation measures the transfer from potential to kinetic energy just as it does for a head-on collision.
 
 // FIG 24-10: 线条图（弹性相互作用矢量图，两体 A 与 B，标注 F_B→A、Δs_A、Δs_A、s、s + Δs_A + Δs_B、F_A→B、v_B、Δt_B），印刷页 p.429 右栏上部；原书图题全文：24-10 An elastic interaction between bodies A and B. When the time interval Δt is taken small enough, the force on each body can be considered essentially constant, so the work done on it is F times the component of the displacement in the direction of the force. This equals the potential energy given up by the force field and transferred to the body as kinetic energy.
-#todofig("24-10")[An elastic interaction between bodies $A$ and $B$. When the time interval $Delta t$ is taken small enough, the force on each body can be considered essentially constant, so the work done on it is $F$ times the component of the displacement in the direction of the force. This equals the potential energy given up by the force field and transferred to the body as kinetic energy.]
+#fig("24-10", fig-24-10())[An elastic interaction between bodies $A$ and $B$. When the time interval $Delta t$ is taken small enough, the force on each body can be considered essentially constant, so the work done on it is $F$ times the component of the displacement in the direction of the force. This equals the potential energy given up by the force field and transferred to the body as kinetic energy.]
 
 // FIG 24-9: 线条图（Force—Separation 曲线下阴影面积，纵轴 Force、横轴 Separation，标注 s），印刷页 p.429 左栏下部；原书图题全文：24-9 A graph of force versus separation for two interacting masses. The shaded area represents the work required to bring the masses to separation s. It gives their potential energy when they are s apart.
-#todofig("24-9")[A graph of force versus separation for two interacting masses. The shaded area represents the work required to bring the masses to separation $s$. It gives their potential energy when they are $s$ apart.]
+#fig("24-9", fig-24-9())[A graph of force versus separation for two interacting masses. The shaded area represents the work required to bring the masses to separation $s$. It gives their potential energy when they are $s$ apart.]
 
 We can apply the same treatment to any isolated system of masses, however complex, so long as all the forces are Newtonian forces—that is, so long as the forces of interaction between each pair of masses are equal and opposite and depend only on the separation. Under these conditions, the potential energy can be defined and the total mechanical energy (kinetic plus potential) of an isolated system remains constant.
 
@@ -190,7 +191,7 @@ The value of $U_0$ makes no difference to our calculation of the change in poten
 In physical problems we deal only with changes in potential energy, and the value of $U_0$ can be chosen at our convenience. When we are working near the surface of the earth we often choose $U_0 = 0$. This gives the potential energy the value zero at the earth's surface. Even so, we often have to make a choice of what we shall call the earth's surface. Is it the top of a building, the surface of a street, the bottom of a hole, sea level (Fig. 24-11)? We can make any choice which is convenient. Furthermore, when we work with satellites that can go far from the earth we usually choose the potential energy zero infinitely far from the earth. Basically the choice does not matter.
 
 // FIG 24-11: 线条画（楼房斜视图，标注多处 h 与 U₀ = 0?，楼顶圆球、树、街道、洞），印刷页 p.431 右栏；原书图题全文：24-11 We may choose any height we want for the location of zero potential energy. The choice is arbitrary and makes no difference, since we deal only with changes in potential energy.
-#todofig("24-11")[We may choose any height we want for the location of zero potential energy. The choice is arbitrary and makes no difference, since we deal only with changes in potential energy.]
+#fig("24-11", fig-24-11())[We may choose any height we want for the location of zero potential energy. The choice is arbitrary and makes no difference, since we deal only with changes in potential energy.]
 
 In the equation
 
@@ -217,7 +218,7 @@ $ E = U + E_K $
 is the same at any two different times. It is constant, although the values of $U$ and $E_K$ may change. This conservation law applies to the system when it is isolated from external influences which might do work on it and thus change the total energy. It should be clearly understood that no other forces are acting. The relationship between total energy, potential energy, and kinetic energy is shown in Fig. 24-12.
 
 // FIG 24-12: 线条图（Energy—Height 图，实线 potential energy U = U₀ + mgh 上升、虚线 kinetic energy E_K 下降、虚线 total energy E = U + E_K 水平，标注 E_Kmax、U₀、0、h_max），印刷页 p.432 右栏下部；原书图题全文：24-12 A graph of the potential, kinetic, and total energies for a mass m moving near the earth's surface. Gravity is the only force acting. The potential energy of the earth-mass system is chosen as U₀ at h = 0. When the total energy has the value shown, the mass can rise to a maximum height h_max, at which point it has no kinetic energy left.
-#todofig("24-12")[A graph of the potential, kinetic, and total energies for a mass $m$ moving near the earth's surface. Gravity is the only force acting. The potential energy of the earth-mass system is chosen as $U_0$ at $h = 0$. When the total energy has the value shown, the mass can rise to a maximum height $h_max$, at which point it has no kinetic energy left.]
+#fig("24-12", fig-24-12())[A graph of the potential, kinetic, and total energies for a mass $m$ moving near the earth's surface. Gravity is the only force acting. The potential energy of the earth-mass system is chosen as $U_0$ at $h = 0$. When the total energy has the value shown, the mass can rise to a maximum height $h_max$, at which point it has no kinetic energy left.]
 
 If we choose $U_0 = 0$, we can write the total energy as
 
@@ -272,7 +273,7 @@ By building dams we can hold water at a greater distance from the center of the 
 A standard workhorse#footnote[The output of workhorses was determined by James Watt in order to make a comparison with the output of his steam engines. More accurately. his standard is 746 joules/sec and is called a horsepower in honor of the horse. A joule/sec is called a watt in honor of Watt.] can do 750 joules of work per second. If three of them take shifts, they can light a few light bulbs all year for only a few hundred dollars. The power company will do it for about one tenth that cost by using the potential energy from stored water or coal.
 
 // FIG 24-13: 照片（半色调，跳水者从跳板到水面的多重闪光/连续动作，黑背景），印刷页 p.433 右栏上部；原书图题全文：24-13 As the diver moves from the diving board to the water, there are continual changes from kinetic to potential energy and back again. (Courtesy: Harold E. Edgerton.)
-#todofig("24-13")[As the diver moves from the diving board to the water, there are continual changes from kinetic to potential energy and back again. (Courtesy: Harold E. Edgerton.)]
+#fig("24-13", image("/books/pssc-physics-2e/figures/fig24-13.png", width: 100%))[As the diver moves from the diving board to the water, there are continual changes from kinetic to potential energy and back again. (Courtesy: Harold E. Edgerton.)]
 
 == Gravitational Potential Energy in General
 
@@ -307,7 +308,7 @@ $ E = E_K + U_r = E_K - frac(G M m, r). $
 Just as we found for masses moved by springs and for objects moving near the earth's surface, the total energy is conserved. For any motion under the influence of the gravitational attraction alone, what is gained in potential energy as the bodies separate is paid for by a reduction in kinetic energy. For instance, as a satellite goes around the earth it goes slowest when it is farthest away and fastest when it is nearest the earth. As the earth goes around the sun the same relations are true.
 
 // FIG 24-14: 线条图（Gravitational force (attractive)—Separation 曲线，纵轴标 (attractive)、横轴 Separation，r′→r 无阴影面积、r→∞ 深灰阴影面积），印刷页 p.434 右栏上部；原书图题全文：24-14 A graph of the force of gravitational attraction versus the distance to the center of the earth. The unshaded area represents the work needed to increase the separation between the earth and a body from r′ to r. The dark-gray area is the work needed to bring the body from separation r to infinity.
-#todofig("24-14")[A graph of the force of gravitational attraction versus the distance to the center of the earth. The unshaded area represents the work needed to increase the separation between the earth and a body from $r'$ to $r$. The dark-gray area is the work needed to bring the body from separation $r$ to infinity.]
+#fig("24-14", fig-24-14())[A graph of the force of gravitational attraction versus the distance to the center of the earth. The unshaded area represents the work needed to increase the separation between the earth and a body from $r'$ to $r$. The dark-gray area is the work needed to bring the body from separation $r$ to infinity.]
 
 == Escape Energy and Binding Energy
 
@@ -422,7 +423,7 @@ In this chapter we have investigated the potential energy of systems in which th
 To answer this question, suppose we have a toy merry-go-round (see Fig. 24-15) which is driven by a weight-and-pulley system. Several turns of string are wrapped around the shaft, and then the string goes through a pulley and down to the mass $M$. If we let the merry-go-round go, it will start to rotate, gradually speeding up as the mass $M$ falls. No one would try to analyze this system by finding a set of interaction forces between all the atoms. But by viewing the merry-go-round as a collection of small masses and finding their speeds, we can calculate the kinetic energy of each piece. Then, adding up, we can find the total kinetic/* p.438 */ energy of the whirling merry-go-round. We can also measure the distance that the mass $M$ has fallen and the kinetic energy of the mass. When we do such an experiment with a merry-go-round on nearly frictionless bearings, we find that the kinetic energy gained by the merry-go-round and the mass $M$ is just equal to the decrease in the gravitational potential energy as the mass $M$ falls toward the earth. Eventually the string is unwound, but the whirling merry-go-round continues to turn. The string then wraps around the center post in the other direction. The weight rises, and the merry-go-round slows down. When the merry-go-round stops turning, the mass $M$ is almost back up to its original position. It fails to return to the original height only because of the energy transferred into other forms through frictional interactions.
 
 // FIG 24-15: 照片（灰度半色调，玩具旋转木马装置：八柱亭顶插旗、转台小马、三脚支腿，缠绕轴与滑轮、下悬重物标 M），印刷页 p.437 右栏下部；原书图题全文：24-15 A toy merry-go-round driven by a falling weight. As the weight falls, the merry-go-round begins to rotate, turning faster and faster. The whirling platform and the falling weight gain kinetic energy which is equal to the loss in potential energy of the weight.
-#todofig("24-15")[A toy merry-go-round driven by a falling weight. As the weight falls, the merry-go-round begins to rotate, turning faster and faster. The whirling platform and the falling weight gain kinetic energy which is equal to the loss in potential energy of the weight.]
+#fig("24-15", image("/books/pssc-physics-2e/figures/fig24-15.png", width: 100%))[A toy merry-go-round driven by a falling weight. As the weight falls, the merry-go-round begins to rotate, turning faster and faster. The whirling platform and the falling weight gain kinetic energy which is equal to the loss in potential energy of the weight.]
 
 We can consider more and more complex mechanical systems and, without analyzing the forces of interaction in detail, we can often evaluate the kinetic energy and the potential energy. Their sum then represents the total mechanical energy in the system. When frictional interactions are very small, the energy may change back and forth between potential and kinetic, but the total mechanical energy remains constant.
 
@@ -452,7 +453,7 @@ But sometimes we get into trouble; frictional interactions frequently cannot be 
     #h(1em)\(b) What is the potential energy of the spring when compressed this amount?
 
     // FIG 24-16: 坐标图（纵轴 Force (newtons) 刻度 0–4、横轴 Compression (meters) 刻度 0–0.4，折线自原点至约 (0.2, 2) 后变陡上升），印刷页 p.438 右栏下部（题 5 下）；原书图题全文：24-16 For Problem 5.
-    #todofig("24-16")[For Problem 5.]
+    #fig("24-16", fig-24-16())[For Problem 5.]
 
     #h(1em)\(c) Place a 2-kg mass at rest against the spring when it is compressed 0.3 m. Let go. What is the kinetic energy of the mass as it passes the point where the spring is compressed 0.2 m?
 
@@ -472,21 +473,21 @@ But sometimes we get into trouble; frictional interactions frequently cannot be 
   + Figure 24-18 shows a roller skate with a mass $M$ mounted on it by four hacksaw blades attached to a base. The mass $M$ is equal to the mass of the roller skate plus the mass of the base. If you hold the roller skate and pull the mass $M$ out to the left, and then let the whole system go, the mass moves to the right and the skate to the left. Be prepared to describe the further motion, indicating the form of the energy at various stages.
 
     // FIG 24-18: 线条画（四轮溜冰鞋上经四根钢锯条架起质量块 M 的装置，左侧拉开位置），印刷页 p.439 右栏（题 10 下）；原书图题全文：24-18 For Problem 10.
-    #todofig("24-18")[For Problem 10.]
+    #fig("24-18", fig-24-18())[For Problem 10.]
 
     // FIG 24-17: 坐标图三幅 (a)(b)(c)（Force—Compression 曲线/回线，纵轴 newtons 刻度 0–600、横轴 meters 刻度 0–0.3，曲线带箭头示往复路径，(b) 单支、(a)(c) 往复不重合），印刷页 p.439 底部整宽框图（属题 7 引用，原书即印于题 10 之后）；扫描左缘裁切使图号印作 "-17"，据图号序列还原为 24-17；原书图题全文：24-17 For Problem 7.
-    #todofig("24-17")[For Problem 7.]
+    #fig("24-17", fig-24-17())[For Problem 7.]
 
 // p.440（整页插图：24-19 与 24-20 上下排列，位于题 10 与题 11 之间；todofig 缩进并入题 10 项内以免列表编号重启）
     // FIG 24-19: 线条画（弹簧枪纵向剖面：枪内弹簧与活塞 m、球 M、虚线轮廓方块、双箭头标距离 d），印刷页 p.440 上部整宽框图；原书图题全文：24-19 For Problem 13.
-    #todofig("24-19")[For Problem 13.]
+    #fig("24-19", fig-24-19())[For Problem 13.]
 
     // FIG 24-20: 坐标图（Displacement (meters)—Time (seconds) 网格图，两条曲线标注 1 kg mass 与 3 kg mass，d 双箭头两处、纵轴 0.10 标注，横轴刻度 0–0.24），印刷页 p.440 下部整宽框图；原书图题全文：24-20 For Problem 16.
-    #todofig("24-20")[For Problem 16.]
+    #fig("24-20", fig-24-20())[For Problem 16.]
 
 // p.441（顶部为整宽框图 24-21，随后题 11–20）
     // FIG 24-21: 线条图（摩擦轨道侧视图：左平台—下凹谷底—右侧 45° 上坡，标注 0.5 m、1 m 深度与坡角 45°，谷坡上点 P 处小球），印刷页 p.441 顶部整宽框图；扫描左缘裁切使图号印作 "-21"，据图号序列还原为 24-21；原书图题全文：24-21 For Problem 18.
-    #todofig("24-21")[For Problem 18.]
+    #fig("24-21", fig-24-21())[For Problem 18.]
 
   + What will happen if the 3.0-kg mass in Problem 4 hooks itself onto the spring and remains fastened to it?
 
@@ -535,7 +536,7 @@ But sometimes we get into trouble; frictional interactions frequently cannot be 
     #h(1em)\(b) Evaluate $x$ if $m$ = 4 kg, $h$ = 3 meters, and $k$ = 500 newtons/meter.
 
     // FIG 24-22: 线条画（球 m 自高度 h 落到弹簧上压缩 x，右侧标 h 与 x 的分段线），印刷页 p.442 右栏上部（题 21 下）；原书图题全文：24-22 For Problem 21.
-    #todofig("24-22")[For Problem 21.]
+    #fig("24-22", fig-24-22())[For Problem 21.]
 
   + When an object of mass $m$ moves from $r$ to $r'$ in the earth's gravitational field, the potential energy changes by $Delta U = -G M m (1/r' - 1/r)$, where $M$ is the mass of the earth.
 
@@ -570,7 +571,7 @@ But sometimes we get into trouble; frictional interactions frequently cannot be 
     #h(1em)\(c) What is the ratio of the energy required to escape the solar system compared with the energy required to escape the earth, for a satellite launched from the earth?
 
     // FIG 24-23: 线条图（地球轨道大圆，中心小圆标 sun，圆上左侧点标 earth、右侧点标 satellite），印刷页 p.442 右栏下部（题 30 下）；原书图题全文：24-23 For Problem 30.
-    #todofig("24-23")[For Problem 30.]
+    #fig("24-23", fig-24-23())[For Problem 30.]
 
   + #short-problem("24-6")[You are given a very complicated mechanism with levers and wheels in it. It is known that there is no motor inside and that there is very little friction. A string comes out of each side of the apparatus. In order to lift a body 0.10 m on the right-hand string, you must pull 6.0 m on the left-hand string. With what force do you have to pull the left-hand string in order to lift a 12-newton weight on the right-hand string? (Section 6.)]
 

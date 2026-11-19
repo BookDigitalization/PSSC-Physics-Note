@@ -1,5 +1,6 @@
 = Momentum and the Conservation of Momentum
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/ch22-figures.typ": *
 
 // p.378
 == Impulse
@@ -27,7 +28,8 @@ Thus, the total impulse during $Delta t = Delta t_1 + Delta t_2$ just equals the
 
 // p.379
 // FIG 22-1: 线条图（恒力 F 对时间作图，纵轴 Force (newtons)、横轴 Time (seconds)，矩形高 F、宽 Δt = t₂ − t₁，阴影面积 FΔt），印刷页 p.379 左栏；原书图注全文：22-1 A constant force F is plotted against time for the interval t₂ − t₁ = Δt. The area FΔt under the curve gives the impulse of this force in time Δt.
-#todofig("22-1")[A constant force $F$ is plotted against time for the interval $t_2 - t_1 = Delta t$. The area $F Delta t$ under the curve gives the impulse of this force in time $Delta t$.]
+// 图来源：CeTZ 重绘 p.379
+#fig("22-1", fig-22-1())[A constant force $F$ is plotted against time for the interval $t_2 - t_1 = Delta t$. The area $F Delta t$ under the curve gives the impulse of this force in time $Delta t$.]
 
 When we deal with a continuously varying force we can still obtain the total impulse by adding up all the impulses in short time intervals. We can take each time interval so short that $arrow(bold(F))$ is essentially constant during it. Then the total impulse, which is the sum of all the $arrow(bold(F)) Delta t$'s, gives the total change $m Delta arrow(bold(v))$ in the motion.
 
@@ -41,14 +43,17 @@ $ "total impulse" = m(arrow(bold(v))' - arrow(bold(v))) = m arrow(bold(v))' - m 
 Often a large force acts only for a very short time interval. Think what happens when you hit a tennis ball with a racket, or when two steel balls collide. Without the most elaborate equipment it is very hard to tell the size of the forces which act during the collision. But the total impulse of the force is easily found by observing the net change in $m arrow(bold(v))$. Forces which act for a short time and for which only the product $arrow(bold(F)) Delta t$ is known are called impulsive forces.
 
 // FIG 22-2: 线条图（阶梯状力-时间图，纵轴 Force、横轴 Time，前段高 F₁ 历时 Δt₁、后段高 F₂ 历时 Δt₂，阴影面积为总冲量），印刷页 p.379 右栏；原书图注全文：22-2 The force is F₁ in the time interval Δt₁, and changes to F₂ in time interval Δt₂. If the direction does not change, the total impulse in time Δt₁ + Δt₂ is F₁Δt₁ + F₂Δt₂, the shaded area under the curve.
-#todofig("22-2")[The force is $F_1$ in the time interval $Delta t_1$, and changes to $F_2$ in time interval $Delta t_2$. If the direction does not change, the total impulse in time $Delta t_1 + Delta t_2$ is $F_1 Delta t_1 + F_2 Delta t_2$, the shaded area under the curve.]
+// 图来源：CeTZ 重绘 p.379
+#fig("22-2", fig-22-2())[The force is $F_1$ in the time interval $Delta t_1$, and changes to $F_2$ in time interval $Delta t_2$. If the direction does not change, the total impulse in time $Delta t_1 + Delta t_2$ is $F_1 Delta t_1 + F_2 Delta t_2$, the shaded area under the curve.]
 
 // FIG 22-3: 线条图（连续变化的力-时间曲线，纵轴 Force、横轴 Time，标出小矩形阴影面积 FΔt 与短间隔 Δt），印刷页 p.379 右栏下部；原书图注全文：22-3 When the force is continuously changing, we can break up the area under the F-t curve into a large number of small areas that are nearly rectangles. (See shaded area.) Each such area FΔt is a little impulse. The total impulse is the sum of all these small impulses. Therefore, as long as the force points in the same direction, the area under the curve is the total impulse.
-#todofig("22-3")[When the force is continuously changing, we can break up the area under the F-t curve into a large number of small areas that are nearly rectangles. (See shaded area.) Each such area $F Delta t$ is a little impulse. The total impulse is the sum of all these small impulses. Therefore, as long as the force points in the same direction, the area under the curve is the total impulse.]
+// 图来源：CeTZ 重绘 p.379
+#fig("22-3", fig-22-3())[When the force is continuously changing, we can break up the area under the F-t curve into a large number of small areas that are nearly rectangles. (See shaded area.) Each such area $F Delta t$ is a little impulse. The total impulse is the sum of all these small impulses. Therefore, as long as the force points in the same direction, the area under the curve is the total impulse.]
 
 // p.380
 // FIG 22-4: 照片（高速摄影：网球拍击球瞬间，球与拍面大幅变形），印刷页 p.380 左栏；原书图注全文：22-4 This high-speed photograph shows a familiar example of an impulsive force. Notice the large distortion of the racket and the ball. (Courtesy: Harold E. Edgerton.)
-#todofig("22-4")[This high-speed photograph shows a familiar example of an impulsive force. Notice the large distortion of the racket and the ball. (Courtesy: Harold E. Edgerton.)]
+// 图来源：扫描裁剪 p.380
+#fig("22-4", image("/books/pssc-physics-2e/figures/fig22-4.png", width: 100%))[This high-speed photograph shows a familiar example of an impulsive force. Notice the large distortion of the racket and the ball. (Courtesy: Harold E. Edgerton.)]
 
 == Momentum
 
@@ -86,7 +91,8 @@ The force at any time equals the rate of change of the momentum. It was in this 
 For the discussion of the motion of a single object, both forms of Newton's law are equally convenient. The great importance of momentum will become apparent in the next sections where we deal with the motions of two objects which exert forces on each other.
 
 // FIG 22-5: 示意图（两幅：(a) 男孩与男人立于冰上面对面；(b) 互推后分开，男孩 .40 m/sec 向左、男人 .25 m/sec 向右），印刷页 p.381 右栏上部；原书图注全文：22-5 On a frozen pond a 50-kg boy pushes on 80-kg man hard enough to give him a speed of 0.25 m/sec. The boy moves off at 0.40 m/sec.
-#todofig("22-5")[On a frozen pond a 50-kg boy pushes on 80-kg man hard enough to give him a speed of 0.25 m/sec. The boy moves off at 0.40 m/sec.]
+// 图来源：CeTZ 重绘 p.381
+#fig("22-5", fig-22-5())[On a frozen pond a 50-kg boy pushes on 80-kg man hard enough to give him a speed of 0.25 m/sec. The boy moves off at 0.40 m/sec.]
 
 == Changes in Momentum when Two Bodies Interact
 
@@ -96,7 +102,8 @@ These experimental facts are most easily expressed in terms of the momentum of t
 
 // 图 22-6 原书印于 p.382 左栏页首（在跨页续句之前），按内容顺序置于引用段之后；图 22-7 原书跨双栏印于 p.382 页底。
 // FIG 22-6: 照片（两个 Dry Ice pucks，中间夹一根用线扎住的压缩弹簧），印刷页 p.382 左栏上部；原书图注全文：22-6 The apparatus used to show a simple kind of explosion. A compressed spring is held between two Dry Ice pucks. The spring is screwed to the larger puck and secured by a thread.
-#todofig("22-6")[The apparatus used to show a simple kind of explosion. A compressed spring is held between two Dry Ice pucks. The spring is screwed to the larger puck and secured by a thread.]
+// 图来源：扫描裁剪 p.382
+#fig("22-6", image("/books/pssc-physics-2e/figures/fig22-6.png", width: 100%))[The apparatus used to show a simple kind of explosion. A compressed spring is held between two Dry Ice pucks. The spring is screwed to the larger puck and secured by a thread.]
 
 With Dry Ice pucks we can perform an accurate experiment of the kind that we have been describing. We screw one end of a spring to the edge of one puck; we bend the spring and tie the ends together with a thread (Fig. 22-6). Then we put a second puck close to the first, as shown in the figure. When the thread is broken, the spring will snap out and shove the second puck away. When the two pucks are at rest on a level glass plate, we burn the thread and see what happens when the spring "explodes." The subsequent motion of the pucks is shown in Fig. 22-7.
 
@@ -108,11 +115,13 @@ Take a chemical explosion as another example. When a man fires a rifle, the gase
 
 // p.382 末 "rapidly de-" 与 p.383 右栏首 "creased by an impulse…" 为跨页断字，按断字还原规则合并为 "decreased"，行内标 /* p.383 */。
 // FIG 22-7: 频闪照片（multiple-flash，弹簧弹开后两冰球向相反方向运动的多重曝光，下方有厘米刻度尺），印刷页 p.382 页底跨双栏；原书图注全文：22-7 A multiple-flash picture of the motion of the two pucks after being pushed apart by the spring. The flash rate was 4 per second, and the scale is in centimeters.
-#todofig("22-7")[A multiple-flash picture of the motion of the two pucks after being pushed apart by the spring. The flash rate was 4 per second, and the scale is in centimeters.]
+// 图来源：扫描裁剪 p.382
+#fig("22-7", image("/books/pssc-physics-2e/figures/fig22-7.png", width: 100%))[A multiple-flash picture of the motion of the two pucks after being pushed apart by the spring. The flash rate was 4 per second, and the scale is in centimeters.]
 
 // 以下为 p.383 内容（页界 /* p.383 */ 已标在上段跨页续句处）。
 // FIG 22-8: 频闪电影帧（七幅放大画面，等质量台球对心碰撞，入射球停下、被撞球以同样速度前进；带刻度尺），印刷页 p.383 左栏；原书图注全文：22-8 Enlarged movie frames showing a head-on collision between two billiard balls of equal mass. The time interval between pictures is 1/24 second; the scale is in centimeters. Notice that all of the momentum of the incident ball is transferred to the ball initially at rest.
-#todofig("22-8")[Enlarged movie frames showing a head-on collision between two billiard balls of equal mass. The time interval between pictures is $1/24$ second; the scale is in centimeters. Notice that all of the momentum of the incident ball is transferred to the ball initially at rest.]
+// 图来源：扫描裁剪 p.383
+#fig("22-8", image("/books/pssc-physics-2e/figures/fig22-8.png", width: 60%))[Enlarged movie frames showing a head-on collision between two billiard balls of equal mass. The time interval between pictures is $1/24$ second; the scale is in centimeters. Notice that all of the momentum of the incident ball is transferred to the ball initially at rest.]
 
 So far we have examined only cases in which both of the interacting bodies were originally at rest. What can we say about the changes in the momenta of two interacting bodies when one or both are originally in motion?
 
@@ -124,10 +133,12 @@ The flash photograph shows the speeds and directions of the balls both before an
 
 // p.384
 // FIG 22-9: 频闪照片（偏心碰撞，点纹球自下方进入撞击静止条纹球，两球分开；闪频 30/秒，每球质量 173 grams），印刷页 p.384 左栏上部照片、图注在右栏上部；原书图注全文：22-9 A multiple-flash photograph (flash rate 30 per second) of an off-center collision between two balls, each of mass 173 grams. The dotted ball entered at the bottom of the picture and struck the striped ball at rest. (The camera was pointed straight down and the balls were moving horizontally.) To get the velocities and momenta diagramed in Fig. 22-10, we used the fact that the photograph is about 1/2 actual size. Could this approximation affect the conclusion that Δp₁ = −Δp₂?
-#todofig("22-9")[A multiple-flash photograph (flash rate 30 per second) of an off-center collision between two balls, each of mass 173 grams. The dotted ball entered at the bottom of the picture and struck the striped ball at rest. (The camera was pointed straight down and the balls were moving horizontally.) To get the velocities and momenta diagramed in Fig. 22-10, we used the fact that the photograph is about $1/2$ actual size. Could this approximation affect the conclusion that $Delta arrow(bold(p))_1 = - Delta arrow(bold(p))_2$?]
+// 图来源：扫描裁剪 p.384
+#fig("22-9", image("/books/pssc-physics-2e/figures/fig22-9.png", width: 100%))[A multiple-flash photograph (flash rate 30 per second) of an off-center collision between two balls, each of mass 173 grams. The dotted ball entered at the bottom of the picture and struck the striped ball at rest. (The camera was pointed straight down and the balls were moving horizontally.) To get the velocities and momenta diagramed in Fig. 22-10, we used the fact that the photograph is about $1/2$ actual size. Could this approximation affect the conclusion that $Delta arrow(bold(p))_1 = - Delta arrow(bold(p))_2$?]
 
 // FIG 22-10: 矢量图（(a) 碰撞前后各球动量矢量 p₁、p₁′、p₂′；(b) 矢量相减求 Δp₁，虚线为合矢量；动量标尺 0–0.30 kg-m/sec，数值 .559、.247、.481 kg-m/sec），印刷页 p.384 页底跨双栏大图、图注在右栏中部；原书图注全文：22-10 Below: (a) The vectors representing the momenta of the balls in Fig. 22-9. The value p₁ is the original momentum of the dotted ball; p₁′, its momentum after the collision; and p₂′, the momentum acquired by the ball originally at rest. In (b) we obtain Δp₁ = p₁′ − p₁ graphically. We subtract p₁ from p₁′ by drawing −p₁ from the head of p₁′; then drawing the resultant (shown dashed in the figure). Note that Δp₁ is closely equal and opposite to Δp₂ = p₂′.
-#todofig("22-10")[Below: (a) The vectors representing the momenta of the balls in Fig. 22-9. The value $arrow(bold(p))_1$ is the original momentum of the dotted ball; $arrow(bold(p))_1'$, its momentum after the collision; and $arrow(bold(p))_2'$, the momentum acquired by the ball originally at rest. In (b) we obtain $Delta arrow(bold(p))_1 = arrow(bold(p))_1' - arrow(bold(p))_1$ graphically. We subtract $arrow(bold(p))_1$ from $arrow(bold(p))_1'$ by drawing $-arrow(bold(p))_1$ from the head of $arrow(bold(p))_1'$; then drawing the resultant (shown dashed in the figure). Note that $Delta arrow(bold(p))_1$ is closely equal and opposite to $Delta arrow(bold(p))_2 = arrow(bold(p))_2'$.]
+// 图来源：CeTZ 重绘 p.384
+#fig("22-10", fig-22-10())[Below: (a) The vectors representing the momenta of the balls in Fig. 22-9. The value $arrow(bold(p))_1$ is the original momentum of the dotted ball; $arrow(bold(p))_1'$, its momentum after the collision; and $arrow(bold(p))_2'$, the momentum acquired by the ball originally at rest. In (b) we obtain $Delta arrow(bold(p))_1 = arrow(bold(p))_1' - arrow(bold(p))_1$ graphically. We subtract $arrow(bold(p))_1$ from $arrow(bold(p))_1'$ by drawing $-arrow(bold(p))_1$ from the head of $arrow(bold(p))_1'$; then drawing the resultant (shown dashed in the figure). Note that $Delta arrow(bold(p))_1$ is closely equal and opposite to $Delta arrow(bold(p))_2 = arrow(bold(p))_2'$.]
 
 // p.385
 Now we shall find out whether the momenta of the two balls change by equal amounts in opposite directions in this experiment.
@@ -146,10 +157,12 @@ Let us look at the conservation of momentum when two balls of different masses, 
 
 // 图 22-11、22-12 原书印于 p.386（整页插图页，正文在此中断），按引用位置置于该段之后。
 // FIG 22-11: 照片（multiple-flash 频闪照片，两球自画面顶部进入并碰撞），印刷页 p.386 右栏整栏；原书图注以 "22-11" 开头，编号前缀由组件补出。图注全文：22-11 A multiple-flash photograph of a collision between two balls—one of mass 201.1 gm and the other 85.4 gm. Again the flash rate was 30 per second and the setup was the same as that described in Fig. 22-9. Both balls were initially in motion and entered from the top of the picture.
-#todofig("22-11")[A multiple-flash photograph of a collision between two balls—one of mass 201.1 gm and the other 85.4 gm. Again the flash rate was 30 per second and the setup was the same as that described in Fig. 22-9. Both balls were initially in motion and entered from the top of the picture.]
+// 图来源：扫描裁剪 p.386
+#fig("22-11", image("/books/pssc-physics-2e/figures/fig22-11.png", width: 100%))[A multiple-flash photograph of a collision between two balls—one of mass 201.1 gm and the other 85.4 gm. Again the flash rate was 30 per second and the setup was the same as that described in Fig. 22-9. Both balls were initially in motion and entered from the top of the picture.]
 
 // FIG 22-12: 线条图（三面板矢量图：(a) 速度矢量 v⃗₂、v⃗₁ 自上方进入相交，碰后为 v⃗₂′、v⃗₁′，标尺 $vec(v)$ ("m/sec") 0–4；(b) 动量矢量 p⃗₂、p⃗₁ 与碰后 p⃗₂′、p⃗₁′，标尺 $vec(p)$ ("kg-m/sec") 0–0.50；(c) 矢量加法，左：p⃗₁ 与 p⃗₂ 首尾相接，竖排标注 $1/2 arrow(bold(p))_2 + 1/2 arrow(bold(p))_1 = 1/2 arrow(bold(P))$，右：p⃗₁′ 与 p⃗₂′ 首尾相接，竖排标注 $1/2 arrow(bold(p))_1' + 1/2 arrow(bold(p))_2' = 1/2 arrow(bold(P))$，标尺 ("kg-m/sec") 0–0.50），印刷页 p.386 页底跨双栏；原书图注以 "22-12" 开头，编号前缀由组件补出。图注全文：22-12 Below: (a) The velocity vectors of the balls shown in Fig. 22-11. The subscript "1" refers to the smaller ball, and "2" to the larger. The primes indicate velocities and momenta after the collision. (b) The momentum vectors before and after the collision. (c) On the left we have added the momenta before the collision. On the right we have done the same for the momenta after. As you can see, p⃗₁ + p⃗₂ = p⃗₁′ + p⃗₂′. In fact, when we made the original drawing, they were equal within about 1 part in 200.
-#todofig("22-12")[Below: (a) The velocity vectors of the balls shown in Fig. 22-11. The subscript "1" refers to the smaller ball, and "2" to the larger. The primes indicate velocities and momenta after the collision. (b) The momentum vectors before and after the collision. (c) On the left we have added the momenta before the collision. On the right we have done the same for the momenta after. As you can see, $arrow(bold(p))_1 + arrow(bold(p))_2 = arrow(bold(p))_1' + arrow(bold(p))_2'$. In fact, when we made the original drawing, they were equal within about 1 part in 200.]
+// 图来源：CeTZ 重绘 p.386
+#fig("22-12", fig-22-12())[Below: (a) The velocity vectors of the balls shown in Fig. 22-11. The subscript "1" refers to the smaller ball, and "2" to the larger. The primes indicate velocities and momenta after the collision. (b) The momentum vectors before and after the collision. (c) On the left we have added the momenta before the collision. On the right we have done the same for the momenta after. As you can see, $arrow(bold(p))_1 + arrow(bold(p))_2 = arrow(bold(p))_1' + arrow(bold(p))_2'$. In fact, when we made the original drawing, they were equal within about 1 part in 200.]
 
 // p.385 末断词 "colli-" 与 p.387 首 "sions" 属同一词 "collisions"；p.386 整页为图 22-11、22-12 与图注，无正文，故行内连续两个页界标记（断词还原为完整词，标记置于断点处）。
 Let us try one more kind of collision: one where the two colliding masses stick together and continue as a unit after the collision. Figure 22-13 shows a collision between a golf ball and a putty ball. The golf ball had a mass of 45.7 gm, and the putty ball, originally at rest, had a mass of 69.7 gm. The combined mass of the two balls stuck together after the collision was therefore 115.4 gm. This total mass was 2.53 times the mass of the incident ball. By measuring the ratio of the incident and final velocities in the flash photograph, you will find that the incident velocity was about 2.53 times the final velocity. Therefore, the final momentum was just equal to the initial momentum.
@@ -159,7 +172,8 @@ From now on we shall assume the conservation of momentum for two interacting bod
 In a paper published in 1669, and later in his book "Mechanica" (1670), Wallis developed fairly clear ideas of impulse and momentum and the connection between them. He believed that an impulse which started one body toward another would give the same momentum to the single body or to the two bodies combined after collision. He thus arrived at the conservation of momentum for one kind of collision. He also argued that conservation applied to other/* p.386 *//* p.387 */ collisions. All his arguments really involve assumptions about the forces or impulses between the colliding bodies. The French physicist Mariotte demonstrated these conclusions by a series of experiments on pendulums that could strike one another. Huygens made similar experiments, and other experiments in which hard spheres in close contact were struck by a similar sphere moving in a straight-line groove. In the "Principia" Newton described these and his own careful experiments. The law of conservation of momentum was established as one of the foundations of modern physics.
 
 // FIG 22-13: 照片（闪光照片：高尔夫球自左进入撞上 putty ball，两球结合在一起向右运动，多重影像），印刷页 p.387 顶部跨双栏大照片、图注全宽三行；原书图注以 "22-13" 开头，编号前缀由组件补出。图注全文：22-13 A flash photograph of a collision between a golf ball and a putty ball. The golf ball moved in from the left and struck the putty ball. The two balls moved off to the right, stuck together. Measure the ratio of the incident and final speeds yourself, and check them against the calculation in the text.
-#todofig("22-13")[A flash photograph of a collision between a golf ball and a putty ball. The golf ball moved in from the left and struck the putty ball. The two balls moved off to the right, stuck together. Measure the ratio of the incident and final speeds yourself, and check them against the calculation in the text.]
+// 图来源：扫描裁剪 p.387
+#fig("22-13", image("/books/pssc-physics-2e/figures/fig22-13.png", width: 100%))[A flash photograph of a collision between a golf ball and a putty ball. The golf ball moved in from the left and struck the putty ball. The two balls moved off to the right, stuck together. Measure the ratio of the incident and final speeds yourself, and check them against the calculation in the text.]
 
 == The Center of Mass
 
@@ -198,7 +212,8 @@ Thus the total mass times the velocity of the center of mass gives the total mom
 
 // 图 22-14 原书印于 p.388 页首（照片占左栏上部、图注全宽三行），按内容顺序置于 22-15 段之前。
 // FIG 22-14: 照片（Fig. 22-13 同一碰撞的频闪照片，标注质心位置：每幅闪光像上方有圆圈数字 ①–⑦ 与箭头，球旁标 1、2、3、4、5、6、7 及 x 记号；结合后各幅为成对球加 x），印刷页 p.388 顶部跨双栏大照片；原书图注以 "22-14" 开头，编号前缀由组件补出。图注全文：22-14 The collision of Fig. 22-13 with the positions of the center of mass marked and numbered to correspond to the positions of the two balls at the time of each flash. The center of mass is located from m₁x₁ = m₂x₂, using the data of the text. You can see that the center of mass moves along at constant velocity through the collision.
-#todofig("22-14")[The collision of Fig. 22-13 with the positions of the center of mass marked and numbered to correspond to the positions of the two balls at the time of each flash. The center of mass is located from $m_1 x_1 = m_2 x_2$, using the data of the text. You can see that the center of mass moves along at constant velocity through the collision.]
+// 图来源：扫描裁剪 p.388
+#fig("22-14", image("/books/pssc-physics-2e/figures/fig22-14.png", width: 100%))[The collision of Fig. 22-13 with the positions of the center of mass marked and numbered to correspond to the positions of the two balls at the time of each flash. The center of mass is located from $m_1 x_1 = m_2 x_2$, using the data of the text. You can see that the center of mass moves along at constant velocity through the collision.]
 
 A more interesting collision is shown in Fig. 22-15. This is just the collision shown in Fig. 22-11 between two balls of masses 201.1 gm and 85.4 gm. Again we have marked and numbered the position of the center of mass for each flash. Even in this more complicated case, the center of mass continues right through the collision with constant velocity, along a perfectly straight line.
 
@@ -206,10 +221,12 @@ Clearly, the center of mass is a very special point. Let us move with that point
 
 // 图 22-15 原书印于 p.389 左栏上部（照片），图注在照片下方左栏；图 22-16 原书印于 p.389 右栏上部（矢量图），图注在图下方右栏。按内容顺序一并置于引用段之后。
 // FIG 22-15: 照片（Fig. 22-11 同一碰撞的频闪照片，标出每幅闪光时的质心位置 x 记号），印刷页 p.389 左栏上部；原书图注以 "22-15" 开头，编号前缀由组件补出。图注全文：22-15 The collision of Fig. 22-11, showing the position of the center of mass at the time of each flash. The two balls had a mass ratio of about 7 to 3, so the distances between each ball and the center of mass are in the ratio of 3 to 7. Again the center of mass moves at constant velocity, quite undisturbed by the collision.
-#todofig("22-15")[The collision of Fig. 22-11, showing the position of the center of mass at the time of each flash. The two balls had a mass ratio of about 7 to 3, so the distances between each ball and the center of mass are in the ratio of 3 to 7. Again the center of mass moves at constant velocity, quite undisturbed by the collision.]
+// 图来源：扫描裁剪 p.389
+#fig("22-15", image("/books/pssc-physics-2e/figures/fig22-15.png", width: 100%))[The collision of Fig. 22-11, showing the position of the center of mass at the time of each flash. The two balls had a mass ratio of about 7 to 3, so the distances between each ball and the center of mass are in the ratio of 3 to 7. Again the center of mass moves at constant velocity, quite undisturbed by the collision.]
 
 // FIG 22-16: 线条图（上下两部分：(a) 速度矢量图，标尺 $arrow(bold(v))$ ("m/sec") 0–4，"initial velocities"：$arrow(bold(V))_1 = arrow(bold(v))_1 + (- arrow(bold(v))_c)$ 与 $arrow(bold(V))_2 = arrow(bold(v))_2 + (- arrow(bold(v))_c)$（图中画成 v₁ 与 −v_c 首尾相接、v₂ 与 −v_c 首尾相接），"final velocities"：$arrow(bold(V))_2'$、$arrow(bold(V))_1'$ 同样由 v₂′/−v_c、v₁′/−v_c 合成；(b) 动量矢量图，标尺 $arrow(bold(P))$ ("kg-m/sec") 0–0.50（图中轴标作大写 P），"initial momenta"：P⃗₁ 与 P⃗₂ 反向共线交于 cm 点，"final momenta"：P⃗₂′ 与 P⃗₁′ 反向共线过 cm 点），印刷页 p.389 右栏上部；原书图注以 "22-16" 开头，编号前缀由组件补出。图注全文：22-16 (a) The velocity vectors of the balls and of the center of mass, measured from Fig. 22-15 and plotted. The subscript "1" refers to the smaller ball, and "2" refers to the larger. The primes indicate velocities after the collision. The vectors marked with capital letters are the velocities of the balls from the frame of reference of the center of mass. They are found by subtracting the velocity of the center of mass from the velocities of the balls. They are opposite in direction and the ratio of their magnitudes is just the inverse of the ratio of the masses of the corresponding balls. (b) The products mV, the momenta relative to the center of mass, are shown. They are equal in magnitude and opposite in direction, both before the collision and after the collision. The total momentum relative to the center of mass is always zero.
-#todofig("22-16")[(a) The velocity vectors of the balls and of the center of mass, measured from Fig. 22-15 and plotted. The subscript "1" refers to the smaller ball, and "2" refers to the larger. The primes indicate velocities after the collision. The vectors marked with capital letters are the velocities of the balls from the frame of reference of the center of mass. They are found by subtracting the velocity of the center of mass from the velocities of the balls. They are opposite in direction and the ratio of their magnitudes is just the inverse of the ratio of the masses of the corresponding balls. (b) The products $m V$, the momenta relative to the center of mass, are shown. They are equal in magnitude and opposite in direction, both before the collision and after the collision. The total momentum relative to the center of mass is always zero.]
+// 图来源：CeTZ 重绘 p.389
+#fig("22-16", fig-22-16())[(a) The velocity vectors of the balls and of the center of mass, measured from Fig. 22-15 and plotted. The subscript "1" refers to the smaller ball, and "2" refers to the larger. The primes indicate velocities after the collision. The vectors marked with capital letters are the velocities of the balls from the frame of reference of the center of mass. They are found by subtracting the velocity of the center of mass from the velocities of the balls. They are opposite in direction and the ratio of their magnitudes is just the inverse of the ratio of the masses of the corresponding balls. (b) The products $m V$, the momenta relative to the center of mass, are shown. They are equal in magnitude and opposite in direction, both before the collision and after the collision. The total momentum relative to the center of mass is always zero.]
 
 Now let us get down off the center of mass and return to earth. The velocity $arrow(bold(v))_1$ of $m_1$, seen by an observer on earth (for example, the camera used to take the photograph), is made of the velocity $arrow(bold(v))_c$ of the center of mass plus the velocity $arrow(bold(V))_1$ of $m_1$ with respect to the center of mass:
 
@@ -234,7 +251,8 @@ The parts of a body may move with respect to each other. They may move around th
 
 // 图 22-17 原书印于 p.390 顶部（照片跨双栏，图注全宽一行），按引用位置置于该段之后。
 // FIG 22-17: 照片（multiple-flash 频闪照片：一把活动扳手在空中翻滚前行的多重影像，每幅扳手上都有黑色十字标记质心），印刷页 p.390 顶部跨双栏；原书图注以 "22-17" 开头，编号前缀由组件补出；图注中 1/30 为叠式分数。图注全文：22-17 A multiple-flash photograph (1/30 second between flashes) of a moving wrench. The black cross marks its center of mass.
-#todofig("22-17")[A multiple-flash photograph ($1/30$ second between flashes) of a moving wrench. The black cross marks its center of mass.]
+// 图来源：扫描裁剪 p.390
+#fig("22-17", image("/books/pssc-physics-2e/figures/fig22-17.png", width: 100%))[A multiple-flash photograph ($1/30$ second between flashes) of a moving wrench. The black cross marks its center of mass.]
 
 When the two masses interact only with each other, we know that the total momentum is constant. So we also conclude that the velocity of the center of mass never changes. The center of mass acts like a single body with no net force on it. It moves in accord with Galileo's principle of inertia. Since there is no force acting from the outside—only the interaction of $m_1$ with $m_2$—it is pleasing to find that the two interacting masses do act like a single body in this respect.
 
@@ -258,7 +276,8 @@ $ arrow(bold(p))_1 = arrow(bold(p))_1' + arrow(bold(p))'_(2a) + arrow(bold(p))'_
 
 // p.391
 // FIG 22-18: 线条图（跨双栏整幅，左右两半以竖线分隔：左半为单个球 1 带动量矢量 p⃗₁ 向右运动（球后画速度线）；右半为碰后情景：球 1′ 向右上方运动，复合体（球 2a 与 2b 以一段轻弹簧竖直相连）向左下方运动并带动量矢量 p⃗₂′），印刷页 p.391 顶部；原书图注全文：22-18 The single ball, body No. 1, collides with body No. 2, which is made of two parts, 2a and 2b, connected by a light spring.
-#todofig("22-18")[The single ball, body No. 1, collides with body No. 2, which is made of two parts, $2a$ and $2b$, connected by a light spring.]
+// 图来源：CeTZ 重绘 p.391
+#fig("22-18", fig-22-18())[The single ball, body No. 1, collides with body No. 2, which is made of two parts, $2a$ and $2b$, connected by a light spring.]
 
 This reasoning shows that the total momentum is conserved for three bodies ($1$, $2a$, and $2b$) just as well as two—at least when two of the three bodies are tied together. But the fact that balls $2a$ and $2b$ were connected by a spring really does not matter; the spring never entered the reasoning at all. The center-of-mass momentum $arrow(bold(p))_2'$ of body 2 is constant and equal to $arrow(bold(p))'_(2a) + arrow(bold(p))'_(2b)$ no matter if there is a spring holding the balls together or not.
 
@@ -324,14 +343,17 @@ By examining the emission and absorption of light (as we shall do to some extent
 
   // p.394：整页插图页，无正文；两图占位按引用位置置于栏目内。
   // FIG 22-19: 线条插画（四幅场景，左侧四个钟面标 t、2t、3t、4t 刻度：第一、二幅宇航员匀速滑行，第三幅宇航员抛出小质量（标注 mass Δm thrown at this time）并画出"幽灵 ghost"以原速继续，第四幅人比 ghost 前进 (Δv)t、小质量落后 v_e t，底部标注 v_e t 与 (Δv)t 距离线），印刷页 p.394 上半页；原书图注全文：22-19 The successive positions of a man moving through outer space. He is shown at equal time intervals t. In the first two pictures he is moving with uniform velocity. In the third he throws away a small mass Δm, with a velocity v_e with respect to his original motion. In the next interval his ghost moves at the original speed, while he goes Δv = Δm/m v_e faster. He therefore ends up (Δv)t farther than the ghost. The small mass ends up v_e t behind the ghost.
-  #todofig("22-19")[The successive positions of a man moving through outer space. He is shown at equal time intervals $t$. In the first two pictures he is moving with uniform velocity. In the third he throws away a small mass $Delta m$, with a velocity $v_"e"$ with respect to his original motion. In the next interval his ghost moves at the original speed, while he goes $Delta v = (Delta m)/m v_"e"$ faster. He therefore ends up $(Delta v) t$ farther than the ghost. The small mass ends up $v_"e" t$ behind the ghost.]
+  // 图来源：CeTZ 重绘 p.394
+  #fig("22-19", fig-22-19())[The successive positions of a man moving through outer space. He is shown at equal time intervals $t$. In the first two pictures he is moving with uniform velocity. In the third he throws away a small mass $Delta m$, with a velocity $v_"e"$ with respect to his original motion. In the next interval his ghost moves at the original speed, while he goes $Delta v = (Delta m)/m v_"e"$ faster. He therefore ends up $(Delta v) t$ farther than the ghost. The small mass ends up $v_"e" t$ behind the ghost.]
 
   // FIG 22-20a: 坐标图（纵轴 m/m₀ 刻度 0–1.0，横轴 Speed v 刻度 0、v_e、2v_e、3v_e、4v_e、5v_e；不相连圆点为分次抛出质量的数据，下方平滑指数曲线，图中标注 "1/10 bursts" 与 "continuous ejection"），印刷页 p.394 下半页右侧；原书图注全文：22-20a A rocket throws out mass to gain speed. The fraction of the original mass remaining is plotted as a function of the speed v attained. This speed v is given as a multiple of the exhaust velocity v_e. The unconnected dots show the relation of the mass and speed when we throw out bursts of 1/10 the mass then present. The smooth curve slightly below shows this relation when mass is thrown out continuously—this is the exponential.
-  #todofig("22-20a")[A rocket throws out mass to gain speed. The fraction of the original mass remaining is plotted as a function of the speed $v$ attained. This speed $v$ is given as a multiple of the exhaust velocity $v_"e"$. The unconnected dots show the relation of the mass and speed when we throw out bursts of $1/10$ the mass then present. The smooth curve slightly below shows this relation when mass is thrown out continuously—this is the exponential.]
+  // 图来源：CeTZ 重绘 p.394
+  #fig("22-20a", fig-22-20a())[A rocket throws out mass to gain speed. The fraction of the original mass remaining is plotted as a function of the speed $v$ attained. This speed $v$ is given as a multiple of the exhaust velocity $v_"e"$. The unconnected dots show the relation of the mass and speed when we throw out bursts of $1/10$ the mass then present. The smooth curve slightly below shows this relation when mass is thrown out continuously—this is the exponential.]
 
   // p.395：整页插图页，仅 Fig. 22-20b。扫描左缘裁切使图号印作 "20b"，据 p.394 的 "22-20a" 与正文引用 "Fig. 22-20 (b)" 还原。
   // FIG 22-20b: 坐标图（Fig. 22-20(a) 起始段放大：纵轴 Fraction of mass remaining, m/m₀ 刻度 0.780–1.000，横轴 Speed v 刻度 0、1/9 v_e、2/9 v_e；Key 图例：⊙ 1/10 mass bursts、● 1/100 mass bursts、— 1/1000 mass bursts），印刷页 p.395 上部整幅；原书图注全文：20b The initial part of the graph of Fig. 22-20(a) shown on an expanded scale to indicate the differences between fuel ejection in bursts of 1/10 of the remaining mass, 1/100 of the remaining mass, and 1/1000 of the remaining mass. For the latter case, the points are so close together that they form a curve which is indistinguishable from the continuous ejection curve when plotted to this scale.
-  #todofig("22-20b")[The initial part of the graph of Fig. 22-20(a) shown on an expanded scale to indicate the differences between fuel ejection in bursts of $1/10$ of the remaining mass, $1/100$ of the remaining mass, and $1/1000$ of the remaining mass. For the latter case, the points are so close together that they form a curve which is indistinguishable from the continuous ejection curve when plotted to this scale.]
+  // 图来源：CeTZ 重绘 p.395
+  #fig("22-20b", fig-22-20b())[The initial part of the graph of Fig. 22-20(a) shown on an expanded scale to indicate the differences between fuel ejection in bursts of $1/10$ of the remaining mass, $1/100$ of the remaining mass, and $1/1000$ of the remaining mass. For the latter case, the points are so close together that they form a curve which is indistinguishable from the continuous ejection curve when plotted to this scale.]
 
   // p.396：栏目正文续。
   Let us find out what happens to a rocket that ejects mass at a constant exhaust velocity $v_"e"$ with respect to the rocket. How will the mass of the rocket decrease as it picks up speed? To get an idea of the relation between decreasing rocket mass and increasing rocket speed, we shall pretend that the gas is ejected in bursts. For instance, we might make each burst just equal to $1/10$ of the total mass $m_"t"$ of the rocket at the time the burst is ejected. Then at each burst $1/10 m_"t"$ is shot out and $9/10 m_"t"$ continues forward faster. We see then that $Delta m = 1/10 m_"t"$ and $m = 9/10 m_"t"$. When we divide the first equation by the second we find
@@ -399,7 +421,8 @@ By examining the emission and absorption of light (as we shall do to some extent
     #h(1em)\(c) How fast is $m_2$ moving at the end of the impulse?
 
     // FIG 22-21: 线条图（两个带框面板 (a)(b)：(a) 桌面上两小车以 thread 相连，左车标 m₁ = 2 kg，右车标 m₂ = ½ kg，右车旁箭头与标注 impulse = 10 newton-seconds；(b) 线断开后左车 m₁ = 2 kg 以 v₁ = 20 cm/sec 向右运动，右车 m₂ = ½ kg 以 v₂ = ? 向右运动，车后画断线残段），印刷页 p.397 页底通栏；原书图注无编号前缀，图题全文：For Problem 11.（正文以 [Fig. 22-21 (a)]、[Fig. 22-21(b)] 引用，故编号取 22-21）
-    #todofig("22-21")[For Problem 11.]
+    // 图来源：CeTZ 重绘 p.397
+    #fig("22-21", fig-22-21())[For Problem 11.]
 
   + #short-problem("22-2")[An impulse is applied to a moving object at an angle of 120° with respect to its velocity vector./* p.398 */ What is the angle between the impulse vector $arrow(bold(F)) Delta t$ and the change in momentum vector $Delta arrow(bold(p))$? (Section 2.)]
 
@@ -420,7 +443,8 @@ By examining the emission and absorption of light (as we shall do to some extent
     #h(1em)\(d) the accelerations of the carts while the spring pushes them apart?
 
     // FIG 22-22: 线条图（上下两层轨道各一辆小车，上层为 cart A（斜线阴影载荷）与 cart B 以销连接，下层为分开后的两车；标注尺寸 0.87 m 与 0.45 m），印刷页 p.398 页底通栏；原书图注全文：22-22 For Problem 16.
-    #todofig("22-22")[For Problem 16.]
+    // 图来源：CeTZ 重绘 p.398
+    #fig("22-22", fig-22-22())[For Problem 16.]
 
   + A proton (mass $1.67 times 10^(-27)$ kg) with a speed of $1 times 10^7$ m/sec collides with a motionless helium nucleus, and the proton bounces back with a speed of $6 times 10^6$ m/sec. The helium nucleus moves forward with a speed of $4 times 10^6$ m/sec after the bombardment. \
     #h(1em)\(a) Can you compute the mass of the helium nucleus? If so, what is it? \
@@ -435,7 +459,8 @@ By examining the emission and absorption of light (as we shall do to some extent
     #h(1em)\(c) Is any advantage gained by ejecting half of the water from each side? Why not eject all of it from one side?
 
     // FIG 22-23: 线条图（轨道上火箭橇 sled 与水槽：水从上方管流入 scoop、以直角向上下喷出（标注 water ×3、scoop ×2、v⃗、1、2），注 "(tracks and rockets not shown)"），印刷页 p.399 左栏上部；扫描左缘裁切使图号印作 "-23"，据同页 "22-24" 与正文引用还原；原书图注全文：22-23 For Problem 19.
-    #todofig("22-23")[For Problem 19.]
+    // 图来源：CeTZ 重绘 p.399
+    #fig("22-23", fig-22-23())[For Problem 19.]
 
   + An astronaut with a total mass $M$ (including his equipment) has been accidentally separated from his spacecraft and is at rest with respect to the ship at a distance $d$. His tank contains a mass $m_"o"$ of oxygen ($m_"o" << M$) and is equipped with a nozzle through which the gas can be very rapidly ejected at an average speed of $v$. He must/* p.399 */ release oxygen for propulsion to get back to the spacecraft but also needs oxygen for breathing. He breathes oxygen at a rate $R$. \
     #h(1em)\(a) If he releases an amount $m$ of oxygen for propulsion, what speed $v$ will he acquire? How long will it take him to reach the spacecraft? \
@@ -459,7 +484,8 @@ By examining the emission and absorption of light (as we shall do to some extent
     #h(1em)\(e) The mass of the large ball is 201 gm. What is the mass of the small ball?
 
     // FIG 22-24: 照片（multiple-flash 频闪照片，深色背景：大球自画面顶部进入、小球自底部进入，中部碰撞后分开），印刷页 p.399 右栏整栏；原书图注全文：22-24 For Problem 24.
-    #todofig("22-24")[For Problem 24.]
+    // 图来源：扫描裁剪 p.399
+    #fig("22-24", image("/books/pssc-physics-2e/figures/fig22-24.png", width: 100%))[For Problem 24.]
 
   + A 2.0-kg brick with no horizontal motion is dropped on a 2.0-kg cart moving across a frictionless table at 0.40 meter/sec. \
     #h(1em)\(a) What is the change in velocity of the cart? \
@@ -477,7 +503,8 @@ By examining the emission and absorption of light (as we shall do to some extent
     #h(1em)\(e) How far does the frame move?
 
     // FIG 22-25: 线条图（桌面上的框架：中央 1 kg 与 4 kg 两个质量、两端 putty 挡块，中央双向箭头与标注 v = 12 m/sec，四角支承点），印刷页 p.400 右栏上部；原书图注全文：22-25 For Problem 27.
-    #todofig("22-25")[For Problem 27.]
+    // 图来源：CeTZ 重绘 p.400
+    #fig("22-25", fig-22-25())[For Problem 27.]
 
   + A 20-kg car stands at rest on an 80-kg platform as shown in Fig. 22-26. The car can be driven along the platform by a motor and the platform, mounted on rollers, is free to move along the laboratory floor substantially without friction. A stroboscopic camera records any motions that occur. \
     When the motor is turned on, a study of the photograph shows that over a period of 3.0 sec the platform acquired a velocity of 0.30 m/sec. \
@@ -487,7 +514,8 @@ By examining the emission and absorption of light (as we shall do to some extent
     #h(1em)\(d) If you know only the relative motion of the car along the platform, what force would you calculate was needed to give the car this velocity in 3.0 sec? Can you explain why the force you calculate here is different from the one you found in Part (b)?
 
     // FIG 22-26: 线条图（台车 car 置于装滚轮的长平台 platform 上，平台下一台照相机以三脚架向上拍摄），印刷页 p.400 右栏中部；原书图注全文：22-26 For Problem 28.
-    #todofig("22-26")[For Problem 28.]
+    // 图来源：CeTZ 重绘 p.400
+    #fig("22-26", fig-22-26())[For Problem 28.]
 
   + #short-problem("22-6")[What happens to the momentum of a car when it comes to a stop? (Section 6.)]
 
@@ -503,7 +531,8 @@ By examining the emission and absorption of light (as we shall do to some extent
 
     // p.401：本页自 Fig. 22-27 图起，右栏为 FURTHER READING。
     // FIG 22-27: 坐标图（纵轴 F 上端标 +、下端标 −，0 在轴中部；横轴 t；轴上一个矩形脉冲 F₁₋₂ 在轴上方、另一个 F₂₋₁ 在轴下方（下标 1-2、2-1），两矩形等宽），印刷页 p.401 左栏上部；扫描左缘裁切使图号印作 "-27"，据正文引用 Figure 22-27 还原；原书图注全文：22-27 For Problem 32.
-    #todofig("22-27")[For Problem 32.]
+    // 图来源：CeTZ 重绘 p.401
+    #fig("22-27", fig-22-27())[For Problem 32.]
 ]
 
 // p.401：FURTHER READING

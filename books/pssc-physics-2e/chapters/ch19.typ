@@ -1,5 +1,6 @@
 = Newton's Law of Motion
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/ch19-figures.typ": *
 
 // 续录批次 p.328 起出现原书脚注（原书以 * 编号）；全章脚注标记统一用 "*"（同 ch06/ch16）。
 #set footnote(numbering: "*")
@@ -23,10 +24,12 @@ So far in our study of physics we have been concerned almost entirely with build
 Newton's law of motion, on which we now base our understanding of dynamics, does go beyond kinematic description. For example,/* p.319 */ we make use of it when we design rockets and launch man-made satellites. In this part of the book, once we have understood Newton's law, we shall apply it to the motions of the moon and planets. Like Newton, we shall find the connection between the time it takes a planet to move around the sun and the gravitational attraction between chunks of matter. In Part IV we shall use the same law of motion to study electrical forces and to enter the submicroscopic world. With this single law we shall investigate motion throughout all this range.
 
 // FIG 19-1: 照片（两幅：一人推小船离岸、一人伏身拉船，示推与拉），印刷页 p.318 右栏下部；图题全文：19-1 All pushes and pulls are called forces.
-#todofig("19-1")[All pushes and pulls are called forces.]
+// 图来源：扫描裁剪 p.318
+#fig("19-1", image("/books/pssc-physics-2e/figures/fig19-1.png", width: 100%))[All pushes and pulls are called forces.]
 
 // FIG 19-2: 线条画／版画（马车与马，示 steady motion 需要 steady force），印刷页 p.319 顶部通栏；原书图注编号作 "9-2"（首位 1 疑漏印，页眉与相邻图号为 19-N），图题全文：9-2 Steady motion seems to require a steady force.
-#todofig("19-2")[Steady motion seems to require a steady force.]
+// 图来源：扫描裁剪 p.319
+#fig("19-2", image("/books/pssc-physics-2e/figures/fig19-2.png", width: 100%))[Steady motion seems to require a steady force.]
 
 Amid the complex motions of complicated bodies—flying, tumbling, and vibrating—we shall find certain aspects of simplicity. With the aid of Newton's law we can find in all these various motions some properties which remain unchanged, new quantities which are conserved while all else changes. The conservation laws eventually carry us outside the range of mechanical behavior. We can change mechanical energy into electrical energy. But to understand energy we start with Newton's law.
 
@@ -45,7 +48,8 @@ We need not think that these separate explanations for three different classes o
 A modern Aristotle would hardly explain the unceasing nature of celestial motion by invoking a distinct kind of matter. We can send our own earthly matter into the celestial realm. The world of motion on earth and the unceasing motions of the planets are now united. The artificial satellites offer us an excellent demonstration that we need assume no difference between earthly matter and celestial. Our understanding of the motion of falling bodies, of heavenly bodies, and of bodies which we ourselves push and pull along the surface of the earth is now described in a single fundamental law of motion. The satellites were designed, built, and fired according to this law. Their behavior is one of many pieces of evidence that Newton's law of motion encompasses the three types of motions described by Aristotle.
 
 // FIG 19-3: 线条图（三幅斜面示意：左 slope downward / motion downward / speed increases；中 slope upward / motion upward / speed decreases；右 no slope / does speed change?），印刷页 p.320 下部通栏；图题全文：19-3 From observing motion on inclined planes, Galileo reasoned that motion along a horizontal plane is steady.
-#todofig("19-3")[From observing motion on inclined planes, Galileo reasoned that motion along a horizontal plane is steady.]
+// 图来源：CeTZ 重绘
+#fig("19-3", fig-19-3())[From observing motion on inclined planes, Galileo reasoned that motion along a horizontal plane is steady.]
 
 == Motion Without Force
 
@@ -54,7 +58,8 @@ For two thousand years after the time of Aristotle, the apparent difference betw
 How did Galileo reach the startling conclusion, so different from everyday experience, that constant motion requires no force? He was/* p.321 */ studying the motions of various objects on an inclined plane. He noted that "in the case of planes that slope downward there is already present a cause of acceleration, while on planes sloping upward there is retardation." (See Fig. 19-3.) From this experience he reasoned that when the plane slopes neither upward nor downward there should be neither acceleration nor retardation: ". . . motion along a horizontal plane should be constant." Of course Galileo knew that such horizontal motions were not in fact constant, but he saw that when there was less friction, bodies moved for a longer time with nearly constant velocity. Because of his arguments he was convinced that friction provided the forces which stop bodies in horizontal motion, and that in the absence of all forces the bodies would continue to move forever. He therefore stated his result for the idealized situation in which no forces act.
 
 // FIG 19-4: 线条图（三幅 U 形轨道：球自 initial position 滚下、沿上升斜面到 final position；第二幅上升斜面较缓；第三幅斜面为零、标 where is final position?），印刷页 p.321 顶部通栏；图题全文：19-4 Galileo observed that a ball tends to rise to its original height regardless of the slope of the incline. With zero slope, the original height can never be reached. Therefore, motion along a horizontal plane should be perpetual.
-#todofig("19-4")[Galileo observed that a ball tends to rise to its original height regardless of the slope of the incline. With zero slope, the original height can never be reached. Therefore, motion along a horizontal plane should be perpetual.]
+// 图来源：CeTZ 重绘
+#fig("19-4", fig-19-4())[Galileo observed that a ball tends to rise to its original height regardless of the slope of the incline. With zero slope, the original height can never be reached. Therefore, motion along a horizontal plane should be perpetual.]
 
 In a second series of experiments, Galileo showed that if he placed two of his inclined planes facing each other (as in Fig. 19-4, top), an object starting from rest would roll down one and up the other until it almost reached its original height. Friction prevented it from attaining this height, but Galileo saw that this height was the limit to the motion. He reasoned that if the slope of the upward plane is decreased, as in the middle of Fig. 19-4, the distance that the object will travel to reach its original height will increase. If, as in the bottom portion of Fig. 19-4, the slope is finally reduced to zero, so that the second plane is a horizontal surface, the object will never attain its initial height. It should travel on forever. "From this," Galileo again concluded, "it follows that motion along a horizontal plane is perpetual."
 
@@ -63,13 +68,16 @@ Galileo's experiments are not difficult, nor is there any evidence that he perfo
 Many of the motions Galileo analyzed, and/* p.322 */ those which Newton later studied, were so highly idealized that they seem to have very little to do with motions of real systems as we observe them. But it was only by careful consideration of these idealized situations that Galileo and Newton made their great contributions to mechanics. In the same way, we must look hard at very simple and idealized motions to obtain a real understanding of the basis of dynamics. Then, and only then, will we be ready to apply dynamics to the ordinary complex world.
 
 // FIG 19-5a: 频闪照片（Dry Ice puck 在刻度尺上自左向右匀速运动，24 次闪光，刻度 10–90），印刷页 p.322 顶部通栏；图题全文：19-5a The motion of a Dry Ice puck. It moved from left to right while the light was flashed 24 times in 10 sec, or every 10/24 sec. The scale at the bottom is in centimeters. Here is a close approach to the ideal situation of motion without force. The puck has a nearly constant displacement in equal time intervals.
-#todofig("19-5a")[The motion of a Dry Ice puck. It moved from left to right while the light was flashed 24 times in 10 sec, or every $10/24$ sec. The scale at the bottom is in centimeters. Here is a close approach to the ideal situation of motion without force. The puck has a nearly constant displacement in equal time intervals.]
+// 图来源：扫描裁剪 p.322
+#fig("19-5a", image("/books/pssc-physics-2e/figures/fig19-5a.png", width: 100%))[The motion of a Dry Ice puck. It moved from left to right while the light was flashed 24 times in 10 sec, or every $10/24$ sec. The scale at the bottom is in centimeters. Here is a close approach to the ideal situation of motion without force. The puck has a nearly constant displacement in equal time intervals.]
 
 // FIG 19-5b: 照片（Dry Ice puck 静置在光滑玻璃面上，装置特写，斜置刻度带 50/60/70/80），印刷页 p.322 左栏中部；图题全文：19-5b A Dry Ice puck, as described in the text, rests on a smooth glass surface. With such apparatus we can study almost frictionless motion.
-#todofig("19-5b")[A Dry Ice puck, as described in the text, rests on a smooth glass surface. With such apparatus we can study almost frictionless motion.]
+// 图来源：扫描裁剪 p.322
+#fig("19-5b", image("/books/pssc-physics-2e/figures/fig19-5b.png", width: 100%))[A Dry Ice puck, as described in the text, rests on a smooth glass surface. With such apparatus we can study almost frictionless motion.]
 
 // FIG 19-5c: 照片（手揭开 puck 上盖，示内部 Dry Ice，底部有小孔），印刷页 p.322 左栏下部；图题全文：19-5c Dry Ice inside the puck changes into a gas which escapes through the hole in the bottom of the puck.
-#todofig("19-5c")[Dry Ice inside the puck changes into a gas which escapes through the hole in the bottom of the puck.]
+// 图来源：扫描裁剪 p.322
+#fig("19-5c", image("/books/pssc-physics-2e/figures/fig19-5c.png", width: 100%))[Dry Ice inside the puck changes into a gas which escapes through the hole in the bottom of the puck.]
 
 With modern equipment we can do experiments that almost realize Galileo's idealized experiment on motion without force. To get the flash photograph of Fig. 19-5(a), we used a Dry Ice puck sliding across a glass surface on a layer of gas. The gas bearing almost eliminates friction. In Fig. 19-5(b) you can see the puck we used. It is a heavy metal disc, highly polished on the bottom surface and carrying a container full of pieces of Dry Ice. This frozen carbon dioxide changes slowly into a gas which escapes through a small hole in the center of the bottom of the metal disc [Fig. 19-5(c)]. Thus a thin layer of gas is provided continuously between the metal disc and the glass surface; the puck floats on the gas layer.
 
@@ -85,12 +93,14 @@ We shall begin our study of this question with the simplest experiment we can im
 We need some way to recognize when the applied force is constant. For this purpose we employ a spring in the form of a loop attached to the puck (Fig. 19-6 a). It is common experience that the force exerted by a spring increases in some manner with the stretch in the spring. Also, whenever a particular spring is stretched a definite amount it seems to exert the same force. We shall assume that the force exerted by our loop is the same whenever it is stretched the same amount [Fig. 19-6(b)].
 
 // FIG 19-6: 照片两幅（(a) 未拉伸的弹簧环，(b) 拉伸的弹簧环），印刷页 p.323 右栏上部；图题全文：19-6 (a) Unstretched spring loop before being mounted on puck. (b) The loop extended. Whenever this loop is stretched the same definite amount, we seem to get the same force.
-#todofig("19-6")[(a) Unstretched spring loop before being mounted on puck. (b) The loop extended. Whenever this loop is stretched the same definite amount, we seem to get the same force.]
+// 图来源：扫描裁剪 p.323
+#fig("19-6", image("/books/pssc-physics-2e/figures/fig19-6.png", width: 100%))[(a) Unstretched spring loop before being mounted on puck. (b) The loop extended. Whenever this loop is stretched the same definite amount, we seem to get the same force.]
 
 Now we pull our puck in such a way that the loop is always stretched the same amount, and record the motion of the puck by flash photography. The result of such an experiment is shown in Fig. 19-7. In this experiment the light flashed at intervals of $10/24$ second. We can see the successive positions of the puck, and we can see that the extension of the loop remained constant. The puck started from rest and moved/* p.324 */ on a straight-line path in the direction of the force we applied. Therefore, we can analyze this motion with the methods that we learned in Chapter 5.
 
 // FIG 19-7: 频闪照片（puck 被弹簧环向右拉，刻度尺 10–90，各位置已量），印刷页 p.323 下部通栏；图题全文：19-7 The flash photograph shows the puck being pulled to the right. The light flashes were separated by 10/24 sec. A constant force was applied by keeping the loop extension constant. The displacement of the puck in each interval marked on the photograph has been measured and appears in Table 1.
-#todofig("19-7")[The flash photograph shows the puck being pulled to the right. The light flashes were separated by $10/24$ sec. A constant force was applied by keeping the loop extension constant. The displacement of the puck in each interval marked on the photograph has been measured and appears in Table 1.]
+// 图来源：扫描裁剪 p.323
+#fig("19-7", image("/books/pssc-physics-2e/figures/fig19-7.png", width: 100%))[The flash photograph shows the puck being pulled to the right. The light flashes were separated by $10/24$ sec. A constant force was applied by keeping the loop extension constant. The displacement of the puck in each interval marked on the photograph has been measured and appears in Table 1.]
 
 Let us call the direction of motion of the puck the positive direction and label it as an $x$ axis. Clearly, in each time interval the displacement, $Delta x$, of the puck increased. Therefore, the average velocity $v = (Delta x)/(Delta t)$ increased (to the right) in each time interval. By measuring the successive displacements, we can establish quantitatively how the average velocity changed. As the caption under Table 1 shows, in each $10/24$ second after the motion started, the average velocity increased by about 5.8 cm/sec, a constant amount within the limits of accuracy of our experiment. Dividing the change of 5.8 cm/sec by the time interval of $10/24$ sec, we see that the average velocity changed at the constant rate of 14 cm/sec². Since the average velocity changed at a constant rate throughout the motion, we can safely assume that the instantaneous velocity also changed at the same constant rate. Therefore, the change of $v$ in any interval of time $Delta t$ is
 
@@ -130,7 +140,8 @@ where the velocities are measured in cm/sec and the times are measured in second
 ]
 
 // FIG 19-8: 照片（puck 上挂两个相同弹簧环，斜置刻度带 30/40/50，示两倍力），印刷页 p.324 左栏下部；图题全文：19-8 To apply twice the original force, we attach two identical loops to the puck.
-#todofig("19-8")[To apply twice the original force, we attach two identical loops to the puck.]
+// 图来源：扫描裁剪 p.324
+#fig("19-8", image("/books/pssc-physics-2e/figures/fig19-8.png", width: 100%))[To apply twice the original force, we attach two identical loops to the puck.]
 
 The particular value 14 cm/sec² occurs in this experiment because we pulled with a particular force on a particular object. When we pull with other forces or pull on other objects, we usually obtain other values of the proportionality factor. But all experiments like the one just described show that under influence of a constant force the velocity changes in direct proportion to the time the force acts.
 
@@ -174,7 +185,8 @@ We have used this procedure to put a doubled force on the same puck as before. T
 ]
 
 // FIG 19-9: 频闪照片（同一 puck 受两倍力加速，刻度尺 10–90），印刷页 p.325 下部通栏；图题全文：19-9 The puck used in the first experiment is accelerated by twice the force used before. The interval between flashes is again 10/24 second.
-#todofig("19-9")[The puck used in the first experiment is accelerated by twice the force used before. The interval between flashes is again $10/24$ second.]
+// 图来源：扫描裁剪 p.325
+#fig("19-9", image("/books/pssc-physics-2e/figures/fig19-9.png", width: 100%))[The puck used in the first experiment is accelerated by twice the force used before. The interval between flashes is again $10/24$ second.]
 
 Further experiments show that this result is general. Whenever we double the force on a given object, we double the rate at which its velocity changes. Moreover, if we make the force three times as large by putting three identical loops side by side, we triple the rate at which the velocity changes. From many measurements of this kind we conclude that the change in velocity of a body in a given time interval is proportional to the force $F$ that acts on the body.
 
@@ -217,7 +229,8 @@ What, then, do we know about inertial mass? It increases in proportion to the am
 The properties of inertial mass remind us of the properties of mass as measured on a balance (Chapter 7). When a balance is in equilibrium we say that we have equal masses on each side. The masses thus measured are called _gravitational_ masses because at equilibrium the gravitational pull of the earth on each mass is the same. Actually the earth is not important; the property we measure is a property of the body alone. The balance works just as well at the top of a mountain, where the pull of the earth on each object is weaker. It would work as well on the moon, where the masses we compare would be pulled still more weakly. The only important thing in measuring gravitational mass is that we compare gravitational pulls on the objects when they are in the same place in relation to the other pieces of matter in the universe.
 
 // FIG 19-10: 线条图／照片（烧瓶内装化学物质，置于 Dry Ice bearing 上的 disc；图中标注 disc on Dry Ice bearing），印刷页 p.327 右栏上部；图题全文：19-10 Apparatus used in an experiment to show that inertial mass does not change in chemical reactions.
-#todofig("19-10")[Apparatus used in an experiment to show that inertial mass does not change in chemical reactions.]
+// 图来源：CeTZ 重绘
+#fig("19-10", fig-19-10())[Apparatus used in an experiment to show that inertial mass does not change in chemical reactions.]
 
 In terms of the measurements by which we determine them the gravitational mass and the inertial mass have no connection. To measure inertial mass we apply a force to an object and find its acceleration. Gravity is irrelevant. On the other hand, when we measure gravitational mass by using a balance in equilibrium under gravitational forces, we do not have any motion and we must have gravitational forces. Two measurements could hardly differ more completely. Nevertheless the properties of the gravitational mass are strikingly similar to those we have just found for inertial mass. The gravitational mass of one substance is proportional to the amount of the substance present. Gravitational masses of any substances add. Gravitational mass is conserved in chemical reactions.
 
@@ -267,17 +280,21 @@ So far we have studied the motion of an object acted on by a single force. What 
 We can also make two identical loops, each stretched the same amount, pull in opposite directions (Fig. 19-11). Then no acceleration takes place. For example, if you and a friend pull equally hard on a book, but in opposite directions, the book does not accelerate. Because they are oppositely directed, the forces on the book add to zero. Apparently the net force, the force which changes the motion, is obtained by adding the forces in the same way that we added displacements or vectors in Part I. As far as their effect on the motion is concerned, two forces of equal magnitude and opposite direction just cancel, and one of them can be considered to be the negative of the other.
 
 // FIG 19-11: 频闪照片（Dry Ice puck 两侧弹簧环等大反向拉）、印刷页 p.329 右栏下部；图中标注 $arrow(bold(F))_1$（向左）、$arrow(bold(F))_2$（向右）；图题全文：19-11 Two forces, equal in magnitude but opposite in direction, are acting on a Dry Ice puck. The net force is zero, and the observed acceleration is zero.
-#todofig("19-11")[Two forces, equal in magnitude but opposite in direction, are acting on a Dry Ice puck. The net force is zero, and the observed acceleration is zero.]
+// 图来源：扫描裁剪 p.329
+#fig("19-11", image("/books/pssc-physics-2e/figures/fig19-11.png", width: 100%))[Two forces, equal in magnitude but opposite in direction, are acting on a Dry Ice puck. The net force is zero, and the observed acceleration is zero.]
 
 // p.330
 // FIG 19-12: 线条图（三条水平带箭头线段，示矢量位移式相加）、印刷页 p.330 左栏上部；图中标注 $arrow(bold(F))_1$（向左 1 newton）、$arrow(bold(F))_2$（向右 3 newtons）、$arrow(bold(F))$（合力向右 2 newtons）；图题全文：19-12 A force $arrow(bold(F))_2$ of 3 newtons is acting to the right, and a force $arrow(bold(F))_1$ of 1 newton is acting to the left. Adding them like displacements, we obtain the sum $arrow(bold(F))$ of 2 newtons acting to the right. This is the net force that appears in Newton's law.
-#todofig("19-12")[A force $arrow(bold(F))_2$ of 3 newtons is acting to the right, and a force $arrow(bold(F))_1$ of 1 newton is acting to the left. Adding them like displacements, we obtain the sum $arrow(bold(F))$ of 2 newtons acting to the right. This is the net force that appears in Newton's law.]
+// 图来源：CeTZ 重绘
+#fig("19-12", fig-19-12())[A force $arrow(bold(F))_2$ of 3 newtons is acting to the right, and a force $arrow(bold(F))_1$ of 1 newton is acting to the left. Adding them like displacements, we obtain the sum $arrow(bold(F))$ of 2 newtons acting to the right. This is the net force that appears in Newton's law.]
 
 // FIG 19-13: 照片（Dry Ice puck 受两个成角的等大拉力，沿虚线角平分线加速）、印刷页 p.330 左栏中部；图中标注 $arrow(bold(F))_1$、$arrow(bold(F))_2$ 与虚线；图题全文：19-13 Two forces of equal magnitude act at an angle to each other. The object accelerates along the dotted line bisecting the angle between the directions of the two forces. We conclude that the net force acted along this line.
-#todofig("19-13")[Two forces of equal magnitude act at an angle to each other. The object accelerates along the dotted line bisecting the angle between the directions of the two forces. We conclude that the net force acted along this line.]
+// 图来源：扫描裁剪 p.330
+#fig("19-13", image("/books/pssc-physics-2e/figures/fig19-13.png", width: 100%))[Two forces of equal magnitude act at an angle to each other. The object accelerates along the dotted line bisecting the angle between the directions of the two forces. We conclude that the net force acted along this line.]
 
 // FIG 19-14: 线条图（两力矢量加法，含虚线平行四边形）、印刷页 p.330 左栏下部；图中标注 $arrow(bold(F))_1$、$arrow(bold(F))_2$、$arrow(bold(F))$、$(arrow(bold(F))_2)$；图题全文：19-14 The vector addition of the two forces that are shown in Fig. 19-13. The sum is the net force which determines both direction and magnitude of the acceleration of a given mass.
-#todofig("19-14")[The vector addition of the two forces that are shown in Fig. 19-13. The sum is the net force which determines both direction and magnitude of the acceleration of a given mass.]
+// 图来源：CeTZ 重绘
+#fig("19-14", fig-19-14())[The vector addition of the two forces that are shown in Fig. 19-13. The sum is the net force which determines both direction and magnitude of the acceleration of a given mass.]
 
 In general, when we apply forces on an object in opposite directions, the acceleration of the object is found to be proportional to the sum of the forces taken with the direction included. When a force of 1 newton acts to the left, and a force of 3 newtons pulls to the right on a Dry Ice puck, the puck accelerates to the right in just the way it does when a single force of 2 newtons acts on it. The net force of 2 newtons is the sum of the individual forces taken as indicated in Fig. 19-12. Furthermore, when any number of individual forces act on an object, we find that Newton's law of motion holds and the observed acceleration arises from the net force.
 
@@ -301,7 +318,8 @@ where $arrow(bold(a))$ is the vector acceleration. In the next chapter we shall 
 When we pull an object, we cannot usually be sure that the force we exert is the only force acting on the object (Fig. 19-15).
 
 // FIG 19-15: 线条画（两人隔一门框对拉）、印刷页 p.331 右栏上部；图中标注 $arrow(bold(F))_2$（向左）、$arrow(bold(F))_1$（向右）；图题全文：19-15 The force we exert may not be the only force that is acting.
-#todofig("19-15")[The force we exert may not be the only force that is acting.]
+// 图来源：CeTZ 重绘
+#fig("19-15", fig-19-15())[The force we exert may not be the only force that is acting.]
 
 Sometimes the origin of forces on an object is not immediately apparent, or forces may arise as a result of the motion of the object. For example, the wind pushing on the surface of a balloon can exert a force, and we must pull on the balloon in the opposite direction to prevent it from blowing away. Even if the air is still, when we move the balloon through it, the air gives rise to a force opposing the motion. When the balloon is in motion its acceleration is not given by the force we apply. It is given by the net force. If the net force is zero the acceleration is zero and the balloon moves at constant velocity.
 
@@ -347,7 +365,8 @@ The idea of force as a cause of motion is valuable because it enables us to pred
     #h(1em) (d) Suppose you repeat the experiment, changing only the surface on which the block is pulled. How will the new graph relate to the old one?
 
     // FIG 19-16: 坐标图（纵轴 Acceleration (cm/sec²)，刻度 25/50/75；横轴 Number of Bands，刻度 0/2/4/6/8；直线）、印刷页 p.332 右栏中部；图题全文：19-16 For Problem 11.
-    #todofig("19-16")[For Problem 11.]
+    // 图来源：CeTZ 重绘
+    #fig("19-16", fig-19-16())[For Problem 11.]
 
   + #short-problem("19-4")[In Fig. 19-7, suppose the photograph represented a body moving from right to left. In which direction would the force be acting in this case? (Section 4.)]
 
@@ -370,7 +389,8 @@ The idea of force as a cause of motion is valuable because it enables us to pred
   + The graph in Fig. 19-17 shows the velocity, along a straight line, of an object of mass 2 kg, as a function of time. Plot a graph of the force as a function of time.
 
     // FIG 19-17: 坐标图（纵轴 Velocity (m/sec)，刻度 10/20/30/40/50；横轴 Time (seconds)，刻度 0/4/8/12/16/20）、印刷页 p.333 左栏下部；原书图注无编号前缀，图题全文：For Problem 21.
-    #todofig("19-17")[For Problem 21.]
+    // 图来源：CeTZ 重绘
+    #fig("19-17", fig-19-17())[For Problem 21.]
 
   + A block of mass 3.0 kg is moving along a smooth horizontal surface with a velocity $v_0$ at an instant of time $t = 0$. A force of 18 newtons is applied to this body opposite to the direction of its motion. The force slows the block down to half its original velocity while it moves 9.0 m. \
     #h(1em) (a) How long does it take for this to occur? \
@@ -379,7 +399,8 @@ The idea of force as a cause of motion is valuable because it enables us to pred
   + Consider the two masses $m_1$ and $m_2$ in Fig. 19-18. At time $t = 0$, $m_1$ is at rest and $m_2$ is moving with velocity $v_0$. Is it possible to apply the same constant force (in magnitude and direction) for the same time to both masses to bring them to equal velocity at a given moment? Try to solve this problem by a qualitative argument and then check your conclusion by writing down the necessary equations. Consider all cases: $m_1 < m_2$, $m_1 = m_2$, $m_1 > m_2$.
 
     // FIG 19-18: 示意图（上下两方块 $m_1$、$m_2$，箭头 $arrow(bold(v))_0$ 指向 $m_2$）、印刷页 p.333 右栏上部；图题全文：19-18 For Problem 23.
-    #todofig("19-18")[For Problem 23.]
+    // 图来源：CeTZ 重绘
+    #fig("19-18", fig-19-18())[For Problem 23.]
 
   + You observe an object covering distance in direct proportion to $t^3$, where $t$ is the time elapsed. \
     #h(1em) (a) What conclusion might you draw about the acceleration? Is it constant? Increasing? Decreasing? Zero? \
@@ -401,7 +422,8 @@ The idea of force as a cause of motion is valuable because it enables us to pred
   + Two men and a boy are pulling a boat along a canal. The two men pull with forces $arrow(bold(F))_1$ and $arrow(bold(F))_2$ whose magnitudes and directions are indicated in Fig. 19-19. Find the magnitude and direction of the smallest force which the boy could exert to keep the boat in the middle of the canal.
 
     // FIG 19-19: 线条图（运河 canal 与船，两条绳拉力 F_1 = 400 Newtons、F_2 = 320 Newtons，夹角 60° 与 30°）、印刷页 p.334 右栏上部；图题全文：19-19 For Problem 30.
-    #todofig("19-19")[For Problem 30.]
+    // 图来源：CeTZ 重绘
+    #fig("19-19", fig-19-19())[For Problem 30.]
 
   + #short-problem("19-9")[You have to push with a force of 200 nt to slide a refrigerator across a floor at constant speed. What is the force of friction acting on the refrigerator? (Section 9.)]
 

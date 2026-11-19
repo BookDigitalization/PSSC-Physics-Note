@@ -85,3 +85,59 @@
 - 新增：`books/pssc-physics-2e/notes/ch18-figures-notes.md`（本报告）
 - 临时（均在 `build/agents/plates-18/`）：`pages-raw/`、`pages-grid/`、`pages-literal/`、`g*-*.png`、`f-*.png`、`grid_crop.py`、`crop_color.py`、`replace.py`、`main.typ`、`out.pdf`、`c-*.png`
 - **未改**：`common/`、`main.typ`、`REVISIONS.md`、`CHECKLIST.md`、`TERMINOLOGY.md`、他人章文件、`original/`；未执行 `git add/commit/push`；未编译整书、未写 `build/pssc-physics-2e.pdf`。
+
+---
+
+# ch18 其余 23 幅插图（18-1 … 18-23）重绘/裁剪与核对报告
+
+插图员：第 18 章插图重绘员（fig18c）
+日期：2026-11-18
+范围：`ch18.typ` 中 23 处 `#todofig`（不含 8 幅 `#plate` 图版，图版调用与 plate18-*.png 一律未动）。
+
+## 〇、接手时的状态与一处必要修复
+
+接手时工作树里 23 处 `#todofig` 已被替换为 `#fig(...)`、`ch18-figures.typ` 已建、4 张照片 PNG 已裁；但尚未编译验证、无本批报告。核对发现 `ch18-figures.typ` 的 `res-panel`（Fig. 18-14 用）函数体漏写 `import cetz.draw: *`，导致 `circle(radius: 1.2)` 解析到 Typst 内置 `circle` 而报 `expected length or auto, found float`，编译失败。**本批补上两行 import**（`import "@preview/cetz:0.4.2" as cetz` 与 `import cetz.draw: *`）后编译通过。其余图函数与章文件替换逐字核对，无改写。
+
+## 一、图号、类型与做法
+
+- **CeTZ 矢量重绘（19 幅）**：18-1（两点光源 d/L/screen）、18-2（Young 装置：white light/barrier/S/S1/S2/screen + 波前弧）、18-3（波纹干涉：source/barrier/S1/S2/screen + light/dark/central maximum）、18-4（源远、近平行光到 slits）、18-6（直灯丝源 S/双缝/人眼）、18-8（点源 A/B/C、宽 w、center line、近平行光线、θ、to P）、18-9（sinθ=λ/w、λ 与 1/2λ、outer/first pair）、18-10（sinθ=2λ/w、4 区间、2λ/λ/1/2λ）、18-11（sinθ=3λ/2w、3/2λ/λ/1/2λ）、18-12（sinc² 单缝衍射强度曲线）、18-14（分辨率两面板 (a)/(b)、S1/S2/pinhole/I1/I2）、18-16/17/18/19（薄膜反射光 1、2，膜厚 λ、λ/4、λ/2）、18-20/21（透射光 a 与两次反射光 b）、18-22（Problem 6：光源/单缝/60 cm/虚像/玻璃板/眼）、18-23（Problem 12：光斜穿单缝、less than 90°/眼）。图中文字、字母、数字、分数一律真文字；样式只用 `common/series.typ` 导出的 `fig-canvas`/`fig-ink`/`fig-stroke`/`fig-thin-stroke`/`fig-font-size`。
+- **灰度位图裁剪（4 幅）**：18-5、18-7、18-13、18-15，均存 `figures/fig18-*.png`，灰度、未二值化。
+
+## 二、照片裁剪页码与 rect（200 dpi 整页像素）
+
+| 图号 | 内容 | 印刷页 | rect (@200dpi) |
+|---|---|---|---|
+| 18-5 | 红光双缝竖条纹 | p.300 | `246,1774,879,1946` |
+| 18-7 | 波纹槽两幅（上衍射/下点源干涉） | p.302 | `980,195,1615,1248` |
+| 18-13 | 双宽缝干涉/衍射条纹 | p.305 | `1014,646,1641,832` |
+| 18-15 | 三张竖排透镜衍射图样（分辨率递增） | p.307 | `248,621,880,1859` |
+
+## 三、逐图核对结论
+
+- 19 幅 CeTZ 图逐一与扫描页对照（渲染 PNG 与原书 p.296–p.313）：点源/光路/薄膜光线方向、A/B/C、w、θ、λ、1/2λ、1/4λ、3/2λ、2λ、区间 1/2/3/4、central maximum、light/dark 等标注齐全、走向正确；sinc² 曲线中央主极大＋递减旁极大正确；18-14 两面板 (a) 可分辨/(b) 重叠不可分辨正确。未见出界、断裂、文字缺失或遮挡。
+- 18-8 的 θ 弧线与 θ 字符相对位置略分离（字符在虚线顶端、弧线在下方），属示意重绘的轻微位置差，标注本身齐全、内容无误，不影响核对。
+- 4 张裁剪 PNG 逐张 ViewImage：只剩目标图像，主体完整，无正文/图号/图注/相邻图混入，灰度层次保留。
+- **看不清的数字：本次 23 幅中无**，无需 `#unclear`，无凭常识补数。
+
+## 四、单章编译结果
+
+- 入口 `build/agents/fig18c/main.typ`：`#import "/common/series.typ": *` / `#show: series` / `#counter(heading).update(17)` / `#include ".../ch18.typ"`。
+- `typst compile build/agents/fig18c/main.typ build/agents/fig18c/out.pdf --root . --font-path fonts --ignore-system-fonts` → **exit 0，stdout/stderr 均为空：无错误、无警告**。
+- PNG 导出 `c-{p}.png`（ppi 110，34 页）exit 0。图分布：18-1 p6、18-2 p7、18-3 p8、18-4 p10、18-5 p12、18-6 p13、18-7 p15、18-8 p16、18-9/18-10/18-11 p17-18、18-12 p19、18-13/18-14 p20-21、18-15 p22、18-16/18-17 p26、18-18/18-19 p27、18-20 p28、18-21 p29、18-22/18-23 p32；8 幅图版位置与上一批报告一致、未受影响。
+
+## 五、文本层（真文字）硬检查
+
+对整章 PDF 文本层搜索图内标注：`white light`、`barrier`、`screen`、`central maximum`、`point sources`、`pinhole`、`to P`、`center line`、`straight filament source`、`glass plate`、`virtual image of slit`、`light source`、`less than` —— **全部命中**，确认为真文字而非位图。图中数学标注（λ、θ、分数）为 Typst 数学排版。
+
+## 六、障碍与说明
+
+1. `res-panel` 漏 import 的编译错误已修复（见〇节），已记于此供主会话知悉；修复只涉及 `ch18-figures.typ` 加两行 import，不改任何图内容或文案。
+2. Git Bash 再次出现 `fatal error - add_item ... failed`（运行 locate 脚本时），按 `pitfalls.md` 改 PowerShell 跑同一条 `uv run` 正常，文件未受影响；`typst compile` 已在 PowerShell 下完成。
+3. 全程未改 `common/`、`main.typ`、其它章文件、`original/`；未执行 `git add/commit/push`；未编译整书、未写 `build/pssc-physics-2e.pdf`。
+
+## 改动文件清单（本批）
+
+- 修改：`books/pssc-physics-2e/chapters/ch18.typ`（23 处 todofig→fig，上一批已完成，本批核对确认），`books/pssc-physics-2e/figures/ch18-figures.typ`（补 `res-panel` 两行 import）。
+- 核对（未再改动）：`figures/fig18-5.png`、`fig18-7.png`、`fig18-13.png`、`fig18-15.png`。
+- 临时（均在 `build/agents/fig18c/`）：`main.typ`、`out.pdf`、`c-*.png`、`pages/`（p.296–304 扫描）、`locate.py`、`locate2.py`。
+- 本追加段落：本文件。

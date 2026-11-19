@@ -1,5 +1,6 @@
 = Work and Kinetic Energy
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/ch23-figures.typ": *
 
 // 本章脚注原书用 * 编号（同 ch21 的处理）。
 #set footnote(numbering: "*")
@@ -39,22 +40,22 @@ If we put the brakes on and turn off the engine, the car stops and thereafter no
 But energy can be taken from fuel without doing a useful job. We can disengage the cable from the engine and let the engine run, burning fuel even though it is not pulling the car up the mountain. The fuel gives energy to the motion of the pistons, moving them through distances with forces opposite to those of friction. In this way, energy goes into heating the engine. Energy is still being transferred from fuel to other forms and places though none is used to do the job of lifting the car. Even when the engine is pulling the cable car up the mountain, some of the fuel's energy does these other things. The amount of fuel actually burned may differ from trip to trip—for example, if the pistons are poorly lubricated on one trip, more fuel will be used. Correcting for these effects, however, we find that the fuel used for the job of lifting the cable car is always the same.
 
 // FIG 23-1: 线条插画（钢笔画山地与两辆缆车，缆索上标力矢量 "2 F"），印刷页 p.404 下部跨全宽；原书图题全文：23-1 Pulling two cable cars up the mountain requires twice the fuel needed to haul up one; the force is doubled also. Thus we see that the work must be proportional to the force.
-#todofig("23-1")[Pulling two cable cars up the mountain requires twice the fuel needed to haul up one; the force is doubled also. Thus we see that the work must be proportional to the force.]
+#fig("23-1", image("/books/pssc-physics-2e/figures/fig23-1.png", width: 100%))[Pulling two cable cars up the mountain requires twice the fuel needed to haul up one; the force is doubled also. Thus we see that the work must be proportional to the force.]
 
 // p.405
 // FIG 23-2: 线条插画（钢笔画山地与缆车，缆索标 d、2 d 及力矢量 F），印刷页 p.405 上部跨全宽；原书图题全文：23-2 It takes twice as much fuel to pull the cable car to the top of the mountain as it does to pull it up halfway. Work is therefore proportional to the distance moved.
-#todofig("23-2")[It takes twice as much fuel to pull the cable car to the top of the mountain as it does to pull it up halfway. Work is therefore proportional to the distance moved.]
+#fig("23-2", image("/books/pssc-physics-2e/figures/fig23-2.png", width: 100%))[It takes twice as much fuel to pull the cable car to the top of the mountain as it does to pull it up halfway. Work is therefore proportional to the distance moved.]
 
 == More About the Definition of Work
 
 We developed the definition of work as force times distance from the example of a cable pulling a car which moved along the direction of the pull. When the force is in the direction of motion, there is a transfer of energy: work is done. On the other hand, there is no energy transfer when we exert a force on a body perpendicular to the direction of its motion. For example, consider a stone whirling around on the end of a string which is tied to a rigid post (Fig. 23-3). The stone moves around and around without changing speed. Time and time again it comes to the same place moving at the same speed; and its energy, also, is unchanged. At the other end of the string, the post remains motionless. It burns no fuel, and transfers no energy to the string. Therefore, the string neither gives nor receives energy; so its pull does no work.
 
 // FIG 23-3: 线条图（石块系于绳端绕刚性立柱旋转，标注力矢量 F），印刷页 p.405 右栏；原书图题全文：23-3 A stone at the end of a string is whirling around a post. The string is attached to a frictionless bearing on the post. No work is done transferring energy to the stone because there is no component of force in the direction of the stone's motion.
-#todofig("23-3")[A stone at the end of a string is whirling around a post. The string is attached to a frictionless bearing on the post. No work is done transferring energy to the stone because there is no component of force in the direction of the stone's motion.]
+#fig("23-3", fig-23-3())[A stone at the end of a string is whirling around a post. The string is attached to a frictionless bearing on the post. No work is done transferring energy to the stone because there is no component of force in the direction of the stone's motion.]
 
 // p.406
 // FIG 23-4: 线条图（水平面上质量 m 由静止受力移动距离 x，标注力矢量 F、v = 0、E_K = 0，及 E_K = mv²/2 = Fx），印刷页 p.406 上部跨全宽；原书图题全文：23-4 A force F (带矢量箭头) is exerted on a mass m, which moves a distance x starting from rest. The energy transferred to m is Fx, equal to mv²/2, which we call the kinetic energy of the body.
-#todofig("23-4")[A force $arrow(bold(F))$ is exerted on a mass $m$, which moves a distance $x$ starting from rest. The energy transferred to $m$ is $F x$, equal to $m v^2 / 2$, which we call the kinetic energy of the body.]
+#fig("23-4", fig-23-4())[A force $arrow(bold(F))$ is exerted on a mass $m$, which moves a distance $x$ starting from rest. The energy transferred to $m$ is $F x$, equal to $m v^2 / 2$, which we call the kinetic energy of the body.]
 
 What happens if we pull with a force at some other angle to the motion? Then the force has a component in the direction of motion, and this component speeds up the stone. After that, because it is moving faster, the stone can do more work pulling something as it comes to rest. It therefore has more energy. The component of force in the direction of motion has done work on the stone, transferring energy of motion to it.
 
@@ -105,7 +106,7 @@ If the force continually changes during the motion (as in Fig. 23-5, for instanc
 If a mass $m$ is moving with speed $v$, its kinetic energy is $m v^2 / 2$. This amount of energy had to be transferred to it to accelerate it from rest to the speed $v$. When a force acts on the mass to slow it down, the kinetic energy decreases.
 
 // FIG 23-5: 线条图（力—位移曲线下的许多小矩形，纵轴 Force、横轴 Position x，标注 x₁、x₂、Δx_A、Δx_B、Δx_C、F_A、F_B、F_C），印刷页 p.407 右栏上部；原书图题全文：23-5 If a force changes in magnitude but is always in the direction of a body's motion, the total work it does can be calculated by taking the sum of the areas of the many small rectangles with base Δx and height F. When the body moves from x₁ to x₂, the total work is represented by the shaded area. It gives the total change in mv²/2.
-#todofig("23-5")[If a force changes in magnitude but is always in the direction of a body's motion, the total work it does can be calculated by taking the sum of the areas of the many small rectangles with base $Delta x$ and height $F$. When the body moves from $x_1$ to $x_2$, the total work is represented by the shaded area. It gives the total change in $m v^2 / 2$.]
+#fig("23-5", fig-23-5())[If a force changes in magnitude but is always in the direction of a body's motion, the total work it does can be calculated by taking the sum of the areas of the many small rectangles with base $Delta x$ and height $F$. When the body moves from $x_1$ to $x_2$, the total work is represented by the shaded area. It gives the total change in $m v^2 / 2$.]
 
 Energy is transferred from kinetic energy of the mass to energy in the system that exerts the retarding force. The work $F_x Delta x$, when the force $F_x$ retards the motion, measures the energy coming out of the moving mass as it slows down. By using the same reasoning as above, we see that if the body has $m v^2 / 2$ kinetic energy, it can do just that amount of work before coming to rest, no matter how it is slowed down.
 
@@ -117,7 +118,7 @@ So far we have examined what happens when one object gains or loses kinetic ener
 
 // p.408
 // FIG 23-6: 照片（台球碰撞的多重闪光照片，黑底、上方刻度尺），印刷页 p.408 上部跨全宽，图题印于左栏；原书图题全文：23-6 A multiple-flash photograph of a collision between two billiard balls, each of mass 173 gm. The interval between flashes was 1/30 sec. The dotted ball came in from the left and struck the unmarked ball at rest. The unmarked ball appears whiter where it was at rest and was photographed during several flashes.
-#todofig("23-6")[A multiple-flash photograph of a collision between two billiard balls, each of mass 173 gm. The interval between flashes was $1 / 30$ sec. The dotted ball came in from the left and struck the unmarked ball at rest. The unmarked ball appears whiter where it was at rest and was photographed during several flashes.]
+#fig("23-6", image("/books/pssc-physics-2e/figures/fig23-6.png", width: 100%))[A multiple-flash photograph of a collision between two billiard balls, each of mass 173 gm. The interval between flashes was $1 / 30$ sec. The dotted ball came in from the left and struck the unmarked ball at rest. The unmarked ball appears whiter where it was at rest and was photographed during several flashes.]
 
 We believe that energy transferred to the object comes from somewhere, and energy transferred from it goes somewhere. For example, when one ball hits another at rest, the first ball transfers energy to the second one. Figure 23-6 shows a flash photo of a billiard-ball collision. By measuring the distances the balls move between flashes, we can find the kinetic energy of the ball with the dot as it came in from the left; we can find its kinetic energy after collision as it went off more slowly to the lower right, and we can also find the kinetic energy of the dotless ball after the collision set it in motion toward the upper right. We find that the kinetic energy lost by the dotted ball is almost exactly equal to that gained by the other ball.
 
@@ -128,7 +129,7 @@ To make a simple preliminary study of collisions and energy we shall study an ar
 Suppose the collision takes place along a line (Fig. 23-8). Moving along this line with velocity $v_1$, the mass $m_1$ approaches the mass $m_2$ which is at rest. Nothing happens until $m_1$ gets to the distance $d$ away from $m_2$. From then on, however, $m_2$ is pushed forward with force $F$, and $m_1$ is pushed backward just as hard. Consequently $m_2$ speeds up while $m_1$ slows down. Because $m_1$ is moving and $m_2$ standing still
 
 // FIG 23-7: 线条图（力—分离距离矩形图，纵轴 Force、横轴 Separation，标注 F 与 d），印刷页 p.408 右栏下部；原书图题全文：23-7 The graph of the magnitude of the interaction forces between two bodies. The force is zero when the separation s is more than d, and a constant value F when the masses are closer together than d.
-#todofig("23-7")[The graph of the magnitude of the interaction forces between two bodies. The force is zero when the separation $s$ is more than $d$, and a constant value $F$ when the masses are closer together than $d$.]
+#fig("23-7", fig-23-7())[The graph of the magnitude of the interaction forces between two bodies. The force is zero when the separation $s$ is more than $d$, and a constant value $F$ when the masses are closer together than $d$.]
 
 // p.409
 when the repulsion sets in, the masses continue to get closer together for a while. But soon they reach a stage when they are as close as they will get and are moving along with the same velocity. (If $m_1$ were still going faster it would still be gaining on $m_2$; and if $m_2$ were going faster, the masses would be separating.) Still pushed apart by $F$, $m_2$ continues to speed up and $m_1$ to slow down. The masses therefore separate until eventually they are $d$ apart again. Then, because they are getting farther apart, the force falls to zero, and they continue their further motion without changes in velocity. The collision is over, with $m_1$ and $m_2$ now moving with definite energies that no longer change.
@@ -136,10 +137,10 @@ when the repulsion sets in, the masses continue to get closer together for a whi
 For this collision with a steplike force, we can calculate the details of the motion of each mass. This we have done, using Newton's law, for masses such that $m_1 = 3 m_2$; and we constructed Fig. 23-8 in this way. But we do not need to go through the details of calculating the motion to find out whether the transfer of kinetic energy from $m_1$ is the same as the transfer of kinetic energy to $m_2$. Because the force has the constant value $F$ during the interaction, the energy transferred into kinetic energy of $m_2$ is $F$ times the distance that $m_2$ moves during the collision. Also, the kinetic energy transferred from $m_1$ is $F$ times the distance $m_1$ moves during the collision ($m_1$ loses kinetic energy because the force on it opposes the motion). We can show that the kinetic energy lost by $m_1$ is just the amount gained by $m_2$ if we show that $m_1$ and $m_2$ move the same distance during the collision. To see that, look at Fig. 23-9. There we show the
 
 // FIG 23-8: 线条图（两质量沿直线相互作用的多重闪光位置图，纵轴 Time −2…12、横轴 Position，标注 m₁、v₁、m₂、v₂、d、interaction starts、interaction stops），印刷页 p.409 上部跨全宽；原书图题全文：23-8 The positions and velocities of two masses m₁ and m₂ as they interact along a line, with the force shown in Fig. 23-7. The masses are shown at equal time intervals. Mass m₁ comes in from the left. When the distance between masses is less than d, m₁ slows down and m₂ speeds up from rest. After 10 time intervals, in this particular case, the separation is again greater than d; the force drops to zero; and the two masses move apart with constant velocities. The gain in kinetic energy of m₂ over the whole interaction is equal to the loss of kinetic energy of m₁.
-#todofig("23-8")[The positions and velocities of two masses $m_1$ and $m_2$ as they interact along a line, with the force shown in Fig. 23-7. The masses are shown at equal time intervals. Mass $m_1$ comes in from the left. When the distance between masses is less than $d$, $m_1$ slows down and $m_2$ speeds up from rest. After 10 time intervals, in this particular case, the separation is again greater than $d$; the force drops to zero; and the two masses move apart with constant velocities. The gain in kinetic energy of $m_2$ over the whole interaction is equal to the loss of kinetic energy of $m_1$.]
+#fig("23-8", fig-23-8())[The positions and velocities of two masses $m_1$ and $m_2$ as they interact along a line, with the force shown in Fig. 23-7. The masses are shown at equal time intervals. Mass $m_1$ comes in from the left. When the distance between masses is less than $d$, $m_1$ slows down and $m_2$ speeds up from rest. After 10 time intervals, in this particular case, the separation is again greater than $d$; the force drops to zero; and the two masses move apart with constant velocities. The gain in kinetic energy of $m_2$ over the whole interaction is equal to the loss of kinetic energy of $m_1$.]
 
 // FIG 23-9: 线条图（相互作用起点与终点两质量位置的上下两条线，标注 d、distance m₁ moves、distance m₂ moves、interaction starts、interaction stops），印刷页 p.409 右栏下部；原书图题全文：23-9 The positions of m₁ and m₂ at the beginning (top line) and the end (bottom line) of the interaction in Fig. 23-8. The scale here has been reduced. Comparing the two lines, d plus the distance m₂ moves is equal to d plus the distance m₁ moves. Thus m₁ and m₂ move the same distance during the interaction.
-#todofig("23-9")[The positions of $m_1$ and $m_2$ at the beginning (top line) and the end (bottom line) of the interaction in Fig. 23-8. The scale here has been reduced. Comparing the two lines, $d$ plus the distance $m_2$ moves is equal to $d$ plus the distance $m_1$ moves. Thus $m_1$ and $m_2$ move the same distance during the interaction.]
+#fig("23-9", fig-23-9())[The positions of $m_1$ and $m_2$ at the beginning (top line) and the end (bottom line) of the interaction in Fig. 23-8. The scale here has been reduced. Comparing the two lines, $d$ plus the distance $m_2$ moves is equal to $d$ plus the distance $m_1$ moves. Thus $m_1$ and $m_2$ move the same distance during the interaction.]
 
 // p.410
 positions of the masses when the interaction starts and when it stops. Notice that $d$ plus the distance $m_2$ moves during the interaction (top line) is equal to $d$ plus the distance $m_1$ moves (bottom line). Consequently the distances moved by $m_1$ and by $m_2$ are the same during the complete interaction. The force times distance moved during the collision is therefore equal and opposite for the two masses; and as we anticipated, the kinetic energy from $m_1$ just goes into kinetic energy of $m_2$.
@@ -169,11 +170,11 @@ For example, in Fig. 23-11 as the separation changes from $s$ to $s + Delta s$, 
 The result $Delta E_K("tot") = F Delta s$ is just what we need. It shows that the change in the total kinetic energy in any interval depends only on the force of interaction and the change of separation that takes place. These were the only quantities that entered our calculations. We never have to say where the masses are with
 
 // FIG 23-10: 线条图（短时间间隔起止两质量位置上下两条线，标注 s、Δx₁、Δx₂、Δs、s + Δs、at the beginning of interval、at the end of interval），印刷页 p.410 右栏下部；原书图题全文：23-10 During a short time interval, while m₁ and m₂ interact, Δx₁ is the distance m₁ moves and Δx₂ is the distance m₂ moves. The original separation between m₁ and m₂ is s, and s + Δs is the separation at the end of the interval. Therefore Δs is the change in the separation. Comparing the top line of the figure with the bottom line, we see that s + Δx₂ = Δx₁ + (s + Δs). Then, subtracting (Δx₁ + s) from both sides, we get the result Δx₂ − Δx₁ = Δs.
-#todofig("23-10")[During a short time interval, while $m_1$ and $m_2$ interact, $Delta x_1$ is the distance $m_1$ moves and $Delta x_2$ is the distance $m_2$ moves. The original separation between $m_1$ and $m_2$ is $s$, and $s + Delta s$ is the separation at the end of the interval. Therefore $Delta s$ is the change in the separation. Comparing the top line of the figure with the bottom line, we see that $s + Delta x_2 = Delta x_1 + (s + Delta s)$. Then, subtracting $(Delta x_1 + s)$ from both sides, we get the result $Delta x_2 - Delta x_1 = Delta s$.]
+#fig("23-10", fig-23-10())[During a short time interval, while $m_1$ and $m_2$ interact, $Delta x_1$ is the distance $m_1$ moves and $Delta x_2$ is the distance $m_2$ moves. The original separation between $m_1$ and $m_2$ is $s$, and $s + Delta s$ is the separation at the end of the interval. Therefore $Delta s$ is the change in the separation. Comparing the top line of the figure with the bottom line, we see that $s + Delta x_2 = Delta x_1 + (s + Delta s)$. Then, subtracting $(Delta x_1 + s)$ from both sides, we get the result $Delta x_2 - Delta x_1 = Delta s$.]
 
 // p.411
 // FIG 23-11: 线条图（力—分离矩形图，纵轴 Force、横轴 Separation，标注 F、s、s + Δs、d、Δs 及阴影条），印刷页 p.411 左栏上部；原书图题全文：23-11 When the separation changes from s to s + Δs, the change in the total kinetic energy is given by the shaded area.
-#todofig("23-11")[When the separation changes from $s$ to $s + Delta s$, the change in the total kinetic energy is given by the shaded area.]
+#fig("23-11", fig-23-11())[When the separation changes from $s$ to $s + Delta s$, the change in the total kinetic energy is given by the shaded area.]
 
 respect to any other objects. Also, it does not matter what the interaction force may be at some other separation. Consequently, the force that acts at other separations need not have the same value that it has in the interval we just considered. It is for this reason that we shall be able to apply our results to collisions in which the force of interaction depends in any way on the separation alone. We shall see how to use $Delta E_K("tot") = F Delta s$ for such forces in the next section. We shall use this equation to show the conservation of kinetic energy in the simple collision we studied in the last section.
 
@@ -214,14 +215,14 @@ We shall now show that the total kinetic energy at the end of a collision is the
 We can now apply the result $Delta E_K("total") = F Delta s$ to any force of interaction which depends on the separation alone—for example, the force illustrated in Fig. 23-12 (a). Let us assume that this is a repulsive force. Consider for a moment what happens to the total kinetic energy when the separation of the two bodies decreases by the $Delta s$ shown in Fig. 23-12 (b). The force is almost constant; and $F Delta s$, represented by the shaded area, gives the decrease of the total kinetic energy. On the other hand, for the same separation, if the two bodies move apart by $Delta s$, their total kinetic energy increases by the same amount, $F Delta s$. We see then (Fig.
 
 // FIG 23-12a: 线条图（力—分离曲线，标注 Range of interaction、Force、Separation），印刷页 p.412 右栏上部；原书图题全文：23-12a The graph of a force which is a function of the separation of two bodies. The force is zero beyond the range of interaction.
-#todofig("23-12a")[The graph of a force which is a function of the separation of two bodies. The force is zero beyond the range of interaction.]
+#fig("23-12a", fig-23-12a())[The graph of a force which is a function of the separation of two bodies. The force is zero beyond the range of interaction.]
 
 // FIG 23-12b: 线条图（力—分离曲线，阴影条标注 F 与 Δs），印刷页 p.412 右栏中部；原书图题全文：23-12b During an interaction, when the separation changes by Δs, the kinetic energy E_K changes by FΔs — the shaded area under the curve.
-#todofig("23-12b")[During an interaction, when the separation changes by $Delta s$, the kinetic energy $E_K$ changes by $F Delta s$ — the shaded area under the curve.]
+#fig("23-12b", fig-23-12b())[During an interaction, when the separation changes by $Delta s$, the kinetic energy $E_K$ changes by $F Delta s$ — the shaded area under the curve.]
 
 // p.413
 // FIG 23-13: 线条图（力—分离曲线下的阴影面积，横轴标 s），印刷页 p.413 左栏上部；扫描左缘裁切使图号印作 "3-13"，据图号序列还原为 23-13；原书图题全文：23-13 If two bodies approach each other from a long distance to a separation s, they lose a total amount of kinetic energy equal to the shaded area under the curve. When they move apart again, they regain the same amount of kinetic energy provided only that the force as a function of separation is the same on the way out as on the way in.
-#todofig("23-13")[If two bodies approach each other from a long distance to a separation $s$, they lose a total amount of kinetic energy equal to the shaded area under the curve. When they move apart again, they regain the same amount of kinetic energy provided only that the force as a function of separation is the same on the way out as on the way in.]
+#fig("23-13", fig-23-13())[If two bodies approach each other from a long distance to a separation $s$, they lose a total amount of kinetic energy equal to the shaded area under the curve. When they move apart again, they regain the same amount of kinetic energy provided only that the force as a function of separation is the same on the way out as on the way in.]
 
 23-13) that as two interacting masses move closer together from large separation to separation $s$ they lose all the kinetic energy represented by the area under the $F$ versus $s$ curve. Then, in going apart again, they gain back all the kinetic energy represented by the same area. At the end of the interaction they have the same kinetic energy as at the beginning, provided only that the force as a function of separation is the same when the masses go apart as it was when they came together. We have now extended our theorem of the conservation of kinetic energy over a completed collision to apply to any interaction in which the force depends only on the separation. An interaction of this kind is called an elastic interaction or an _elastic collision_.
 
@@ -323,7 +324,7 @@ Sometimes visible masses (particles whose tracks we can see) collide with partic
   In this equation we can replace $m_N$ by $14 m_p$ because, as we know, the mass of nitrogen is 14 atomic mass units and that of hydrogen is about 1 amu. (See Chapter 8.) After replacing $m_N$ by $14 m_p$, we divide the first equation by the second one. This eliminates
 
   // FIG 23-14: 示意图（查德威克实验装置：Po 源、Be 靶、α particles、invisible particles 虚线束、右侧氢或其他原子靶标 H、protons or other nuclei，灰底），印刷页 p.415 右栏框内上部；原书图题全文：23-14 Diagram of Chadwick's apparatus.
-  #todofig("23-14")[Diagram of Chadwick's apparatus.]
+  #fig("23-14", fig-23-14())[Diagram of Chadwick's apparatus.]
 
   the unknown velocity $v$ of the invisible particle with the result:
 
@@ -366,7 +367,7 @@ where $F_x$ is the component of the net force along the direction of motion.
 In physical language each force represents the push or pull of some outside agency on the moving body. If the force is in the direction of motion, the work done by this force represents the transfer of energy from the outside agency
 
 // FIG 23-15: 线条图（滑块在桌面上以速度 v 滑动，左下箭头标 F_m、右上箭头标 v、圈注 ① 与 ②、桌面右下箭头标 F_t），印刷页 p.416 右栏下部；原书图题全文：23-15 A mass is sliding along an ordinary table with speed v. A horizontal frictional force F_m acts in region 1 on the lower surface of the mass, taking kinetic energy out of it. The loss of E_K is measured by the work done as the mass moves, slowing down as a result of this frictional force. A frictional force F_t on the table is exerted in region 2 on the surface of the table; it does no work, since the table does not move. The table gains no E_K. Where has this energy gone? Apparently it accumulates in the region of contact around 1 and 2, where we observe an increase in temperature.
-#todofig("23-15")[A mass is sliding along an ordinary table with speed $v$. A horizontal frictional force $F_m$ acts in region 1 on the lower surface of the mass, taking kinetic energy out of it. The loss of $E_K$ is measured by the work done as the mass moves, slowing down as a result of this frictional force. A frictional force $F_t$ on the table is exerted in region 2 on the surface of the table; it does no work, since the table does not move. The table gains no $E_K$. Where has this energy gone? Apparently it accumulates in the region of contact around 1 and 2, where we observe an increase in temperature.]
+#fig("23-15", fig-23-15())[A mass is sliding along an ordinary table with speed $v$. A horizontal frictional force $F_m$ acts in region 1 on the lower surface of the mass, taking kinetic energy out of it. The loss of $E_K$ is measured by the work done as the mass moves, slowing down as a result of this frictional force. A frictional force $F_t$ on the table is exerted in region 2 on the surface of the table; it does no work, since the table does not move. The table gains no $E_K$. Where has this energy gone? Apparently it accumulates in the region of contact around 1 and 2, where we observe an increase in temperature.]
 
 /* p.417 */to the moving body. If the force is opposite to the direction of motion, the transfer is from the moving body to the outside agency. The net result of the whole process will depend on whether the resultant force is in the direction of motion or opposite to it. In the first case more energy is transferred to the moving body than is taken from it. In the second case more energy is taken out of the moving body than is supplied to it. In this way we can generalize the results of this chapter to apply to as many bodies or as many external forces as are present in a complex situation.
 
@@ -381,7 +382,7 @@ To what is the energy transferred? There is an equal and opposite force exerted 
 It is, however, common observation that the surfaces of the mass and of the table which have been in contact become warm. The energy taken out of the moving mass is associated with this increase in temperature. We can already get some idea of the connection between this temperature increase and the missing kinetic energy when we recall that the temperature of a gas is proportional to the average $m v^2$ of its
 
 // FIG 23-16: 点绘插画（橡皮泥球落地非弹性碰撞三阶段：左下落箭头、压扁形变、右上反弹箭头，灰底），印刷页 p.417 右栏上部；原书图题全文：23-16 An inelastic collision. The interaction begins when the ball of putty comes in contact with the floor. The ball is permanently deformed by the interaction and, on the rebound, the interaction ceases before the ball reaches the separation at which the interaction started. As a result, the speed on the rebound is less than the speed at which the ball came in.
-#todofig("23-16")[An inelastic collision. The interaction begins when the ball of putty comes in contact with the floor. The ball is permanently deformed by the interaction and, on the rebound, the interaction ceases before the ball reaches the separation at which the interaction started. As a result, the speed on the rebound is less than the speed at which the ball came in.]
+#fig("23-16", image("/books/pssc-physics-2e/figures/fig23-16.png", width: 100%))[An inelastic collision. The interaction begins when the ball of putty comes in contact with the floor. The ball is permanently deformed by the interaction and, on the rebound, the interaction ceases before the ball reaches the separation at which the interaction started. As a result, the speed on the rebound is less than the speed at which the ball came in.]
 
 molecules (Section 9-5). This means that warming a body, raising its temperature, increases the kinetic energy of its molecular motions. The energy which does not appear as kinetic energy of the motion of the table as a whole may thus be found in the increased energy of motions of the molecules in the warmed regions of the table and the mass.
 
@@ -440,7 +441,7 @@ Even in the course of an elastic collision, the total kinetic energy of the bodi
   + A force of 30 newtons accelerates a 2.0-kg object from rest for a distance of 3.0 meters along a level,
 
     // FIG 23-17: 线条插画三幅 (a)(b)(c)（米尺架在两木块上：整体水平抬起、抬起一端立于一块上、两端分别置于两块上），印刷页 p.419 左栏下部（插在第 11 题句中）；扫描左缘裁切使图号印作 "3-17"，据图号序列还原为 23-17；原书图题全文：23-17 For Problem 5.
-    #todofig("23-17")[For Problem 5.]
+    #fig("23-17", fig-23-17())[For Problem 5.]
 
     frictionless surface; the force then changes to 15 newtons and acts for an additional 2.0 meters. \
     #h(1em)\(a) What is the final kinetic energy of the object? \
@@ -458,7 +459,7 @@ Even in the course of an elastic collision, the total kinetic energy of the bodi
   + A 100-kg mass moves 2.00 meters against a retarding force that increases linearly by 4.00 newtons for every 3.00 meters the mass moves (see Fig. 23-18). If the force is zero at the beginning, how much kinetic energy is lost?
 
     // FIG 23-18: 坐标图（过原点直线，纵轴 Force in Newtons 刻度 0-4、横轴 Distance s in meters 刻度 0-3），印刷页 p.419 右栏中部；原书图题全文：23-18 For Problem 15.
-    #todofig("23-18")[For Problem 15.]
+    #fig("23-18", fig-23-18())[For Problem 15.]
 
   + #short-problem("23-7")[When do we call a collision _elastic_? (Section 7.)]
 
@@ -527,13 +528,13 @@ Even in the course of an elastic collision, the total kinetic energy of the bodi
     #h(1em)\(b) What is the final velocity of the magnet?
 
     // FIG 23-19: 线条图（干冰盘受两力：圆盘右侧两箭头标 F₁ 与 F₂，弧形箭头标 90°），印刷页 p.421 左栏下部；扫描左缘裁切使图号印作 "3-19"，据图号序列还原为 23-19；原书图题全文：23-19 For Problem 29.
-    #todofig("23-19")[For Problem 29.]
+    #fig("23-19", fig-23-19())[For Problem 29.]
 
     // FIG 23-20: 线条图（桌上滑块受与水平虚线成 60° 的力箭头 F），印刷页 p.421 左栏底部；扫描左缘裁切使图号印作 "1-20"，据图号序列还原为 23-20；原书图题全文：23-20 For Problem 30.
-    #todofig("23-20")[For Problem 30.]
+    #fig("23-20", fig-23-20())[For Problem 30.]
 
     // FIG 23-21: 线条插画（桌面上的马蹄形磁铁，钢球沿虚线轨迹滚向磁铁并穿过，右上方另有一小球），印刷页 p.421 右栏上部；原书图题全文：23-21 For Problem 33.
-    #todofig("23-21")[For Problem 33.]
+    #fig("23-21", image("/books/pssc-physics-2e/figures/fig23-21.png", width: 100%))[For Problem 33.]
 
   + What would be the kinetic energy of a 2.0-kg ball moving in a circle of 1.0-m radius 300 times per minute? What would the kinetic energy be if the ball were split into four equal parts, each 90° apart on the circle, with the same motion as before? Would the kinetic energy change if the 2.0-kg ball were formed into a continuous ring 2.0 m in diameter turning at the same rate?
 ]

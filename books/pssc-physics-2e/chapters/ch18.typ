@@ -1,5 +1,6 @@
 = Light Waves
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/ch18-figures.typ": *
 
 // p.295
 == Can We See Interference in Light?
@@ -29,7 +30,8 @@ In reality, when we try the experiment we have just described we do not see an i
 Does our failure to observe an interference pattern prove that the wave model of light is a failure? Not necessarily. On the basis of the evidence we have discussed so far, the wave model may have failed, but another explanation is also possible. As we have just mentioned, the interference pattern produced by two sources depends on $lambda$, on $d$, and also on the phase delay $p$. If the phase delay between the sources changes rapidly, the nodal lines and the dark bars on the screen must shift position rapidly. Our eyes cannot follow these rapid shifts, so the screen will appear uniformly bright. In other words, the interference patterns may possibly be produced, but we fail to see them because they move too rapidly.
 
 // FIG 18-1: 线条图（两个点光源 S1、S2 相距 d，屏幕在距离 L 处，标注 screen），印刷页 p.296 左栏；原书图注全文：18-1 This apparatus resembles the setup for producing interference in a ripple tank. But with two separate, ordinary sources of light S1 and S2, we cannot find interference. No pattern appears on the screen. Using the special, phase-locked sources of light called lasers, this arrangement can be made to show a pattern (Section 18-3).
-#todofig("18-1")[This apparatus resembles the setup for producing interference in a ripple tank. But with two separate, ordinary sources of light $S_1$ and $S_2$, we cannot find interference. No pattern appears on the screen. Using the special, phase-locked sources of light called lasers, this arrangement can be made to show a pattern (Section 18-3).]
+// 图来源：CeTZ 重绘（扫描 p.296）
+#fig("18-1", fig-18-1())[This apparatus resembles the setup for producing interference in a ripple tank. But with two separate, ordinary sources of light $S_1$ and $S_2$, we cannot find interference. No pattern appears on the screen. Using the special, phase-locked sources of light called lasers, this arrangement can be made to show a pattern (Section 18-3).]
 
 // p.297
 == Interference of Light Waves: Young's Experiment
@@ -41,11 +43,13 @@ Young's experimental arrangement is shown in Fig. 18-2. He used sunlight passing
 Today we can do this experiment more easily. We replace the sunlight and pinhole source by an incandescent light bulb having a long, straight filament; and we replace the two pinholes in the opaque barrier by two long, narrow slits. The slits must be very close together (about $1/10$ mm apart) and placed with their long dimension parallel to the line filament. Figure 18-3 is an idealized diagram of the wave pattern producing the interference, looking at the line source and slits from above. The similarity to a ripple-tank pattern is very clear. If you hold the page at the level of your eye and sight from the right edge of the figure toward the source, the nodal lines can be seen distinctly. These are regions of no wave disturbance and hence of no light; they have been marked "dark" where they intersect the screen. On the screen, we would see an interference pattern consisting of alternate bright and dark bars of various colors. The bars are parallel to the slits, with a bright one at the center just as predicted by the wave model.
 
 // FIG 18-2: 半色调示意图（横跨双栏：white light / barrier / 源 S / barrier 上的 S1、S2 / screen 上的条纹），印刷页 p.297 下部；原书图注全文：18-2 Young's experiment. The sunlight reaching the screen from the pinholes S1 and S2 all comes through the pinhole S. An interference pattern is visible on the screen.（扫描左缘被裁，编号显示为 3-2，实为 18-2）
-#todofig("18-2")[Young's experiment. The sunlight reaching the screen from the pinholes $S_1$ and $S_2$ all comes through the pinhole $S$. An interference pattern is visible on the screen.]
+// 图来源：CeTZ 重绘（扫描 p.297）
+#fig("18-2", fig-18-2())[Young's experiment. The sunlight reaching the screen from the pinholes $S_1$ and $S_2$ all comes through the pinhole $S$. An interference pattern is visible on the screen.]
 
 // p.298
 // FIG 18-3: 线条图（波纹干涉图：source / barrier / 狭缝 S1、S2 / screen，右侧交替标 light、dark，中央标 central maximum），印刷页 p.298 上部横跨双栏；原书图注全文：18-3 Waves from a line source of light passing through the slits S1 and S2 interfere to give alternate bright and dark bands on a screen. In this idealized diagram, the slit width is less than the wavelength.
-#todofig("18-3")[Waves from a line source of light passing through the slits $S_1$ and $S_2$ interfere to give alternate bright and dark bands on a screen. In this idealized diagram, the slit width is less than the wavelength.]
+// 图来源：CeTZ 重绘（扫描 p.298）
+#fig("18-3", fig-18-3())[Waves from a line source of light passing through the slits $S_1$ and $S_2$ interfere to give alternate bright and dark bands on a screen. In this idealized diagram, the slit width is less than the wavelength.]
 
 A permanent record of the interference pattern produced by this system can be made by putting a camera in place of the white screen to record the result on film. Such a picture is reproduced in Fig. 18-A opposite page 302.
 
@@ -74,7 +78,8 @@ Physicists hope that one day it will be possible to make laser sources of identi
 The photograph in Fig. 18-A (opposite page 302) was taken by letting white light from a small source pass through two closely spaced parallel slits; the light spreading out from the two slits was brought back together again by the lens of a camera to form the interference/* p.300 */ pattern on the photographic film. Notice that the bright bar in the center (called the central maximum) is white, but the edges of the bright bars on the sides are colored.
 
 // FIG 18-4: 半色调示意图/照片（横跨双栏：左侧 source，右侧 slits，中间近平行光线），印刷页 p.299 下部；原书图注无编号前缀，直接以 Because 开头（正文引用作 Fig. 18-4）；图注全文：Because the source is far from the slits, the paths from any atom in the source to the two slits are almost parallel and the distances almost equal.
-#todofig("18-4")[Because the source is far from the slits, the paths from any atom in the source to the two slits are almost parallel and the distances almost equal.]
+// 图来源：CeTZ 重绘（扫描 p.299）
+#fig("18-4", fig-18-4())[Because the source is far from the slits, the paths from any atom in the source to the two slits are almost parallel and the distances almost equal.]
 
 We know that white light is a mixture of all colors, and the colored edges of the bars suggest that different colors are deflected at different angles in the interference pattern. The idea that different colors interfere at different angles implies that the wavelength of light is associated with its color. We already had some reason to suspect an association of color and wavelength when we studied dispersion. Now we can settle the question by further interference experiments. Let us, therefore, look at the interference pattern of light of one color. In Fig. 18-5 we see the interference pattern for red light alone. It is a series of alternating bright and dark bars. The spacing of the bars in the photograph depends on the separation $d$ of the two slits, the distance $L$ from the slits to the photographic plate, and the wavelength of the light. Consequently, when we know the distances $d$ and $L$, the separation of the bars in the photograph tells us the wavelength of the light. As we saw in Section 18-1, the separation $Delta x$ of neighboring dark bars is given by
 
@@ -135,10 +140,12 @@ $ (lambda_("red"))/(lambda_("b-v")) = (6.5 times 10^(-7) "m")/(4.5 times 10^(-7)
 #plate("18-B", image("/books/pssc-physics-2e/figures/plate18-B.png", width: 100%))[Interference patterns of red light and blue-violet light made with exactly the same setup used to make the white light interference pattern in Fig. 18-A.]
 
 // FIG 18-5: 照片（红光干涉条纹，竖条纹），印刷页 p.300 左栏下部；原书图注全文：18-5 Interference pattern produced with red light. This is shown in color in the upper part of Fig. 18-B, opposite page 302.
-#todofig("18-5")[Interference pattern produced with red light. This is shown in color in the upper part of Fig. 18-B, opposite page 302.]
+// 图来源：扫描裁剪 p.300（灰度 PNG，rect 246,1774,879,1946 @200dpi）
+#fig("18-5", image("/books/pssc-physics-2e/figures/fig18-5.png", width: 100%))[Interference pattern produced with red light. This is shown in color in the upper part of Fig. 18-B, opposite page 302.]
 
 // FIG 18-6: 半色调示意图/线条混合（横跨双栏：左侧 straight filament source 标 S，右侧人用手指看狭缝），印刷页 p.301 上部；原书图注全文：18-6 Observing a two-slit interference pattern. The lens of your eye brings the light from the two slits together to form an interference pattern on the retina of your eye.
-#todofig("18-6")[Observing a two-slit interference pattern. The lens of your eye brings the light from the two slits together to form an interference pattern on the retina of your eye.]
+// 图来源：CeTZ 重绘（扫描 p.301）
+#fig("18-6", fig-18-6())[Observing a two-slit interference pattern. The lens of your eye brings the light from the two slits together to form an interference pattern on the retina of your eye.]
 
 You can also carry out the complete set of experiments and measure the wavelength of light. Use your eye in place of the camera and make your own slits. You can cut them by pulling two razor blades side by side across a piece of glass covered with carbon. (See the Laboratory Guide.) The only other equipment you need is a strong narrow source of light and some filters of colored plastic or glass. For the light source, a showcase lamp in which you can see the straight filament is a good choice (Fig. 18-6).
 
@@ -167,14 +174,16 @@ In Fig. 16-19 we saw how straight waves traveling through a narrow slit in a rip
 It seems reasonable that the wave patterns formed when straight waves are diffracted by a slit are the same as the patterns formed by the waves from a large number of point sources evenly spread through the width of the slit. We shall now assume this equivalence, and try to explain the interference patterns we observe through single slits by superposing the waves from the effective point sources in the slit. This general procedure of predicting the further propagation of waves by replacing wave fronts with sources was applied by Huygens to a number of problems including reflection and refraction.
 
 // FIG 18-7: 两张照片（波纹槽：上为直波过单缝的衍射图样，下为等间距点源线的干涉图样），印刷页 p.302 右栏；原书图注全文：18-7 A diffraction pattern of straight waves passing through a slit and, below, an interference pattern of a line of equally spaced point sources extending across the slit. Near the sources the effect of source separation leads to some difference in the patterns. Far away the two patterns are the same.
-#todofig("18-7")[A diffraction pattern of straight waves passing through a slit and, below, an interference pattern of a line of equally spaced point sources extending across the slit. Near the sources the effect of source separation leads to some difference in the patterns. Far away the two patterns are the same.]
+// 图来源：扫描裁剪 p.302（灰度 PNG，rect 980,195,1615,1248 @200dpi）
+#fig("18-7", image("/books/pssc-physics-2e/figures/fig18-7.png", height: 13cm))[A diffraction pattern of straight waves passing through a slit and, below, an interference pattern of a line of equally spaced point sources extending across the slit. Near the sources the effect of source separation leads to some difference in the patterns. Far away the two patterns are the same.]
 
 == A Theory of Diffraction by a Slit
 
 In our study of the interference pattern from a line of close-spaced point sources occupying the width of a slit, we shall consider the pattern only at distances very large compared to the slit width. Waves reaching such a distant point have traveled away from the sources along/* p.303 */ almost parallel paths (Fig. 18-8). We start with the total wave produced by the sources at a distant point directly in front of the slit. The path lengths from all the sources to that point are almost equal, and crests from all the sources arrive there together. This reinforcement of all the individual waves means that strong waves go out from the slit along the center line.
 
 // FIG 18-8: 线条图（光路图：一排点源 A、B、C，宽 w，中心线 center line，到远处点 P 的近平行光线，标注角 θ），印刷页 p.303 左栏大图；原书图注全文：18-8 Light rays from the various sources to a distant point P (off the top of the page) are nearly parallel. However, if the distant point is not on the center line, the paths are of different lengths.（扫描左缘被裁，编号仅剩 8，实为 18-8）
-#todofig("18-8")[Light rays from the various sources to a distant point $P$ (off the top of the page) are nearly parallel. However, if the distant point is not on the center line, the paths are of different lengths.]
+// 图来源：CeTZ 重绘（扫描 p.303）
+#fig("18-8", fig-18-8())[Light rays from the various sources to a distant point $P$ (off the top of the page) are nearly parallel. However, if the distant point is not on the center line, the paths are of different lengths.]
 
 Next we examine a point $P$ some distance off the center line so that the angle $theta$ between $B P$ and the center line in Fig. 18-8 is no longer zero. (Point $B$ is at the center of the slit.) Because $P B$ is essentially parallel to $P A$, the angle between $P A$ and the center line is also $theta$. But $P A$ is perpendicular to the wave front; the center line is perpendicular to the line of sources; hence, the angle between the wave front and the line of sources is $theta$, also. The path lengths from the various sources to point $P$ are no longer equal. In particular, $P C$ is shorter than $P A$. The individual crests do not arrive at $P$ at the same time, and the total wave is weaker than it is along the center line.
 
@@ -185,7 +194,8 @@ $ P A - P C = lambda. $
 At this point $sin theta = lambda/w$ as we see in Fig. 18-9.
 
 // FIG 18-9: 线条图（小图：一排点源 A、B、C，宽 w，标注 λ、1/2 λ、θ、center line、to P、outer / first pair），印刷页 p.303 右栏下部；原书图注全文：18-9 When sin theta = lambda/w, waves from the sources cancel.
-#todofig("18-9")[When $sin theta = lambda/w$, waves from the sources cancel.]
+// 图来源：CeTZ 重绘（扫描 p.303）
+#fig("18-9", fig-18-9())[When $sin theta = lambda/w$, waves from the sources cancel.]
 
 // p.304
 Also, as the figure shows, $P B - P C = lambda/2$. We can now show that the waves from the individual sources reaching any faraway point $P$ at this angle cancel each other so that the total intensity far away in this direction is zero. To understand this cancellation we match the sources in pairs which cancel. Consider the sources just to the left of $C$ and of $B$. They give crests at $P$ which come $1/2$ wavelength apart. In other words, at $P$ a trough from one of these sources arrives with a crest from the other, and they cancel. Moving to the next pair of sources to the left, the second points to the left of $C$ and $B$ respectively, the same thing happens. Again we get the same result for the third pair, the fourth pair, and for all succeeding pairs. We have thus superposed the effects of all the sources; they all cancel in pairs; and no resultant disturbance takes place at $P$. It does not matter in what order we add up the effects of all the sources; we must always get the same result. The trick of adding them in pairs is just an easy way of seeing what the result is. Thus we have shown that there is complete cancellation of waves at the angle $theta$ given by $sin theta = lambda/w$.
@@ -195,13 +205,16 @@ As the angle $theta$ becomes larger the cancellation is no longer perfect, and t
 It is natural to expect a maximum intensity approximately halfway between $sin theta = lambda/w$ and $sin theta = 2 lambda/w$, near $sin theta = (3/2) lambda/w$. At this angle (Fig. 18-11) we can divide the sources into three intervals with path differences of $1/2 lambda$ between their ends. Pairing the sources in the two intervals on the right we find that they all cancel out as before. Only the third interval is left over. The effects of the sources at each end of the third interval cancel. But there are no other sources which can be paired off this way. Consequently, there will be at least partial reinforcement. We conclude that there is a net effect at $sin theta = (3/2) lambda/w$; but the intensity is less than that/* p.305 */ which would be observed along the center line from one third of the sources in the slit. The light intensity in this maximum is therefore considerably less than it is in the maximum along the center line where all the sources in the slit contribute to a complete reinforcement.
 
 // FIG 18-10: 线条图（一排点源分 4 个区间，标注 2λ、1/2 λ、w、区间 1/2/3/4），印刷页 p.304 右上；原书图注全文：18-10 When sin theta = 2 lambda/w, there is cancellation.
-#todofig("18-10")[When $sin theta = 2 lambda/w$, there is cancellation.]
+// 图来源：CeTZ 重绘（扫描 p.304）
+#fig("18-10", fig-18-10())[When $sin theta = 2 lambda/w$, there is cancellation.]
 
 // FIG 18-11: 线条图（一排点源，标注 3/2 λ、λ、1/2 λ、θ、w），印刷页 p.304 右中；原书图注全文：18-11 When sin theta = 3 lambda/2w, partial reinforcement occurs.
-#todofig("18-11")[When $sin theta = (3 lambda)/(2 w)$, partial reinforcement occurs.]
+// 图来源：CeTZ 重绘（扫描 p.304）
+#fig("18-11", fig-18-11())[When $sin theta = (3 lambda)/(2 w)$, partial reinforcement occurs.]
 
 // FIG 18-12: 坐标曲线图（单缝衍射强度分布曲线），印刷页 p.304 右下；原书图注全文：18-12 A single-slit diffraction pattern for light of one definite wavelength. The intensity of the light is plotted vertically as a function of the distance from the center line.
-#todofig("18-12")[A single-slit diffraction pattern for light of one definite wavelength. The intensity of the light is plotted vertically as a function of the distance from the center line.]
+// 图来源：CeTZ 重绘（扫描 p.304）
+#fig("18-12", fig-18-12())[A single-slit diffraction pattern for light of one definite wavelength. The intensity of the light is plotted vertically as a function of the distance from the center line.]
 
 Beyond the node at $sin theta = 2 lambda/w$, as $sin theta$ increases, the intensity rises to a still weaker maximum near $(5/2) lambda/w$, and falls to zero again at $3 lambda/w$. It continues its rise and fall as $theta$ increases, while the maxima get progressively weaker, as shown in Fig. 18-12.
 
@@ -218,7 +231,8 @@ we find values of $lambda$ for light of various colors. These values are the sam
 We can now see why we did not need to worry about the diffraction pattern of single slits when we discussed Young's experiment with very narrow slits (cut with two razor blades). For such slits the central bright region of the diffraction pattern of each slit covers a rather large angle. Far enough away from the slits the central bright regions will largely overlap, and in this overlapping region we see the simple double-slit pattern. The other maxima of the single-slit diffraction pattern occur far out to the sides, and they are too weak to be seen easily. For this, the slits have to be wider. (See Figure 18-13.)
 
 // FIG 18-13: 照片（两条较宽狭缝的干涉/衍射条纹），印刷页 p.305 右栏；原书图注全文：18-13 When two identical, fairly wide slits are used to make an interference pattern, and when they are separated by a distance comparable to their width, the resulting pattern combines the features of a single-slit diffraction pattern and the two-slit interference pattern. (Courtesy: Bruno Rossi, "Optics," Addison-Wesley Publishing Co., 1957.)
-#todofig("18-13")[When two identical, fairly wide slits are used to make an interference pattern, and when they are separated by a distance comparable to their width, the resulting pattern combines the features of a single-slit diffraction pattern and the two-slit interference pattern. (Courtesy: Bruno Rossi, "Optics," Addison-Wesley Publishing Co., 1957.)]
+// 图来源：扫描裁剪 p.305（灰度 PNG，rect 1014,646,1641,832 @200dpi）
+#fig("18-13", image("/books/pssc-physics-2e/figures/fig18-13.png", width: 100%))[When two identical, fairly wide slits are used to make an interference pattern, and when they are separated by a distance comparable to their width, the resulting pattern combines the features of a single-slit diffraction pattern and the two-slit interference pattern. (Courtesy: Bruno Rossi, "Optics," Addison-Wesley Publishing Co., 1957.)]
 
 == Resolution
 
@@ -227,7 +241,8 @@ We have learned from our study of single-slit diffraction that light from a poin
 To see why diffraction limits magnification, let us consider what happens when two point sources, close together, send light through a pinhole onto a screen. In Fig. 18-14 (a), $I_1$ is the image of source $S_1$, and $I_2$ is the image of source $S_2$. These images are, in fact, diffraction patterns produced by the tiny pinhole, and they are large and fuzzy. In Fig. 18-14 (b) everything is the same but the hole is smaller. This spreads the light still more, and the images are now so large that they overlap. It is difficult to decide, from looking at the screen, whether the pattern is that of two separate sources or of a single odd-shaped source. When the hole is so small, or/* p.306 */ the sources are so close that the images cannot be distinguished, we say the sources are unresolved. When we can separate them, we say they are resolved. The _resolution_ of an optical instrument is a measure of its ability to give separated images of objects that are close together.
 
 // FIG 18-14: 半色调示意图/线条混合（横跨双栏：(a) 两个点光源 S1、S2 经 barrier 上的 pinhole 到 screen 上形成像 I1、I2，模糊但可分辨；(b) 针孔更小，两像重叠不可分辨），印刷页 p.306 上部；原书图注全文：18-14 (a) When light from two sources S1 and S2 passes through a small hole, the images are fuzzy but resolved. (b) When the hole is very small, the images overlap and are unresolved. (See Fig. 18-15.)
-#todofig("18-14")[(a) When light from two sources $S_1$ and $S_2$ passes through a small hole, the images are fuzzy but resolved. (b) When the hole is very small, the images overlap and are unresolved. (See Fig. 18-15.)]
+// 图来源：CeTZ 重绘（扫描 p.306）
+#fig("18-14", fig-18-14())[(a) When light from two sources $S_1$ and $S_2$ passes through a small hole, the images are fuzzy but resolved. (b) When the hole is very small, the images overlap and are unresolved. (See Fig. 18-15.)]
 
 If we substitute a lens for the pinhole, we can focus the light from two point sources and produce what appear to be sharp images. Careful examination of these images, however, shows that a lens cannot eliminate the spreading of light by diffraction because light in passing through a lens is passing through a hole of limited size. Figure 18-15 shows a series of photographs of three point sources seen through lenses of the same focal length but different diameter. In the top picture the light passes through a small-diameter lens; in the second picture it passes through a larger lens; and in the last, through a very large lens. In the top picture, the images are unresolved. As the lens becomes larger, diffraction decreases and resolution improves, until with a large lens the images are so clearly separated that even if the sources were closer together, we could still resolve them.
 
@@ -236,7 +251,8 @@ In a microscope, where the light passes through a small objective lens, we expec
 Telescopes also are subject to diffraction. The greater the size of the objective, whether mirror or lens, the better is the resolution. The large Hale telescope on Mt. Palomar gives sufficiently good resolution to resolve individual stars in the Andromeda Nebula, a feat that smaller telescopes are unable to accomplish.
 
 // FIG 18-15: 照片（三张竖排：不同直径透镜下三个点光源的衍射图样，自上而下分辨率提高），印刷页 p.307 左栏下部；原书图注全文：18-15 Diffraction patterns from three point sources produced by lenses of different diameters. As the diameter is increased (top to bottom), the resolution improves. (Courtesy: Francis Sears, "Principles of Physics, III," Addison-Wesley Publishing Co.)（扫描左缘被裁，编号显示为 -15，实为 18-15）
-#todofig("18-15")[Diffraction patterns from three point sources produced by lenses of different diameters. As the diameter is increased (top to bottom), the resolution improves. (Courtesy: Francis Sears, "Principles of Physics, III," Addison-Wesley Publishing Co.)]
+// 图来源：扫描裁剪 p.307（灰度 PNG，rect 248,621,880,1859 @200dpi）
+#fig("18-15", image("/books/pssc-physics-2e/figures/fig18-15.png", height: 16cm))[Diffraction patterns from three point sources produced by lenses of different diameters. As the diameter is increased (top to bottom), the resolution improves. (Courtesy: Francis Sears, "Principles of Physics, III," Addison-Wesley Publishing Co.)]
 
 == Interference in Thin Films
 
@@ -263,26 +279,30 @@ Experiments with wedges---air between plate glass, for instance---show the depen
 How can we explain these alternating bright and dark bars? They are very similar to the alternating bars in Young's interference pattern, and their explanation is almost the same. When light passes through a sheet of refractive material, some of the light is reflected at the first surface it meets, and some is reflected at the second surface. Take a look at Fig. 13-7, or think of your reflection in a glass window when you sit in a lighted room on a dark night. If the glass is thick, the two reflections are sufficiently/* p.308 */ far apart to be apparent. Of course, a small part of the light that has been reflected at the bottom of the glass will be reflected again at the top instead of passing out. Some light may be partially reflected several times inside the glass, but for a weakly reflecting material like glass or a soap film, only the reflection as the light enters and the first reflection inside are usually appreciable (Fig. 18-16).
 
 // FIG 18-16: 半色调示意图（薄膜上两条反射光线，标 1、2），印刷页 p.308 右栏上部；原书图注全文：18-16 Rays 1 and 2 represent the two most important reflections from a thin film.
-#todofig("18-16")[Rays 1 and 2 represent the two most important reflections from a thin film.]
+// 图来源：CeTZ 重绘（扫描 p.308）
+#fig("18-16", fig-18-16())[Rays 1 and 2 represent the two most important reflections from a thin film.]
 
 For thin soap films, as well as for thick glass, the two strongest reflected beams of light travel over different paths. We shall call the beam which is reflected at the outside surface No. 1, and the beam which has passed through the film and has been reflected at the other side beam No. 2. It is the interference between these two beams that produces the bright and dark bars in the reflected light of a single color and the color effects when white light is incident.
 
 To understand the interference patterns most easily, let us consider only the case of light striking the film normal to the surface. In the figures we shall refer to (Fig. 18-17 through 18-21), we have drawn the rays tipped a little from the normal in order to be able to tell them apart. (Of course, these "normal rays" would not show any bending as they go through the surfaces.) We shall start with a very thin film like the one at the top of the soap film shown in Fig. 18-F. As we know from experiments with monolayers (Section 8-2), even if the film in this region is many molecular layers thick, it is still very thin compared with the wavelength of visible light. For yellow light the wavelength is about $6 times 10^(-7)$ meter, while the thickness of a film 100 atoms thick is only $10^(-8)$ meter. Our thin film is illustrated in Fig. 18-17. Because its thickness is much less than the wavelength of the light, the path difference between the two beams is very small compared to a wavelength, and we might expect that the two reflected beams add together so that a reflected crest in one and a reflected crest in the other are almost superposed. The reflected light should then be appreciable. Instead, we see that no net reflection occurs. The whole top of the soap film is dark. Apparently the waves in the two reflected beams cancel each other instead of reinforcing.
 
 // FIG 18-17: 半色调示意图（薄膜上光线 1、2，左侧标 λ 表示膜厚远小于波长），印刷页 p.308 右栏中部；原书图注全文：18-17 Although there is negligible path difference between beam No. 1 reflected from the top of a very thin film and beam No. 2 reflected from the bottom, the two reflected beams cancel.
-#todofig("18-17")[Although there is negligible path difference between beam No. 1 reflected from the top of a very thin film and beam No. 2 reflected from the bottom, the two reflected beams cancel.]
+// 图来源：CeTZ 重绘（扫描 p.308）
+#fig("18-17", fig-18-17())[Although there is negligible path difference between beam No. 1 reflected from the top of a very thin film and beam No. 2 reflected from the bottom, the two reflected beams cancel.]
 
 This cancellation may seem puzzling; but when we recall the behavior of waves reflected on coil springs, it is less astonishing. When a pulse traveling along a spring is reflected from a heavier spring in which the speed of waves is smaller, it turns upside down. When a pulse is reflected from a lighter spring where the speed is greater, it stays right-side up (Section 15-4). Here with light we have an analogous situation. The light beam reflected from the outside of a soap film is reflected from a more refractive material in which the wave moves more slowly, while the light beam reflected inside the thin film is reflected from air, a less refractive medium in which the wave moves faster. Perhaps we can picture the more refractive medium as acting like a heavy spring. Then light waves reflected from the outside of the film into beam/* p.309 */ No. 1 should turn upside down. An incident crest turns into a reflected trough. On the other hand, an incident crest reflected inside the film will be reflected into beam No. 2 as a crest. Because one wave is turned upside down and the other is not, the two waves cancel; and we see no reflected light.
 
 Let us now consider what happens as the soap film becomes thicker. Beam No. 2, which penetrates back and forth through the soap film, has a longer path than the beam reflected from the top surface. In beam No. 2, therefore, the crests fall farther and farther behind as the thickness is increased. When the thickness becomes one quarter of a wavelength, the path in the soap film is a half wavelength long; and the crests in this beam have dropped behind by a half wavelength (Fig. 18-18). Instead of coinciding with troughs in beam No. 1, as they do for a very thin film, they have now been delayed until they coincide with crests. The crests in the two beams add together, and the total reflected light intensity is at a maximum.#footnote(numbering: "*")[Clearly, the wavelength we are using is the wavelength in the soap film.]
 
 // FIG 18-18: 半色调示意图（薄膜光线 1、2，左侧标 1/4 λ），印刷页 p.309 右栏上部；原书图注全文：18-18 Light reflected from the top and bottom of a film that is λ/4 thick. Because of the extra path length λ/2 in beam No. 2, and because the waves in beam No. 1 are turned upside down on reflection, the two reflected rays reinforce.
-#todofig("18-18")[Light reflected from the top and bottom of a film that is $lambda/4$ thick. Because of the extra path length $lambda/2$ in beam No. 2, and because the waves in beam No. 1 are turned upside down on reflection, the two reflected rays reinforce.]
+// 图来源：CeTZ 重绘（扫描 p.309）
+#fig("18-18", fig-18-18())[Light reflected from the top and bottom of a film that is $lambda/4$ thick. Because of the extra path length $lambda/2$ in beam No. 2, and because the waves in beam No. 1 are turned upside down on reflection, the two reflected rays reinforce.]
 
 As we increase the thickness of the soap film still further, the crests in the internally reflected beam fall still farther behind. When the film is half a wavelength thick, the length of the path back and forth inside the film is a full wavelength. Since the crests in beam No. 2 have fallen behind by a whole wavelength, they now coincide with troughs in beam No. 1 just as they did when the film was extremely thin (Fig. 18-19). The crests and troughs in the two reflected beams cancel again, and we see a dark bar in the light reflected from the soap film at this thickness. As we continue to increase the thickness, every quarter wavelength we shift from a region in which there is no reflection to a region of maximum reflection, or from a region of maximum reflection to a region of no reflection again. There is no reflection from the film when its thickness is $1/2 lambda$, $lambda$, $3/2 lambda$, etc. Maximum reflection occurs when the film is $1/4 lambda$, $3/4 lambda$, $5/4 lambda$, and so on. It is for this reason that the bright and dark bars seen in a thin wedge are equally spaced. The thickness of the wedge increases at a constant rate, so the bars alternate with constant spacing.
 
 // FIG 18-19: 半色调示意图（薄膜光线 1、2，左侧标 1/2 λ），印刷页 p.309 右栏中部；原书图注全文：18-19 The two reflected rays when the film is half a wavelength thick. The path difference is λ, and beam No. 1 is inverted on reflection. They cancel.
-#todofig("18-19")[The two reflected rays when the film is half a wavelength thick. The path difference is $lambda$, and beam No. 1 is inverted on reflection. They cancel.]
+// 图来源：CeTZ 重绘（扫描 p.309）
+#fig("18-19", fig-18-19())[The two reflected rays when the film is half a wavelength thick. The path difference is $lambda$, and beam No. 1 is inverted on reflection. They cancel.]
 
 == Interference in Light Transmitted Through Thin Films
 
@@ -295,10 +315,12 @@ We now examine how the two beams $a$ and $b$ in Fig. 18-20 add up for two differ
 On the other hand, when there is a maximum reflection, at the thickness $1/4 lambda$ for example, the twice-reflected wave $b$ travels an extra distance $1/2 lambda$ compared to the unreflected beam $a$. The crest in $b$ therefore coincides with a trough in $a$ and the superposition of $a$ and $b$ results in smaller troughs and smaller crests in the transmitted light. We thus see that when there is no reflected light from the film, the transmitted beam is more intense; and when there is a maximum in the reflection from the film, the transmitted light is less intense. If we work through the details quantitatively, we find that the sum of the intensity transmitted and the intensity reflected is, indeed, equal to the intensity of the incident light.
 
 // FIG 18-20: 半色调示意图（透射光线 a 与两次反射光线 b，标 1、2），印刷页 p.310 左栏中部；原书图注全文：18-20 The unreflected ray a and the ray that is twice reflected, b, are superposed in the transmitted light.
-#todofig("18-20")[The unreflected ray $a$ and the ray that is twice reflected, $b$, are superposed in the transmitted light.]
+// 图来源：CeTZ 重绘（扫描 p.310）
+#fig("18-20", fig-18-20())[The unreflected ray $a$ and the ray that is twice reflected, $b$, are superposed in the transmitted light.]
 
 // FIG 18-21: 半色调示意图（透射光线 a 与两次反射光线 b，左侧标 1/2 λ），印刷页 p.310 左栏下部；原书图注全文：18-21 The transmitted ray and the twice-reflected ray reinforce when the film is λ/2 thick. The extra distance traveled by b is λ.
-#todofig("18-21")[The transmitted ray and the twice-reflected ray reinforce when the film is $lambda/2$ thick. The extra distance traveled by $b$ is $lambda$.]
+// 图来源：CeTZ 重绘（扫描 p.310）
+#fig("18-21", fig-18-21())[The transmitted ray and the twice-reflected ray reinforce when the film is $lambda/2$ thick. The extra distance traveled by $b$ is $lambda$.]
 
 == Color Effects in Interference
 
@@ -344,7 +366,8 @@ While using the ripple tank you have undoubtedly seen waves hitting a reflecting
     #h(1em)\(b) If the wavelength is 5400 angstroms and the black bars are 0.9 mm apart, how far is the source slit above the plane of the surface of the glass plate when the slit is 60 cm from the edge of the glass plate?
 
     // FIG 18-22: 线条图（横跨双栏：light source / single slit / 60 cm / virtual image of slit / glass plate / 眼睛），印刷页 p.312 下部；原书图注全文：18-22 For Problem 6.
-    #todofig("18-22")[For Problem 6.]
+// 图来源：CeTZ 重绘（扫描 p.312）
+    #fig("18-22", fig-18-22())[For Problem 6.]
 
   + #short-problem("18-3")[How far would light travel in air in $3 times 10^(-9)$ sec? (Section 3.)]
 
@@ -359,7 +382,8 @@ While using the ripple tank you have undoubtedly seen waves hitting a reflecting
   + What happens to the diffraction of a single slit when you turn the slit as in Fig. 18-23 instead of holding the opening perpendicular to the path of the light? Why?
 
     // FIG 18-23: 线条图（横跨双栏：straight filament source S / 光线斜穿 single slit / less than 90° / 人眼），印刷页 p.313 上部；原书图注全文：18-23 For Problem 12. The light rays pass obliquely through a single slit.
-    #todofig("18-23")[For Problem 12. The light rays pass obliquely through a single slit.]
+// 图来源：CeTZ 重绘（扫描 p.313）
+    #fig("18-23", fig-18-23())[For Problem 12. The light rays pass obliquely through a single slit.]
 
   + #short-problem("18-6")[Why is the partial reinforcement referred to in Fig. 18-11 for a single-slit interference pattern so much less than the central maximum for the same slit? (Section 6.)]
 

@@ -1,5 +1,6 @@
 = Interference
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/ch17-figures.typ": *
 
 // p.282
 IN CHAPTER 16 we studied the properties of waves to see if they can account for the common properties of light. We had already learned how light is reflected from a mirror, and we found that waves obey the same law of reflection. We had also learned how light is refracted when it passes from one medium to another, and we found that the refraction of waves follows Snell's law just as that of light does.
@@ -17,13 +18,16 @@ It is clear that we could have obtained nodes just as easily by sending appropri
 The phenomenon we have just described—that is, the superposition of two periodic waves to produce a series of nodes, is called _interference_. Rather than try to find the corresponding effect in light at once, we shall first go on to make a systematic study of interference between water waves in a ripple tank. Then we shall look for interference in light.
 
 // FIG 17-1: 线条图（弹簧上两脉冲 a、b 相向传播，间距 λ，箭头相向，右端标注 "reflecting end (tied down)"，a、b 处虚线），印刷页 p.283 右栏；原书图注全文：17-1 Two pulses travel toward the reflecting end of a spring.
-#todofig("17-1")[Two pulses travel toward the reflecting end of a spring.]
+// 图来源：CeTZ 重绘 p.283
+#fig("17-1", fig-17-1())[Two pulses travel toward the reflecting end of a spring.]
 
 // FIG 17-2: 线条图（反射脉冲 a 倒置向右，入射脉冲 b，第三脉冲 c 在 b 后 λ 处，中点 P，箭头，虚线），印刷页 p.283 右栏；原书图注全文：17-2 The spring after one of the pulses has been reflected. The reflected pulse a is upside down and traveling toward the incident pulse b. A third pulse c is approaching at a distance λ behind b.
-#todofig("17-2")[The spring after one of the pulses has been reflected. The reflected pulse $a$ is upside down and traveling toward the incident pulse $b$. A third pulse $c$ is approaching at a distance $lambda$ behind $b$.]
+// 图来源：CeTZ 重绘 p.283
+#fig("17-2", fig-17-2())[The spring after one of the pulses has been reflected. The reflected pulse $a$ is upside down and traveling toward the incident pulse $b$. A third pulse $c$ is approaching at a distance $lambda$ behind $b$.]
 
 // FIG 17-3: 线条图（脉冲 a、b 在 P 点相遇叠加，标 c、λ、b、λ/2、P、a，箭头，反射端），印刷页 p.283 右栏；原书图注全文：17-3 The pulses a and b of Fig. 17-1 and 17-2 meeting at point P.
-#todofig("17-3")[The pulses $a$ and $b$ of Fig. 17-1 and 17-2 meeting at point $P$.]
+// 图来源：CeTZ 重绘 p.283
+#fig("17-3", fig-17-3())[The pulses $a$ and $b$ of Fig. 17-1 and 17-2 meeting at point $P$.]
 
 == Interference from Two Point Sources
 
@@ -38,27 +42,39 @@ What happens in the gray regions, the regions between the moving wave trains? He
 With different wavelength or different separation of the sources, the interference pattern changes in detail; but the general structure of such patterns is the same. Another pattern with a longer wavelength is shown in Fig. 17-9. Again you can see the nodal lines, and the waves moving out between them. The waves are slightly blurred because the photograph was exposed $1/50$ of a second, and in that time the waves moved an appreciable fraction of a wavelength.
 
 // FIG 17-4: 照片/示意图（两组同心圆波峰，标 S₁、S₂、d、λ，黑色箭头指一处区域），印刷页 p.284 左栏；原书图注全文：17-4 The circles represent the crests of waves from two sources S₁ and S₂, a distance d apart. The sources are periodic and are in phase. The black arrow points out a region we shall examine more closely later (Fig. 17-7).
-#todofig("17-4")[The circles represent the crests of waves from two sources $S_1$ and $S_2$, a distance $d$ apart. The sources are periodic and are in phase. The black arrow points out a region we shall examine more closely later (Fig. 17-7).]
+// 图来源：扫描裁剪 p.284
+#fig("17-4", image("/books/pssc-physics-2e/figures/fig17-4.png", width: 100%))[The circles represent the crests of waves from two sources $S_1$ and $S_2$, a distance $d$ apart. The sources are periodic and are in phase. The black arrow points out a region we shall examine more closely later (Fig. 17-7).]
 
 // FIG 17-5: 图样（两幅 (a)(b)：叠加预测的明暗区与去掉构造线后的图样），印刷页 p.284 左栏；原书图注全文：17-5 The pattern we predict by applying the principle of superposition to the waves from the two point sources shown in Fig. 17-4. Lighter areas show where crest meets crest; zigzag area is undisturbed water, where crest meets trough; places where troughs meet are left dark.
-#todofig("17-5")[The pattern we predict by applying the principle of superposition to the waves from the two point sources shown in Fig. 17-4. Lighter areas show where crest meets crest; zigzag area is undisturbed water, where crest meets trough; places where troughs meet are left dark.]
+// 图来源：扫描裁剪 p.284（(a) fig17-5a + (b) fig17-5b）
+#fig("17-5", grid(
+    columns: (1fr, 1fr),
+    gutter: 6pt,
+    image("/books/pssc-physics-2e/figures/fig17-5a.png", width: 100%),
+    image("/books/pssc-physics-2e/figures/fig17-5b.png", width: 100%),
+  ))[The pattern we predict by applying the principle of superposition to the waves from the two point sources shown in Fig. 17-4. Lighter areas show where crest meets crest; zigzag area is undisturbed water, where crest meets trough; places where troughs meet are left dark.]
 
 // FIG 17-6: 照片（两同相点源的干涉图样，节线向外辐射），印刷页 p.285 左栏；原书图注全文：17-6 A photograph of the interference pattern from two point sources in phase. Notice the nodal lines radiating outward.
-#todofig("17-6")[A photograph of the interference pattern from two point sources in phase. Notice the nodal lines radiating outward.]
+// 图来源：扫描裁剪 p.285
+#fig("17-6", image("/books/pssc-physics-2e/figures/fig17-6.png", width: 100%))[A photograph of the interference pattern from two point sources in phase. Notice the nodal lines radiating outward.]
 
 // FIG 17-7: 照片/示意图（白色实线示双波峰，虚线圆示稍后时刻的两个波峰，两个黑点为源，黑箭头），印刷页 p.285 左栏；原书图注全文：17-7 The solid white lines show the double crests at the tail of the black arrow in Fig. 17-4. The dashed circles show two crests a short time later. The two black dots represent the sources.
-#todofig("17-7")[The solid white lines show the double crests at the tail of the black arrow in Fig. 17-4. The dashed circles show two crests a short time later. The two black dots represent the sources.]
+// 图来源：扫描裁剪 p.285
+#fig("17-7", image("/books/pssc-physics-2e/figures/fig17-7.png", width: 100%))[The solid white lines show the double crests at the tail of the black arrow in Fig. 17-4. The dashed circles show two crests a short time later. The two black dots represent the sources.]
 
 // FIG 17-8: 线条图（同心圆背景上的粗黑节线，中心虚线），印刷页 p.285 左栏；原书图注全文：17-8 The nodal lines from two sources. Between the nodal lines are moving double crests and moving double troughs.
-#todofig("17-8")[The nodal lines from two sources. Between the nodal lines are moving double crests and moving double troughs.]
+// 图来源：CeTZ 重绘 p.285
+#fig("17-8", fig-17-8())[The nodal lines from two sources. Between the nodal lines are moving double crests and moving double troughs.]
 
 Although we considered water waves in our/* p.286 */ investigation, we really have not used any special property of water waves to obtain our result. We used only the principle of superposition, which is common to all waves. The results of this entire chapter apply equally well to all waves.
 
 // FIG 17-9: 照片（与 Fig. 17-6 类似的两源干涉图样，但波长更长），印刷页 p.286 左栏；原书图注全文：17-9 A two-source interference pattern like that in Fig. 17-6, but with a longer wavelength.
-#todofig("17-9")[A two-source interference pattern like that in Fig. 17-6, but with a longer wavelength.]
+// 图来源：扫描裁剪 p.286
+#fig("17-9", image("/books/pssc-physics-2e/figures/fig17-9.png", width: 100%))[A two-source interference pattern like that in Fig. 17-6, but with a longer wavelength.]
 
 // FIG 17-10: 线条图（第一节线：S₁、S₂、点 P、虚线、粗线，标 d），印刷页 p.286 左栏；原书图注全文：17-10 The first nodal line. For any point P on the line the difference in path length from P to S₁ and P to S₂ is half a wavelength.
-#todofig("17-10")[The first nodal line. For any point $P$ on the line the difference in path length from $P$ to $S_1$ and $P$ to $S_2$ is half a wavelength.]
+// 图来源：CeTZ 重绘 p.286
+#fig("17-10", fig-17-10())[The first nodal line. For any point $P$ on the line the difference in path length from $P$ to $S_1$ and $P$ to $S_2$ is half a wavelength.]
 
 == The Shape of Nodal Lines
 
@@ -94,10 +110,12 @@ we can find the wavelength $lambda$. We do not need to stop the waves to make su
 It is often convenient or even necessary to make our measurements at a point $P$ which is far away from $S_1$ and $S_2$. But if we then measure the two large lengths $P S_1$ and $P S_2$ directly and subtract to find the small difference between them, we shall have a hard time getting sufficient accuracy. We may subtract away most of our measurement, leaving only our errors (see Section 3-7). We therefore look for a more accurate way to measure the path difference.
 
 // FIG 17-11: 线条图（绕两源作弧线，交点连成节线，标 n = 1、n = 2、r、r + ½λ、S₁、S₂），印刷页 p.287 右栏；原书图注全文：17-11 Construction of a nodal line. Arcs are swung around the two sources with radii r and r + (n − 1/2)λ respectively. The nodal curve runs through the intersections. The curves shown are for the first and second nodal lines: n = 1 and n = 2.
-#todofig("17-11")[Construction of a nodal line. Arcs are swung around the two sources with radii $r$ and $r + (n - 1/2)lambda$ respectively. The nodal curve runs through the intersections. The curves shown are for the first and second nodal lines: $n = 1$ and $n = 2$.]
+// 图来源：CeTZ 重绘 p.287
+#fig("17-11", fig-17-11())[Construction of a nodal line. Arcs are swung around the two sources with radii $r$ and $r + (n - 1/2)lambda$ respectively. The nodal curve runs through the intersections. The curves shown are for the first and second nodal lines: $n = 1$ and $n = 2$.]
 
 // FIG 17-12: 线条图（(a)(b) 两幅三角形：标 A、1、2、θ、S₁、S₂、d、P），印刷页 p.287 右栏；原书图注全文：17-12 (a) The path difference AS₁ can be determined in terms of the source separation d and an angle. (b) When P is far from the sources, AS₁ = d sin θ.
-#todofig("17-12")[(a) The path difference $A S_1$ can be determined in terms of the source separation $d$ and an angle. (b) When $P$ is far from the sources, $A S_1 = d sin theta$.]
+// 图来源：CeTZ 重绘 p.287
+#fig("17-12", fig-17-12())[(a) The path difference $A S_1$ can be determined in terms of the source separation $d$ and an angle. (b) When $P$ is far from the sources, $A S_1 = d sin theta$.]
 
 For any point $P$ far away from the sources, the difference in the path lengths $P S_1 - P S_2$ depends on the angle between $P S_1$ and $d$. Consider Fig. 17-12(a), which shows the two sources $S_1$ and $S_2$, and a point $P$ very far away compared to the source separation $d$. The distance $P A$ is made the same as $P S_2$ so that the angles 1 and 2 are equal and $P S_1 - P S_2 = A S_1$. The farther away $P$ is, the more nearly parallel the lines $P S_1$ and $P S_2$ become. We shall consider only points $P$ that are far enough from $S_1$ and $S_2$ so that for all practical purposes $P S_1$ and $P S_2$ are parallel. Then we can draw Fig. 17-12(b). Because angles 1 and 2 have become right angles, the triangle $A S_1 S_2$ is a right triangle. Therefore from the definition of the sine of an angle (Section 13-3)/* p.288 */
 
@@ -126,7 +144,8 @@ as long as $P$ is far away from $S_1$ and $S_2$. Incidentally, this result tells
 In the last section we also noticed that the number of nodal lines increases as the wavelength decreases. We can relate this observation to our equation for the direction of the nodal lines far from the sources. Since $sin theta_n$ cannot be greater than 1, then $(n - 1/2)lambda/d$ cannot be greater than 1. The largest value of $n$ which satisfies this condition is the number of nodal lines on each side of the center line. This number depends only on $lambda/d$, and increases as $lambda$ decreases. We can make an approximate measurement of the wavelength, merely by counting the number of nodal lines.
 
 // FIG 17-13: 线条图（大三角几何：标 xₙ、L、P、θₙ、θ'ₙ、a、A、C、S₁、S₂、d、center line），印刷页 p.288 右栏；原书图注全文：17-13 When P is far from the sources, θₙ + a = 90°. Since θ'ₙ + a = 90°, θₙ = θ'ₙ. Also, sin θ'ₙ = xₙ/L, and so sin θₙ = xₙ/L.
-#todofig("17-13")[When $P$ is far from the sources, $theta_n + a = 90°$. Since $theta_n' + a = 90°$, $theta_n = theta_n'$. Also, $sin theta_n' = x_n/L$, and so $sin theta_n = x_n/L$.]
+// 图来源：CeTZ 重绘 p.288
+#fig("17-13", fig-17-13())[When $P$ is far from the sources, $theta_n + a = 90°$. Since $theta_n' + a = 90°$, $theta_n = theta_n'$. Also, $sin theta_n' = x_n/L$, and so $sin theta_n = x_n/L$.]
 
 To make an accurate determination of $lambda$, we can find the direction of the $n$th nodal line, that is, the angle $theta_n$, and calculate $lambda$ from the equation $sin theta_n = (n - 1/2)lambda/d$. In the ripple tank, $theta_n$ is easily found; this is not always the case with other waves. Therefore we shall look for a way to determine $sin theta_n$ directly without first/* p.289 */ measuring the angle $theta_n$ itself. Let the point $P$ in Fig. 17-13 be on the $n$th nodal line far away from the two sources $S_1$ and $S_2$, so that the lines $C P$ and $S_1 P$ are practically parallel to each other and both are practically perpendicular to $A S_2$. Since the center line is perpendicular to $d$, we see that $theta_n' = theta_n$. But, from the figure, $sin theta_n' = x_n/L$ where $L$ is the distance $P C$ and $x_n$ is the distance from $P$ to the center line. Therefore we have
 
@@ -153,7 +172,8 @@ Two generators with the same period are _in phase_ when they always dip into the
 When two sources of the same frequency do not dip together we say that they are _out of phase_. The fraction $p$ describes the _phase delay_ of one source with respect to the other. There are no delays which are longer than the period $T$ because we always measure the delay of the second source from the most recent dip of the first source, and its dips come a time interval $T$ apart. Consequently there are no phase delays greater than 1. The value of $p$ is always between 0 and 1.
 
 // FIG 17-14: 线条图（两组实线/虚线同心圆，标 S₁、S₂、r₁、r₂、l = pλ），印刷页 p.289 右栏；原书图注全文：17-14 The waves from two point sources out of phase. Source S₂ has a phase delay p with respect to S₁. The difference between the radii of corresponding crests is the distance l = r₁ − r₂ = pλ.
-#todofig("17-14")[The waves from two point sources out of phase. Source $S_2$ has a phase delay $p$ with respect to $S_1$. The difference between the radii of corresponding crests is the distance $l = r_1 - r_2 = p lambda$.]
+// 图来源：CeTZ 重绘 p.289
+#fig("17-14", fig-17-14())[The waves from two point sources out of phase. Source $S_2$ has a phase delay $p$ with respect to $S_1$. The difference between the radii of corresponding crests is the distance $l = r_1 - r_2 = p lambda$.]
 
 Let us now use two point generators of waves operating so that $S_2$ has a phase delay of $p$ with respect to $S_1$. What will the interference pattern look like? We can again try to discover this graphically by drawing two sets of concentric circles representing the wave crests from each source. As in Fig. 17-4, the crests in each set are always one wavelength $lambda$ apart; however, this time the sources are not in phase, and the radii $r_1$ and $r_2$ of corresponding crests from the two sources are not equal (Fig. 17-14). The radii of the delayed crests from $S_2$ are smaller than those of the corresponding crests from $S_1$/* p.290 */ by a distance $l$ equal to the fraction $p$ of a wavelength $lambda$:
 
@@ -166,10 +186,12 @@ As an example let us see what happens when one of the sources is half a period b
 The photograph in Fig. 17-16 was taken with a phase delay $p = 1/2$ between the sources. We can see, for instance, that there is now a nodal line along the center where in Fig. 17-6 (and Fig. 17-9) there are reinforced crests.
 
 // FIG 17-15: 图样（同心圆背景上的粗黑节线，标 S₁、S₂），印刷页 p.290 右栏；原书图注全文：17-15 The pattern of nodal lines when there is a phase delay p = 1/2.
-#todofig("17-15")[The pattern of nodal lines when there is a phase delay $p = 1/2$.]
+// 图来源：扫描裁剪 p.290
+#fig("17-15", image("/books/pssc-physics-2e/figures/fig17-15.png", width: 100%))[The pattern of nodal lines when there is a phase delay $p = 1/2$.]
 
 // FIG 17-16: 照片（相位延迟 p = 1/2 时的波纹槽屏干涉图样），印刷页 p.290 右栏；原书图注全文：17-16 A photograph of the ripple-tank screen when two sources are operating with a phase delay p = 1/2.
-#todofig("17-16")[A photograph of the ripple-tank screen when two sources are operating with a phase delay $p = 1/2$.]
+// 图来源：扫描裁剪 p.290
+#fig("17-16", image("/books/pssc-physics-2e/figures/fig17-16.png", width: 100%))[A photograph of the ripple-tank screen when two sources are operating with a phase delay $p = 1/2$.]
 
 We have given examples of the interference pattern for two particular choices of the phase delay, $p = 0$ and $p = 1/2$. Actually we could have chosen any phase delay from 0 to 1, and in each case the interference pattern would have been different. The series of pictures in Fig. 17-17 shows the interference patterns in the ripple tank for different phase delays of $S_2$. Changing the phase delay causes the whole pattern of nodal lines to shift in a definite direction. As the phase delay of $S_2$ increases, the radii of the crests from $S_2$ fall behind those from $S_1$ by an increasing distance $l = p lambda$. Consequently the nodal lines bend more sharply around $S_2$, away from the center line. This is just what we see in the photographs. By including the distance $l = p lambda$ in our computation of the difference in path lengths from any point on a nodal line to the sources $S_1$ and $S_2$, we can develop a general formula describing the nodal lines with any phase delay $p$. It is
 
@@ -182,10 +204,17 @@ $ sin theta_n = (p + n - 1/2)lambda/d. $
 These equations can be understood by noticing that the nodal lines are determined by the intersections of arcs of radius $r + (n - 1/2)lambda$ around $S_1$ with arcs of radius $r - p lambda$ around $S_2$. At such points a crest from one source always arrives at the same time as a trough from the other. (See the end of Section 17-3.)
 
 // FIG 17-17: 照片（四幅不同相位延迟的干涉照片：p = 0、…、p = 1/2 在第三幅），印刷页 p.291 左栏；原书图注全文：17-17 The interference from two point sources with different phase delays p of the right-hand source. In the top picture the sources are in phase; p = 0. In the subsequent pictures p increases, passing through p = 1/2 in the third photograph.
-#todofig("17-17")[The interference from two point sources with different phase delays $p$ of the right-hand source. In the top picture the sources are in phase; $p = 0$. In the subsequent pictures $p$ increases, passing through $p = 1/2$ in the third photograph.]
+// 图来源：扫描裁剪 p.291（a–d 四幅）
+#fig("17-17", grid(
+    columns: (1fr, 1fr),
+    gutter: 4pt,
+    image("/books/pssc-physics-2e/figures/fig17-17a.png", width: 100%), image("/books/pssc-physics-2e/figures/fig17-17b.png", width: 100%),
+    image("/books/pssc-physics-2e/figures/fig17-17c.png", width: 100%), image("/books/pssc-physics-2e/figures/fig17-17d.png", width: 100%),
+  ))[The interference from two point sources with different phase delays $p$ of the right-hand source. In the top picture the sources are in phase; $p = 0$. In the subsequent pictures $p$ increases, passing through $p = 1/2$ in the third photograph.]
 
 // FIG 17-18: 线条图（白点行、黑点行、虚线圆，标 S₁、S₂），印刷页 p.291 右栏；原书图注全文：17-18 The row of white dots represents a line of double crests formed when S₁ and S₂ are in phase. The black dots represent a line of double crests which results when S₂ has a phase delay. The delayed waves from S₂ are represented by dashed circles.
-#todofig("17-18")[The row of white dots represents a line of double crests formed when $S_1$ and $S_2$ are in phase. The black dots represent a line of double crests which results when $S_2$ has a phase delay. The delayed waves from $S_2$ are represented by dashed circles.]
+// 图来源：CeTZ 重绘 p.291
+#fig("17-18", fig-17-18())[The row of white dots represents a line of double crests formed when $S_1$ and $S_2$ are in phase. The black dots represent a line of double crests which results when $S_2$ has a phase delay. The delayed waves from $S_2$ are represented by dashed circles.]
 
 As the phase delay of $S_2$ changes, the wave trains of reinforced crests and troughs curl in/* p.291 */ the same way as the nodal lines. As the phase delay of $S_2$ is increased, any particular wave train bends away from $S_1$ and progressively curls around $S_2$. As an example, in Fig. 17-18 we have drawn the wave crests from two sources three wavelengths apart. The white circles from $S_2$ indicate waves generated when $S_2$ dips in phase with $S_1$. The dashed circles around $S_2$ indicate waves generated with a phase delay. Notice that the double crests bend around $S_2$ as the phase delay is introduced. In particular, with no phase delay there is a wave train along the center line perpendicular to the line through the sources. When $S_2$ is delayed, this wave train moves off to the right around $S_2$. All the other wave trains have a similar shift.
 
@@ -203,7 +232,8 @@ When the distance between the sources is fixed and we generate waves of one part
   + #short-problem("17-1")[If a periodic wave whose pulses each had the shape shown in Fig. 17-19 were traveling along a spring, and you wanted to produce nodes by sending appropriate periodic pulses in the opposite direction, what shape pulses would you use? (Section 1.)]
 
     // FIG 17-19: 线条图（弹簧上单个脉冲波形，上方一空心箭头示传播方向），印刷页 p.292 左栏；原书图注全文：17-19 For Problem 1.
-    #todofig("17-19")[For Problem 1.]
+    // 图来源：CeTZ 重绘 p.292
+    #fig("17-19", fig-17-19())[For Problem 1.]
 
   + #short-problem("17-1")[In Fig. 17-3, how far from the wall will pulse $c$ meet pulse $a$ to make the next node? (Section 1.)]
 
@@ -212,7 +242,8 @@ When the distance between the sources is fixed and we generate waves of one part
   + #short-problem("17-2")[In Fig. 17-20, the circles represent the crests of waves produced by sources $S_1$ and $S_2$. At which of the points $A$, $B$, and $C$ is there a "double crest," a "double trough," or a nodal point? (Section 2.)]
 
     // FIG 17-20: 线条图（两组同心圆，标 S₁、S₂、A、B、C），印刷页 p.292 右栏；原书图注全文：17-20 For Problem 4.
-    #todofig("17-20")[For Problem 4.]
+    // 图来源：CeTZ 重绘 p.292
+    #fig("17-20", fig-17-20())[For Problem 4.]
 
   + Draw the sets of concentric circles and the interference pattern from two sources with $d = 5 lambda$ at the time: \
     #h(1em)\(a) when the generators have just produced crests, \
@@ -226,7 +257,8 @@ When the distance between the sources is fixed and we generate waves of one part
   + Fold two pieces of ruled paper into long strips about 2 cm wide and hold them as in Fig. 17-21. Imagine that the lines are wave crests. Your fingers then represent the sources of the waves. Notice how the crests from both sources add together. Now by sliding the free ends sideways, locate nodal lines and moving wave regions.
 
     // FIG 17-21: 照片（手握两条对折的方格纸条），印刷页 p.293 左栏；原书图注全文：17-21 For Problem 8.
-    #todofig("17-21")[For Problem 8.]
+    // 图来源：扫描裁剪 p.293
+    #fig("17-21", image("/books/pssc-physics-2e/figures/fig17-21.png", width: 100%))[For Problem 8.]
 
   + Consider an interference pattern produced by two point generators. What happens at the positions of the nodal lines if we place a third source exactly like the others at the point midway between them?
 
@@ -252,7 +284,8 @@ When the distance between the sources is fixed and we generate waves of one part
   + In Fig. 17-22, $L = 50 "cm"$, $d = 10 "cm"$, $alpha = 30°$. What are $gamma$ and $beta$? Find $gamma$ and $beta$ when $L = 500 "cm"$. Does this convince you that it is a good approximation to set $gamma approx beta approx alpha$ when $L$ is much greater than $d$?
 
     // FIG 17-22: 线条图（两直角三角形，标 γ、α、β、30°、l、d、L、虚线），印刷页 p.293 左栏；原书图注全文：17-22 For Problem 19.
-    #todofig("17-22")[For Problem 19.]
+    // 图来源：CeTZ 重绘 p.293
+    #fig("17-22", fig-17-22())[For Problem 19.]
 
   + One red and one blue car are going around a circular racetrack 5.0 km in circumference. They/* p.294 */ move at constant speed. Each car takes 2.5 minutes for each lap. The blue car always comes around 0.50 minutes behind the red. \
     #h(1em)\(a) What is the phase delay $p$ of the blue car with respect to the red car? \
@@ -277,7 +310,8 @@ When the distance between the sources is fixed and we generate waves of one part
     The phase adjuster changes the phase by changing the length of the transmission cable between $A$ and $C$. When the cable $A C$ is equal in length to the cable $B D$, the signals from a point directly overhead will be in phase at the receiver. To "look" in the direction $theta$, the cable $A C$ must be lengthened. If the distance $A B$ is 100 m and if the frequency to which the receiver is tuned is 20 megacycles/second, what phase difference must be introduced to make the system look in a direction 5° away from the vertical?
 
     // FIG 17-23: 线条图（天线 A、B，相位调节器，放大器，标 θ、C、D），印刷页 p.294 右栏；原书图注全文：17-23 For Problem 26.
-    #todofig("17-23")[For Problem 26.]
+    // 图来源：CeTZ 重绘 p.294
+    #fig("17-23", fig-17-23())[For Problem 26.]
 
   + Standard radio broadcasting stations operate on wavelengths of between 200 and 600 meters. The usual antennas are vertical towers that behave like point sources of waves in the plane of the earth's surface. \
     #h(1em)\(a) How could you arrange two point source radio antennas to give good coverage of a city built in a strip along the seacoast and waste a minimum of power over the water or in unpopulated areas? \
