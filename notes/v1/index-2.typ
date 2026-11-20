@@ -5,9 +5,9 @@
 } else { (t, "") }
 #let ie(term, pages) = {
   let (a, b) = _split(term)
-  par(hanging-indent: 1em, spacing: 0.4em, leading: 0.5em)[#strong(a)#b#if pages != "" [, #pages]]
+  par(hanging-indent: 1em, first-line-indent: 0pt, justify: false, spacing: 0.35em, leading: 0.5em)[#strong(a)#b#if pages != "" [, #pages]]
 }
-#let sub(term, pages) = par(hanging-indent: 1em, spacing: 0.4em, leading: 0.5em)[#h(1em)#term#if pages != "" [, #pages]]
+#let sub(term, pages) = par(hanging-indent: 2em, first-line-indent: 0pt, justify: false, spacing: 0.35em, leading: 0.5em)[#h(1em)#term#if pages != "" [, #pages]]
 #let ltr(c) = letter(c)
 
 #text(size: 8.5pt)[_页码为原书印刷页码，与本讲义页码不同。_]
