@@ -7,9 +7,9 @@
 #let _tk = 2.2pt   // 粗线（极板、腔壁）
 
 // 带圈的正负号（离子）
-#let _ion(p, sg, r: 0.115) = {
+#let _ion(p, sg, r: 0.115, ring: true) = {
   import draw: *
-  circle(p, radius: r, fill: white, stroke: 0.6pt)
+  circle(p, radius: r, fill: white, stroke: if ring { 0.6pt } else { none })
   let (x, y) = p
   let a = r * 0.55
   line((x - a, y), (x + a, y), stroke: 0.9pt)
@@ -51,7 +51,7 @@
   line(P(236, 310), P(296, 310), P(322, 322), stroke: _lw)
   line(P(118, 190), P(118, 362), P(218, 362), stroke: _lw)
   line(P(236, 362), P(296, 362), P(322, 348), stroke: _lw)
-  content(P(110, 100), text(size: 8pt)[接火花\ 线圈], anchor: "south-west")
+  content(P(112, 176), text(size: 8pt)[接火花\ 线圈], anchor: "south-west")
   // H2 管
   merge-path(fill: white, stroke: _lw, {
     bezier(P(300, 170), P(335, 300), P(295, 220), P(310, 270))
@@ -77,7 +77,7 @@
 
 // ===================== 图 28-2 … 28-5 共用的装置 =====================
 // 坐标系：像素（原图 28-3 约 1400×430），y 向下。
-#let _tof(defl: false, lx: 380, rx: 487, boxes: none, ions: (), scope: false, label-detector: false, dim: false) = canvas(length: 1cm, {
+#let _tof(defl: false, lx: 380, rx: 487, boxes: none, ions: (), scope: false, label-detector: false, dim: false, bat2: false) = canvas(length: 1cm, {
   import draw: *
   let s = 0.0105
   let P(x, y) = (x * s, -y * s)
@@ -88,11 +88,19 @@
   line(P(325, 45), P(325, 168), stroke: _tk + black)
   line(P(325, 196), P(325, 320), stroke: _tk + black)
   // 90 伏电池接线
-  line(P(287, 312), P(250, 312), stroke: _lw)
-  content(P(250, 296), text(size: 8pt)[+])
-  line(P(325, 316), P(345, 316), P(345, 345), P(250, 345), stroke: _lw)
-  content(P(255, 362), text(size: 8pt)[−])
-  content(P(120, 330), text(size: 8pt)[接 90 伏\ 电池], anchor: "west")
+  if bat2 {
+    line(P(287, 310), P(250, 310), P(250, 382), stroke: _lw)
+    line(P(325, 310), P(369, 310), P(369, 382), stroke: _lw)
+    content(P(229, 376), text(size: 8pt)[+])
+    content(P(388, 376), text(size: 8pt)[−])
+    content(P(252, 418), text(size: 8pt)[接 90 伏\ 电池], anchor: "west")
+  } else {
+    line(P(287, 312), P(250, 312), stroke: _lw)
+    content(P(250, 296), text(size: 8pt)[+])
+    line(P(325, 316), P(345, 316), P(345, 345), P(250, 345), stroke: _lw)
+    content(P(255, 362), text(size: 8pt)[−])
+    content(P(120, 330), text(size: 8pt)[接 90 伏\ 电池], anchor: "west")
+  }
   // 腔室
   line(P(325, 108), P(1190, 108), stroke: _tk + black)
   line(P(325, 258), P(1190, 258), stroke: _tk + black)
@@ -102,9 +110,12 @@
   bezier(P(1205, 168), P(1215, 192), P(1250, 170), P(1245, 190), stroke: _lw)
   bezier(P(1225, 202), P(1268, 238), P(1255, 205), P(1275, 220), stroke: _lw)
   // 离子源接线
-  line(P(200, 108), P(200, 190), P(262, 190), P(272, 184), stroke: _lw)
-  line(P(225, 108), P(225, 232), P(287, 232), stroke: _lw)
-  bezier(P(262, 128), P(284, 148), P(270, 128), P(282, 138), stroke: _lw)
+  line(P(184, 107), P(184, 190), P(247, 190), P(256, 182), stroke: _lw)
+  line(P(200, 107), P(200, 167), P(248, 167), P(256, 176), stroke: _lw)
+  line(P(217, 130), P(283, 130), stroke: _lw)
+  line(P(217, 130), P(217, 231), P(283, 231), stroke: _lw)
+  bezier(P(256, 112), P(263, 166), P(258, 130), P(264, 150), stroke: 0.8pt)
+  bezier(P(267, 108), P(272, 163), P(275, 125), P(270, 150), stroke: 0.8pt)
   if defl {
     // 偏转板
     line(P(358, 158), P(405, 158), stroke: 2.4pt + black)
@@ -138,7 +149,7 @@
     line(P(1240, 105), P(1222, 168), mark: (end: ">", fill: black, scale: 0.5), stroke: 0.7pt)
   }
   // 离子
-  for p in ions { _ion(P(..p), "+", r: 0.1) }
+  for p in ions { _ion(P(..p), "+", r: 0.13, ring: false) }
   // 示波器与脉冲盒
   if boxes != none {
     let rx2 = 425
@@ -155,9 +166,8 @@
       line(P(868, 375), P(1015, 375), stroke: _lw)
       rect(P(1015, 318), P(1100, 408), stroke: _lw)
       content(P(1057, 363), text(size: 9pt, weight: "bold")[B])
-      line(P(1100, 345), P(1100, 345), stroke: _lw)
+      line(P(1100, 345), P(1197, 345), P(1197, 258), stroke: _lw)
       line(P(1100, 375), P(1270, 375), P(1270, 235), P(1262, 232), stroke: _lw)
-      line(P(1100, 345), P(1100, 345))
       circle(P(855, 345), radius: 0.05, fill: black, stroke: none)
       circle(P(805, 375), radius: 0.05, fill: black, stroke: none)
     }
@@ -181,7 +191,7 @@
 
 #let _row(x0, x1, y, n) = range(n).map(k => (x0 + (x1 - x0) * k / (n - 1), y))
 
-#let fig-28-2() = _tof(ions: _row(280, 1195, 182, 38), label-detector: false)
+#let fig-28-2() = _tof(bat2: true, ions: _row(280, 1217, 182, 39), label-detector: false)
 
 #let fig-28-3() = _tof(defl: true, dim: true, label-detector: true,
   ions: _row(285, 405, 182, 6) + _row(432, 787, 168, 15).enumerate().map(((k, p)) => (p.at(0), 178 - (p.at(0) - 432) * 0.178)))
@@ -203,7 +213,7 @@
   // 圆柱（一段导线）
   merge-path(fill: luma(238), stroke: _lw, {
     bezier(P(272, 150), P(528, 107), P(380, 138), P(450, 118))
-    line(P(528, 107), P(545, 200))
+    bezier(P(528, 107), P(545, 200), P(556, 125), P(556, 170))
     bezier(P(545, 200), P(280, 266), P(450, 232), P(380, 262))
     line(P(280, 266), P(272, 150))
   })
@@ -249,11 +259,11 @@
   line(P(262, 125), P(262, 455), stroke: (dash: "dashed", thickness: 0.7pt))
   line(P(397, 125), P(397, 455), stroke: (dash: "dashed", thickness: 0.7pt))
   let arr(a, b) = line(P(..a), P(..b), mark: (end: ">", fill: black, scale: 0.6), stroke: 1pt)
-  arr((303, 177), (226, 177)); _ion(P(303, 177), "+", r: 0.13)
-  arr((312, 200), (489, 200)); _ion(P(312, 200), "-", r: 0.13)
-  arr((432, 256), (489, 256)); _ion(P(432, 256), "-", r: 0.13)
-  arr((420, 278), (226, 278)); _ion(P(420, 278), "+", r: 0.13)
-  _ion(P(278, 322), "-", r: 0.13); _ion(P(287, 347), "+", r: 0.13)
+  arr((303, 177), (226, 177)); _ion(P(303, 177), "+", r: 0.13, ring: false)
+  arr((312, 200), (489, 200)); _ion(P(312, 200), "-", r: 0.13, ring: false)
+  arr((432, 256), (489, 256)); _ion(P(432, 256), "-", r: 0.13, ring: false)
+  arr((420, 278), (226, 278)); _ion(P(420, 278), "+", r: 0.13, ring: false)
+  _ion(P(278, 322), "-", r: 0.13, ring: false); _ion(P(287, 347), "+", r: 0.13, ring: false)
 })
 
 // ===================== 图 28-11 =====================
@@ -261,7 +271,7 @@
   import draw: *
   let s = 0.0125
   let P(x, y) = (x * s, -y * s)
-  let ionbox(p, t) = content(P(..p), t, frame: "rect", fill: white, stroke: none, padding: (x: 0.05, y: 0.02), radius: 0.15, name: none)
+  let ionbox(p, t) = content(P(..p), t, frame: "rect", fill: white, stroke: none, padding: (x: 0.09, y: 0.04), radius: 0.2, name: none)
   // 电池
   merge-path(fill: white, stroke: _lw, { line(P(520, 62), P(645, 88), P(645, 190), P(520, 150)); line(P(520, 150), P(520, 62)) })
   merge-path(fill: luma(235), stroke: _lw, { line(P(645, 88), P(662, 72), P(662, 172), P(645, 190)); line(P(645, 190), P(645, 88)) })
@@ -274,8 +284,8 @@
     let top = 313; let bot = 565
     rect(P(x0 + 4, 335), P(x1 - 4, bot - 4), fill: luma(236), stroke: none)
     if thick {
-      rect(P(x0, top), P(x1, bot), fill: none, stroke: 9pt + black, radius: 0.1)
-      rect(P(x0 + 10, bot - 40), P(x1 - 10, bot - 14), fill: luma(200), stroke: none)
+      rect(P(x0 + 7, top), P(x1 - 8, bot - 7), fill: none, stroke: 5.5pt + black, radius: 0.1)
+      rect(P(x0 + 17, bot - 37), P(x1 - 17, bot - 17), fill: white, stroke: none)
     } else {
       line(P(x0 - 12, 318), P(x0, 330), P(x0, bot - 12), P(x0 + 12, bot), P(x1 - 12, bot), P(x1, bot - 12), P(x1, 330), P(x1 + 12, 318), stroke: 1.6pt + black)
     }
@@ -293,7 +303,7 @@
     content(P(x, y), text(size: 8pt)[#t])
   }
   // 离子
-  let t(x) = text(size: 7pt)[#x]
+  let t(x) = text(size: 9pt)[#x]
   ionbox((70, 382), t($"O"^(--)$)); ionbox((77, 432), t($"O"^(--)$)); ionbox((187, 464), t($"O"^(--)$))
   ionbox((205, 378), t($"Al"^(+++)$)); ionbox((70, 488), t($"Al"^(+++)$))
   ionbox((405, 378), t($"Cl"^-$)); ionbox((437, 455), t($"Cl"^-$)); ionbox((402, 497), t($"Cl"^-$))
@@ -308,10 +318,10 @@
     content(P(..tp), text(size: 8pt)[#txt])
     bezier(P(..a), P(..b), P(..ctrl), mark: (end: ">", fill: black, scale: 0.5), stroke: 0.7pt)
   }
-  lab([铝沉积], (140, 610), (160, 592), (165, 548), (150, 575))
-  lab([氢气冒出气泡], (505, 625), (545, 598), (545, 430), (590, 520))
-  lab([铜沉积], (815, 630), (848, 604), (835, 430), (880, 530))
-  lab([银沉积], (1105, 628), (1138, 602), (1138, 440), (1190, 530))
+  lab([铝沉积], (150, 625), (163, 598), (163, 528), (168, 570))
+  lab([氢气冒出气泡], (525, 625), (600, 596), (545, 428), (597, 500))
+  lab([铜沉积], (835, 628), (877, 612), (836, 425), (872, 510))
+  lab([银沉积], (1125, 618), (1170, 604), (1138, 428), (1168, 510))
 })
 
 // ===================== 图 28-12 =====================
@@ -337,24 +347,25 @@
   // 水面
   line(P(335, 188), P(458, 188), stroke: (dash: "dashed", thickness: 0.6pt))
   // 温度计
-  rect(P(378, 40), P(392, 188), fill: white, stroke: _lw)
+  rect(P(378, 40), P(392, 205), fill: white, stroke: _lw, radius: 0.08)
   // 导线
-  line(P(178, 238), P(300, 238), stroke: _lw)
+  line(P(194, 228), P(300, 228), stroke: _lw)
   line(P(470, 226), P(585, 226), P(585, 415), P(375, 415), P(375, 478), stroke: _lw)
-  line(P(102, 238), P(65, 238), P(65, 415), P(280, 415), P(280, 478), stroke: _lw)
+  line(P(108, 228), P(65, 228), P(65, 415), P(280, 415), P(280, 478), stroke: _lw)
   // 电流计
-  circle(P(140, 238), radius: 38 * s, fill: white, stroke: _lw)
-  line(P(140, 262), P(157, 228), stroke: 0.9pt)
-  arc(P(120, 225), radius: 22 * s, start: 150deg, stop: 30deg, stroke: 0.6pt)
+  circle(P(151, 224), radius: 43 * s, fill: white, stroke: _lw)
+  circle(P(151, 224), radius: 35 * s, fill: white, stroke: 0.6pt)
+  line(P(148, 250), P(160, 222), stroke: 0.9pt)
+  arc(P(129, 212), radius: 24 * s, start: 150deg, stop: 30deg, stroke: 0.6pt)
   // 电池
   merge-path(fill: white, stroke: _lw, { line(P(245, 490), P(400, 490), P(415, 478), P(415, 585), P(400, 595), P(245, 595)); line(P(245, 595), P(245, 490)) })
   line(P(400, 490), P(400, 595), stroke: _lw)
   line(P(282, 484), P(377, 484), stroke: _lw)
   // 标注
-  content(P(360, 65), text(size: 8pt)[水], anchor: "east")
-  bezier(P(345, 72), P(358, 190), P(330, 120), P(348, 160), mark: (end: ">", fill: black, scale: 0.5), stroke: 0.7pt)
+  content(P(333, 85), text(size: 8pt)[水], anchor: "east")
+  bezier(P(338, 100), P(358, 190), P(335, 125), P(350, 160), mark: (end: ">", fill: black, scale: 0.5), stroke: 0.7pt)
   content(P(430, 85), text(size: 8pt)[隔热材料], anchor: "west")
-  bezier(P(500, 105), P(520, 142), P(500, 125), P(512, 132), mark: (end: ">", fill: black, scale: 0.5), stroke: 0.7pt)
+  bezier(P(497, 108), P(487, 152), P(492, 125), P(480, 140), mark: (end: ">", fill: black, scale: 0.5), stroke: 0.7pt)
 })
 
 // ===================== 图 28-13 =====================
@@ -365,19 +376,30 @@
   let X(r) = 275 + 215 * r
   let Y(r, v) = 578 - 83 * r - v
   let P(x, y) = (x * s, -y * s)
-  let Vf(r) = 51 / r - 51 * calc.pow(r, 3)
+  // 曲线读点（原图像素 → (r, V)，由原图曲线右缘逐行读取）
+  let tab = ((0.0558, 509.4), (0.0605, 497.0), (0.0651, 472.6), (0.0698, 460.2), (0.0744, 447.8), (0.0791, 435.4), (0.0837, 423.1), (0.0884, 410.7), (0.093, 398.3), (0.1023, 385.5), (0.107, 373.1), (0.1163, 360.3), (0.1209, 348.0), (0.1302, 335.2), (0.1395, 322.4), (0.1488, 309.6), (0.1581, 296.9), (0.1721, 283.7), (0.186, 270.6), (0.2, 257.4), (0.2186, 243.9), (0.2326, 230.7), (0.2512, 217.2), (0.2698, 203.6), (0.2884, 190.1), (0.3116, 176.1), (0.3349, 162.2), (0.3628, 147.9), (0.3907, 133.6), (0.4233, 118.9), (0.4651, 103.4), (0.493, 93.1), (0.5256, 82.4), (0.5628, 71.3), (0.6047, 59.8), (0.6605, 47.2), (0.7256, 33.8), (0.8372, 16.5), (0.93, 8.0), (1.03, 0.0))
+  let Vf(r) = {
+    if r <= tab.first().at(0) { tab.first().at(1) } else if r >= tab.last().at(0) { tab.last().at(1) } else {
+      let out = 0
+      for i in range(0, tab.len() - 1) {
+        let (r0, v0) = tab.at(i); let (r1, v1) = tab.at(i + 1)
+        if r >= r0 and r <= r1 { out = v0 + (v1 - v0) * (r - r0) / (r1 - r0) }
+      }
+      out
+    }
+  }
   // 平面
-  merge-path(fill: luma(238), stroke: _lw, { line(P(150, 520), P(450, 520), P(560, 655), P(30, 655)); line(P(30, 655), P(150, 520)) })
+  merge-path(fill: luma(238), stroke: _lw, { line(P(145, 520), P(435, 520), P(545, 655), P(28, 655)); line(P(28, 655), P(145, 520)) })
   // 网格
   let rmax(v) = {
-    let lo = 0.1; let hi = 1.0
+    let lo = 0.0558; let hi = 1.03
     for _ in range(40) { let m = (lo + hi) / 2; if Vf(m) > v { lo = m } else { hi = m } }
     lo
   }
   let rs = range(0, 11).map(k => k * 0.093)
   for (k, r) in rs.enumerate() {
     if k == 0 { continue }
-    let v1 = Vf(calc.max(r, 0.1))
+    let v1 = Vf(r)
     line(P(X(r), Y(r, 0)), P(X(r), Y(r, v1)), stroke: if calc.rem(k, 4) == 0 { 1.4pt + black } else { 0.4pt + black })
   }
   for j in range(1, 24) {
@@ -388,7 +410,7 @@
     line(P(X(0), Y(0, v)), P(X(r1), Y(r1, v)), stroke: if calc.rem(j, 4) == 0 { 1.4pt + black } else { 0.4pt + black })
   }
   // 曲线
-  let curve = range(0, 91).map(k => 0.1 + k * 0.01).map(r => P(X(r), Y(r, Vf(r))))
+  let curve = tab.map(((r, v)) => P(X(r), Y(r, v)))
   line(..curve, stroke: 1.8pt + black)
   // 坐标轴
   line(P(275, 578), P(275, 65), stroke: 2pt + black)
@@ -400,7 +422,7 @@
   line(P(172, 580), P(268, 580), mark: (end: ">", fill: black, scale: 0.5), stroke: 0.7pt)
   // 旋转箭头
   arc(P(275, 40), radius: (20 * s, 6 * s), start: 20deg, stop: 330deg, stroke: 0.8pt, mark: (end: ">", fill: black, scale: 0.4))
-  bezier(P(375, 590), P(420, 612), P(395, 585), P(415, 595), mark: (end: ">", fill: black, scale: 0.6), stroke: 1.8pt)
+  bezier(P(393, 548), P(410, 598), P(410, 562), P(416, 580), mark: (end: ">", fill: black, scale: 0.6), stroke: 2.4pt)
 })
 
 // ===================== 图 28-15 =====================
@@ -417,9 +439,9 @@
   catmull(P(140, 360), P(240, 298), P(330, 295), P(410, 285), P(480, 250), P(500, 205), P(482, 175), P(496, 140), P(500, 85), stroke: 1.3pt, tension: 0.5)
   arr((230, 300), (252, 298)); arr((380, 290), (415, 285)); arr((492, 160), (496, 135))
   rect(P(133, 353), P(147, 367), fill: black, stroke: none)
-  rect(P(493, 48), P(507, 62), fill: black, stroke: none)
+  rect(P(493, 75), P(507, 89), fill: black, stroke: none)
   content(P(140, 395), text(size: 10pt, weight: "bold")[A])
-  content(P(500, 28), text(size: 10pt, weight: "bold")[B])
+  content(P(500, 52), text(size: 10pt, weight: "bold")[B])
 })
 
 // ===================== 图 28-16 =====================
@@ -442,27 +464,26 @@
   line(P(350, 88), P(350, 185), stroke: 2.4pt + black)
   line(P(315, 200), P(350, 185), stroke: _lw)
   line(P(171, 135), P(213, 135), stroke: _lw)
-  line(P(350, 135), P(500, 135), P(500, 290), P(312, 290), P(312, 335), stroke: _lw)
-  line(P(100, 135), P(30, 135), P(30, 375), P(170, 375), stroke: _lw)
-  circle(P(170, 375), radius: 0.05, fill: black, stroke: none)
+  line(P(350, 135), P(500, 135), P(500, 290), P(312, 290), P(312, 346), mark: (end: ">", fill: black, scale: 0.6), stroke: _lw)
+  line(P(100, 135), P(30, 135), P(30, 375), P(168, 375), stroke: _lw)
+  circle(P(168, 375), radius: 0.05, fill: black, stroke: none)
   // 电阻线圈（锯齿）与滑动触点
-  let pts = ((170, 375),)
-  for k in range(0, 14) { pts.push((180 + k * 15, if calc.rem(k, 2) == 0 { 345 } else { 368 })) }
-  pts.push((385, 375))
+  let pts = ((168, 375), (168, 343), (187, 343))
+  for k in range(0, 22) { pts.push((190 + k * 8, if calc.rem(k, 2) == 0 { 357 } else { 343 })) }
+  pts += ((372, 343), (388, 343), (388, 388), (325, 388), (325, 424))
   line(..pts.map(p => P(..p)), stroke: _lw)
-  line(P(170, 375), P(170, 395), P(232, 395), P(232, 428), stroke: _lw)
-  line(P(385, 375), P(385, 395), P(322, 395), P(322, 428), stroke: _lw)
+  line(P(168, 375), P(168, 388), P(230, 388), P(230, 424), stroke: _lw)
   // 电池
   merge-path(fill: white, stroke: _lw, { line(P(192, 438), P(335, 438), P(352, 425), P(352, 540), P(335, 552), P(192, 552)); line(P(192, 552), P(192, 438)) })
   line(P(335, 438), P(335, 552), stroke: _lw)
   line(P(232, 432), P(322, 432), stroke: _lw)
   // 标注
-  lab([相同的导线], (105, 40), "west"); ar((180, 52), (208, 135), (190, 100))
-  lab([相同的导线], (400, 40), "west"); ar((440, 52), (356, 135), (420, 110))
-  lab([电流计], (55, 245), "west")
-  ar((110, 232), (247, 80), (130, 190)); ar((120, 232), (247, 190), (170, 215))
-  ar((120, 238), (132, 175), (125, 205))
-  lab([均匀的电阻\ 丝线圈], (440, 340), "west"); ar((438, 335), (392, 343), (420, 332))
+  lab([相同的\ 导线], (105, 57), "west"); ar((172, 66), (208, 135), (190, 100)); ar((176, 66), (210, 165), (198, 125))
+  lab([相同的\ 导线], (400, 57), "west"); ar((385, 66), (356, 135), (375, 100)); ar((388, 66), (366, 157), (385, 120))
+  lab([电流计], (45, 240), "west")
+  ar((134, 238), (258, 88), (160, 190)); ar((134, 238), (250, 196), (190, 232))
+  ar((134, 238), (133, 176), (130, 210))
+  lab([均匀的\ 电阻丝\ 线圈], (445, 372), "west"); ar((425, 323), (344, 326), (390, 310))
 })
 
 // ===================== 图 28-17 =====================
@@ -470,21 +491,23 @@
   import draw: *
   let s = 0.0125
   let P(x, y) = (x * s, -y * s)
-  rect(P(0, 0), P(620, 650), stroke: 0.6pt)
+  rect(P(22, 8), P(640, 648), stroke: 0.6pt)
   // 极板
   line(P(165, 82), P(165, 270), stroke: 3pt + black)
   line(P(165, 312), P(165, 458), stroke: 3pt + black)
-  line(P(395, 82), P(395, 295), stroke: 3pt + black)
-  line(P(395, 315), P(395, 458), stroke: 3pt + black)
+  line(P(395, 82), P(395, 270), stroke: 3pt + black)
+  line(P(395, 312), P(395, 458), stroke: 3pt + black)
   line(P(510, 82), P(510, 458), stroke: 3pt + black)
   content(P(192, 112), text(size: 10pt, weight: "bold")[A])
   content(P(373, 112), text(size: 10pt, weight: "bold")[B])
   content(P(536, 112), text(size: 10pt, weight: "bold")[C])
-  // 尺寸线
-  line(P(165, 55), P(395, 55), mark: (start: "|", end: "|", scale: 0.6), stroke: 0.7pt)
-  content(P(280, 55), text(size: 8pt)[1.0 厘米], fill: white, frame: "rect", stroke: none, padding: 0.05)
-  line(P(395, 55), P(510, 55), mark: (start: "|", end: "|", scale: 0.6), stroke: 0.7pt)
-  content(P(452, 36), text(size: 8pt)[0.5 厘米])
+  // 尺寸线（原图 0.5 厘米一段只有文字与右端带箭头的线，照原图画）
+  for x in (165, 395, 510) { line(P(x, 45), P(x, 70), stroke: 0.7pt) }
+  line(P(165, 55), P(232, 55), mark: (start: ">", fill: black, scale: 0.5), stroke: 0.7pt)
+  content(P(280, 55), text(size: 8pt)[1.0 厘米])
+  line(P(325, 55), P(395, 55), mark: (end: ">", fill: black, scale: 0.5), stroke: 0.7pt)
+  content(P(452, 55), text(size: 8pt)[0.5 厘米])
+  line(P(610, 55), P(520, 55), mark: (end: ">", fill: black, scale: 0.5), stroke: 0.7pt)
   // 灯丝 F
   line(P(85, 505), P(85, 275), P(130, 275), stroke: _lw)
   merge-path(fill: white, stroke: _lw, { line(P(130, 275), P(150, 275), P(165, 292), P(150, 312), P(125, 312)); line(P(125, 312), P(125, 505)) })
@@ -493,15 +516,14 @@
   // 电池
   rect(P(68, 505), P(145, 598), stroke: _lw)
   rect(P(218, 505), P(355, 598), stroke: _lw)
-  rect(P(415, 505), P(600, 598), stroke: _lw)
-  content(P(286, 560), text(size: 9pt)[100 伏]); content(P(508, 560), text(size: 9pt)[200 伏])
+  rect(P(415, 505), P(632, 598), stroke: _lw)
+  content(P(286, 560), text(size: 9pt)[100 伏]); content(P(522, 560), text(size: 9pt)[200 伏])
   content(P(60, 488), text(size: 9pt)[+]); content(P(138, 488), text(size: 9pt)[−])
   content(P(258, 488), text(size: 9pt)[−]); content(P(318, 488), text(size: 9pt)[+])
   content(P(458, 488), text(size: 9pt)[+]); content(P(578, 488), text(size: 9pt)[−])
-  line(P(165, 452), P(205, 452), P(225, 490), P(237, 497), stroke: _lw)
-  line(P(395, 455), P(360, 455), P(340, 425), P(325, 455), P(337, 497), stroke: _lw)
-  line(P(395, 455), P(420, 455), P(432, 497), stroke: _lw)
-  line(P(510, 452), P(555, 452), P(575, 490), P(590, 497), stroke: _lw)
+  catmull(P(165, 452), P(195, 445), P(218, 458), P(232, 478), P(238, 492), stroke: _lw, tension: 0.5)
+  catmull(P(337, 492), P(350, 462), P(372, 443), P(395, 442), P(418, 452), P(432, 490), stroke: _lw, tension: 0.5)
+  catmull(P(510, 452), P(545, 444), P(578, 452), P(598, 475), P(607, 490), stroke: _lw, tension: 0.5)
 })
 
 // ===================== 图 28-18 =====================
@@ -509,8 +531,8 @@
   import draw: *
   let s = 0.0125
   let P(x, y) = (x * s, -y * s)
-  rect(P(0, 0), P(640, 400), stroke: 0.6pt)
-  rect(P(10, 337), P(630, 395), stroke: _lw)
+  rect(P(12, 8), P(640, 395), stroke: 0.6pt)
+  rect(P(12, 337), P(640, 395), stroke: _lw)
   // 极板 A 及台面
   line(P(285, 45), P(285, 290), stroke: 3pt + black)
   rect(P(80, 285), P(290, 297), fill: white, stroke: _lw)
@@ -521,10 +543,8 @@
   line(P(417, 297), P(417, 337), stroke: _lw); line(P(573, 297), P(573, 337), stroke: _lw)
   rect(P(465, 202), P(525, 283), fill: white, stroke: _lw)
   // 弹簧
-  let sp = ((285, 150),)
-  for k in range(0, 3) { sp.push((300 + k * 24, 142)); sp.push((312 + k * 24, 163)) }
-  sp.push((373, 150))
-  line(..sp.map(p => P(..p)), stroke: 1.6pt + black)
+  line(P(285, 148), P(373, 148), stroke: 1.6pt + black)
+  for k in range(0, 3) { circle(P(312 + k * 23, 157), radius: (10 * s, 9 * s), stroke: 1.4pt + black) }
   content(P(258, 68), text(size: 10pt, weight: "bold")[A])
   content(P(397, 68), text(size: 10pt, weight: "bold")[B])
 })

@@ -70,15 +70,15 @@
     _p(cx + bw / 2 - r - 4, bot), _p(cx + bw / 2 - 3, bot - 4), _p(cx + bw / 2, bot - r), _p(cx + nw / 2, top + 12), _p(cx + nw / 2, top), stroke: sw)
 }
 // 验电器：瓶 + 塞 + 杆 + 旋钮 + 金箔。kx 为旋钮圆心 x，ky 为圆心 y，hinge 为金箔铰点 y，(lwl, lwr) 为两片金箔末端相对杆的水平偏移，lh 为竖直长度
-#let _scope(cx, top, bot, nw, bw, kx, ky, kr, hinge, lwl, lwr, lh, ksigns: (), s: "+", sz: 8pt) = {
-  _flask(cx, top, bot, nw, bw)
-  draw.rect(_p(cx - nw * 0.36, top - 22), _p(cx + nw * 0.36, top - 4), stroke: 1.1pt, fill: white)
-  draw.line(_p(cx - nw * 0.55, top - 3), _p(cx + nw * 0.55, top - 3), stroke: 2.2pt)
-  draw.line(_p(cx, ky + kr), _p(cx, hinge), stroke: 1.5pt)
-  draw.circle(_p(kx, ky), radius: kr, stroke: 1.1pt, fill: white)
-  if kx != cx { draw.line(_p(kx, ky + kr * 0.7), _p(cx, ky + kr * 1.6), stroke: 1.1pt) }
-  draw.line(_p(cx, hinge), _p(cx - lwl, hinge + lh), stroke: 1.4pt)
-  draw.line(_p(cx, hinge), _p(cx + lwr, hinge + lh), stroke: 1.4pt)
+#let _scope(cx, top, bot, nw, bw, kx, ky, kr, hinge, lwl, lwr, lh, ksigns: (), s: "+", sz: 8pt, w: 1) = {
+  _flask(cx, top, bot, nw, bw, sw: 1.2pt * w)
+  draw.rect(_p(cx - nw * 0.36, top - 22), _p(cx + nw * 0.36, top - 4), stroke: 1.1pt * w, fill: white)
+  draw.line(_p(cx - nw * 0.55, top - 3), _p(cx + nw * 0.55, top - 3), stroke: 2.2pt * w)
+  draw.line(_p(cx, ky + kr), _p(cx, hinge), stroke: 1.5pt * w)
+  draw.circle(_p(kx, ky), radius: kr, stroke: 1.1pt * w, fill: white)
+  if kx != cx { draw.line(_p(kx, ky + kr * 0.7), _p(cx, ky + kr * 1.6), stroke: 1.1pt * w) }
+  draw.line(_p(cx, hinge), _p(cx - lwl, hinge + lh), stroke: 1.4pt * w)
+  draw.line(_p(cx, hinge), _p(cx + lwr, hinge + lh), stroke: 1.4pt * w)
   for (dx, dy) in ksigns { _sg(kx + dx, ky + dy, s, sz: sz) }
 }
 // 带手柄的金属球
@@ -106,7 +106,7 @@
   for (x, y) in ((167, 205), (195, 258), (155, 308), (201, 308), (146, 323), (210, 325)) { _sg(x, y, [+]) }
   _ball(243, 70, 32, 390, 27)
   line(_p(105, 371), _p(380, 371), stroke: 1.2pt)
-  _scope(473, 145, 365, 40, 130, 468, 88, 10, 310, 17, 18, 36)
+  _scope(472, 145, 365, 40, 139, 472, 88, 10, 310, 17, 18, 36)
   _ball(508, 68, 31, 650, 27)
   for (x, y) in ((499, 61), (518, 61), (499, 80), (518, 80)) { _sg(x, y, [+]) }
   for (x, y) in ((460, 182), (453, 322), (500, 322)) { _sg(x, y, [+]) }
@@ -116,23 +116,23 @@
 // 图 26-8：用验电器检测电荷并判断符号。（a）正电荷靠近带正电的验电器，金箔张得更开；（b）负电荷越来越近，金箔先合拢，最后又张开
 #let fig-26-8() = canvas(length: 0.01286cm, {
   import draw: *
-  let sc(cx, top, bot, ky, hinge, lwl, lwr, lh, ks, s, kr: 17, bw: 96) = _scope(cx, top, bot, 22, bw, cx, ky, kr, hinge, lwl, lwr, lh, ksigns: ks, s: s, sz: 6.5pt)
+  let sc(cx, top, bot, ky, hinge, lwl, lwr, lh, ks, s, kr: 17, bw: 96) = _scope(cx, top, bot, 24, bw, cx, ky, kr, hinge, lwl, lwr, lh, ksigns: ks, s: s, sz: 6.5pt, w: 0.7)
   _lab(45, 177, [(a)], sz: 10pt)
   _lab(358, 350, [(b)], sz: 10pt)
   // (a)
-  sc(125, 130, 288, 100, 245, 12, 14, 18, ((-5, 2), (5, -4)), [+])
+  sc(130, 130, 288, 101, 242, 16, 20, 22, ((-6, -4), (6, 5)), [+], bw: 90)
+  for (x, y) in ((114, 240), (145, 240), (108, 256), (154, 257)) { _sg(x, y, [+], sz: 8pt) }
   line(_p(70, 289), _p(425, 289), stroke: 1.2pt)
-  sc(325, 130, 288, 100, 245, 18, 20, 12, ((0, 0),), [−])
-  for (x, y) in ((318, 210), (343, 198), (303, 244), (322, 237), (337, 233), (350, 240)) { _sg(x, y, [+], sz: 8pt) }
+  sc(331, 130, 288, 100, 240, 29, 26, 13, ((-8, -5), (2, 2)), [−], bw: 90)
+  for (x, y) in ((319, 210), (345, 199), (301, 245), (310, 239), (319, 234), (347, 239), (356, 246)) { _sg(x, y, [+], sz: 8pt) }
   _tube(350, 70, 458, 27, 4pt, s: [+], n: 7)
   // (b)
-  let xs = (495, 700, 905, 1110)
-  sc(495, 280, 446, 255, 395, 14, 22, 28, ((-5, -3), (5, 3)), [+])
+  sc(504, 280, 446, 254, 392, 16, 18, 31, ((-9, -7), (3, 5)), [+], bw: 98)
   for (x, y) in ((488, 398), (521, 398), (478, 413), (527, 413)) { _sg(x, y, [+], sz: 8pt) }
-  sc(700, 280, 446, 255, 395, 5, 7, 22, ((-5, -5), (5, -5), (-5, 5), (5, 5)), [+])
+  sc(704, 280, 446, 254, 392, 9, 12, 33, ((-8, -6), (5, -6), (-8, 5), (5, 5)), [+], bw: 92)
   for (x, y) in ((693, 413), (722, 413)) { _sg(x, y, [+], sz: 8pt) }
-  sc(905, 280, 446, 255, 395, 1, 3, 32, ((-6, -6), (4, -6), (-6, 0), (4, 0), (-6, 6), (4, 6)), [+])
-  sc(1110, 280, 446, 255, 395, 8, 14, 28, ((-7, -7), (0, -7), (7, -7), (-7, 0), (0, 0), (7, 0), (-7, 7), (0, 7), (7, 7)), [+])
+  sc(906, 280, 446, 252, 401, 2, 3, 24, ((-6, -6), (4, -6), (-6, 0), (4, 0), (-6, 6), (4, 6)), [+], bw: 94)
+  sc(1110, 280, 446, 252, 401, 10, 10, 26, ((-7, -7), (0, -7), (7, -7), (-7, 0), (0, 0), (7, 0), (-7, 7), (0, 7), (7, 7)), [+], bw: 92)
   for (x, y) in ((1092, 410), (1129, 410)) { _sg(x, y, [−], sz: 8pt) }
   line(_p(428, 448), _p(1205, 448), stroke: 1.2pt)
   _tube(752, 212, 895, 196, 4.4pt, s: [−], n: 4)
@@ -149,7 +149,7 @@
   bezier(_p(316, 252), _p(356, 336), _p(344, 244), stroke: 1.8pt)
   line(_p(356, 336), _p(352, 342), stroke: 1.8pt)
   line(_p(354, 340), _p(66, 472), stroke: 1.8pt)
-  for (x, y) in ((248, 298), (283, 282), (310, 293), (238, 328), (274, 311), (304, 322), (232, 354), (264, 362), (298, 347)) { _sg(x, y, [+], sz: 12pt) }
+  for (x, y) in ((248, 298), (283, 282), (310, 293), (238, 328), (274, 311), (304, 322), (232, 354), (264, 362), (298, 347), (270, 337), (331, 328)) { _sg(x, y, [+], sz: 12pt) }
   let starts = ((365, 97), (383, 138), (403, 173), (425, 215), (437, 248), (458, 288), (475, 325), (490, 363), (508, 404))
   for (k, (sx, sy)) in starts.enumerate() {
     let a = 46 - 43 * k / 8
@@ -172,8 +172,8 @@
 // 图 26-16：空气若含正、负粒子，验电器上的电荷将很快被抵消
 #let fig-26-16() = canvas(length: 0.017cm, {
   import draw: *
-  circle(_p(190, 195), radius: 141, stroke: 1.6pt)
-  circle(_p(190, 195), radius: 136, stroke: 0.8pt)
+  circle(_p(188, 205), radius: 142, stroke: 1.6pt)
+  circle(_p(188, 205), radius: 135, stroke: 0.8pt)
   rect(_p(176, 44), _p(206, 82), stroke: 1.4pt, fill: white)
   line(_p(190, 24), _p(190, 44), stroke: 1.5pt)
   circle(_p(190, 13), radius: 12, stroke: 1.1pt, fill: white)
@@ -210,19 +210,10 @@
   line(_p(545, 88), _p(545, 157), stroke: 1.4pt)
   // 绝缘体（斜线）
   rect(_p(15, 93), _p(135, 152), stroke: 1.2pt)
-  let x0 = 15
-  let x1 = 135
-  let yt = 93
-  let yb = 152
-  let hh = yb - yt
-  for o in range(0, x1 - x0 + hh, step: 11) {
-    let ax = x0 + o
-    let bx = ax + hh
-    // 线段 (ax,yb) -> (bx,yt)，裁到 [x0,x1]
-    let sa = calc.max(0, x0 - ax)
-    let sb = calc.min(hh, hh - (bx - x1))
-    if sa < sb {
-      line(_p(ax + sa, yb - sa), _p(ax + sb, yb - sb), stroke: 0.6pt)
+  for (ya, yb) in ((96, 117), (133, 150)) {
+    for k in range(0, 9) {
+      let ax = 28 + 12 * k
+      line(_p(ax, ya), _p(ax + 9, yb), stroke: 0.9pt)
     }
   }
   rect(_p(26, 117), _p(132, 130), fill: white, stroke: 1.1pt)
@@ -232,8 +223,8 @@
   circle(_p(160, 122), radius: (22, 9), stroke: 1pt)
   circle(_p(166, 128), radius: (15, 7), stroke: 1pt)
   // 透镜（中）
-  rect(_p(225, 98), _p(290, 106), fill: black)
-  rect(_p(225, 142), _p(290, 152), fill: black)
+  rect(_p(225, 90), _p(272, 108), fill: black)
+  rect(_p(225, 142), _p(272, 156), fill: black)
   circle(_p(251, 125), radius: (7, 18), stroke: 1.1pt, fill: white)
   // 玻璃刻度、右端透镜
   line(_p(445, 95), _p(445, 152), stroke: 1.1pt)
@@ -251,7 +242,7 @@
   _lab(255, 44, [细线])
   _carr((205, 50), (170, 70), (172, 116))
   _lab(335, 62, [透镜])
-  _carr((313, 72), (290, 118), (268, 120))
+  _carr((313, 72), (290, 118), (265, 124))
   _lab(538, 48, [玻璃刻度])
   _carr((492, 56), (460, 70), (452, 118))
   _lab(130, 232, [杆])
@@ -279,18 +270,22 @@
   rect(_p(303, 76), _p(410, 232), stroke: 1pt)
   rect(_p(348, 53), _p(362, 68), stroke: 1pt, fill: white)
   circle(_p(355, 42), radius: 11, stroke: 1.2pt, fill: white)
-  line(_p(336, 112), _p(358, 150), stroke: 1.8pt)
-  let c = _p(352, 150)
-  arc(c, start: -90deg, stop: -10deg, radius: 46 / 1, stroke: 1pt)
-  line(c, _p(352, 196), stroke: 1pt)
-  line(c, _p(397, 158), stroke: 1pt)
-  for k in range(1, 9) {
-    let a = (-90 + 80 * k / 9) * 1deg
-    line((c.at(0) + 46 * calc.cos(a), c.at(1) + 46 * calc.sin(a)), (c.at(0) + 38 * calc.cos(a), c.at(1) + 38 * calc.sin(a)), stroke: 0.7pt)
+  line(_p(356, 85), _p(356, 143), stroke: 1.6pt)
+  line(_p(334, 112), _p(372, 186), stroke: 1.8pt)
+  // 刻度盘：圆心 (346,143)，左边竖线、外弧与短刻线
+  let c = _p(346, 143)
+  line(c, _p(346, 198), stroke: 1.6pt)
+  arc(c, start: -90deg, stop: -17deg, radius: 55, anchor: "origin", stroke: 1.6pt)
+  arc(c, start: -90deg, stop: -50deg, radius: 43, anchor: "origin", stroke: 1pt)
+  for k in range(0, 7) {
+    let a = (-82 + 10 * k) * 1deg
+    line((c.at(0) + 55 * calc.cos(a), c.at(1) + 55 * calc.sin(a)), (c.at(0) + 43 * calc.cos(a), c.at(1) + 43 * calc.sin(a)), stroke: 0.9pt)
   }
   // 阀与抽气泵
-  rect(_p(530, 300), _p(552, 322), fill: black)
-  circle(_p(566, 311), radius: (9, 14), fill: black)
+  rect(_p(530, 300), _p(551, 320), fill: white, stroke: 1.6pt)
+  line(_p(551, 306), _p(558, 306), stroke: 1.3pt)
+  line(_p(551, 314), _p(558, 314), stroke: 1.3pt)
+  circle(_p(568, 310), radius: (10, 18), stroke: 2pt)
   rect(_p(487, 380), _p(598, 480), stroke: 1.5pt, fill: white)
   _lab(542, 428, [抽气泵])
   // 泡 A 与 X 射线管
@@ -387,9 +382,16 @@
   _quad((672, 402), (820, 382), (885, 392), (735, 420), fill: white)
   _quad((672, 402), (735, 420), (735, 545), (672, 538), fill: white)
   _quad((735, 420), (885, 392), (885, 520), (735, 545), fill: white)
-  _hatch((672, 402), (735, 420), (735, 545), (672, 538), 5)
-  _dial(803, 500, 82, 62, 50, 130, 10)
-  line(_p(803, 500), _p(788, 446), stroke: 1pt)
+  for (x, y0, y1) in ((736, 424, 514), (741, 428, 512), (761, 482, 532), (769, 482, 530), (777, 482, 528)) { line(_p(x, y0), _p(x, y1), stroke: 0.9pt) }
+  // 表盘：弧形刻度带，顶弧向上凸，刻线自顶弧向下；一枚小箭头表示指针
+  let ytop(x) = 433 - 11 * calc.sin(calc.pi * (x - 750) / 111) - 6 * (x - 750) / 111
+  line(..range(0, 13).map(k => { let x = 750 + 111 * k / 12; _p(x, ytop(x)) }), stroke: 1.3pt)
+  line(_p(861, 427), _p(858, 445), _p(848, 462), _p(830, 463), _p(805, 461), _p(785, 466), _p(770, 470), _p(750, 433), stroke: 1.3pt)
+  for k in range(1, 12) {
+    let x = 750 + 111 * k / 12
+    line(_p(x, ytop(x)), _p(x + (805 - x) * 0.08, ytop(x) + 9), stroke: 0.9pt)
+  }
+  _arr((791, 458), (783, 445), st: 1pt)
   // 电池
   _batt(((1092, 415), (1262, 432), (1262, 600), (1092, 567)), ((1262, 432), (1325, 430), (1325, 585), (1262, 600)), ((1092, 415), (1140, 403), (1325, 430), (1262, 432)))
   _nut(1152, 405); _nut(1258, 420)
@@ -415,7 +417,7 @@
   line(_p(383, 232), _p(378, 222), _p(388, 222), close: true, fill: black)
   wire((383, 180), (527, 180))
   circle(_p(527, 180), radius: 5, fill: black)
-  wire((527, 180), (532, 105), (800, 100), (803, 234))
+  wire((527, 180), (532, 105), (806, 76), (806, 234))
   wire((527, 180), (530, 325), (572, 325))
   // 玻璃泡：上半圆、下部带小尾
   line(_p(570, 335), _p(570, 505), _p(590, 520), _p(612, 522), _p(626, 532), _p(640, 522), _p(662, 520), _p(680, 505), _p(680, 335), stroke: 1.5pt)
@@ -430,12 +432,19 @@
   circle(_p(682, 402), radius: 4, fill: black)
   circle(_p(570, 475), radius: 4, fill: black)
   // 电流计
-  _quad((820, 228), (865, 214), (1000, 234), (950, 250), fill: white)
+  _quad((820, 228), (885, 213), (1000, 234), (950, 250), fill: white)
   _quad((820, 228), (950, 250), (950, 358), (820, 332), fill: white)
   _quad((950, 250), (1000, 234), (1000, 345), (950, 358), fill: white)
   _hatch((950, 250), (1000, 234), (1000, 345), (950, 358), 6)
-  _dial(880, 318, 70, 54, 60, 120, 9)
-  line(_p(880, 318), _p(858, 266), stroke: 1pt)
+  // 表盘：弧形刻度带（四角 (840,245) (918,257) (905,290) (850,277)），刻线自顶弧向下，小箭头表示指针
+  let ytop(x) = 245 - 5 * calc.sin(calc.pi * (x - 840) / 78) + 12 * (x - 840) / 78
+  line(..range(0, 11).map(k => { let x = 840 + 78 * k / 10; _p(x, ytop(x)) }), stroke: 1.2pt)
+  line(_p(918, 257), _p(905, 290), _p(880, 286), _p(850, 277), _p(840, 245), stroke: 1.2pt)
+  for k in range(1, 10) {
+    let x = 840 + 78 * k / 10
+    line(_p(x, ytop(x)), _p(x - 1, ytop(x) + 9), stroke: 0.9pt)
+  }
+  _arr((861, 270), (854, 256), st: 1pt)
   line(_p(798, 232), _p(822, 237), stroke: 1.5pt)
   line(_p(978, 262), _p(1025, 268), stroke: (paint: black, thickness: 3.4pt))
   line(_p(978, 262), _p(1025, 268), stroke: (paint: white, thickness: 1.8pt))
@@ -517,7 +526,7 @@
   wire((85, 375), (85, 92), (153, 92), (153, 138))
   wire((162, 258), (162, 402))
   wire((162, 258), (310, 298), (322, 362))
-  wire((183, 210), (183, 235), (425, 305), (432, 380))
+  wire((183, 210), (183, 235), (425, 326), (432, 380))
   _dot(162, 258, r: 6)
   _cyl(52, 112, 392, 525, 8)
   _cyl(115, 178, 402, 545, 8)
