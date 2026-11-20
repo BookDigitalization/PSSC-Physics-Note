@@ -1,5 +1,6 @@
 = Some Qualitative Facts About Electricity
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/ch26-figures.typ": *
 
 // 原书脚注用 * 编号（同 ch23 的处理）。
 #set footnote(numbering: "*")
@@ -20,7 +21,7 @@ Repeat this experiment with two rods of plastic rubbed with a piece of fur. Thes
 Finally rub a glass rod with silk and a plastic rod with fur. Place one rod in the stirrup and bring the other near it. We now find that these rods _attract_ each other.
 
 // FIG 26-1: 照片（两根带电塑料棒相互排斥的时间曝光照片，一只手把一根棒移近悬挂的棒），印刷页 p.465 右栏上部；原书图题全文：26-1 Two electrified plastic rods repel each other when they are brought close together. This photograph is a time exposure made while one rod was brought near the other. The repulsive force pushed away the near end of the suspended rod.
-#todofig("26-1")[Two electrified plastic rods repel each other when they are brought close together. This photograph is a time exposure made while one rod was brought near the other. The repulsive force pushed away the near end of the suspended rod.]
+#fig("26-1", image("/books/pssc-physics-2e/figures/fig26-1.png", width: 100%))[Two electrified plastic rods repel each other when they are brought close together. This photograph is a time exposure made while one rod was brought near the other. The repulsive force pushed away the near end of the suspended rod.]
 
 We can perform similar experiments with a number of other materials. Objects of the same material which have been "electrified" by the same procedure always repel. Different electrified objects may either attract or repel.
 
@@ -33,7 +34,7 @@ We have learned that matter is made of atoms and that the atoms themselves may b
 To begin with, it is natural to think that the/* p.466 */ force between two bodies is the vector sum of the forces acting between their building blocks. Since two electrified objects attract or repel each other, we suppose that there are similar forces of attraction or repulsion between some of the parts of which the two objects are made. Because there are electrically positive and electrically negative objects, we assume that among the building blocks of matter there are two types of particles: _electrically positive_ and _electrically negative_. Two particles of the same sign repel and two particles of opposite sign attract. Some of the building blocks of matter belong in a third group: for example, neutrons (Section 23-8) do not act like either positive or negative electric particles.
 
 // FIG 26-2: 照片四幅（(a)(b) 在印刷页 p.466 页顶跨栏，(c)(d) 在印刷页 p.467 页顶跨栏；金属棒/塑料棒与轻金属涂层小球的起电实验），原书图题全文：26-2 (a) A metal rod on a beaker is in contact with a light metal-coated ball. (b) We touch the end of the metal rod with a charged rod, and the ball at the other end is repelled. (c) After the charged rod is removed, the metal rod still repels the ball. (d) We repeat the experiment with a plastic rod in place of the metal one. The ball stays still.
-#todofig("26-2")[(a) A metal rod on a beaker is in contact with a light metal-coated ball. (b) We touch the end of the metal rod with a charged rod, and the ball at the other end is repelled. (c) After the charged rod is removed, the metal rod still repels the ball. (d) We repeat the experiment with a plastic rod in place of the metal one. The ball stays still.]
+#fig("26-2", grid(columns: 2, gutter: 4pt, image("/books/pssc-physics-2e/figures/fig26-2a.png", width: 100%),image("/books/pssc-physics-2e/figures/fig26-2b.png", width: 100%),image("/books/pssc-physics-2e/figures/fig26-2c.png", width: 100%),image("/books/pssc-physics-2e/figures/fig26-2d.png", width: 100%)))[(a) A metal rod on a beaker is in contact with a light metal-coated ball. (b) We touch the end of the metal rod with a charged rod, and the ball at the other end is repelled. (c) After the charged rod is removed, the metal rod still repels the ball. (d) We repeat the experiment with a plastic rod in place of the metal one. The ball stays still.]
 
 Although the electrical forces between particles are enormously greater than the gravitational forces, when ordinarily "uncharged" pieces of matter are placed near each other, they exert no appreciable electric forces on each other. This does not mean we have to give up the idea that there are positive and negative electric particles in matter. Since a positive and a negative particle exert forces in opposite directions on any third electric particle, we merely note that the forces exerted by the two kinds of particle can cancel. When the effects of the positive and negative particles cancel exactly, we say the/* p.466 */ object is uncharged or electrically neutral. We can even picture a neutral atom in this way.#footnote[If every small volume of a body is neutral, the resultant force exerted by all the electric particles upon any electrical particle outside is zero. However, a body can be neutral on the average and nevertheless contain local concentrations of charge. Then an electric particle near one of the local concentrations is subject to a force.]
 
@@ -72,13 +73,13 @@ We can determine what other substances are conductors. For example, suppose we c
 
 // p.468 处的插图（印刷页 p.468 左栏与右栏）：
 // FIG 26-3: 照片（锥形瓶金箔验电器，瓶口软木塞插金属杆与金属球），印刷页 p.468 左栏上部；原书图题全文：26-3 A gold-leaf electroscope. The leaves stand out because they are charged.
-#todofig("26-3")[A gold-leaf electroscope. The leaves stand out because they are charged.]
+#fig("26-3", image("/books/pssc-physics-2e/figures/fig26-3.png", width: 100%))[A gold-leaf electroscope. The leaves stand out because they are charged.]
 
 // FIG 26-4: 线条图（两幅验电器示意图 (a)(b)，带电金属球接触旋钮前后，图中标 + 号），印刷页 p.468 右栏中部；原书图题全文：26-4 (a) A charged electroscope, with the leaves repelling each other strongly. (b) We have touched the knob with a metal ball on an insulating handle. The charge is now shared between the ball and the electroscope; and the leaves have now fallen considerably.
-#todofig("26-4")[(a) A charged electroscope, with the leaves repelling each other strongly. (b) We have touched the knob with a metal ball on an insulating handle. The charge is now shared between the ball and the electroscope; and the leaves have now fallen considerably.]
+#fig("26-4", fig-26-4())[(a) A charged electroscope, with the leaves repelling each other strongly. (b) We have touched the knob with a metal ball on an insulating handle. The charge is now shared between the ball and the electroscope; and the leaves have now fallen considerably.]
 
 // FIG 26-5: 线条图（手持石墨棒接触验电器旋钮，一只手同时扶住瓶），印刷页 p.468 右栏下部；原书图题全文：26-5 When you touch the knob of a charged electroscope with a stick of graphite, the leaves fall. Both you and the graphite are conductors.
-#todofig("26-5")[When you touch the knob of a charged electroscope with a stick of graphite, the leaves fall. Both you and the graphite are conductors.]
+#fig("26-5", fig-26-5())[When you touch the knob of a charged electroscope with a stick of graphite, the leaves fall. Both you and the graphite are conductors.]
 
 == Electrostatic Induction
 
@@ -90,10 +91,10 @@ Electrostatic induction allows us to use an electroscope to detect the presence 
 
 // p.469 底部插图：
 // FIG 26-6: 线条图（三幅金属棒静电感应示意图 (a)(b)(c)，棒上标 + / − 号），印刷页 p.469 下部跨全宽；原书图题全文：26-6 Electrostatic induction. (a) Two metal rods are in contact; a positively charged object is nearby. Negative particles are attracted to the right, leaving a positive charge to the left. (b) The rods are separated with the charged body still nearby. The right-hand one has a negative charge and the left-hand one positive. (c) The rods retain their charges even when the charged object is taken away.
-#todofig("26-6")[Electrostatic induction. (a) Two metal rods are in contact; a positively charged object is nearby. Negative particles are attracted to the right, leaving a positive charge to the left. (b) The rods are separated with the charged body still nearby. The right-hand one has a negative charge and the left-hand one positive. (c) The rods retain their charges even when the charged object is taken away.]
+#fig("26-6", fig-26-6())[Electrostatic induction. (a) Two metal rods are in contact; a positively charged object is nearby. Negative particles are attracted to the right, leaving a positive charge to the left. (b) The rods are separated with the charged body still nearby. The right-hand one has a negative charge and the left-hand one positive. (c) The rods retain their charges even when the charged object is taken away.]
 
 // FIG 26-7: 照片三幅（(a) 金属棒接触、带电棒靠近；(b) 分开两棒；(c) 用带正电小球检验两棒电荷），印刷页 p.470 左栏整栏；原书图题全文：26-7 Electrostatic induction. (a) Metal rods in contact, positive charge nearby. (b) The rods are separated. (c) We test the charge on each rod with a positively charged ball. The rod at left repels—it is positively charged. The one at right attracts—it is negatively charged.
-#todofig("26-7")[Electrostatic induction. (a) Metal rods in contact, positive charge nearby. (b) The rods are separated. (c) We test the charge on each rod with a positively charged ball. The rod at left repels—it is positively charged. The one at right attracts—it is negatively charged.]
+#fig("26-7", grid(columns: 1, gutter: 4pt, image("/books/pssc-physics-2e/figures/fig26-7a.png", width: 100%),image("/books/pssc-physics-2e/figures/fig26-7b.png", width: 100%),image("/books/pssc-physics-2e/figures/fig26-7c.png", width: 100%)))[Electrostatic induction. (a) Metal rods in contact, positive charge nearby. (b) The rods are separated. (c) We test the charge on each rod with a positively charged ball. The rod at left repels—it is positively charged. The one at right attracts—it is negatively charged.]
 
 Electrostatic induction also enables us to understand the force of attraction exerted by an electrified body on a neutral conductor. Suppose that the electrified body _A_ is positively charged (Fig. 26-9). It will induce a negative charge on the nearest part of the conductor and a positive charge on the part farthest away. The negative induced charge is attracted toward the positive charge on _A_, and the positive induced charge is repelled by it. However, the repulsion is weaker than the attraction, because the positive induced charge is farther from _A_ than the negative one. As a result, there is a net force on the conductor pulling it toward _A_.
 
@@ -101,13 +102,13 @@ There is a similar but smaller force of attraction between a neutral insulator a
 
 // p.471
 // FIG 26-8: 线条图（(a) 带正电的验电器与正电荷靠近时叶片张开更大；(b) 负电荷逐渐靠近旋钮的系列图，叶片由张开到闭合再到反向张开），印刷页 p.471 上部跨全宽；原书图题全文：26-8 Using an electroscope to detect a charge and determine its sign. In (a) we bring a positive charge near a positively charged electroscope. The leaves diverge still farther. In the series of pictures (b) we move a negative charge nearer and nearer to the knob of a positively charged electroscope. More and more negative charges are repelled toward the leaves, and they fall. Finally, if a big negative charge gets very close, we may push so many minus charges on the leaves that they are given a net negative charge. They then diverge again.
-#todofig("26-8")[Using an electroscope to detect a charge and determine its sign. In (a) we bring a positive charge near a positively charged electroscope. The leaves diverge still farther. In the series of pictures (b) we move a negative charge nearer and nearer to the knob of a positively charged electroscope. More and more negative charges are repelled toward the leaves, and they fall. Finally, if a big negative charge gets very close, we may push so many minus charges on the leaves that they are given a net negative charge. They then diverge again.]
+#fig("26-8", fig-26-8())[Using an electroscope to detect a charge and determine its sign. In (a) we bring a positive charge near a positively charged electroscope. The leaves diverge still farther. In the series of pictures (b) we move a negative charge nearer and nearer to the knob of a positively charged electroscope. More and more negative charges are repelled toward the leaves, and they fall. Finally, if a big negative charge gets very close, we may push so many minus charges on the leaves that they are given a net negative charge. They then diverge again.]
 
 // FIG 26-9: 线条图（带正电棒 A 与中性导体，A 附近标 +++，小球带正电被吸引），印刷页 p.471 左栏中部；原书图题全文：26-9 Attraction of a neutral conductor. When a neutral conductor is near a positively charged body, negative electric particles are attracted to the end near the positive charge. A positive charge is left on the rest of the conductor. Since the induced negative charge is nearer the positive body, there is a net force of attraction.
-#todofig("26-9")[Attraction of a neutral conductor. When a neutral conductor is near a positively charged body, negative electric particles are attracted to the end near the positive charge. A positive charge is left on the rest of the conductor. Since the induced negative charge is nearer the positive body, there is a net force of attraction.]
+#fig("26-9", fig-26-9())[Attraction of a neutral conductor. When a neutral conductor is near a positively charged body, negative electric particles are attracted to the end near the positive charge. A positive charge is left on the rest of the conductor. Since the induced negative charge is nearer the positive body, there is a net force of attraction.]
 
 // FIG 26-10: 线条图（带正电棒与绝缘体平板，棒内标 + 号，平板上画分子椭圆对表示正负电荷的微小位移），印刷页 p.471 右栏中部；原书图题全文：26-10 Attraction of a neutral insulator. A positively charged object is near an uncharged insulator. There are no electric particles free to move through the insulators, but the positive and negative particles in each molecule can be displaced slightly. The negative particles are thus all slightly nearer the plus charge, giving again a net force of attraction. Note that in fact the molecules are extremely small and so are the charges on them. This diagram is far from being a realistic picture.
-#todofig("26-10")[Attraction of a neutral insulator. A positively charged object is near an uncharged insulator. There are no electric particles free to move through the insulators, but the positive and negative particles in each molecule can be displaced slightly. The negative particles are thus all slightly nearer the plus charge, giving again a net force of attraction. Note that in fact the molecules are extremely small and so are the charges on them. This diagram is far from being a realistic picture.]
+#fig("26-10", fig-26-10())[Attraction of a neutral insulator. A positively charged object is near an uncharged insulator. There are no electric particles free to move through the insulators, but the positive and negative particles in each molecule can be displaced slightly. The negative particles are thus all slightly nearer the plus charge, giving again a net force of attraction. Note that in fact the molecules are extremely small and so are the charges on them. This diagram is far from being a realistic picture.]
 
 == Improved Electroscopes and Electrometers
 
@@ -123,13 +124,13 @@ In designing an electrometer, we took advantage of metal shielding. The observat
 
 // p.472 处的插图（印刷页 p.472 右栏）：
 // FIG 26-11: 线条图（金属壳验电器剖面图，标注 insulating sleeve、no change here when A is removed、A，壳内外标 + / − 号），印刷页 p.472 右栏上部；原书图题全文：26-11 When a charged body is brought near a shielded electroscope, charges are induced on the case. Inside the case the forces from the induced charges just cancel those from the outside charge. Try the experiment yourself.
-#todofig("26-11")[When a charged body is brought near a shielded electroscope, charges are induced on the case. Inside the case the forces from the induced charges just cancel those from the outside charge. Try the experiment yourself.]
+#fig("26-11", fig-26-11())[When a charged body is brought near a shielded electroscope, charges are induced on the case. Inside the case the forces from the induced charges just cancel those from the outside charge. Try the experiment yourself.]
 
 // FIG 26-12: 照片（咖啡罐金属壳验电器，灵敏元件为金属涂层吸管，罐口有圆盘），印刷页 p.472 右栏中部；原书图题全文：26-12 A simple electroscope shielded by a metal case—a coffee can. Instead of thin metal leaves, the sensitive element is a metal-coated drinking straw hung by a pin that fits through two holes in the frame.
-#todofig("26-12")[A simple electroscope shielded by a metal case—a coffee can. Instead of thin metal leaves, the sensitive element is a metal-coated drinking straw hung by a pin that fits through two holes in the frame.]
+#fig("26-12", image("/books/pssc-physics-2e/figures/fig26-12.png", width: 100%))[A simple electroscope shielded by a metal case—a coffee can. Instead of thin metal leaves, the sensitive element is a metal-coated drinking straw hung by a pin that fits through two holes in the frame.]
 
 // FIG 26-13: 线条图（辐射剂量计剖面示意图，标注 insulator、conducting thread、lens、glass scale、stem、case），印刷页 p.472 右栏下部；原书图题全文：26-13 Schematic diagram of a radiation dosimeter, which gets its high sensitivity by using a stem made of a very small and light conducting fiber.
-#todofig("26-13")[Schematic diagram of a radiation dosimeter, which gets its high sensitivity by using a stem made of a very small and light conducting fiber.]
+#fig("26-13", fig-26-13())[Schematic diagram of a radiation dosimeter, which gets its high sensitivity by using a stem made of a very small and light conducting fiber.]
 
 == Batteries
 
@@ -143,10 +144,10 @@ A battery, then, is a complicated chemical mechanism which shoves plus charges t
 
 // p.473 处的插图（印刷页 p.473 右栏）：
 // FIG 26-14: 照片（三节 "B" 电池给金属壳验电器充电的实物照片，导线连接），印刷页 p.473 右栏上部；原书图题全文：26-14 Charging an electroscope with batteries. The three radio "B" batteries required to produce this deflection of the leaf are equivalent to 180 flashlight cells in series. The effect of a single flashlight cell would not be detectable.
-#todofig("26-14")[Charging an electroscope with batteries. The three radio "B" batteries required to produce this deflection of the leaf are equivalent to 180 flashlight cells in series. The effect of a single flashlight cell would not be detectable.]
+#fig("26-14", image("/books/pssc-physics-2e/figures/fig26-14.png", width: 100%))[Charging an electroscope with batteries. The three radio "B" batteries required to produce this deflection of the leaf are equivalent to 180 flashlight cells in series. The effect of a single flashlight cell would not be detectable.]
 
 // FIG 26-15: 照片（验电器经高电阻细线圈与电池相连保持带电的实物照片），印刷页 p.473 右栏下部；原书图题全文：26-15 An electroscope connected to a battery stays charged even though the stem and the case are joined by a high-resistance wire. Since the resistance wire is very fine and has to be very long, it is wound up in a coil around the circular form. If the battery is disconnected, the electroscope discharges.
-#todofig("26-15")[An electroscope connected to a battery stays charged even though the stem and the case are joined by a high-resistance wire. Since the resistance wire is very fine and has to be very long, it is wound up in a coil around the circular form. If the battery is disconnected, the electroscope discharges.]
+#fig("26-15", image("/books/pssc-physics-2e/figures/fig26-15.png", width: 100%))[An electroscope connected to a battery stays charged even though the stem and the case are joined by a high-resistance wire. Since the resistance wire is very fine and has to be very long, it is wound up in a coil around the circular form. If the battery is disconnected, the electroscope discharges.]
 
 == Electric Currents
 
@@ -161,7 +162,7 @@ A flow of electric particles in a conductor is called an _electric current_. In 
 Let us charge an electroscope, for example by momentarily connecting the stem to the positive terminal and the case to the negative terminal of a battery. The electroscope, of course, is full of air. What would happen if some of the air molecules were electrically positive and some electrically negative? The positive molecules would be attracted toward the negatively charged case and the negative molecules toward the positively charged stem. The arrival of the electrically negative molecules would neutralize the excess of positive particles present on the stem, and the electroscope would gradually discharge (Fig. 26-16).
 
 // FIG 26-16: 线条图（圆形验电器内气体中正负带电粒子向相反电极漂移的示意图，瓶内标 + 与 − 粒子），印刷页 p.474 右栏上部；原书图题全文：26-16 If air contains electrically positive and negative particles, the charge on an electroscope will be rapidly canceled. Normally this is not true, but air can be ionized.
-#todofig("26-16")[If air contains electrically positive and negative particles, the charge on an electroscope will be rapidly canceled. Normally this is not true, but air can be ionized.]
+#fig("26-16", fig-26-16())[If air contains electrically positive and negative particles, the charge on an electroscope will be rapidly canceled. Normally this is not true, but air can be ionized.]
 
 Nothing of this kind happens. Under ordinary circumstances, the electroscope remains charged for a long time. The gas in it is an effective insulator. And this means that the molecules of air are _electrically neutral_. Also, if we fill the electroscope with other gases, such as carbon dioxide, helium, argon, etc., we always find the same result, even when the gases are monatomic. Thus complete molecules, including those that are single atoms, are electrically neutral.
 
@@ -177,7 +178,7 @@ At the beginning of this section we said that gases usually are good insulators.
 
 // p.475 处的插图（印刷页 p.475 左栏上部）：
 // FIG 26-17: 照片（X 射线使空气电离的实验装置：X 射线管、铅屏、吸气泵、验电器，图中标注 lead、A、suction pump），印刷页 p.475 左栏上部；原书图题全文：26-17 X rays ionize the air at A. When this air with the ions reaches the electroscope, the leaves fall.
-#todofig("26-17")[X rays ionize the air at A. When this air with the ions reaches the electroscope, the leaves fall.]
+#fig("26-17", image("/books/pssc-physics-2e/figures/fig26-17.png", width: 100%))[X rays ionize the air at A. When this air with the ions reaches the electroscope, the leaves fall.]
 
 == The Cloud Chamber
 
@@ -187,17 +188,17 @@ A _cloud chamber_ also enables us to "see" the paths of charged particles in gas
 
 // p.475 处的插图（印刷页 p.475 右栏下部）：
 // FIG 26-18: 照片（云室中 α 粒子在氦气中的白色径迹，束状自底部向上散开），印刷页 p.475 右栏下部；原书图题全文：26-18 A cloud-chamber photograph showing the paths of alpha particles in a chamber containing helium. (From P. M. S. Blackett, in Proceedings of the Royal Society, 107A, 349; 1925.)
-#todofig("26-18")[A cloud-chamber photograph showing the paths of alpha particles in a chamber containing helium. (From P. M. S. Blackett, in Proceedings of the Royal Society, 107A, 349; 1925.)]
+#fig("26-18", image("/books/pssc-physics-2e/figures/fig26-18.png", width: 100%))[A cloud-chamber photograph showing the paths of alpha particles in a chamber containing helium. (From P. M. S. Blackett, in Proceedings of the Royal Society, 107A, 349; 1925.)]
 
 // p.476
 A type of cloud chamber called a diffusion chamber is shown in Fig. 26-19. A simple version of it consists of a shallow cylindrical box, the bottom of which is kept cold while the transparent top is kept at a higher temperature. On the wall of the chamber there is a wick of cloth or of blotting paper soaked in alcohol. The alcohol continuously evaporates from the wick and condenses on the cold floor. Just above the floor there is a region where the alcohol vapor does not condense spontaneously but will condense around any ion formed. When a charged particle traverses this region, its track becomes visible. This cloud chamber is cheap to make, and it runs continuously. With it we can see the passage of an occasional charged cosmic ray. Also, by putting a bit of radioactive material in the chamber we can see the tracks of the charged fragments emitted in radioactive decay, as in Fig. 26-20.
 
 // p.476 处的插图（印刷页 p.476 左栏）：
 // FIG 26-19: 照片（干冰块上的简易扩散云室实物：圆柱塑料盒、深色毛毡带、瓶塞插针），印刷页 p.476 左栏上部；原书图题全文：26-19 A simple cloud chamber. The chamber itself is a cylindrical plastic box which rests on a large block of Dry Ice. A dark felt band, soaked in methanol, encircles the inside of the top of the chamber. A tiny radioactive source is placed in the eye of the needle projecting into the chamber. The needle is supported by a cork stopper inserted in a hole near the back of the plastic cover. The bottom of the chamber is painted black so that the white fog tracks will be plainly visible when viewed from above and illuminated from the side.
-#todofig("26-19")[A simple cloud chamber. The chamber itself is a cylindrical plastic box which rests on a large block of Dry Ice. A dark felt band, soaked in methanol, encircles the inside of the top of the chamber. A tiny radioactive source is placed in the eye of the needle projecting into the chamber. The needle is supported by a cork stopper inserted in a hole near the back of the plastic cover. The bottom of the chamber is painted black so that the white fog tracks will be plainly visible when viewed from above and illuminated from the side.]
+#fig("26-19", image("/books/pssc-physics-2e/figures/fig26-19.png", width: 100%))[A simple cloud chamber. The chamber itself is a cylindrical plastic box which rests on a large block of Dry Ice. A dark felt band, soaked in methanol, encircles the inside of the top of the chamber. A tiny radioactive source is placed in the eye of the needle projecting into the chamber. The needle is supported by a cork stopper inserted in a hole near the back of the plastic cover. The bottom of the chamber is painted black so that the white fog tracks will be plainly visible when viewed from above and illuminated from the side.]
 
 // FIG 26-20: 照片（扩散云室中 α 粒子径迹的俯视照片，白色雾迹），印刷页 p.476 左栏下部；原书图题全文：26-20 Tracks of alpha particles in the diffusion cloud chamber.
-#todofig("26-20")[Tracks of alpha particles in the diffusion cloud chamber.]
+#fig("26-20", image("/books/pssc-physics-2e/figures/fig26-20.png", width: 100%))[Tracks of alpha particles in the diffusion cloud chamber.]
 
 == Conductivity of Solutions
 
@@ -209,7 +210,7 @@ When we dissolve some table salt in the water, the meter shows a current in the 
 
 // p.477 处的插图（印刷页 p.477 页顶跨全宽）：
 // FIG 26-21: 线条图（液体导电实验装置：烧杯中两块极板、电流计、电池串联，图中标 + / − 号，杯内画离子），印刷页 p.477 页顶跨全宽；原书图题全文：26-21 Apparatus for studying electrical conduction in a liquid. When salt is dissolved in the water, the meter shows a current. The charge is carried through the solution by positive and negative ions.
-#todofig("26-21")[Apparatus for studying electrical conduction in a liquid. When salt is dissolved in the water, the meter shows a current. The charge is carried through the solution by positive and negative ions.]
+#fig("26-21", fig-26-21())[Apparatus for studying electrical conduction in a liquid. When salt is dissolved in the water, the meter shows a current. The charge is carried through the solution by positive and negative ions.]
 
 We get convincing support for our explanation of the electrical conductivity of solutions by observing what happens at the electrodes. If we have a copper salt (for instance copper sulfate) dissolved in the water, we find that when there is an electric current the negative electrode gradually becomes coated with a film of copper. If, instead, we fill the cell with a solution of a silver salt (such as silver nitrate), we find that the negative electrode becomes coated with a film of silver. This suggests that when copper sulfate or silver nitrate breaks up in solution, the _metal_ atoms are carried by the _positive_ ions. The motion of these ions in the electric current involves a detectable transport of matter.
 
@@ -225,7 +226,7 @@ Now suppose we heat the metal. As the temperature increases, the speeds of the p
 
 // p.478 处的插图（印刷页 p.478 页顶跨全宽）：
 // FIG 26-22: 照片（真空管热电子发射实验装置实物：电池组、真空玻璃管、电流计，图中标注 resistance wire、evacuated glass envelope、current meter、metal cylinder、filament、battery A、battery B），印刷页 p.478 页顶跨全宽；原书图题全文：26-22 Apparatus for investigating electrical conduction in metals. The electric current from battery A heats the filament. We can raise the temperature of the filament by removing resistance wire from the circuit of battery A. The current meter connected to battery B shows when charge flows through the space between the filament and the cylinder.
-#todofig("26-22")[Apparatus for investigating electrical conduction in metals. The electric current from battery A heats the filament. We can raise the temperature of the filament by removing resistance wire from the circuit of battery A. The current meter connected to battery B shows when charge flows through the space between the filament and the cylinder.]
+#fig("26-22", image("/books/pssc-physics-2e/figures/fig26-22.png", width: 100%))[Apparatus for investigating electrical conduction in metals. The electric current from battery A heats the filament. We can raise the temperature of the filament by removing resistance wire from the circuit of battery A. The current meter connected to battery B shows when charge flows through the space between the filament and the cylinder.]
 
 With the apparatus shown in Fig. 26-22 we can do experiments to see what actually happens when we heat a metal. The essential part of this equipment is a hollow metal cylinder with a thin metal wire filament stretched along its axis. The cylinder and the filament are sealed in a glass vessel, which is thoroughly evacuated. To heat the filament we connect it to a battery marked _A_ in the figure. We also connect the filament through a current meter to the negative terminal of a battery _B_. The positive terminal of the battery _B_ is connected to the cylinder.
 
@@ -250,29 +251,29 @@ Thermionic emission has many practical applications; one of the most important i
 
 // p.479 处的插图（印刷页 p.479 右栏）：
 // FIG 26-23: 照片（商品二极管实物，中央白色金属管被内部加热），印刷页 p.479 右栏上部；原书图题全文：26-23 A photograph of a commercial diode. The white metal tube in the center is heated internally and emits electrons. When it is charged negatively and the outer cylinder is positive, the electrons move through the space between.
-#todofig("26-23")[A photograph of a commercial diode. The white metal tube in the center is heated internally and emits electrons. When it is charged negatively and the outer cylinder is positive, the electrons move through the space between.]
+#fig("26-23", image("/books/pssc-physics-2e/figures/fig26-23.png", width: 100%))[A photograph of a commercial diode. The white metal tube in the center is heated internally and emits electrons. When it is charged negatively and the outer cylinder is positive, the electrons move through the space between.]
 
 We can also use a diode to make an electron gun by drilling a hole in the plate. (See Fig. 26-24.) Although most of the electrons driven across from the hot filament hit the plate, those moving straight toward the hole go through and travel on until they meet the wall of the tube. If the wall opposite the electron gun is covered with fluorescent paint, a bright spot appears where the electrons hit.
 
 // FIG 26-24: 线条图（电子枪：圆柱开孔并延长玻璃管，一端涂荧光物质，图中标注 hole、bright spot），印刷页 p.479 右栏下部；原书图题全文：26-24 The simple diode can be converted to an electron gun by drilling a hole in the cylinder and extending the glass envelope. One end of the tube is coated with a fluorescent substance that glows where the beam of electrons strikes it.
-#todofig("26-24")[The simple diode can be converted to an electron gun by drilling a hole in the cylinder and extending the glass envelope. One end of the tube is coated with a fluorescent substance that glows where the beam of electrons strikes it.]
+#fig("26-24", fig-26-24())[The simple diode can be converted to an electron gun by drilling a hole in the cylinder and extending the glass envelope. One end of the tube is coated with a fluorescent substance that glows where the beam of electrons strikes it.]
 
 With one more modification, the tube we have described becomes a cathode-ray oscilloscope. We put two small horizontal metal plates in the tube so that the electron beam passes between them (Fig. 26-25). If one plate is charged positive and the other negative, the electrons are shoved vertically toward the positive plate and hit the fluorescent screen at a new place. Even a single flashlight battery connected across the deflecting plates produces a visible deflection of the spot. Consequently, we can use this oscilloscope as an electrometer. And if we couple it with an amplifier like the one in a radio, it can be a far more sensitive instrument than the electrometers we described previously.
 
 // p.480 处的插图（印刷页 p.480 左栏）：
 // FIG 26-25: 线条图（电子枪加一对水平偏转板作静电计，图中标注 deflecting plates、bright spot、position of spot when no charge on deflecting plates），印刷页 p.480 左栏上部；原书图题全文：26-25 The electron gun can be made to serve as an electrometer by putting a pair of horizontal metal plates in front of the hole. If, for example, we put a positive charge on the upper plate and a negative charge on the lower, the electron beam will be deflected upward. The movement of the spot away from its center position is a measure of the charge on the plates.
-#todofig("26-25")[The electron gun can be made to serve as an electrometer by putting a pair of horizontal metal plates in front of the hole. If, for example, we put a positive charge on the upper plate and a negative charge on the lower, the electron beam will be deflected upward. The movement of the spot away from its center position is a measure of the charge on the plates.]
+#fig("26-25", fig-26-25())[The electron gun can be made to serve as an electrometer by putting a pair of horizontal metal plates in front of the hole. If, for example, we put a positive charge on the upper plate and a negative charge on the lower, the electron beam will be deflected upward. The movement of the spot away from its center position is a measure of the charge on the plates.]
 
 In addition to its sensitivity as an electrometer, the cathode-ray oscilloscope has an even more useful property: the speed of its response. Because of the mass of its moving parts, an ordinary electrometer takes an appreciable time to reach the equilibrium position after it has been charged. The electrons, on the other hand, have astonishingly small mass compared to the lightest mechanical part. Consequently, the deflection of the electron beam occurs practically instantaneously. Thus the cathode-ray oscilloscope is capable of showing very rapid changes of charge, something that ordinary electrometers cannot do.
 
 With the cathode-ray oscilloscope we can even study in detail how a rapidly changing charge varies with time. For this purpose we equip the oscilloscope with a second pair of metal plates arranged to deflect the beam horizontally (Fig. 26-26). A "sweep circuit" gradually charges this pair of plates and then/* p.481 */ discharges them suddenly, only to start charging them again. During the gradual charging the bright spot where the electrons hit swings horizontally across the screen at a constant speed; then, on discharge, it returns quickly to the starting point. At the same time the first pair of plates produces a vertical deflection corresponding to their charges. As a result of the two deflections the spot traces a curve which gives a graphical picture of the way the charge on the vertical plates changes with time (Fig. 26-27).
 
 // FIG 26-26: 线条图（示波管第二对偏转板，图中标注 horizontal deflectors connected to sweep、vertical deflectors connected to source of varying charge we want to measure），印刷页 p.480 左栏下部；原书图题全文：26-26 An oscilloscope tube has a second pair of plates to give a horizontal deflection. Charging these plates swings the spot across the face of the tube.
-#todofig("26-26")[An oscilloscope tube has a second pair of plates to give a horizontal deflection. Charging these plates swings the spot across the face of the tube.]
+#fig("26-26", fig-26-26())[An oscilloscope tube has a second pair of plates to give a horizontal deflection. Charging these plates swings the spot across the face of the tube.]
 
 // p.481 处的插图（印刷页 p.481 左栏下部）：
 // FIG 26-27: 照片（示波管屏面上径迹的照片，屏上可见水平扫描中一段快速上移的曲线），印刷页 p.481 左栏下部；原书图题全文：26-27 A photograph of a trace on the face of an oscilloscope tube. While the sweep circuit moved the beam from left to right, a battery rapidly charged two metal plates connected to the vertical deflection plates of the tube. A moment later they were allowed to discharge more slowly through a wire of high resistance.
-#todofig("26-27")[A photograph of a trace on the face of an oscilloscope tube. While the sweep circuit moved the beam from left to right, a battery rapidly charged two metal plates connected to the vertical deflection plates of the tube. A moment later they were allowed to discharge more slowly through a wire of high resistance.]
+#fig("26-27", image("/books/pssc-physics-2e/figures/fig26-27.png", width: 100%))[A photograph of a trace on the face of an oscilloscope tube. While the sweep circuit moved the beam from left to right, a battery rapidly charged two metal plates connected to the vertical deflection plates of the tube. A moment later they were allowed to discharge more slowly through a wire of high resistance.]
 
 The cathode-ray oscilloscope has many applications. Television and radar tubes are special types of cathode-ray tubes. The pictures they paint are produced by deflecting the electron beam horizontally and vertically over the face of the tube while the strength of the beam is varied to make each little region of the screen glow bright or stay dark in response to signals from the TV camera.
 
