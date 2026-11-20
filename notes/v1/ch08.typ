@@ -6,10 +6,6 @@
 
 #chapter-start(8)
 
-// 源码里为标页界而断开的行，在中文之间不应出现空格：去掉汉字（及中文标点）之间的换行空白。
-#let _cjk = "[\p{Han}\u{3000}-\u{303f}\u{ff00}-\u{ffef}\u{2018}-\u{201d}\u{2014}]"
-#show regex(_cjk + "\s+" + _cjk): it => { let c = it.text.clusters(); c.first() + c.last() }
-#show regex("[，。；：、？！）”]\s+"): it => it.text.clusters().first()
 
 = 原子与分子
 
@@ -712,15 +708,8 @@ CO#sub[2] 的化学式是几个字母长；硬脂酸的，更像一个长单词�
 
 // p.157
 // 原书此栏标题为 "FOR HOME, DESK, AND LAB"，内容为本章习题，带 * 的为简答题（书末有答案，不在本稿范围）。
-#let labbox-long(body) = block(width: 100%, inset: (x: 12pt, y: 10pt),
-  fill: rgb("#8a6d1a").lighten(90%), stroke: (left: 3pt + rgb("#8a6d1a")), radius: (right: 3pt))[
-  #set par(first-line-indent: 0pt, justify: true)
-  #text(font: sans, weight: "bold", fill: rgb("#8a6d1a"), size: 10.5pt)[家庭、桌面与实验室活动（FOR HOME, DESK, AND LAB）]
-  #v(0.4em)
-  #body
-]
 
-#labbox-long[
+#labbox[
   #set enum(spacing: 1.1em)
   #enum.item(1)[图 8-2 显示一块坏死病毒蛋白质的晶体，放大约 $8 times 10^4$ 倍。量出几个单个蛋白质分子的直径，求出一个分子的体积。用已知的碳原子半径（约 $10^(-10)$ m），求出病毒分子里原子数目的量级。]
   #enum.item(2)[你为什么确信一匙水里有多于 200 个原子？请用你自己感官的证据，而不要用别人告诉你的某些数字或大小。]

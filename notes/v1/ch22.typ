@@ -6,9 +6,6 @@
 
 #import "lib.typ": *
 #import "figures/ch22-figures.typ": *
-
-// 补充推导/说明框整体不跨页，避免标题孤悬在页底
-#let dv(title: "补充推导", body) = block(breakable: false, derive(title: title, body))
 #let nt(title: "补充说明", body) = block(breakable: false, note(title: title, body))
 
 #chapter-start(22)

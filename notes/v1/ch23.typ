@@ -12,14 +12,6 @@
 
 // 习题条目：编号照原书；带 * 的是原书标有节号的 short problems
 
-// 原书正文中的方框（非补充内容）：左侧灰线
-#let srcbox(title, body) = block(width: 100%, breakable: true, inset: (x: 12pt, y: 10pt), stroke: (left: 2pt + luma(150)))[
-  #set par(first-line-indent: 0pt)
-  #text(font: sans, weight: "bold")[#title]
-  #v(0.3em)
-  #body
-]
-
 #route[
   *本章要回答的问题*：日常说话里，“精力充沛”“耗尽了精力”都是在谈能量。能不能把“能量转移了多少”变成一个可以精确测量的量？一个运动着的物体到底“带着”多少能量？两个物体相撞时，一个失去的动能是不是都到了另一个身上？
 

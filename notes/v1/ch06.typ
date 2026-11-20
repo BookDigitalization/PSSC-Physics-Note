@@ -13,12 +13,6 @@
 #let example = _nb(example)
 #let keypoints = _nb(keypoints)
 #let selftest = _nb(selftest)
-// 本章习题栏：与 labbox 同样式，但允许跨页
-#let labbox-b(body) = block(width: 100%, breakable: true, inset: (x: 12pt, y: 10pt),
-  fill: rgb("#8a6d1a").lighten(88%), stroke: (left: 3pt + rgb("#8a6d1a")), radius: (right: 3pt))[
-  #set par(first-line-indent: 0pt, justify: true)
-  #body
-]
 
 #chapter-start(6)
 
@@ -480,7 +474,7 @@ $ vect(a) = lim_(Delta t -> 0) frac(Delta vect(v), Delta t) . $
 // p.103
 === 家庭、桌面与实验室活动
 
-#labbox-b[
+#labbox[
   #set enum(numbering: n => if n in (1, 5, 7, 13, 14, 16, 17, 18, 21, 22) { [#n.\*] } else { [#n.] }, indent: 0pt, body-indent: 0.8em, spacing: 1.1em)
 
   1. 你可以按任意你选定的顺序，一个接一个地走下列距离：(a) 向正东走 3 米；(b) 向正北走 2 米；(c) 向正西走 3 米。走完时，你离起点最远可以有多远？（第 2 节。）

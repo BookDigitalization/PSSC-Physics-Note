@@ -7,19 +7,6 @@
 
 #show figure.where(kind: "srctable"): set figure.caption(position: top)
 
-// 本章局部组件：可跨页的习题栏目框与习题条目
-#let labbox-b(body) = block(width: 100%, inset: (x: 12pt, y: 10pt),
-  fill: rgb("#8a6d1a").lighten(88%), stroke: (left: 3pt + rgb("#8a6d1a")), radius: (right: 3pt))[
-  #set par(first-line-indent: 0pt, justify: true)
-  #text(font: sans, weight: "bold", fill: rgb("#8a6d1a"), size: 10.5pt)[家庭、桌面与实验室活动（FOR HOME, DESK, AND LAB）]
-  #v(0.4em)
-  #body
-]
-#let prob(n, star: false, body) = block(above: 0.9em, below: 0.9em, breakable: true)[
-  #set par(first-line-indent: 0pt)
-  #grid(columns: (2.6em, 1fr), column-gutter: 0.2em,
-    align(right)[#n.#if star [\*]], body)
-]
 
 #chapter-start(3)
 
@@ -425,7 +412,7 @@ $ "误差" &= 0.01 times 10^(-2) "m" times 2.002 "m" \
   *反思*：两题的“最不精确者”判断方式不同——乘法数“有效数字位数”，加法看“小数位”。
 ]
 
-#labbox-b[
+#labbox[
   #prob(1)[任选一个任意单位，例如拇指第一节的长度或一只指甲的长度。用这个单位在一张纸的边缘上标出刻度。用这个刻度量这一页的长度和宽度。求长与宽之比。这个比值的单位是什么？把你得到的比值同别人用不同单位对同一物体得到的比值作比较。用不同单位测量比值，其效果是什么？]
 
   #prob(2, star: true)[你想用 2 mm 厚的金属板堆成一堆，高 10 cm。你需要多少张板？（第 1 节。）]

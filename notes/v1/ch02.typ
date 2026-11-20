@@ -5,18 +5,6 @@
 
 #import "lib.typ": *
 #import "figures/ch02-figures.typ": *
-
-// 本章习题栏很长，lib.typ 里的 labbox 不可分页，故在此局部定义一个可分页的同款样式。
-#show figure.where(kind: "srctable"): set figure.caption(position: top)
-
-#let labbox-long(body) = block(width: 100%, breakable: true, inset: (x: 12pt, y: 10pt),
-  fill: rgb("#8a6d1a").lighten(88%), stroke: (left: 3pt + rgb("#8a6d1a")), radius: (right: 3pt))[
-  #set par(first-line-indent: 0pt, justify: true)
-  #text(font: sans, weight: "bold", fill: rgb("#8a6d1a"), size: 10.5pt)[家庭、桌面与实验室活动（FOR HOME, DESK, AND LAB）]
-  #v(0.2em)
-  #body
-]
-
 #chapter-start(2)
 = 时间与测量
 
@@ -310,7 +298,7 @@ $ 0.12 times 10^3 + 5.63 times 10^3 &= (0.12 + 5.63) times 10^3 \
 
 === 家庭、桌面与实验室活动
 
-#labbox-long[
+#labbox[
   #set enum(indent: 0pt, body-indent: 0.8em, spacing: 1.1em)
   #set par(first-line-indent: 0pt)
 
