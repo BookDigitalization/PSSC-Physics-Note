@@ -347,6 +347,7 @@
 #ie("Cycloid", "摆线", pg: "100")
 #ie("Cyclotron", "回旋加速器", pg: "143")
 
+#colbreak(weak: true)
 #letter("D")
 #ie("Dalton, John", "道尔顿", pg: "132, 134, 142")
 #ie("Dalton's symbols", "道尔顿的符号", pg: "135")
