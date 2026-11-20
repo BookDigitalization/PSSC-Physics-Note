@@ -444,7 +444,7 @@ $ n_(12) = lambda_1 / lambda_2 = (v_1 slash f) / (v_2 slash f) = v_1 / v_2. $
 
 === 进一步阅读
 
-下列建议并不详尽，只限于那些被发现特别有用、同时又普遍容易得到的著作。（书名、出版者与年份照原书；括注为原书所标章节或页码。）
+以下所列并不完备，只收入特别有用而又容易找到的著作。（书名、出版者与年份照原书；括注为原书所标章节或页码。）
 
 - Andrade, E. N. da C.，《An Approach to Modern Physics》。Doubleday Anchor，1956。关于声音以及它与波动模型符合到何种程度的更多信息。（第 III 章）
 - Benade, Arthur H.，《Horns, Strings and Harmony》。Doubleday Anchor，1960；Science Study Series。给学生的关于声学与乐器物理的极好的一般参考书。（第 2、4 章）

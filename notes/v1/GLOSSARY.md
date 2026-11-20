@@ -450,6 +450,7 @@ kinematical quantity = 运动学量
 kinematics = 运动学
 kinematics / dynamics = 运动学 / 动力学
 kinetic energy = 动能
+kinetic theory = 分子运动论
 knife edge = 刀口
 knob = 旋钮
 lampblack / soot = 灯黑 / 烟炱

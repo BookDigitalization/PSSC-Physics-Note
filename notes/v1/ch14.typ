@@ -388,7 +388,7 @@ $ v_"m" / c = n_"m", $
 
 === 进一步阅读
 
-下列建议并不详尽，只限于那些被发现特别有用、同时又普遍容易得到的著作。
+以下所列并不完备，只收入特别有用而又容易找到的著作。
 
 - Holton, G. 与 Roller, D. H. D.，《Foundations of Modern Physical Science》。Addison-Wesley，1958。（第 30 章）
 - Jaffe, Bernard，《Michelson and the Speed of Light》。Doubleday Anchor，1960；Science Study Series。（第 3 章）

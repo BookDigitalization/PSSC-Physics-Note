@@ -579,7 +579,7 @@ $ x slash L = sin theta = lambda slash w, $
 
 === 进一步阅读
 
-下列建议并不详尽，只限于那些被发现特别有用、同时又普遍容易得到的著作。
+以下所列并不完备，只收入特别有用而又容易找到的著作。
 
 - Fink, Donald G. 与 Lutyens, David M.，《The Physics of Television》。Doubleday Anchor，1960；Science Study Series。对物理的和心理的颜色及其与彩色电视制作的关系，作了细致的描述。（第 6 章）
 - Magie, William Francis，《A Source Book in Physics》。McGraw-Hill，1935。（尤其见托马斯·杨的部分。）
