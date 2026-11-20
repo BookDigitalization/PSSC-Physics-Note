@@ -392,9 +392,9 @@ $ x slash L = sin theta = lambda slash w, $
   设膜厚为 $t$，光垂直入射，$lambda_f$ 表示光在膜里的波长（原书脚注：用的是肥皂膜中的波长）。两个效应叠加：
 
   1. *波程差*：光束 No. 2 在膜里多走一个来回，波程多 $2 t$，相当于波峰落后 $2 t slash lambda_f$ 个波长。
-  2. *反射时的颠倒*：光束 No. 1 在外表面（折射性更强的介质）反射时波被上下颠倒，等于额外落后半个波长；光束 No. 2 在膜内表面（从空气一侧）反射时不颠倒。
+  2. *反射时的颠倒*：光束 No. 1 在外表面（折射性更强的介质）反射时波被上下颠倒，等于光束 No. 1 额外落后（或超前，效果相同）半个波长；光束 No. 2 在膜的内表面（波在膜内射向空气，空气一侧波速较大、折射性较弱）反射时不颠倒。
 
-  合起来，两束反射光的“有效波程差”是 $2 t + lambda_f slash 2$。
+  合起来，光束 No. 2 相对于 No. 1 的“有效波程差”是 $2 t - lambda_f slash 2$；由于相差半个波长与相差 $-$半个波长对干涉的效果相同，下面统一写成 $2 t + lambda_f slash 2$。
 
   - *相消（暗）*：有效波程差是 $lambda_f$ 的半整数倍时，波峰与波谷重合：$2 t + lambda_f slash 2 = (m + 1/2) lambda_f$，即 $2 t = m lambda_f$，$t = m lambda_f slash 2$，$m = 0, 1, 2, dots$，也就是 $0, 1/2 lambda_f, lambda_f, 3/2 lambda_f, dots$。$m = 0$ 就是原书所说“极薄的膜没有反射”。
   - *加强（亮）*：有效波程差是整数个 $lambda_f$：$2 t + lambda_f slash 2 = m lambda_f$（$m = 1, 2, dots$），即 $t = (2 m - 1) lambda_f slash 4$，也就是 $1/4 lambda_f, 3/4 lambda_f, 5/4 lambda_f, dots$。

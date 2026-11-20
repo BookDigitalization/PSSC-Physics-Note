@@ -1,22 +1,22 @@
 /* 书末索引（前半：PDF 693–697，原书印刷页 669–673，A 至 Light-sensitive devices）。
    只含词条；标题与分栏由 main.typ 设置。条目中的页码为原书印刷页码。 */
 
-#let letter(c) = block(above: 1.1em, below: 0.5em, sticky: true, text(weight: "bold", size: 1.15em, fill: rgb("#b4500f"), c))
+#let letter(c) = block(above: 1.3em, below: 0.6em, sticky: true, breakable: false, width: 100%, stroke: (bottom: 0.5pt + rgb("#b4500f")), inset: (bottom: 0.2em), text(weight: "bold", size: 1.3em, fill: rgb("#b4500f"), c))
 
 #let _ref(see, label) = [, #emph(label) #see.at(0)（#see.at(1)）]
 
 /* 主条目：ie(粗体词头, 中文译名, pg: 页码, qual: 词头后的限定语, see: (英文, 中文)) */
-#let ie(head, zh, pg: none, qual: none, see: none) = par(hanging-indent: 1em, spacing: 0.4em, leading: 0.5em)[
+#let ie(head, zh, pg: none, qual: none, see: none) = par(hanging-indent: 1em, first-line-indent: 0pt, justify: false, spacing: 0.35em, leading: 0.5em)[
   #strong(head)#if qual != none [#if qual.starts-with("(") [ ] else [, ]#qual]（#zh）#if pg != none [, #pg]#if see != none [#_ref(see, "see")]
 ]
 
 /* 子条目（缩进一级）：sub(英文, 中文译名, pg: 页码, see: (英文, 中文)) */
-#let sub(en, zh, pg: none, see: none) = par(hanging-indent: 1em, spacing: 0.4em, leading: 0.5em)[
+#let sub(en, zh, pg: none, see: none) = par(hanging-indent: 2em, first-line-indent: 0pt, justify: false, spacing: 0.35em, leading: 0.5em)[
   #h(1em)#en（#zh）#if pg != none [, #pg]#if see != none [#_ref(see, "see")]
 ]
 
 /* 参见行（缩进一级，斜体 See also）：seealso(英文, 中文) */
-#let seealso(en, zh) = par(hanging-indent: 1em, spacing: 0.4em, leading: 0.5em)[
+#let seealso(en, zh) = par(hanging-indent: 2em, first-line-indent: 0pt, justify: false, spacing: 0.35em, leading: 0.5em)[
   #h(1em)#emph[See also] #en（#zh）。
 ]
 
