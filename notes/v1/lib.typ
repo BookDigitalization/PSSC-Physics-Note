@@ -81,8 +81,7 @@
 #let _box(title, color, body) = block(width: 100%, breakable: true, inset: (x: 12pt, y: 10pt),
   fill: color.lighten(88%), stroke: (left: 3pt + color), radius: (right: 3pt))[
   #set par(first-line-indent: 0pt, justify: true)
-  #text(font: sans, weight: "bold", fill: color, size: 10.5pt)[#title]
-  #v(0.2em)
+  #block(sticky: true, below: 0.2em, text(font: sans, weight: "bold", fill: color, size: 10.5pt)[#title])
   #body
 ]
 #let route(body) = _box("本章路线", accent, body)          // 章首：问题与学习路线
@@ -128,7 +127,7 @@
 // 彩色图版：仿 fig，但前缀为“图版”。用法：#plate("18-A", "figures/plate-18-A.png")[图题]
 #let plate(tag, path, body, width: 80%) = {
   [#figure(image(path, width: width), caption: body, kind: "srcplate",
-    supplement: [图版], numbering: _ => tag)#label("plate-" + tag)]
+    supplement: [图], numbering: _ => tag)#label("plate-" + tag)]
 }
 
 // 原书正文中的方框（非补充内容）。默认左侧灰线；framed: true 为原书的整框（黑边、标题居中）。
