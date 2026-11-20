@@ -117,3 +117,26 @@
 #let prob(n, body, star: false) = block(width: 100%, above: 0.9em, below: 0.9em,
   grid(columns: (2.6em, 1fr), column-gutter: 0.3em,
     align(right)[#n#if star [\*]], [#set par(first-line-indent: 0pt); #body]))
+
+// ---- 由各章局部包装并回 ----
+
+// 不可跨页的补充推导/补充说明框（避免标题孤悬页底）
+#let dv(title: "补充推导", body) = block(breakable: false, derive(title: title, body))
+#let nt(title: "补充说明", body) = block(breakable: false, note(title: title, body))
+
+// 彩色图版：仿 fig，但前缀为“图版”。用法：#plate("18-A", "figures/plate-18-A.png")[图题]
+#let plate(tag, path, body, width: 80%) = {
+  [#figure(image(path, width: width), caption: body, kind: "srcplate",
+    supplement: [图版], numbering: _ => tag)#label("plate-" + tag)]
+}
+
+// 原书正文中的方框（非补充内容）。默认左侧灰线；framed: true 为原书的整框（黑边、标题居中）。
+// note: 标题后的出处说明（如“原书框，p.510”），不加粗。
+#let srcbox(title, body, framed: false, note: none) = block(width: 100%, breakable: true, inset: (x: 12pt, y: 10pt),
+  stroke: if framed { 0.8pt + black } else { (left: 2pt + luma(150)) })[
+  #set par(first-line-indent: 0pt, justify: framed)
+  #let t = [#text(font: sans, weight: "bold")[#title]#if note != none [（#note）]]
+  #if framed { align(center, t) } else { t }
+  #v(0.3em)
+  #body
+]

@@ -7,13 +7,6 @@
 
 #chapter-start(5)
 
-// 本章习题很长，lib 的 labbox 不可跨页，这里局部定义可跨页的同样式栏目框
-#let labbox-b(body) = block(width: 100%, inset: (x: 12pt, y: 10pt), fill: rgb("#8a6d1a").lighten(88%), stroke: (left: 3pt + rgb("#8a6d1a")))[
-  #set par(first-line-indent: 0pt, justify: true)
-  #text(font: sans, weight: "bold", fill: rgb("#8a6d1a"), size: 10.5pt)[家庭、桌面与实验室活动]
-  #v(0.2em)
-  #body
-]
 
 = 沿直线的运动
 
@@ -561,7 +554,7 @@ $ v = lim_(Delta t -> 0) (Delta x)/(Delta t) = (x_2 - x_1)/(t_2 - t_1). $
 // p.76 起：习题
 #heading(level: 2, numbering: none)[习题：FOR HOME, DESK, AND LAB]
 
-#labbox-b[
+#labbox[
   #set enum(numbering: n => [#n.], start: 1)
   #set par(first-line-indent: 0pt)
 
