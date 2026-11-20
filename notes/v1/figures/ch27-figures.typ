@@ -365,7 +365,7 @@
 // 图 27-25：A、B、C 三点在一直线上，AB = 2 cm，BC = 1 cm
 #let fig-27-25() = canvas(length: 1cm, {
   let s = 0.0125
-  _frame(s, 8, 8, 632, 240)
+  _frame(s, 8, 8, 632, 215)
   _pl(s, (80, 92), (511, 92), stroke: 1.4pt)
   for (x, n) in ((80, [$A$]), (366, [$B$]), (511, [$C$])) {
     _dot(s, (x, 92), r: 7); _txt(s, (x, 66), n, sz: 8.5pt)
@@ -396,7 +396,7 @@
 #let fig-27-27() = canvas(length: 1cm, {
   let s = 0.0125
   let q(x, y) = (x - 90, y)
-  _frame(s, 100 - 90, 8, 688 - 90, 595)
+  _frame(s, 100 - 90, 8, 727 - 90, 625)
   for (c, t, n) in (((203, 133), [$+q$], [1]), ((588, 133), [$-q$], [2]), ((203, 515), [$-q$], [3]), ((588, 515), [$+q$], [4])) {
     draw.circle(_pt(s, q(..c)), radius: 52 * s, fill: white, stroke: 1pt)
     _txt(s, q(c.at(0), c.at(1) - 33), t, sz: 8pt); _txt(s, q(c.at(0), c.at(1) + 27), n, sz: 8pt)
@@ -413,14 +413,14 @@
 #let fig-27-28() = canvas(length: 1cm, {
   let s = 0.0125
   let sph(c) = {
-    draw.circle(_pt(s, c), radius: 25 * s, fill: white, stroke: 1pt)
+    draw.circle(_pt(s, c), radius: 27 * s, fill: white, stroke: 1pt)
     for k in range(3) {
       _pl(s, (c.at(0) + 2 + 4 * k, c.at(1) + 6 + 3 * k), (c.at(0) + 10 + 4 * k, c.at(1) - 8 + 3 * k), stroke: 0.5pt)
     }
   }
-  draw.line(_pt(s, (8, -8)), _pt(s, (8, 580)), _pt(s, (633, 580)), _pt(s, (633, -8)), close: true, stroke: 1pt)
+  draw.line(_pt(s, (8, -8)), _pt(s, (8, 551)), _pt(s, (633, 551)), _pt(s, (633, -8)), close: true, stroke: 1pt)
   for (y, t) in ((22, [(a)]), (187, [(b)]), (412, [(c)])) { _txt(s, (45, y), t, sz: 8.5pt) }
-  sph((143, 93)); sph((497, 93))
+  sph((143, 88)); sph((497, 88))
   _txt(s, (143, 40), [$A$], sz: 8.5pt); _txt(s, (497, 40), [$B$], sz: 8.5pt)
   sph((137, 250)); sph((140, 298)); sph((495, 272))
   _txt(s, (183, 232), [$A$], sz: 8.5pt); _txt(s, (183, 318), [$C$], sz: 8.5pt); _txt(s, (540, 275), [$B$], sz: 8.5pt)
@@ -531,16 +531,16 @@
   _frame(s, 8, 8, 620, 575)
   let cx = 310
   draw.circle(_pt(s, (cx, 150)), radius: (148 * s, 28 * s), fill: white, stroke: 0.9pt)
-  _pl(s, (162, 150), (162, 462), stroke: 0.9pt); _pl(s, (458, 150), (458, 462), stroke: 0.9pt)
-  draw.arc(_pt(s, (cx, 462)), start: 180deg, stop: 360deg, radius: (148 * s, 28 * s), anchor: "origin", stroke: 0.9pt)
-  draw.arc(_pt(s, (cx, 462)), start: 0deg, stop: 180deg, radius: (148 * s, 28 * s), anchor: "origin", stroke: (thickness: 0.6pt, dash: "dashed"))
+  _pl(s, (162, 150), (162, 487), stroke: 0.9pt); _pl(s, (458, 150), (458, 487), stroke: 0.9pt)
+  draw.arc(_pt(s, (cx, 487)), start: 180deg, stop: 360deg, radius: (148 * s, 28 * s), anchor: "origin", stroke: 0.9pt)
+  draw.arc(_pt(s, (cx, 487)), start: 0deg, stop: 180deg, radius: (148 * s, 28 * s), anchor: "origin", stroke: (thickness: 0.6pt, dash: "dashed"))
   _pl(s, (312, 147), (312, 280), stroke: 0.7pt)
   _dot(s, (312, 148), r: 3)
   let (sx, sy, sr) = (312, 330, 60)
   draw.circle(_pt(s, (sx, sy)), radius: sr * s, fill: white, stroke: 1pt)
   // 点彩：伪随机，右下方更密
   let st = 12345
-  for i in range(900) {
+  for i in range(1500) {
     st = calc.rem(st * 1103515245 + 12345, 2147483648)
     let u = st / 2147483648
     st = calc.rem(st * 1103515245 + 12345, 2147483648)
@@ -552,7 +552,10 @@
     let px = sx + r * calc.cos(th * 1rad)
     let py = sy + r * calc.sin(th * 1rad)
     let d = ((px - sx) + (py - sy)) / (2 * sr)
-    if w < 0.05 + 0.5 * calc.pow((d + 1) / 2, 2) { _dot(s, (px, py), r: 1.7) }
+    let rr = r / sr
+    let dn = calc.max(0, (d + 0.2) / 1.2)
+    let bot = calc.max(0, (py - sy) / sr)
+    if w < 0.10 + 0.85 * calc.pow(dn, 2.5) * (0.3 + 0.7 * rr * rr) + 0.3 * calc.pow(rr, 6) * bot { _dot(s, (px, py), r: 2.0) }
   }
   _txt(s, (175, 68), [真空容器], sz: 8.5pt)
   _pl(s, (205, 82), (235, 98), (262, 132), stroke: 0.7pt, mark: (end: ">", fill: black, scale: 0.5))
