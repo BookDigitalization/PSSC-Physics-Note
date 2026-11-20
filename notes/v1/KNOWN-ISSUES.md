@@ -211,3 +211,9 @@
 - 术语分歧随语境保留：间距/间隔（separation）、ch28“端头/端点/端钮”、ch21“引力吸引/引力/万有引力”、定标器/标定。
 - 附录 3 “原子量/原子质量”：表头用“原子量”，页末原书注用“原子质量”，原书表头为 ATOMIC MASS (in amu)，未统一。
 - ch06 横线写法“位置-时间”与 ch05 “位置–时间”不一致；ch06 局部包装 `_nb` 未并回 lib。
+
+### 润色后独立复核（2026-11-20）
+另派 7 个子代理，不告知润色阶段的判断，对 ch02、03、06、08、09、10、20、22、24、26、28、30、31、33 从润色前后 diff 里挑最可能改变意思的段落，共 183 处对照扫描页复核（报告在 tmp/review/rN-report.md，不入库）。结果：没有“润色后改反意思”的；约 160 处忠实，其中不少是润色改正了旧译的误译。20 处需改的小问题已全部改正：
+- 润色后偏离（语气/回指/因果/范围）：ch03 p.33 “at best”→“充其量”；ch08 p.126 “these”回指、p.134 so…that、p.151 “shut us off from awareness”；ch09 9-5 function、9-6 evidence；ch10 p.178 “can be … indeed”；ch20 20-3 “supporting evidence”→“佐证”；ch31 31-4 dimensions→“尺寸”、31-7 去掉原文没有的“直接”；ch06 习题 4 “每个接头处成 90°”；ch03 p.34、p.37 句式残缺。
+- 两版都不准确（润色前就有）：ch08 p.127 漏 “We cannot get down to the natural unit with this method”、p.131 漏 “Somehow”；ch09 9-3 漏 should；ch22 22-7 漏 “but light does”；ch26 26-6 “really”修饰对象；ch30 30-4 “which we control”修饰对象；ch33 33-2 漏 “can possibly be”。
+- 未复核的章：ch01、04、05、07、19、21、23、25、27、29、32、34（润色阶段子代理已对照扫描页，主会话仅抽查）。
