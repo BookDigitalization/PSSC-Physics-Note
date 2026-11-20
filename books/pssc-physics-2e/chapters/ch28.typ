@@ -1,5 +1,6 @@
 = Energy and Motion of Charges in Electric Fields
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/ch28-figures.typ": *
 
 // 本章脚注原书用 * 编号（同 ch27 的处理）。
 #set footnote(numbering: "*")
@@ -20,19 +21,19 @@ In these experiments we shall accelerate our charged particles in the uniform fo
 We ionize some hydrogen near a pair of charged plates and let some of the ions drift/* p.507 */ with negligible speed through a small hole into the region between the plates (Fig. 28-1). The electric force field between the plates accelerates the ions as they cross from one plate to the other, giving them a final kinetic energy $frac(1,2) m v^2$. Now, in the right-hand plate there is a small hole through which some of the ions can pass into a chamber 0.50 meter long (Fig. 28-2). This chamber is made of a conductor, and since there is no electric force inside it, the ions move its entire length without changing their velocity. It takes the ions only a few microseconds (a few times $10^(-6)$ second) to go the whole distance. Although this time interval is very short, with a special timer we can measure it accurately. Then we can find an accurate value for the speed $v$ of an ion.
 
 // FIG 28-1: 线条图（装置示意图：左侧小盒为离子源，标 "H₂"（气体导入管）与 "to spark coil"（两条引线）；盒内画 ⊖ ⊕ 离子；右侧两块竖直平行板，左板标 −、右板成排 + 号，板间离子成串；下方引线标 "+ to 90-volt battery −"），印刷页 p.507 右栏上部；原书图题全文：28-1 Apparatus for accelerating hydrogen ions in an electric force field. The ions are formed in the box at the left, and some drift through the hole into the region between the plates. The whole setup is enclosed in an evacuated chamber.
-#todofig("28-1")[Apparatus for accelerating hydrogen ions in an electric force field. The ions are formed in the box at the left, and some drift through the hole into the region between the plates. The whole setup is enclosed in an evacuated chamber.]
-
+#fig("28-1", fig-28-1())[Apparatus for accelerating hydrogen ions in an electric force field. The ions are formed in the box at the left, and some drift through the hole into the region between the plates. The whole setup is enclosed in an evacuated chamber.]
+// 图来源：CeTZ 重绘（依扫描页）
 // FIG 28-2: 线条图（装置示意图：左侧离子源盒与两块竖直平行板（同 28-1），右板开孔，右侧接一根很长的水平导体空腔（矩形框），腔内成排 + 号表示氢离子束直线前进；板下引线标 "+ to 90-volt battery −"），印刷页 p.507 底部跨全宽；原书图题全文：28-2 To measure the mass of hydrogen ions, we drill a hole in the right-hand plate, allowing some ions to enter a long chamber on the right, where they move without forces.
-#todofig("28-2")[To measure the mass of hydrogen ions, we drill a hole in the right-hand plate, allowing some ions to enter a long chamber on the right, where they move without forces.]
-
+#fig("28-2", fig-28-2())[To measure the mass of hydrogen ions, we drill a hole in the right-hand plate, allowing some ions to enter a long chamber on the right, where they move without forces.]
+// 图来源：CeTZ 重绘（依扫描页）
 In order to measure the time it takes for the ions to pass from one end of the long chamber to the other, we must record the time at which a particular ion passes a given point at the left and the time at which the same ion reaches the far end on the right. (You can understand the idea of such a measurement by considering the experiment discussed in the box, page 510.) To mark the time when a given ion enters the long chamber, we place a couple of small deflecting plates near the entrance (Fig. 28-3). With these deflecting plates we can control the direction of the beam of hydrogen ions. When the deflecting plates are charged, the hydrogen ions are subject to a sidewise electric force which bends them out of their normal path. If the deflecting plates are then discharged, only the ions just entering the chamber have a velocity along the long axis; hence, the first ions to come out through the hole at the far end will be those which have traveled the entire 0.50 meter dur/* p.508 */ing the time since the plates were discharged. The arrival of these ions is signaled by a detector placed just outside the hole.
 
 // FIG 28-3: 线条图（装置示意图：与 28-2 相同的离子源、平行板与长腔，入口附近加一对小偏转板（竖直短线，虚线框出），腔内离子束先侧弯后直行；右端开口外画检测器，标 "detector"；下方标 "50 cm"（腔长，带双向箭头）；板下引线标 "to 90-volt battery"），印刷页 p.508 顶部跨全宽；原书图题全文：28-3 When the deflecting plates are charged, the electric force swings the beam to the side. When the plates are uncharged, ions go straight ahead and hit the detector, as in Fig. 28-2.
-#todofig("28-3")[When the deflecting plates are charged, the electric force swings the beam to the side. When the plates are uncharged, ions go straight ahead and hit the detector, as in Fig. 28-2.]
-
+#fig("28-3", fig-28-3())[When the deflecting plates are charged, the electric force swings the beam to the side. When the plates are uncharged, ions go straight ahead and hit the detector, as in Fig. 28-2.]
+// 图来源：CeTZ 重绘（依扫描页）
 // FIG 28-4: 线条图（装置示意图：与 28-3 相同，偏转板经导线接到盒 "A"，再接到示波器（圆屏方框）；屏上画一个尖峰，标 "pulse from A"；腔内离子束成短串直线前进），印刷页 p.508 中部跨全宽；原书图题全文：28-4 When we momentarily discharge the plates, we let through a short pulse of ions that goes straight along the chamber to the detector. The discharge is recorded as a spike on the oscilloscope, marking the time that the pulse begins its flight.
-#todofig("28-4")[When we momentarily discharge the plates, we let through a short pulse of ions that goes straight along the chamber to the detector. The discharge is recorded as a spike on the oscilloscope, marking the time that the pulse begins its flight.]
-
+#fig("28-4", fig-28-4())[When we momentarily discharge the plates, we let through a short pulse of ions that goes straight along the chamber to the detector. The discharge is recorded as a spike on the oscilloscope, marking the time that the pulse begins its flight.]
+// 图来源：CeTZ 重绘（依扫描页）
 To measure the time interval between the time of discharge and the arrival of the first ions at the detector, we connect the deflecting plates in the chamber to the vertical deflecting plates of an oscilloscope (Fig. 28-4). When we discharge the plates in the long chamber, the time of the discharge is recorded as a spike in the curve traced on the face of the oscilloscope. We also connect the detector at the far end of the long chamber to the same vertical deflecting plates of the oscilloscope. (We make the electrical connections at both ends of the chamber identical.) When the beam of ions hits the detector, a second spike then appears on the face of the oscilloscope (Fig. 28-5). The two spikes occur at different places on the tube face because they are made at different times. During the intervening time interval the sweep circuit in the oscilloscope has moved the electron beam horizontally across the face. The electron beam in the oscilloscope moves the distance between the spikes in the same time that the hydrogen ions move the 0.50 m through the/* p.509 */ chamber. (You may want to look again at the same reasoning applied to the simpler experiment described in the box.)
 
 With a modern oscilloscope, the sweep circuit can move the electron beam horizontally across the face of the tube from one side to the other in a few hundredths of a microsecond. To measure the speed of the ions, we adjust the sweep circuit to make the whole trace on the oscilloscope represent 5 microseconds. The two spikes on the trace are then well separated on the face of the oscilloscope. By measuring the distance between the spikes, we measure the time it takes the beam to cross the long chamber. We obtain the time interval from the moment when the beam is allowed to go straight ahead to the moment when it hits the detector, with an accuracy of about one-hundredth of a microsecond. With hydrogen ions and a 90-volt battery connected to two plates 9.3 mm apart providing the accelerating electric force, the time of flight is 3.82 microseconds. From this we compute the speed $v$ of the ions in the long chamber:
@@ -64,10 +65,11 @@ We can now state our result. If the hydrogen ion is singly charged, we find it h
   While the ball moves from the first contact to the second one, the sweep circuit of the oscilloscope continues to trace the curve on the face from left to right. When the ball passes the second contact, an identical mechanism in Box $B$ puts a second spike on the face of the oscilloscope. The position of this second spike corresponds to the time when the ball passes the second contact. The distance between the two spikes measures the time interval, the "time of flight" of the ball, between the first and second contacts in the trough. Figure 28-7 shows a record plotted out on the face of an oscilloscope in such a measurement. The sweep traced the curve steadily, moving from one side of the grid of lines on the face of the oscilloscope to the other in 1 second. So the distance between spikes corresponds to 0.38 sec. In this time the ball moved 24 cm from contact to contact. So its speed was 0.63 meter per second.
 
   // FIG 28-6: 线条图（实验示意：左上画一道斜槽（trough）上有金属球，槽上两个触点经弯曲线条分别接入下方方盒 "A" 与 "B"，两盒再接到示波器（圆屏方框），屏上画两个尖峰，标 "pulse from A" 与 "pulse from B"），印刷页 p.510 框内右栏上部；原书只有图号 28-6，无图题文字。
-  #todofig("28-6")[]
-
+  #fig("28-6", fig-28-6())[]
+  // 图来源：CeTZ 重绘（依扫描页）
   // FIG 28-7: 照片（示波器面板正面照：圆形屏幕上显示基线与两个尖峰，面板上有旋钮与标注 VOLTS、FOCUS、POWER、SCALE 等），印刷页 p.510 框内右栏下部；原书只有图号 28-7，无图题文字。
-  #todofig("28-7")[]
+  #fig("28-7", image("/books/pssc-physics-2e/figures/fig28-7.png", width: 100%))[]
+  // 图来源：扫描裁剪 p.510
 ]
 
 We have already had indications that electrons are small building blocks common to all atoms. Presumably a hydrogen ion is a hydrogen atom that has lost an electron. Furthermore, we never see a positive fragment of hydrogen with two positive elementary charges in either these or any other experiments. This is one of many indications that the positive hydrogen ion is an elementary building block. It is the proton. And as we mentioned in Chapter 27, protons are also found in alpha particles and fragments of heavier atoms.
@@ -97,25 +99,25 @@ In general an electric current can be brought about by the motion of both positi
 The total electric current does not begin or end in the electrolytic cell. It comes in through the wire from the positive battery terminal to $A$ and it goes out through the wire from $C$ to the negative battery terminal. In each of these wires the moving charged particles are electrons, and these negative particles move in the opposite direction from the electric current. For example, they go from $A$ to the positive terminal, causing the effective transport of positive charges from the terminal to $A$. Looking at the whole circuit, we see that the electric current is flowing from the positive to the negative battery terminal around the external circuit. Inside the battery, on the other hand, the current goes from the negative to the positive battery terminal. The battery moves more positive charges to the positively charged terminal and negative charges to the negative terminal despite the electric repulsions. In this process the/* p.513 */ battery uses chemical energy to force the charges onto the terminals.
 
 // FIG 28-8: 线条画（电解池与电池：左侧画一只干电池（矩形盒，标 +、−），两条导线接入右侧烧杯中的两块电极，左电极标 A、右电极标 C；杯内液体中散布成排 + 与 − 号表示正负离子），印刷页 p.512 右栏下部；原书图题全文：28-8 An electrolytic cell in series with a battery. The current in the cell is made up of the positive ions moving from A to C plus the negative ions moving from C to A.
-#todofig("28-8")[An electrolytic cell in series with a battery. The current in the cell is made up of the positive ions moving from $A$ to $C$ plus the negative ions moving from $C$ to $A$.]
-
+#fig("28-8", fig-28-8())[An electrolytic cell in series with a battery. The current in the cell is made up of the positive ions moving from $A$ to $C$ plus the negative ions moving from $C$ to $A$.]
+// 图来源：CeTZ 重绘（依扫描页）
 // p.513（本页左栏整栏为图 28-9a、28-9b、28-9c，正文只有右栏）
 The net rate of flow of elementary charges is the same all around the circuit. This must be true because, when the current is running steadily, charge does not accumulate in any region of the circuit. The same number of elementary charges, therefore, goes in one end of any region as comes out the other (Fig. 28-9).
 
 // FIG 28-9a: 线条图（一段圆柱形导体的立体图，左端面画三个带箭头的 + 号进入、右端画一个带箭头的 + 号离开——进出数目相同），印刷页 p.513 左栏上部；原书图题全文：28-9a When the same number of elementary charges goes in one end and out the other end of a section of a circuit, no charge accumulates in that section.
-#todofig("28-9a")[When the same number of elementary charges goes in one end and out the other end of a section of a circuit, no charge accumulates in that section.]
-
+#fig("28-9a", fig-28-9a())[When the same number of elementary charges goes in one end and out the other end of a section of a circuit, no charge accumulates in that section.]
+// 图来源：CeTZ 重绘（依扫描页）
 // FIG 28-9b: 线条图（同 28-9a 的圆柱段，左端三个 + 号进入、右端仅一个 + 号离开——进入多于离开），印刷页 p.513 左栏中部；原书图注编号印作 "8-9b"（"2" 疑漏印，按 28-9b 处理）；原书图题全文：28-9b If more elementary charges go in than go out, charge accumulates in the region. Therefore, the observation that charge does not accumulate shows that the current into one end of the region must equal the current out the other end.
-#todofig("28-9b")[If more elementary charges go in than go out, charge accumulates in the region. Therefore, the observation that charge does not accumulate shows that the current into one end of the region must equal the current out the other end.]
-
+#fig("28-9b", fig-28-9b())[If more elementary charges go in than go out, charge accumulates in the region. Therefore, the observation that charge does not accumulate shows that the current into one end of the region must equal the current out the other end.]
+// 图来源：CeTZ 重绘（依扫描页）
 // FIG 28-9c: 线条画（烧杯电解池立体图：一条导线从上方接入液体中的电极（标 A），杯内液体中散布 + 与 − 号，杯外画几个带箭头的 ⊖ 与 ⊕ 离子及一个 + 号箭头），印刷页 p.513 左栏下部；原书图题全文：28-9c In the region of the circuit shown, electrons flow through the wire and ions move in the electrolytic cell. Because no charge accumulates, we know that the sum of negative and positive ions passing through the center of the cell must equal the number of electrons passing through the cross section of the wire.
-#todofig("28-9c")[In the region of the circuit shown, electrons flow through the wire and ions move in the electrolytic cell. Because no charge accumulates, we know that the sum of negative and positive ions passing through the center of the cell must equal the number of electrons passing through the cross section of the wire.]
-
+#fig("28-9c", fig-28-9c())[In the region of the circuit shown, electrons flow through the wire and ions move in the electrolytic cell. Because no charge accumulates, we know that the sum of negative and positive ions passing through the center of the cell must equal the number of electrons passing through the cross section of the wire.]
+// 图来源：CeTZ 重绘（依扫描页）
 The steady electric current cannot be measured by observing changes in charge; but we may imagine an observer who can count elementary charges passing any particular point in the circuit. If he watched the charges passing through the wire at a particular place, he would find $I$ negative elementary charges, $I$ electrons, passing per second. If he looked at the charges passing through the electrolytic cell at a particular place, he would also see $I$ elementary charges passing. But here he must count the negative ones moving one way and the positive ones moving the opposite way and add the two numbers in order to get the total electric current which measures the net transport of charge (Fig. 28-9 and 28-10). In the next section we shall see how a real measurement of a steady current can be carried out.
 
 // FIG 28-10: 线条图（电解池剖面示意：容器内左右两块竖直电极，左电极标 −、右电极标 +；液体中画若干带箭头的水平线连接 ⊕ 与 ⊖ 离子对，指向各自电极；中部画一条竖直虚线作为计数边界），印刷页 p.513 右栏下部；原书图题全文：28-10 When any number of ion pairs is produced in the cell, this number of positive ions will be collected at the negative electrode, and this number of negative ions will be collected at the positive electrode. The arrows show how the ions go to the electrodes. Count the arrows passing through the dotted boundaries. The total number of positive and negative ions crossing any boundary between the electrodes is the same. Try adding the pairs produced at any place you want.
-#todofig("28-10")[When any number of ion pairs is produced in the cell, this number of positive ions will be collected at the negative electrode, and this number of negative ions will be collected at the positive electrode. The arrows show how the ions go to the electrodes. Count the arrows passing through the dotted boundaries. The total number of positive and negative ions crossing any boundary between the electrodes is the same. Try adding the pairs produced at any place you want.]
-
+#fig("28-10", fig-28-10())[When any number of ion pairs is produced in the cell, this number of positive ions will be collected at the negative electrode, and this number of negative ions will be collected at the positive electrode. The arrows show how the ions go to the electrodes. Count the arrows passing through the dotted boundaries. The total number of positive and negative ions crossing any boundary between the electrodes is the same. Try adding the pairs produced at any place you want.]
+// 图来源：CeTZ 重绘（依扫描页）
 // p.514
 == Electrolytic Measurement of Electric Currents
 
@@ -128,8 +130,8 @@ As ions move through the solutions, the negative electrodes become coated with t
 By weighing the electrodes before and after an electric current has passed through the cells, we can determine the mass of metal that has been deposited in each cell. From this mass and from the mass of a mole of the metal we can compute the number of moles deposited. Similarly, we can determine the number of moles of hydrogen. When these computations are made, a remarkable fact appears. For each mole of silver deposited there is a mole of hydrogen atoms, half a mole of copper, and one third of/* p.515 */ a mole of aluminum.
 
 // FIG 28-11: 线条图（四个串联电解池的立体示意图：顶部一只电池（标 +、−）经导线依次把四个烧杯中的电极连成一串，各池电极标 +、−；池 1（化合物 Al₂O₃）内散布 O⁻⁻ 与 Al⁺⁺⁺ 离子，底部标 "aluminum deposits"；池 2 内散布 Cl⁻ 与 H⁺ 离子，标 "hydrogen gas bubbles up"；池 3 内散布 SO₄⁻⁻ 与 Cu⁺⁺ 离子，标 "copper deposits"；池 4 内散布 NO₃⁻ 与 Ag⁺ 离子，标 "silver deposits"），印刷页 p.514 底部跨全宽；原书图题全文：28-11 Electrolytic cells in series with a battery.
-#todofig("28-11")[Electrolytic cells in series with a battery.]
-
+#fig("28-11", fig-28-11())[Electrolytic cells in series with a battery.]
+// 图来源：CeTZ 重绘（依扫描页）
 Since a mole of any element contains the same number of atoms, we see that the charge carried by one ion of silver is the same as that carried by one ion of hydrogen; the charge carried by one ion of copper is twice that carried by one ion of silver; and the charge carried by one ion of aluminum is three times as large. In general, we find that the charges of all ions in solution are small whole-number multiples of a unit charge, the charge of the silver ion (or of the hydrogen ion). This great discovery was made by Faraday in 1833. It was the first cogent evidence of the existence of an elementary charge.
 
 The smallest charge carried by an electrolytic ion, the charge of the silver ion or hydrogen ion, must be equal to the elementary charge we found in the Millikan experiment in Section 27-5. There are a number of reasons for being sure that this is so. For example, when an electrolytic hydrogen ion moves to the negative electrode in an electrolytic solution, it is made neutral by an electron from the platinum. Then the neutral hydrogen atoms combine to form hydrogen gas which bubbles out at the negative electrode. Because the platinum supplies ordinary electrons—there are no other—and because the hydrogen gas released is the same as any other hydrogen, the hydrogen ions in solution must be the same as the hydrogen ions whose mass we measured in Section 28-1. Like those hydrogen ions, these ions must carry exactly one positive elementary charge which can be neutralized by the negative elementary charge of the electron.
@@ -186,8 +188,8 @@ $ (3)(1.4 times 10^(-17) thin "joule/elem. ch.") \
 This is exactly what we find; and indeed it is exactly what you would expect on the basis of the experiments with the batteries in series that we mentioned in Section 27-6. There, when we connected three hundred 90-volt "B" batteries in series to make a large electric balance, we increased the force between the parallel metal plates in proportion to the number of batteries. Consequently, the batteries also supplied energy per elementary charge in proportion to their number.
 
 // FIG 28-12: 线条画（量热器装置：左侧圆形电流表（表盘画指针与刻度）经导线接到右侧圆柱形量热器剖面——外壳内点纹隔热层（标 heat insulation），内含水（标 water）与电阻丝（锯齿线），顶部插温度计；下方一只电池经两条导线接入电路），印刷页 p.518 左栏上部；原书图题全文：28-12 We can measure the energy dissipated as heat in a resistance wire by the temperature rise of the water surrounding the wire. Since the current meter indicates the number of elementary charges that pass per second, we can calculate the energy supplied per elementary charge by the battery.
-#todofig("28-12")[We can measure the energy dissipated as heat in a resistance wire by the temperature rise of the water surrounding the wire. Since the current meter indicates the number of elementary charges that pass per second, we can calculate the energy supplied per elementary charge by the battery.]
-
+#fig("28-12", fig-28-12())[We can measure the energy dissipated as heat in a resistance wire by the temperature rise of the water surrounding the wire. Since the current meter indicates the number of elementary charges that pass per second, we can calculate the energy supplied per elementary charge by the battery.]
+// 图来源：CeTZ 重绘（依扫描页）
 Now we are in a position to answer the question of how much energy a battery supplies to an electrical circuit. This energy is just the product of $cal(E)$, the EMF of the battery, times the total charge $q$ that is transported:
 
 $ cal(E) q = ("elem. ch.")("joules/elem. ch.") = "joules". $
@@ -260,11 +262,11 @@ We shall call this potential energy per elementary charge the _electric potentia
 Just as we can work out the electric field $arrow(bold(E))$ throughout space, so we can work out the electric potential $V$ for every point in space. To illustrate this potential field around a positive charge $q_1$ we start by plotting a graph of $V$ versus $r$. To visualize the field of electric potential at all points on a plane through the charge $q_1$, we swing the graph around a vertical axis passing through $r = 0$ (Fig. 28-13). In other words, we swing it around the position of the charge $q_1$. As it sweeps around, the graph generates a potential "hill" whose height above any point on the plane represents the potential at that point. The potential "hill" for a plane passing through a point charge is shown in Fig. 28-14. We shall find this potential "hill" of great value in Chapter 32 when we discuss the motion of one charged particle in the Coulomb field of another.
 
 // FIG 28-13: 线条图（左上方为 $V$–$r$ 曲线（网格状双曲线一支）绕竖直轴旋转示意：顶部画旋转轴与旋转箭头，曲线自轴处陡升向外衰减；下方画一块平面，平面上标 $q_1$ 位置与指向曲线的旋转箭头），印刷页 p.521 左栏顶部；原书图注编号印作 "8-13"（"2" 疑漏印，按 28-13 处理，同 p.513 的 28-9b）；原书图题全文：28-13 A graph of electric potential V versus the distance r from a charge q₁ is rotated around a vertical axis passing through r = 0 in order to create the potential "hill" of Fig. 28-14.
-#todofig("28-13")[A graph of electric potential $V$ versus the distance $r$ from a charge $q_1$ is rotated around a vertical axis passing through $r = 0$ in order to create the potential "hill" of Fig. 28-14.]
-
+#fig("28-13", fig-28-13())[A graph of electric potential $V$ versus the distance $r$ from a charge $q_1$ is rotated around a vertical axis passing through $r = 0$ in order to create the potential "hill" of Fig. 28-14.]
+// 图来源：CeTZ 重绘（依扫描页）
 // FIG 28-14: 线条画（三维"势能山"：中央尖峰（近轴处陡峭细高）四周接平坦网格平面，峰身画网格曲面线与中心竖直虚线轴），印刷页 p.521 左栏中部；原书图题全文：28-14 The height of the potential "hill" directly above any point on the plane represents the electric potential at that point on the plane.
-#todofig("28-14")[The height of the potential "hill" directly above any point on the plane represents the electric potential at that point on the plane.]
-
+#fig("28-14", fig-28-14())[The height of the potential "hill" directly above any point on the plane represents the electric potential at that point on the plane.]
+// 图来源：CeTZ 重绘（依扫描页）
 We can extend the idea of electric potential to include potentials which are due to more than a single point charge. At any point, the potential $V$ of a system of several point charges is just the algebraic sum of the potentials at that point due to each point charge. The potential "hill" for such a system could be drawn, but it would have a much more complicated surface than that of Fig. 28-14. If a charge $q$ is brought from infinity to any point _P_ and the other charges are prevented from moving, the change in potential energy of the combined system, including $q$, would be $V q$, where $V$ is the potential at point _P_. Sometimes we are interested in knowing how the potential energy of a system changes as a charge is moved from one point to another within the system. Now, the Coulomb force/* p.521 */ between each pair of charged bodies depends not on the individual positions of the bodies, but only on the separation between them. We saw in Chapter 24 that, for forces of this type, the change in potential energy of the system as one of the bodies moves along any path from some point _A_ to another point _B_ depends only on the positions of _A_ and _B_, and not on the particular path (Fig. 28-15). Suppose we nail down all of the charges in the system but one, of size $q$, and let it move from _A_ to _B_. Then the change in electric potential energy, equal to the potential energy when $q$ is at _B_ minus the potential energy when $q$ is at _A_, is just $q$ times the difference between the electric potentials at the points _B_ and _A_ due to all of the other charges. Thus,
 
 $ Delta U = q (V_B - V_A). $
@@ -274,8 +276,8 @@ The quantity $(V_B - V_A)$ is called the _electric potential difference_ between
 For example, suppose that in a Millikan experiment a positive elementary charge gains a kinetic energy of $5.0 times 10^(-17)$ joule as it is accelerated from the positive plate to the negative plate. This tells us that the electric potential difference between the plates is $5.0 times 10^(-17)$ joule/elem. ch. Since the charge has gained kinetic energy and the system has lost potential energy, the potential at the negative plate is lower than the potential at the positive plate. The potential falls from the positive plate to the negative plate. If the charge were to move from the negative to the positive plate, on the other hand, it would be moving to a region of higher potential. A positive charge acted upon by the Coulomb force alone would decelerate and lose kinetic energy, while the potential energy of the system would increase.
 
 // FIG 28-15: 照片（灰底：多条白色弯曲轨迹线自左下 _A_ 附近蜿蜒延伸至右上 _B_，部分轨迹端部带箭头，示同一电荷在电场中的不同路径），印刷页 p.521 右栏下部；原书图题全文：28-15 When a charge moves from a point A to a point B in an electric field produced by nailed-down charges, the change in potential energy does not depend on what path the charge takes.
-#todofig("28-15")[When a charge moves from a point _A_ to a point _B_ in an electric field produced by nailed-down charges, the change in potential energy does not depend on what path the charge takes.]
-
+#fig("28-15", image("/books/pssc-physics-2e/figures/fig28-15.png", width: 100%))[When a charge moves from a point _A_ to a point _B_ in an electric field produced by nailed-down charges, the change in potential energy does not depend on what path the charge takes.]
+// 图来源：扫描裁剪 p.521
 // p.522
 == Batteries, Volts, and Amperes
 
@@ -379,8 +381,8 @@ In the next chapter, we shall look in more detail at energy flow and electric cu
     #h(1em)\(c) How would you connect the current meters so as to calibrate one of them to read $frac(1,2)$ and $frac(1,3)$ amperes? (Use sketches.)
 
     // FIG 28-16: 线条图（方框内：顶部三只圆形电流表经导线互连（两只居上、一只在左下），标注 identical wires（两处，箭头指导线）与 current meters（箭头指表）；下方接锯齿形电阻（标 uniform coil of resistance wire），电阻两端经导线接到电池盒），印刷页 p.525 右栏中部；原书图题全文：28-16 For Problem 10.
-    #todofig("28-16")[For Problem 10.]
-
+    #fig("28-16", fig-28-16())[For Problem 10.]
+    // 图来源：CeTZ 重绘（依扫描页）
   + #short-problem("28-3")[When $3.00 times 10^22$ atoms of aluminum are deposited in the apparatus of Fig. 28-11, how many atoms of copper will be deposited? (Section 3.)]
 
   + A current meter has been built and you want to calibrate its scale. It is connected in series with an electrolytic cell containing a solution of silver nitrate ($"Ag"^(+) "NO"_3^(-)$) and a battery. A steady current which deflects the meter to the upper part of the scale flows for half an hour. At the end of this period, it is found by weighing that the negative electrode has 1.92 gm of silver deposited on it. \
@@ -398,8 +400,8 @@ In the next chapter, we shall look in more detail at energy flow and electric cu
     #h(1em)\(c) Some will travel through the hole in _B_. Where will they go?
 
     // FIG 28-17: 线条图（方框内：三块竖直金属板 _A_、_B_、_C_，顶部标板间距 1.0 cm（_A_–_B_）与 0.5 cm（_B_–_C_，双向箭头）；左侧画灯丝 _F_（两根引线）；下方两只电池盒分别标 100 volts 与 200 volts，接线上标 +、− 极），印刷页 p.526 左栏中部；原书图题全文：28-17 For Problem 15.
-    #todofig("28-17")[For Problem 15.]
-
+    #fig("28-17", fig-28-17())[For Problem 15.]
+    // 图来源：CeTZ 重绘（依扫描页）
   + With the same apparatus as in Problem 2, how many doubly charged oxygen ions would have to go from the positive plate to the negative plate before that plate is heated up by one joule by the dissipation of kinetic energy of the ions?
 
   + Suppose the doubly charged ions in the last problem were made by ripping electrons off oxygen atoms located halfway between the plates. Then the oxygen ions are accelerated in one direction and the electrons are accelerated in the opposite direction from the midpoint between the plates. How much energy will the electrons have dissipated heating the positive plate in the time that one joule is dissipated at the negative plate?
@@ -428,8 +430,8 @@ In the next chapter, we shall look in more detail at energy flow and electric cu
     #h(1em)\(b) Can you think of a purely mechanical system which behaves in the same way?
 
     // FIG 28-18: 线条图（方框内：两块竖直金属板 _A_、_B_，顶端由螺旋弹簧（线圈）连接，各自立在水平底座上，右底座上画一小矩形块（干冰盘），底部为台面横线），印刷页 p.527 左栏下部；原书图注编号印作 "8-18"（"2" 疑漏印，按 28-18 处理，同 p.513 的 28-9b、p.521 的 28-13）；原书图题全文：28-18 For Problem 26.
-    #todofig("28-18")[For Problem 26.]
-
+    #fig("28-18", fig-28-18())[For Problem 26.]
+    // 图来源：CeTZ 重绘（依扫描页）
   + Two identical charges $q$ are nailed in place on the $x$ axis, equal distances $a$ above and below the origin of coordinates. \
     #h(1em)\(a) Find an expression for the potential energy due to the interaction of an elementary charge on the $x$ axis, a distance $x$ from the origin, with one of the nailed-down charges; with both of the nailed-down charges. \
     (_Note:_ Measure the potential energy with the zero chosen when the elementary charge is at infinity. Express your answer in terms of the constant $k$ in Coulomb's law, the distances $a$ and $x$, and the charge $q$.) \

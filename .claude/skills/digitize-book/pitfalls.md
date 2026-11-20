@@ -42,3 +42,4 @@
 - **读网格图必须用标注数字，不要用缩略显示位置**：`render-pages.py --grid 100` 输出的网格标注是 200 dpi 真实像素；ViewImage 会把页面缩到约一半显示，按画面位置估横坐标会少一半，裁出主体碎片（ch27 六幅 27-9 首轮全部作废重裁）。
 - **CeTZ 函数体内 `import cetz.draw: *` 会遮蔽标准库 `rotate`**：`rotate(90deg)[...]` 会被解析成 `cetz.draw.rotate` 而报 "Rotate takes a single z-angle"；要么用全限定标准库写法，要么避免旋转文字，改为标题式说明（ch27-20/21）。
 - **CeTZ `polygon()` 只画正多边形**：任意四边形用 `line(p1, p2, p3, p4, close: true, fill: ..., stroke: ...)`；`range(a, b, step: n)` 的步长必须命名传入（ch27-12/27-7）。
+- **CeTZ 画椭圆不要用 bezier 手凑控制点**：控制点顺序写反会渲染成 X 形交叉（ch28-9a/b、28-11 首轮全部作废）。用项目已验证的 49 点参数折线：`for i in range(49) { let a = i * 360deg / 48; pts.push((cx + rx * calc.cos(a), cy + ry * calc.sin(a))) }`，再 `cetz.draw.line(..pts, stroke: ...)`（见 `ch03-figures.typ`）。
