@@ -39,3 +39,6 @@
 - **`#table` 单元格里斜体用 `#emph[...]`**：ch19 表注写 `_[...]_` 会渲染出字面方括号（表格内容模式下记号解析不同），改用 `#emph[...]` 正常。
 - **带括号组下标后接撇号要撇号在前**：`arrow(bold(p))_(2a)'` 会把括号渲染进下标；须写 `arrow(bold(p))'_(2a)`（ch22 修正 6 处，含上批误判"渲染正确"的 4 处）。
 - **`#todofig` 不要放在 `#sidebar` 有序列表项之间**：会使列表编号重启；把图占位缩进并入所属列表项（ch23）。
+- **读网格图必须用标注数字，不要用缩略显示位置**：`render-pages.py --grid 100` 输出的网格标注是 200 dpi 真实像素；ViewImage 会把页面缩到约一半显示，按画面位置估横坐标会少一半，裁出主体碎片（ch27 六幅 27-9 首轮全部作废重裁）。
+- **CeTZ 函数体内 `import cetz.draw: *` 会遮蔽标准库 `rotate`**：`rotate(90deg)[...]` 会被解析成 `cetz.draw.rotate` 而报 "Rotate takes a single z-angle"；要么用全限定标准库写法，要么避免旋转文字，改为标题式说明（ch27-20/21）。
+- **CeTZ `polygon()` 只画正多边形**：任意四边形用 `line(p1, p2, p3, p4, close: true, fill: ..., stroke: ...)`；`range(a, b, step: n)` 的步长必须命名传入（ch27-12/27-7）。
