@@ -1,0 +1,27 @@
+triangulation = 三角测量
+base line = 基线
+parallax = 视差
+fixed stars = 恒星（原书字面：固定不动的星）
+proper motion = 自行
+range finder = 测距仪
+similar triangles = 相似三角形
+vertical angles = 对顶角
+right angle = 直角
+micrometer caliper / micrometer = 千分尺（螺旋测微器）
+pitch (of a screw) = 螺距
+order of magnitude = 数量级
+significant figures = 有效数字
+Cartesian (rectangular) coordinates = 笛卡儿（直角）坐标
+dimension = 维（维数）
+metric system = 米制
+meter / centimeter / millimeter / micron / Angstrom = 米 / 厘米 / 毫米 / 微米 / 埃
+kilo-, centi-, milli-, micro-, mega- = 千、厘、毫、微、兆
+cubit = 腕尺
+galaxy = 星系（our galaxy = 银河系）
+Milky Way = 银河系
+Great Nebula in Andromeda = 仙女座大星云
+Magellanic Cloud = 麦哲伦云
+globular star cluster = 球状星团
+Galilean moons = 伽利略卫星
+mean free path = 平均自由程
+indirect method = 间接方法
