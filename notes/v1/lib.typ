@@ -35,6 +35,7 @@
     v(0.8cm)
   } else {
     pagebreak(weak: true)
+    counter(footnote).update(0)  // 脚注每章从 1 重新编号（原书用 * 号、每页重计，Typst 做不到每页重计）
     v(2cm)
     block(width: 100%, below: 1.2cm)[
       #text(size: 13pt, weight: "bold")[#counter(heading).display(sec-numbering)]
