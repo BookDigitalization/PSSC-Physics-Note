@@ -299,7 +299,7 @@ $ c = frac(2 times 1.47 times 10^(11) "m", 980 "sec") = 3.00 times 10^8 "m/sec".
 
 === 进一步阅读
 
-下列建议并不详尽，只限于那些被发现特别有用、同时又普遍容易得到的著作。（书名、出版者与年份照原书；括注为原书所标章节。）
+以下所列并不完备，只收入特别有用而又容易找到的著作。（书名、出版者与年份照原书；括注为原书所标章节。）
 
 - Bragg, Sir William，《The Universe of Light》。Macmillan，1933；Dover，1959。全书既有趣又易读。
 - Brown, Sanborn C.，《Count Rumford》。Doubleday Anchor，1962；Science Study Series。（第 10 章与第 18 章）

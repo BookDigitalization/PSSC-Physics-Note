@@ -363,7 +363,7 @@ $ sin theta_n = (p + n - 1/2) lambda slash d. $
 
 === 进一步阅读
 
-这些建议并不详尽，只限于那些被发现特别有用、同时又普遍容易得到的著作。
+以下所列并不完备，只收入特别有用而又容易找到的著作。
 
 - Bonner, Francis T. 与 Phillips, Melba，《Principles of Physical Science》。Addison-Wesley，1957。（第 16 章）
 - Griffin, Donald R.，《Echoes of Bats and Men》。Doubleday Anchor，1959；Science Study Series。

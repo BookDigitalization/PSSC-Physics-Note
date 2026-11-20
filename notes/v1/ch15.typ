@@ -337,7 +337,7 @@
 
 === 进一步阅读
 
-下列建议并不详尽，只限于那些被发现特别有用、同时又普遍容易得到的著作。（书名、出版者与年份照原书；括注为原书所标章节。）
+以下所列并不完备，只收入特别有用而又容易找到的著作。（书名、出版者与年份照原书；括注为原书所标章节。）
 
 - Bascom, Willard，《Waves and Beaches》。Doubleday Anchor，1964；Science Study Series。一部关于水波槽（ripple-tank）工作的好入门读物。
 - Griffin, Donald R.，《Echoes of Bats and Men》。Doubleday Anchor，1959；Science Study Series。对波和波现象讲法的一个有益补充。（第 2 章）

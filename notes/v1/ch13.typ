@@ -688,7 +688,7 @@ $ S_"o" S_"i" = f^2. $
 
 === 进一步阅读
 
-这些建议并不详尽，只限于那些被发现特别有用、同时又普遍容易得到的著作。
+以下所列并不完备，只收入特别有用而又容易找到的著作。
 
 - Jenkins, Francis A. 与 White, Harvey E.，《Fundamentals of Optics》。McGraw-Hill，1957。关于透镜和光学仪器的极好参考材料。（第 4、5、9、10 章）
 - Little, Noel C.，《Physics》。D. C. Heath，1953。（第 4 章）

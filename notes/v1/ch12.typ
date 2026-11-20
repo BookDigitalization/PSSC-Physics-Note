@@ -522,7 +522,7 @@ $ S_"i" S_"o" = f^2. $
 
 === 进一步阅读
 
-这些建议并不详尽，只限于那些被发现特别有用、同时又普遍容易得到的著作。（书名、出版者与年份照原书；括注为原书所标章节。）
+以下所列并不完备，只收入特别有用而又容易找到的著作。（书名、出版者与年份照原书；括注为原书所标章节。）
 
 - Griffin, Donald R.，《Echoes of Bats and Men》。Doubleday Anchor，1959；Science Study Series。
 - Jenkins, Francis A. 与 White, Harvey E.，《Fundamentals of Optics》。McGraw-Hill，1957。涵盖平面和球面上的几何光学。（第 2、3、6 章）
