@@ -20,3 +20,5 @@ Thumbs.db
 *.swp
 
 # 说明：figures/ 下裁剪重制的插图 PNG 不在忽略列表，正常入库
+tmp/
+output/
