@@ -87,7 +87,7 @@
 | p.606 / p.607 / p.611 | §32 | `See Section 32-2.)` 括号不配对；"hydrogen is made to glow … should emit" 语法别扭；`Louis de Broglie (1892– )` 卒年留空 | 原书排印 | 照录 |
 | p.626/630/632×2/634/635/636/637 | §33 习题 | 8 处疑似原书错误（详见 notes/ch33-notes.md 续录小节） | 原书排印 | 照录 |
 | p.646 | §34 | `physicist and chemist` 原书用单数 | 原书表述 | 照录 |
-| p.611 | §32 肖像页 | 五幅科学家肖像无图号，仅以人名作题注 | 避免编造图号，未新建编号占位 | 用 `#plainfig` + 注释行 `TODO FIG (unnumbered)` 登记，待负责人确认编号方案 |
+| p.611 | §32 肖像页 | 五幅科学家肖像无图号，仅以人名作题注 | 避免编造图号，不新建编号占位 | 2026-11-23 主会话改为真实灰度位图（`fig32-portrait-*.png`），保留无编号 `#plainfig` + 人名题注；致谢行照录原书，清除 "illustration pending redraw" 提示框 |
 | p.676 | Index | `*Sines of angles*, 225` 后漏一条 `*Single and double slits*, 305`（录入 agent 400 超时中断） | 非原书问题，续录员看图发现并报告 | 主会话补入索引块末尾 `]` 之前，字母序正确 |
 | p.679–686 | Answers | 335 条答案与正文 `#short-problem` 编号差异：ch6 答案多 3 条（#23/#27/#28 正文无标记）、ch9 正文多 4 条无答案、ch33 正文多 1 条 | 照录不修改，待负责人定夺 | 详见 notes/answers-notes.md |
 | p.679–686 | Answers | 4 处疑似原书排印：`C₂H₈`（疑 C₃H₈）、`4200 A`、ch28/ch31 形似 `&` 的花体 E、ch22 "about a degree" | 原书排印 | 照录 |

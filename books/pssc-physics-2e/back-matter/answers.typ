@@ -5,6 +5,7 @@
 // 题号是原书章内习题序号，正文 #short-problem("N-M") 用的是节号，两套编号并存；
 // 差异见 notes/answers-notes.md，本文不改题号。
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/answers-figures.typ": *
 
 #heading(level: 1, numbering: none)[Answers to Short Problems]
 
@@ -200,9 +201,10 @@ Object $B$ will appear very dark.
 
 5.
 
-#todofig("AN-1")[first surveyor / real position of tower / mirror / second surveyor / apparent position of tower]
+#fig("AN-1", fig-AN-1())[first surveyor / real position of tower / mirror / second surveyor / apparent position of tower]
 // FIG AN-1: 线条示意图，印刷页 p.680，答案 12-5 配图；原书无图号与图题，
 // 图中文字标注：first surveyor、real position of tower、mirror、second surveyor、apparent position of tower。
+// 图来源：CeTZ 重绘（扫描 p.680）
 
 6. Angle of incidence = $angle 3$. \
 Angle of reflection = $angle 2$.
@@ -243,9 +245,10 @@ Angle of refraction = $angle 4$.
 
 12.
 
-#todofig("AN-2")[air / glass]
+#fig("AN-2", fig-AN-2())[air / glass]
 // FIG AN-2: 线条示意图，印刷页 p.681，答案 13-12 配图；原书无图号与图题，
 // 图中文字标注：air、glass；另有入射、反射、折射光线与法线。
+// 图来源：CeTZ 重绘（扫描 p.681）
 
 16. $n = frac(sin theta_A, sin theta_B) < 1$.
 
@@ -291,9 +294,10 @@ Angle of refraction = $angle 4$.
 
 12.
 
-#todofig("AN-3")[incident pulse and reflected pulse (no text labels in the original)]
+#fig("AN-3", fig-AN-3())[incident pulse and reflected pulse (no text labels in the original)]
 // FIG AN-3: 线条示意图，印刷页 p.681，答案 15-12 配图；原书无图号与图题，
 // 图中为一条脉冲曲线与一支向左的空心箭头，无文字标注。
+// 图来源：CeTZ 重绘（扫描 p.681）
 
 16. The incident pulse.
 
@@ -327,9 +331,10 @@ Angle of refraction = $angle 4$.
 
 1.
 
-#todofig("AN-4")[incident pulse and reflected pulse (no text labels in the original)]
+#fig("AN-4", fig-AN-4())[incident pulse and reflected pulse (no text labels in the original)]
 // FIG AN-4: 线条示意图，印刷页 p.682，答案 17-1 配图；原书无图号与图题，
 // 图中为一条脉冲曲线与一支向左的空心箭头，无文字标注。
+// 图来源：CeTZ 重绘（扫描 p.682）
 
 2. A distance $lambda$ from the wall.
 

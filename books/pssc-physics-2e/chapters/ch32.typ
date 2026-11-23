@@ -1,5 +1,6 @@
 = Exploring the Atom
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/ch32-figures.typ": *
 
 // 原书 p.594 章首页；章名大字作 "Exploring / the atom"，按目录 Title Case 录为 Exploring the Atom。
 
@@ -10,8 +11,8 @@ Much of the early information on the structure of atoms came from probing very t
 
 // p.595
 // FIG 32-1: 线条图（干草捆剖面与子弹束的路径，部分子弹偏折弹出），印刷页 p.595 左栏上部；原书图题全文：32-1 Probing inside a bale of hay with bullets. The paths of the bullets tell us where pieces of matter may be located in the hay, and something about their shapes.
-#todofig("32-1")[Probing inside a bale of hay with bullets. The paths of the bullets tell us where pieces of matter may be located in the hay, and something about their shapes.]
-
+// 图来源：CeTZ 重绘
+#fig("32-1", fig-32-1())[Probing inside a bale of hay with bullets. The paths of the bullets tell us where pieces of matter may be located in the hay, and something about their shapes.]
 If we want to, we can do a great deal more. If/* p.595 */ we shoot a lot of bullets into the general vicinity of the platinum, we can tell something about the shape of the piece of platinum from the angles at which the bullets ricochet. If there is a big flat surface of platinum dead ahead of us, the bullets will all ricochet at the same angle. If the platinum has been cast into a sphere, the bullets will ricochet equally often in all directions around the original direction of motion. By spraying the whole bale with bullets and looking at all the ricochets, we can tell a good deal about the positions of platinum pieces inside the bale and about their shape.
 
 Of course, an atom is not a bale of hay with hunks of platinum embedded inside. When we shoot charged-particle bullets at an atom, we do not expect to get exactly the same kind of information that we got from our search for contraband. Nevertheless, by probing at atoms with charged particles and looking at the directions in which they come back out, we can hope to learn a good deal about the inside of atoms.
@@ -45,13 +46,15 @@ In our analogy, each gold atom is represented by a bale of hay with contraband b
 The first thing we learn with this apparatus is that most of the alpha particles pass through the gold leaf without appreciable change in their direction of motion. In other words, an alpha particle usually passes right through some 400 atoms. Just as we concluded by shooting bullets through a bale of hay that most of the inside of the bale is hay, here we can conclude that most of the inside of the atom is empty of hard massive objects from which the alpha particles would bounce off at an angle. The atom does, however, have something like atomic hay inside, for we see that the alpha particles gradually lose their energy in passing through gold. With any ordinary thickness of gold the alpha particles would never come out at the far side. As we can easily tell in other experiments, the alpha-particle energy is rubbed off, ionizing the gold atoms. When an alpha particle moves through the atoms, losing energy to rip off electrons, it is slowed up much as a bullet is slowed up when it goes through many bales.
 
 // FIG 32-2: 照片（散射实验装置：左 radioactive source 铅盒、中 gold foil、右 scintillating screen，α 粒子束穿过金箔后散开），印刷页 p.596 底部跨栏；原书图题全文：32-2 An experiment to probe the interior of atoms with alpha-particle "bullets."
-#todofig("32-2")[An experiment to probe the interior of atoms with alpha-particle "bullets."]
 
+// 图来源：扫描裁剪 p.596
+#fig("32-2", image("/books/pssc-physics-2e/figures/fig32-2.png", width: 100%))[An experiment to probe the interior of atoms with alpha-particle "bullets."]
 Because we have weighed atoms, however, we know that something massive must be located somewhere in the atom. We can hardly believe that this mass is made of electrons. Many thousands would be required for a light atom, and at most we can get only a few when we disrupt the atom. A gold atom has a mass about 50 times that of an alpha particle, and if an alpha particle hits such a mass head on, it should bounce straight back. Let us, therefore,/* p.597 */ look again at the beam of alpha particles passing through the gold foil. If we look carefully all around in every direction, we find that in passing through the gold foil, about 1 out of 10,000 of the incident alpha particles is actually knocked off its original course and deflected by an angle of more than 10 degrees. Every once in a while, one out of some astronomical number of alpha particles is bounced out of its course by 90 degrees or more. The same kind of event happens once in a while when alpha particles are passing through the gas in a cloud chamber. There, if we look at myriads of cloud-chamber pictures, we eventually find a few in which the alpha particles clearly ricochet from an atom, having made almost an about-face. Figure 32-3 is such a photograph.
 
 // FIG 32-3: 照片（云室径迹：α 粒子在氮气中向上运动，其中一条在图中央撞氮核后以约 142° 折返），印刷页 p.597 右栏上部；原书图题全文：32-3 A cloud-chamber photograph showing the tracks of alpha particles moving through nitrogen. The alpha particles are moving upward from a source in the lower left. Notice the particle which collided with a nitrogen atom near the center of the picture. It was deflected back through an angle of nearly 142 degrees, while the nitrogen atom recoiled. (From P. M. S. Blackett and D. S. Lee, in Proceedings of the Royal Society, 134A, 658, 1931.)
-#todofig("32-3")[A cloud-chamber photograph showing the tracks of alpha particles moving through nitrogen. The alpha particles are moving upward from a source in the lower left. Notice the particle which collided with a nitrogen atom near the center of the picture. It was deflected back through an angle of nearly 142 degrees, while the nitrogen atom recoiled. (From P. M. S. Blackett and D. S. Lee, in _Proceedings of the Royal Society_, 134A, 658, 1931.)]
 
+// 图来源：扫描裁剪 p.597
+#fig("32-3", image("/books/pssc-physics-2e/figures/fig32-3.png", width: 100%))[A cloud-chamber photograph showing the tracks of alpha particles moving through nitrogen. The alpha particles are moving upward from a source in the lower left. Notice the particle which collided with a nitrogen atom near the center of the picture. It was deflected back through an angle of nearly 142 degrees, while the nitrogen atom recoiled. (From P. M. S. Blackett and D. S. Lee, in _Proceedings of the Royal Society_, 134A, 658, 1931.)]
 The alpha particles that are sharply deflected in the gold foil also have made just one violent collision with some part of one atom in the foil. We can be sure that it is one collision which is important, because most of the alpha particles pass straight through. Consequently, we know that the chance of even one big collision is tiny and the chance of more than one real hit on the way through is absolutely negligible.
 
 An alpha particle which has undergone such a large deflection has been acted upon by strong forces. Somewhere inside the atom, therefore, there is at least one heavy massive center, and those alpha particles which come right at it interact strongly with it.
@@ -62,11 +65,11 @@ In 1911 Rutherford invented an atomic model which incorporated all these feature
 
 // p.598
 // FIG 32-4: 线条图（卢瑟福氢原子模型：大椭圆轨道，轨道上标 electron，轨道内偏右标带 + 的小圆核），印刷页 p.598 左栏上部；原书图题全文：32-4 The Rutherford model of the hydrogen atom. On this scale both the electron and the nucleus are so very small that in fact you could not see them at all, even though the linear magnification is 10⁹ times.
-#todofig("32-4")[The Rutherford model of the hydrogen atom. On this scale both the electron and the nucleus are so very small that in fact you could not see them at all, even though the linear magnification is $10^9$ times.]
-
+// 图来源：CeTZ 重绘
+#fig("32-4", fig-32-4())[The Rutherford model of the hydrogen atom. On this scale both the electron and the nucleus are so very small that in fact you could not see them at all, even though the linear magnification is $10^9$ times.]
 // FIG 32-5: 半色调印刷图（α 粒子射向 nucleus 附近的多条计算双曲线轨迹，亮线暗底），印刷页 p.598 左栏中部；原书图题全文：32-5 The computed paths of alpha particles approaching a nucleus. These were computed using an inverse-square force of repulsion.
-#todofig("32-5")[The computed paths of alpha particles approaching a nucleus. These were computed using an inverse-square force of repulsion.]
-
+// 图来源：扫描裁剪 p.598
+#fig("32-5", image("/books/pssc-physics-2e/figures/fig32-5.png", width: 100%))[The computed paths of alpha particles approaching a nucleus. These were computed using an inverse-square force of repulsion.]
 We have already concluded that the hydrogen atom is composed of a proton and an electron (Section 28-1). Thus, in the Rutherford model of the hydrogen atom (Fig. 32-4), the proton is the nucleus, and there is one electron moving around it in an orbit. Similarly, the helium atom consists of an alpha particle and two electrons. In helium the alpha particle is the nucleus, and two electron planets revolve about it.
 
 In the Rutherford model of any atom the dimensions of the nucleus and of the electrons are assumed to be very small compared with the overall size of the atom, so that most of the atom's volume is actually empty space. In this space near the nucleus, the electric field is essentially that of the nuclear charge, a Coulomb's-law field whose strength varies as the inverse square of the distance from the nucleus. The planetary electrons are found in the outer regions of the atom, and there these negative charges will also contribute to the electric field. Outside the atom these negative charges completely screen the positive charge of the nucleus, and the electric field vanishes.
@@ -84,19 +87,22 @@ Examples of the computed trajectories are shown in Fig. 32-5. Although we shall 
 You may also convince yourself that the computed results are sensible by looking at a mechanical model which reproduces the essentials of alpha-particle scattering in the Coulomb force field. You may even want to construct/* p.599 */ such a model and experiment with it. In the mechanical model the alpha particle is represented by a steel ball which rolls with little friction on a smooth curved hill rising from a level table (Fig. 32-6). We make the gravitational potential energy of the ball on the hill correspond to the electric potential energy of the alpha particle near the nucleus; so this model pictures a plane through the center of an atom with the third dimension, the height in the model, representing not space but potential energy. The electric potential energy of the alpha particle varies as $1\/r$, where $r$ is its distance from the nucleus. Therefore we build our hill so that above any point on the plane the height is inversely proportional to the distance $r$ of that point from the center.
 
 // FIG 32-6: 立体线描图（势能山模型：曲面隆起，剖面标 h = k/r，底面标 nucleus），印刷页 p.599 右栏上部；原书图题全文：32-6 A mechanical model to illustrate the paths of alpha particles near a nucleus. Alpha particles have a potential energy proportional to 1/r, where r is the distance from the nucleus. The hill is so constructed that the height of any point on its surface is proportional to 1/r, where r is the distance on the plane from the center. Consequently, a ball on the hill will have gravitational potential energy proportional to 1/r. Its motion then resembles the motion of a charge moving on the plane in the electric field of the nucleus.
-#todofig("32-6")[A mechanical model to illustrate the paths of alpha particles near a nucleus. Alpha particles have a potential energy proportional to $1\/r$, where $r$ is the distance from the nucleus. The hill is so constructed that the height of any point on its surface is proportional to $1\/r$, where $r$ is the distance on the plane from the center. Consequently, a ball on the hill will have gravitational potential energy proportional to $1\/r$. Its motion then resembles the motion of a charge moving on the plane in the electric field of the nucleus.]
 
+// 图来源：CeTZ 重绘
+#fig("32-6", fig-32-6())[A mechanical model to illustrate the paths of alpha particles near a nucleus. Alpha particles have a potential energy proportional to $1\/r$, where $r$ is the distance from the nucleus. The hill is so constructed that the height of any point on its surface is proportional to $1\/r$, where $r$ is the distance on the plane from the center. Consequently, a ball on the hill will have gravitational potential energy proportional to $1\/r$. Its motion then resembles the motion of a charge moving on the plane in the electric field of the nucleus.]
 With this model, the motion of an alpha particle on the shaded plane through the nucleus in Fig. 32-6 is modeled by the motion of a ball on the potential-energy hill above. If we look down on a ball rolling on a real hill of this shape, the path we see will closely approximate that of an alpha particle near the nucleus. (See Fig. 32-7.)
 
 // FIG 32-7: 照片（山模型：实线为球在山面滚过的路径，山下平面上的虚直线为原瞄准方向，平面上的虚曲线为俯视投影路径），印刷页 p.599 底部跨栏；原书图题全文：32-7 The solid line shows a possible path of a rolling ball in the "hill" model of the Coulomb field. The dashed straight line on the plane below the hill shows the direction in which one ball was originally aimed. If you look straight down on the hill, the apparent path of a ball models the path of an alpha particle moving in the horizontal plane. This path is the dashed curved line on the plane.
-#todofig("32-7")[The solid line shows a possible path of a rolling ball in the "hill" model of the Coulomb field. The dashed straight line on the plane below the hill shows the direction in which one ball was originally aimed. If you look straight down on the hill, the apparent path of a ball models the path of an alpha particle moving in the horizontal plane. This path is the dashed curved line on the plane.]
 
+// 图来源：扫描裁剪 p.599
+#fig("32-7", image("/books/pssc-physics-2e/figures/fig32-7.png", width: 100%))[The solid line shows a possible path of a rolling ball in the "hill" model of the Coulomb field. The dashed straight line on the plane below the hill shows the direction in which one ball was originally aimed. If you look straight down on the hill, the apparent path of a ball models the path of an alpha particle moving in the horizontal plane. This path is the dashed curved line on the plane.]
 // p.600
 An alpha particle aimed head on at a nucleus will be scattered in exactly the backward direction. Similarly, in the mechanical model, if we start the ball rolling exactly toward the center of the hill, it will go straight up, to a height where its potential energy equals its original kinetic energy. There it reverses its motion and returns to the starting point. If, however, we aim the alpha particle at a point to the right of the nucleus, Coulomb repulsion pushes the alpha particle to the right, changing its direction as it passes the nucleus (Fig. 32-7). The angle $theta$/* p.601 */ between the final direction of motion and the original line of flight is called the scattering angle (Fig. 32-8). The closer the alpha particle comes to the nucleus, the stronger the Coulomb force it feels and the more nearly that force pushes straight backward against the original direction of motion. Therefore, the scattering angle $theta$ will _increase_ when the "aiming error," represented by the distance $b$, _decreases_. Figure 32-10 shows the corresponding motions of the ball in our mechanical model.
 
 // FIG 32-8: 线条图（水平线上方一点标 nucleus，距水平线垂直距离 b，折转的径迹与水平方向夹角 θ），印刷页 p.600 右栏上部；原书图题全文：32-8 The aiming error b is the distance by which a particle would miss the nucleus if it were not deflected. The scattering angle θ is the angle between the original direction and the direction after deflection.
-#todofig("32-8")[The aiming error $b$ is the distance by which a particle would miss the nucleus if it were not deflected. The scattering angle $theta$ is the angle between the original direction and the direction after deflection.]
 
+// 图来源：CeTZ 重绘
+#fig("32-8", fig-32-8())[The aiming error $b$ is the distance by which a particle would miss the nucleus if it were not deflected. The scattering angle $theta$ is the angle between the original direction and the direction after deflection.]
 // 栏目框原书在 p.600，占该页下部并跨双栏。
 #sidebar[
   #align(center)[CONIC SECTIONS AND INVERSE-SQUARE FORCE FIELDS]
@@ -108,8 +114,9 @@ An alpha particle aimed head on at a nucleus will be scattered in exactly the ba
   Just in between the closed orbits which are ellipses and the open hyperbolic orbits on which the mass never returns, there is one angle at which the plane cuts the cone in a parabola. This curve is the orbit of a particle with barely enough energy to get infinitely far from the center of force. It divides the orbits of masses that return from those that make a single trip.
 
   // FIG 32-9: 线条图（双锥与截平面：上排标 ellipse、parabola、hyperbola 三个双锥各被平面截出相应截线，下排为对应的平面截角示意），印刷页 p.600 栏目框内右栏；原书图题全文：32-9 The conic sections. Plane figures such as the ellipse, the parabola, and the hyperbola are formed by the intersections of planes at various angles with a cone.
-  #todofig("32-9")[The conic sections. Plane figures such as the ellipse, the parabola, and the hyperbola are formed by the intersections of planes at various angles with a cone.]
 
+  // 图来源：CeTZ 重绘
+  #fig("32-9", fig-32-9())[The conic sections. Plane figures such as the ellipse, the parabola, and the hyperbola are formed by the intersections of planes at various angles with a cone.]
   Ellipses, parabolas, and hyperbolas are all possible orbits when the force is attractive. Only hyperbolas will be found with a repulsive force, because the mass is shoved away and does not come back.
 
   All the curves are interrelated because they are the orbits of masses moving in inverse-square force fields, and they are all related geometrically as conic sections.
@@ -121,11 +128,12 @@ An alpha particle aimed head on at a nucleus will be scattered in exactly the ba
 For particles of the same energy a definite aiming error leads to a particular angle of scattering under the influence of the Coulomb force from the nucleus. By computing the paths for a number of aiming errors, $b$ (or by more elegant methods), we can plot a graph of the aiming error $b$ against the resulting scattering angle $theta$. For the Coulomb force this relation is shown in Fig. 32-11.
 
 // FIG 32-11: 坐标图（纵轴 aiming error b，横轴 scattering angle θ，刻度 0°、30°、60°、90°、120°、150°、180°；单调下降曲线），印刷页 p.601 右栏上部；原书图题全文：32-11 A graph of the relation between b and θ for a Coulomb force of repulsion.
-#todofig("32-11")[A graph of the relation between $b$ and $theta$ for a Coulomb force of repulsion.]
 
+// 图来源：CeTZ 重绘
+#fig("32-11", fig-32-11())[A graph of the relation between $b$ and $theta$ for a Coulomb force of repulsion.]
 // FIG 32-10: 照片（山模型：同一能量、不同瞄准误差的多次滚动路径，瞄准误差越小散射角越大），印刷页 p.601 底部跨栏；原书图题全文：32-10 Paths of a rolling ball on the hill model. The ball is sent with the same energy each time, but with a different aiming error. Note that the smaller the aiming error is, the larger is the scattering angle.
-#todofig("32-10")[Paths of a rolling ball on the hill model. The ball is sent with the same energy each time, but with a different aiming error. Note that the smaller the aiming error is, the larger is the scattering angle.]
-
+// 图来源：扫描裁剪 p.601
+#fig("32-10", image("/books/pssc-physics-2e/figures/fig32-10.png", width: 100%))[Paths of a rolling ball on the hill model. The ball is sent with the same energy each time, but with a different aiming error. Note that the smaller the aiming error is, the larger is the scattering angle.]
 // p.602
 Now if we could see the center of an atom and aim an alpha particle with complete precision so that we picked our aiming error $b$, we could test the relation between $b$ and $theta$ by a direct experiment. However, the alpha particles in the most accurately aimed beam will hit at random all over a region many times the area presented by an atom. Consequently, we must do a slightly less direct experiment.
 
@@ -134,27 +142,30 @@ Because smaller aiming errors lead to larger scattering angles (Fig. 32-12), we 
 To compute the number of alpha particles/* p.603 */ that hit within a certain distance $b$ of the center of an atom, we take advantage of the fact that the beam sprays uniformly all over the target area of an atom. Because the number of alpha particles aimed at a small area of an atom is equal to the number aimed at any other equal area in the same atom, the number of alpha particles that pass within a distance $b$ of a given nucleus is proportional to the area of a circle of radius $b$ (Fig. 32-14). This area is $pi b^2$. Consequently, the number of alpha particles that are scattered through more than the angle $theta$ is proportional to $b^2$.
 
 // FIG 32-12: 线条图（左下 nucleus，一组 α 粒子径迹随瞄准误差 b 减小而偏转角 θ 增大，标 b 与 θ），印刷页 p.602 左栏下部；原书图题全文：32-12 As the aiming error b decreases, the scattering angle θ increases. Therefore, all particles aimed within a distance b of the nucleus will be scattered through angles greater than θ. You see this same relation in Fig. 32-10 and 32-11.
-#todofig("32-12")[As the aiming error $b$ decreases, the scattering angle $theta$ increases. Therefore, all particles aimed within a distance $b$ of the nucleus will be scattered through angles greater than $theta$. You see this same relation in Fig. 32-10 and 32-11.]
 
+// 图来源：CeTZ 重绘
+#fig("32-12", fig-32-12())[As the aiming error $b$ decreases, the scattering angle $theta$ increases. Therefore, all particles aimed within a distance $b$ of the nucleus will be scattered through angles greater than $theta$. You see this same relation in Fig. 32-10 and 32-11.]
 // FIG 32-13: 线条图（三幅球面图：射入的 α 粒子束散射后落在球面上 145°、75°、5° 对应的帽形区域内），印刷页 p.602 右栏；原书图题全文：32-13 Since the particles are scattered in all directions, they spread out over the surface of a sphere. When we count all those particles scattered by more than a given angle θ, we are counting the particles that fall on a cap, on a segment of the sphere. The caps for θ = 145°, θ = 75°, and θ = 5° are shown. N_θ is the number of particles scattered onto the appropriate cap.
-#todofig("32-13")[Since the particles are scattered in all directions, they spread out over the surface of a sphere. When we count all those particles scattered by more than a given angle $theta$, we are counting the particles that fall on a cap, on a segment of the sphere. The caps for $theta = 145 degree$, $theta = 75 degree$, and $theta = 5 degree$ are shown. $N_theta$ is the number of particles scattered onto the appropriate cap.]
-
+// 图来源：CeTZ 重绘
+#fig("32-13", fig-32-13())[Since the particles are scattered in all directions, they spread out over the surface of a sphere. When we count all those particles scattered by more than a given angle $theta$, we are counting the particles that fall on a cap, on a segment of the sphere. The caps for $theta = 145 degree$, $theta = 75 degree$, and $theta = 5 degree$ are shown. $N_theta$ is the number of particles scattered onto the appropriate cap.]
 // p.603
 Now we already know how $b$ is related to $theta$. By using the graph of $b$ vs. $theta$ we can construct a graph of $b^2$ vs. $theta$. Since the number of particles $N_theta$ scattered through more than the angle $theta$ is proportional to $b^2$, a plot of $b^2$ vs. $theta$ and a plot of $N_theta$ vs. $theta$ are the same (except for a factor to adjust the vertical scale). Figure 32-15 shows this graph.
 
 We are now in a position to make an experimental test of the Rutherford model. By counting the number of alpha particles scattered out of the beam into all various directions, we can find out experimentally whether or not the number of alpha particles $N_theta$—the number scattered through all angles larger than $theta$—looks like the graph. Detailed experiments on the angular distribution were performed by Geiger and Marsden (1913). The square boxes in Fig. 32-15 show some of their results. Within the accuracy of the measurements, the experimental points fall on the computed curve for the Coulomb force.
 
 // FIG 32-14: 线条图（四个点状原子靶区，各中心一个核，入射 α 粒子箭头均匀喷洒分布），印刷页 p.603 右栏上部；原书图题全文：32-14 Alpha particles are sprayed uniformly over the target area of many atoms. Therefore the number of particles coming within a distance b of any nucleus is proportional to πb²—the area of a circle of radius b.
-#todofig("32-14")[Alpha particles are sprayed uniformly over the target area of many atoms. Therefore the number of particles coming within a distance $b$ of any nucleus is proportional to $pi b^2$—the area of a circle of radius $b$.]
 
+// 图来源：CeTZ 重绘
+#fig("32-14", fig-32-14())[Alpha particles are sprayed uniformly over the target area of many atoms. Therefore the number of particles coming within a distance $b$ of any nucleus is proportional to $pi b^2$—the area of a circle of radius $b$.]
 // FIG 32-15: 坐标图（纵轴 N_θ，横轴 θ，刻度 0°、30°、60°、90°、120°、150°、180°；陡降曲线带小方块数据点，左侧另有 N_θ 小角度放大插图，刻度 0°、15°、30°、45°、60°），印刷页 p.603 右栏下部；原书图题全文：32-15 A graph of N_θ (the number of particles scattered through an angle greater than θ) vs. θ. The curved line shows what we would expect with a Coulomb force. The points in small squares represent the data collected by Geiger and Marsden in their scattering experiments. The insert shows the curve for small angles on a different scale.
-#todofig("32-15")[A graph of $N_theta$ (the number of particles scattered through an angle greater than $theta$) vs. $theta$. The curved line shows what we would expect with a Coulomb force. The points in small squares represent the data collected by Geiger and Marsden in their scattering experiments. The insert shows the curve for small angles on a different scale.]
-
+// 图来源：CeTZ 重绘
+#fig("32-15", fig-32-15())[A graph of $N_theta$ (the number of particles scattered through an angle greater than $theta$) vs. $theta$. The curved line shows what we would expect with a Coulomb force. The points in small squares represent the data collected by Geiger and Marsden in their scattering experiments. The insert shows the curve for small angles on a different scale.]
 We can now conclude that the scattering of alpha particles is the result of a Coulomb force; but to be more certain of this conclusion, we shall see what kind of graph of $N_theta$ versus $theta$ would result from a different force. It is easy to calculate the paths and find the relation between aiming error and scattering angle for a force which is zero at large distances from the center of the atom and then rises abruptly to large values if an alpha particle gets within a certain distance of the center. For this reason we have chosen to construct the graph of $N_theta$ versus $theta$ for such an abrupt force. This curve shown in Fig. 32-16 is different from the curve that results from a Coulomb force, so different that we/* p.604 */ clearly cannot get it to agree with the experimental results of Geiger and Marsden.
 
 // FIG 32-16: 坐标图（纵轴 N_θ、横轴 θ 刻度 0°–180°；实线为骤然上升的短程力对应曲线，虚线为 Geiger 与 Marsden 实验点，两曲线在 θ=120° 处对齐），印刷页 p.604 左栏顶部；原书图题全文：32-16 The solid line is the curve of N_θ vs. θ for a force that rises abruptly. The dashed line connects Geiger and Marsden's experimental points. The curves were adjusted so that they coincided at θ = 120°. No adjustment will make them fit together.
-#todofig("32-16")[The solid line is the curve of $N_theta$ vs. $theta$ for a force that rises abruptly. The dashed line connects Geiger and Marsden's experimental points. The curves were adjusted so that they coincided at $theta = 120 degree$. No adjustment will make them fit together.]
 
+// 图来源：CeTZ 重绘
+#fig("32-16", fig-32-16())[The solid line is the curve of $N_theta$ vs. $theta$ for a force that rises abruptly. The dashed line connects Geiger and Marsden's experimental points. The curves were adjusted so that they coincided at $theta = 120 degree$. No adjustment will make them fit together.]
 In general we may assume that any force we fancy is acting on the alpha particles; then we can compute the graph of $N_theta$ versus $theta$ for that force. For each different force, we get a different graph—and we can identify the force by the shape of the graph. The shape of the graph of the experimental results is the same as that for the Coulomb force. Consequently this is the force that acts on the alpha particles.
 
 The test of the Rutherford model provided by the measurements of the angular distribution of scattered alpha particles is convincing evidence that the scattering takes place in a Coulomb-force field around the nucleus. But it is not the only evidence which tells us that the Rutherford model is correct. We can also use the dependence of the scattering on the energy of the alpha particles. We can change the energy of the stream of alpha particles by passing it through a number of thin foils. The numbers of alpha particles are hardly changed by this procedure, but their energy is reduced, and we can measure the energy of the alpha particles coming through the foil. Then, with the same number of alpha particles but different energy, we can do the scattering experiments again. For less energetic alpha particles, the Rutherford model makes a specific prediction about the angular deflections. The number of large deflections should increase. This number goes in inverse proportion to the square of the energy. With forces of other kinds, the change in numbers has a different energy dependence. For example, with an abrupt force, the scattering of an alpha particle is the same at every energy. Consequently, we can distinguish one kind of force from another on the basis of the changes in the angular distribution that occur when the energy of the alpha particle is altered. Geiger and Marsden also carried out an experiment to check the Rutherford model in this way. Again, the experimental results agree with the Rutherford model. In changing the energy by a factor of 10, they found that the number of particles scattered into any given range of large angles increases as the inverse square of the energy. The force doing the scattering must be the Coulomb force.
@@ -163,8 +174,8 @@ This is indeed a most remarkable result. Using alpha particles as probes, we hav
 
 // p.605
 // FIG 32-17: 照片（两幅对照散射装置：上为 source → gold foil → detector，下为 source → silver foil → detector，散开程度不同），印刷页 p.605 左栏顶部；原书图题全文：32-17 If we use foils of different metals, but each with the same number of atoms per cm² of surface, the observed scattering is different. Using the same beam for equal times, the number of alpha particles scattered into any given angle by the gold foil is 2.8 times the number scattered into the same angle by the silver foil.
-#todofig("32-17")[If we use foils of different metals, but each with the same number of atoms per $"cm"^2$ of surface, the observed scattering is different. Using the same beam for equal times, the number of alpha particles scattered into any given angle by the gold foil is 2.8 times the number scattered into the same angle by the silver foil.]
-
+// 图来源：扫描裁剪 p.605
+#fig("32-17", image("/books/pssc-physics-2e/figures/fig32-17.png", width: 100%))[If we use foils of different metals, but each with the same number of atoms per $"cm"^2$ of surface, the observed scattering is different. Using the same beam for equal times, the number of alpha particles scattered into any given angle by the gold foil is 2.8 times the number scattered into the same angle by the silver foil.]
 == More Information from Scattering
 
 There is more information to be obtained from the scattering experiments. Suppose that we keep our source of alpha particles and our detector in fixed positions, and we change to a leaf of a different metal (Fig. 32-17). Suppose that we use, one after the other, very thin sheets of different elements (gold, silver, platinum, etc.), choosing the thicknesses so that in each foil there are the same number of atoms in the way of the beam, that is, the same number of atoms per square centimeter of foil surface. Now, although the number of scattering centers (number of nuclei) is the same in all cases, we find that the numbers of scattered particles observed in a given time interval are very different.
@@ -200,8 +211,9 @@ $ r_0 = 4.2 times 10^(-14) thin "meter." $
 Thus we can assert that the radius of the gold nucleus is certainly less than $4.2 times 10^(-14)$ m. Similar results are obtained for the nuclei of the other elements. Alpha-particle experiments therefore bear out Rutherford's hypothesis that the nucleus is a minute heavy speck.
 
 // FIG 32-18: 半色调印刷图（两条 α 粒子路径：上方绕 Z₁ 核偏折较小，下方绕电荷更大的 Z₂ 核偏折更大，各标瞄准误差 b），印刷页 p.605 右栏底部；原书图题全文：32-18 Alpha particles of a given energy and aiming error are deflected more by nuclei of larger charge.
-#todofig("32-18")[Alpha particles of a given energy and aiming error are deflected more by nuclei of larger charge.]
 
+// 图来源：扫描裁剪 p.605
+#fig("32-18", image("/books/pssc-physics-2e/figures/fig32-18.png", width: 100%))[Alpha particles of a given energy and aiming error are deflected more by nuclei of larger charge.]
 == Troubles
 
 Looking back at what we have learned in this chapter, we find good reason to be pleased with the new insight that we seem to have gained. The Rutherford model, describing the atom as a tiny but massively positively charged nucleus surrounded by a number of electrons, seems essentially correct. Moreover, we have learned how to estimate the charge on the nucleus and to set an upper limit for its "radius." Knowing the charge of the nucleus, we also know the number of electrons which complete the atom.
@@ -261,15 +273,15 @@ These and other difficulties cannot be solved by a mere revision of the atomic m
 
   + Imagine a device which can drop 1000 steel balls through a circular hole 5 cm in radius and spread them evenly over the area of the circle (Fig. 32-19). In the center of the hole we fix a steel cone whose sides make an angle of 45° with its base, and whose base has a radius of 2 cm. In a group of 1000 balls, how many are scattered sideways before they reach the hole?
     // FIG 32-19: 线条图（俯视：圆形孔与中央圆锥，示球被侧向弹开；印刷页 p.609 左栏），原书图题全文：32-19 For Problem 13.
-    #todofig("32-19")[For Problem 13.]
-
+    // 图来源：CeTZ 重绘
+    #fig("32-19", fig-32-19())[For Problem 13.]
   + The point of the cone in Problem 13 is sawed off to leave a smooth plane parallel to the base and 1 cm in radius (Fig. 32-20).
     (a) In each group of 1000 balls, how many are turned back and how many are scattered sideways by it?
     (b) Draw a graph of the scattering angle $theta$ versus the aiming error $b$, measured from the center of the hole.
     (c) Draw a graph of $N_theta$ (the number of balls scattered through an angle greater than $theta$) vs. $theta$.
     // FIG 32-20: 线条图（俯视：截顶圆锥与圆形孔，示球被弹回或侧向弹开；印刷页 p.609 左栏），原书图题全文：32-20 For Problem 14.
-    #todofig("32-20")[For Problem 14.]
-
+    // 图来源：CeTZ 重绘
+    #fig("32-20", fig-32-20())[For Problem 14.]
   + (a) To construct the curve of $b$ vs. $theta$ for an abrupt force, draw a fairly large circle to represent a plane cut through a rigid sphere and measure the scattering angles for various aiming errors. (Assume that the angle of reflection of a ball hitting the surface equals the angle of incidence. Why?)/* p.609 */
 
     (b) From your curve of $b$ vs. $theta$ construct a graph of $N_theta$ vs. $theta$, and compare it with Fig. 32-16.
@@ -357,20 +369,16 @@ WEISSKOPF, VICTOR F., _Knowledge and Wonder_. Doubleday Anchor, 1963: Science St
 WILSON, ROBERT R., and LITTAUER, RAPHAEL, _Accelerators_. Doubleday Anchor, 1960: Science Study Series. (Chapters 1 and 3)
 
 // p.611
-// 本页为五幅科学家肖像照片，原书未编 Fig. 号，仅以人名作题注；为避免编造图号，用无编号的 #plainfig 占位。
-// TODO FIG (unnumbered): 肖像照片（Arthur H. Compton），印刷页 p.611 左上；题注：Arthur H. Compton
-// TODO FIG (unnumbered): 肖像照片（Max Planck），印刷页 p.611 右上；题注：Max Planck
-// TODO FIG (unnumbered): 肖像照片（Albert Einstein），印刷页 p.611 右栏中部；题注：Albert Einstein
-// TODO FIG (unnumbered): 肖像照片（Louis de Broglie），印刷页 p.611 左下；题注：Louis de Broglie
-// TODO FIG (unnumbered): 肖像照片（Niels Bohr），印刷页 p.611 右下；题注：Niels Bohr
+// 本页为五幅科学家肖像照片，原书未编 Fig. 号，仅以人名作题注；为避免编造图号，用无编号的 #plainfig。
+// 图来源：扫描裁剪 p.611。题注与致谢行照录原书。
 #plainfig(
-  ([#block(fill: note-color.lighten(55%), width: 100%, inset: 12pt, radius: 3pt, stroke: 1pt + accent-color)[portrait photograph — illustration pending redraw]], [Arthur H. Compton]),
-  ([#block(fill: note-color.lighten(55%), width: 100%, inset: 12pt, radius: 3pt, stroke: 1pt + accent-color)[portrait photograph — illustration pending redraw]], [Max Planck]),
+  (image("/books/pssc-physics-2e/figures/fig32-portrait-compton.png", width: 100%), [Arthur H. Compton]),
+  (image("/books/pssc-physics-2e/figures/fig32-portrait-planck.png", width: 100%), [Max Planck]),
 )
 #plainfig(
-  ([#block(fill: note-color.lighten(55%), width: 100%, inset: 12pt, radius: 3pt, stroke: 1pt + accent-color)[portrait photograph — illustration pending redraw]], [Albert Einstein]),
-  ([#block(fill: note-color.lighten(55%), width: 100%, inset: 12pt, radius: 3pt, stroke: 1pt + accent-color)[portrait photograph — illustration pending redraw]], [Louis de Broglie]),
-  ([#block(fill: note-color.lighten(55%), width: 100%, inset: 12pt, radius: 3pt, stroke: 1pt + accent-color)[portrait photograph — illustration pending redraw]], [Niels Bohr]),
+  (image("/books/pssc-physics-2e/figures/fig32-portrait-einstein.png", width: 100%), [Albert Einstein]),
+  (image("/books/pssc-physics-2e/figures/fig32-portrait-debroglie.png", width: 100%), [Louis de Broglie]),
+  (image("/books/pssc-physics-2e/figures/fig32-portrait-bohr.png", width: 100%), [Niels Bohr]),
 )
 
 In 1900, Max Planck (1858–1947) proposed that when atoms emit or absorb light, their energy states change by a discrete amount, or a quantum of energy that is proportional to the frequency of the light. This proposal had a profound effect on the development of physics in the twentieth century.

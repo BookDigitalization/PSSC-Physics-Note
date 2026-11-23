@@ -1,5 +1,6 @@
 = Electromagnetic Induction and Electromagnetic Waves
 #import "/common/series.typ": *
+#import "/books/pssc-physics-2e/figures/ch31-figures.typ": *
 
 // 本章脚注原书用 * 编号（同 ch29 的处理）。
 #set footnote(numbering: "*")
@@ -20,10 +21,12 @@ In Fig. 31-2, the circuit has been completed/* p.573 */ outside the magnetic fie
 If you were to try this experiment in the laboratory, you would be pretty confident of seeing the meter needle deflect. This time your hopes are based on previous knowledge, not just on a hunch. If you saw nothing, you might again try a bigger magnet, or faster motion of the wire in the field, or a more sensitive meter. And eventually you would detect a current! We say that the motion of the wire loop through the magnetic field has _induced_ a current in the loop.
 
 // FIG 31-1: 照片（装置模型：短直导线在磁极 N/S 间向左移动，箭头标 v，导线两端标 P、Q 与 + 电荷），印刷页 p.573 左栏中部；原书图题全文：31-1 As the wire moves to the left across the field of the magnet, charges in the wire are pushed toward the two ends.
-#todofig("31-1")[As the wire moves to the left across the field of the magnet, charges in the wire are pushed toward the two ends.]
+// 图来源：扫描裁剪 p.573
+#fig("31-1", image("/books/pssc-physics-2e/figures/fig31-1.png", width: 100%))[As the wire moves to the left across the field of the magnet, charges in the wire are pushed toward the two ends.]
 
 // FIG 31-2: 照片（装置模型：手拉导线框横过磁极 N/S，框内接电流表 A，箭头标 v 与 I），印刷页 p.573 左栏下部；原书图题全文：31-2 As the wire loop is pulled across the magnetic field by an external force, current is induced in the loop. Note that part of the loop is in a region of very weak field, well away from the magnet.
-#todofig("31-2")[As the wire loop is pulled across the magnetic field by an external force, current is induced in the loop. Note that part of the loop is in a region of very weak field, well away from the magnet.]
+// 图来源：扫描裁剪 p.573
+#fig("31-2", image("/books/pssc-physics-2e/figures/fig31-2.png", width: 100%))[As the wire loop is pulled across the magnetic field by an external force, current is induced in the loop. Note that part of the loop is in a region of very weak field, well away from the magnet.]
 
 == Relative Motion
 
@@ -34,15 +37,18 @@ When you think about this question, you realize that nowhere in Chapter 30 was a
 What do you conclude from this? You might, of course, conclude that you have to hold/* p.574 */ the magnet stationary to get induced current. Or you might be tempted to try the experiment shown in Fig. 31-4: keep the loop stationary and move the magnet. And if you did it, you would find that moving the magnet to the right and holding the loop at rest induces the same current in the loop as moving the loop to the left and keeping the magnet at rest, as in Fig. 31-2. Apparently, it is only relative motion that counts.
 
 // FIG 31-3: 照片（装置模型：磁铁与导线框以同速 v 一起移动，框内电流表 A 读数为零，标 I = 0），印刷页 p.573 右栏下部；原书图题全文：31-3 When magnet and loop move along together, no current is induced.
-#todofig("31-3")[When magnet and loop move along together, no current is induced.]
+// 图来源：扫描裁剪 p.573
+#fig("31-3", image("/books/pssc-physics-2e/figures/fig31-3.png", width: 100%))[When magnet and loop move along together, no current is induced.]
 
 // FIG 31-4: 照片（装置模型：导线框静止，磁极 N/S 以速度 v 向右移动，框内电流表 A 与 I），印刷页 p.574 左栏上部；原书图题全文：31-4 With the magnet moving to the right at speed v and the loop stationary, the induced current is the same as with the loop moving to the left at speed v and the magnet stationary. Apparently it is the relative motion that counts.
-#todofig("31-4")[With the magnet moving to the right at speed $v$ and the loop stationary, the induced current is the same as with the loop moving to the left at speed $v$ and the magnet stationary. Apparently it is the relative motion that counts.]
+// 图来源：扫描裁剪 p.574
+#fig("31-4", image("/books/pssc-physics-2e/figures/fig31-4.png", width: 100%))[With the magnet moving to the right at speed $v$ and the loop stationary, the induced current is the same as with the loop moving to the left at speed $v$ and the magnet stationary. Apparently it is the relative motion that counts.]
 
 This idea may be familiar to you from your study of mechanics. You probably have had the experience of sitting in a car stopped at a traffic light and suddenly thinking you were rolling slowly backward, realizing a moment later that you were being fooled by the truck in the next lane moving slowly forward. If your car had no windows, is there any experiment you could perform inside to tell whether the car was moving forward, backward, or standing still? The laws of mechanics tell you that no dynamics experiment can detect absolute rest or uniform motion. Now it appears that the laws of electricity and magnetism show the same indifference to absolutes. They won't tell you "who is moving." They are the same in one frame of reference as in any other whose motion is uniform with respect to the first. This refusal of physical laws to give preference to one frame of reference over another became, in the hands of Albert Einstein, the cornerstone of the special theory of relativity.
 
 // FIG 31-5: 照片（装置模型：小导线框整个处于磁极 N/S 间的均匀场内，框上标 R、Q、S、P 与电流表 A），印刷页 p.574 右栏下部；原书图题全文：31-5 When the whole loop is in a uniform magnetic field, the motion induces no current.
-#todofig("31-5")[When the whole loop is in a uniform magnetic field, the motion induces no current.]
+// 图来源：扫描裁剪 p.574
+#fig("31-5", image("/books/pssc-physics-2e/figures/fig31-5.png", width: 100%))[When the whole loop is in a uniform magnetic field, the motion induces no current.]
 
 == Magnetic Flux Change
 
@@ -51,10 +57,12 @@ In reading the last section, you have frequently come across the phrase "moving 
 We can test that hypothesis without moving either the circuit or the magnet. Using an electromagnet (Fig. 31-6), we can change the magnetic field by changing the current in the coils. When we throw the switch to start the current in the coils, a current is briefly induced/* p.575 */ in the loop. And when we open the switch to stop the current in the coils, a current is induced again, but in the opposite direction.#footnote[Historically, it was through this type of experiment that induced currents were discovered in 1831, by Michael Faraday in England and, independently, by Joseph Henry, who was teaching in a boys' school in Albany, New York.] It looks as if the hint that induced current is related to changing magnetic field has put us on the right track.
 
 // FIG 31-6: 照片（装置：C 形电磁铁带线圈，导线 I 接开关；极间放带电流表 A 的导线框），印刷页 p.575 左栏中部；原书图题全文：31-6 Current can be induced in a stationary loop by changing the magnetic field of the electromagnet.
-#todofig("31-6")[Current can be induced in a stationary loop by changing the magnetic field of the electromagnet.]
+// 图来源：扫描裁剪 p.575
+#fig("31-6", image("/books/pssc-physics-2e/figures/fig31-6.png", width: 100%))[Current can be induced in a stationary loop by changing the magnetic field of the electromagnet.]
 
 // FIG 31-7: 照片（装置：同一电磁铁，大导线框套在极外、导线本身处于极弱场区，串接电流表），印刷页 p.575 左栏下部；原书图题全文：31-7 Current can be induced in a stationary loop when the magnetic field changes, even though the wire itself is in a region of very weak field.
-#todofig("31-7")[Current can be induced in a stationary loop when the magnetic field changes, even though the wire itself is in a region of very weak field.]
+// 图来源：扫描裁剪 p.575
+#fig("31-7", image("/books/pssc-physics-2e/figures/fig31-7.png", width: 100%))[Current can be induced in a stationary loop when the magnetic field changes, even though the wire itself is in a region of very weak field.]
 
 A slight modification of this last setup is shown in Fig. 31-7. Here we use a loop large enough so that no part of the wire is between the poles of the electromagnet. All the wire is in a region in which the magnetic field is practically zero. But when we throw the switch, the needle of the current meter jumps. So the induced current does indeed seem to depend on a changing magnetic field, but it does not require that the wire itself be in the strong part of the field. What does seem to be important is that we have a change in the "amount" of magnetic field passing through the closed loop of the circuit.
 
@@ -84,13 +92,16 @@ In Fig. 31-2, part of the loop is outside the/* p.576 */ field. As the loop move
 The analysis for Fig. 31-4 is the same as for Fig. 31-2. It does not matter who moves; it is the change of flux through the loop that induces the current.
 
 // FIG 31-8a: 立体线条图（磁极 N/S 间平放导线框，标 area A 与 circuit PQRS），印刷页 p.576 左栏中部；原书图题全文：31-8a The magnetic flux φ_B through the circuit PQRS is the product of the field B times the area A of the circuit: φ_B = BA.
-#todofig("31-8a")[The magnetic flux $phi_B$ through the circuit $P Q R S$ is the product of the field $B$ times the area $A$ of the circuit: $phi_B = B A$.]
+// 图来源：CeTZ 重绘
+#fig("31-8a", fig-31-8a())[The magnetic flux $phi_B$ through the circuit $P Q R S$ is the product of the field $B$ times the area $A$ of the circuit: $phi_B = B A$.]
 
 // FIG 31-8b: 立体线条图（导线框对磁场倾斜，有效面积为阴影 PQRS'），印刷页 p.576 左栏下部；原书图题全文：31-8b When the circuit PQRS is oblique to the magnetic field, it intercepts less magnetic flux. The effective area A is now the shaded area PQRS'.
-#todofig("31-8b")[When the circuit $P Q R S$ is oblique to the magnetic field, it intercepts less magnetic flux. The effective area $A$ is now the shaded area $P Q R S'$.]
+// 图来源：CeTZ 重绘
+#fig("31-8b", fig-31-8b())[When the circuit $P Q R S$ is oblique to the magnetic field, it intercepts less magnetic flux. The effective area $A$ is now the shaded area $P Q R S'$.]
 
 // FIG 31-9: 立体线条图（大扁平导线框罩在磁极区上方，两极间强场区画阴影），印刷页 p.576 右栏上部；原书图题全文：31-9 When the magnetic field is not uniform over the circuit, we consider the circuit as divided into a network of little loops. Each loop of the net is small enough so that it may be considered as being in a uniform field, and we can use our definition of flux. The flux through the whole circuit is defined as the sum of the fluxes through the separate loops of the net. The magnetic field is strong in the region between the poles and falls off rapidly outside this region. Hence, the major contribution to the flux comes from the region between the poles (shown shaded).
-#todofig("31-9")[When the magnetic field is not uniform over the circuit, we consider the circuit as divided into a network of little loops. Each loop of the net is small enough so that it may be considered as being in a uniform field, and we can use our definition of flux. The flux through the whole circuit is defined as the sum of the fluxes through the separate loops of the net. The magnetic field is strong in the region between the poles and falls off rapidly outside this region. Hence, the major contribution to the flux comes from the region between the poles (shown shaded).]
+// 图来源：CeTZ 重绘
+#fig("31-9", fig-31-9())[When the magnetic field is not uniform over the circuit, we consider the circuit as divided into a network of little loops. Each loop of the net is small enough so that it may be considered as being in a uniform field, and we can use our definition of flux. The flux through the whole circuit is defined as the sum of the fluxes through the separate loops of the net. The magnetic field is strong in the region between the poles and falls off rapidly outside this region. Hence, the major contribution to the flux comes from the region between the poles (shown shaded).]
 
 // p.577
 In Fig. 31-3, there is no relative motion, the flux through the circuit does not change; no current is induced.
@@ -108,16 +119,20 @@ In Fig. 31-11 (a), the loop is entirely in a uniform magnetic field, just as in 
 The credit for unifying the description of such apparently different situations by the use of the flux concept must go to Michael Faraday. He was not only a most resourceful gadgeteer and experimenter, but in addition had the creative imagination to see that the results of many very different experiments could all be explained in terms of one general principle.
 
 // FIG 31-10: 照片（两幅并置：双手把张长的弹簧圈压扁；压扁后的弹簧圈放在磁极 N/S 间的台面上，导线接电流表 A），印刷页 p.577 下部通栏；原书图题全文：31-10 Current is induced by changing the area of the circuit. Here an extended spring is allowed to contract to a smaller area.
-#todofig("31-10")[Current is induced by changing the area of the circuit. Here an extended spring is allowed to contract to a smaller area.]
+// 图来源：扫描裁剪 p.577
+#fig("31-10", image("/books/pssc-physics-2e/figures/fig31-10.png", width: 100%))[Current is induced by changing the area of the circuit. Here an extended spring is allowed to contract to a smaller area.]
 
 // FIG 31-11a: 照片（装置模型：导线框在磁极 N/S 间绕水平轴旋转，标 R、Q、S、P 与电流表 A、I），印刷页 p.578 左栏上部；原书图题全文：31-11a Current is induced by changing the orientation of the circuit with respect to the magnetic field. As the loop rotates, the area of its projection on the horizontal plane changes.
-#todofig("31-11a")[Current is induced by changing the orientation of the circuit with respect to the magnetic field. As the loop rotates, the area of its projection on the horizontal plane changes.]
+// 图来源：扫描裁剪 p.578
+#fig("31-11a", image("/books/pssc-physics-2e/figures/fig31-11a.png", width: 100%))[Current is induced by changing the orientation of the circuit with respect to the magnetic field. As the loop rotates, the area of its projection on the horizontal plane changes.]
 
 // FIG 31-11b: 照片（装置模型：同框转过 90° 竖立，电流表 A 与 I），印刷页 p.578 左栏中部；原书图题全文：31-11b The flux through the loop is now zero. The area of the loop's horizontal projection will start to increase as the loop rotates. However, from the point of view of someone riding on the loop, the direction of the field will now be in the opposite direction through the loop. Hence, the flux is still decreasing and the induced current is still in the same direction as before.
-#todofig("31-11b")[The flux through the loop is now zero. The area of the loop's horizontal projection will start to increase as the loop rotates. However, from the point of view of someone riding on the loop, the direction of the field will now be in the opposite direction through the loop. Hence, the flux is still decreasing and the induced current is still in the same direction as before.]
+// 图来源：扫描裁剪 p.578
+#fig("31-11b", image("/books/pssc-physics-2e/figures/fig31-11b.png", width: 100%))[The flux through the loop is now zero. The area of the loop's horizontal projection will start to increase as the loop rotates. However, from the point of view of someone riding on the loop, the direction of the field will now be in the opposite direction through the loop. Hence, the flux is still decreasing and the induced current is still in the same direction as before.]
 
 // FIG 31-11c: 照片（装置模型：框转过 180° 倒置，电流表 A 与 I），印刷页 p.578 右栏上部；原书图题全文：31-11c The situation is now the same as in (a) except that the loop now is upside down. As viewed from the outside, the current will flow in the same direction as in (a), but the ammeter will register a current in the opposite direction.
-#todofig("31-11c")[The situation is now the same as in (a) except that the loop now is upside down. As viewed from the outside, the current will flow in the same direction as in (a), but the ammeter will register a current in the opposite direction.]
+// 图来源：扫描裁剪 p.578
+#fig("31-11c", image("/books/pssc-physics-2e/figures/fig31-11c.png", width: 100%))[The situation is now the same as in (a) except that the loop now is upside down. As viewed from the outside, the current will flow in the same direction as in (a), but the ammeter will register a current in the opposite direction.]
 
 // p.579
 == Induced EMF
@@ -171,10 +186,12 @@ We can find the magnitude of $E$ from the law of induction. The EMF was defined 
 $ 2 pi r E = - (Delta phi_B)/(Delta t). $
 
 // FIG 31-12: 立体喷修示意图（圆形导线环绕着带阴影的圆柱，柱顶标 Δφ_B 下箭头，环上沿导线标 E 箭头与半径 r），印刷页 p.580 右栏上部；原书图题全文：31-12 When the flux changes through the shaded area, the magnitude of the electric field that circles around it must be the same everywhere along the wire. Therefore the energy per elementary charge received by a charge pushed all the way around the wire is 2πrE.
-#todofig("31-12")[When the flux changes through the shaded area, the magnitude of the electric field that circles around it must be the same everywhere along the wire. Therefore the energy per elementary charge received by a charge pushed all the way around the wire is $2 pi r E$.]
+// 图来源：CeTZ 重绘
+#fig("31-12", fig-31-12())[When the flux changes through the shaded area, the magnitude of the electric field that circles around it must be the same everywhere along the wire. Therefore the energy per elementary charge received by a charge pushed all the way around the wire is $2 pi r E$.]
 
 // FIG 31-13: 立体喷修示意图（同一圆柱与 Δφ_B，但无导线，只有三层圆形电场线，标 E 与 r，图中注 E = Δφ_B/2πr），印刷页 p.580 右栏中部；原书图题全文：31-13 The induced electric field around a changing magnetic flux runs around in circles. Its magnitude varies inversely with the distance.
-#todofig("31-13")[The induced electric field around a changing magnetic flux runs around in circles. Its magnitude varies inversely with the distance.]
+// 图来源：CeTZ 重绘
+#fig("31-13", fig-31-13())[The induced electric field around a changing magnetic flux runs around in circles. Its magnitude varies inversely with the distance.]
 
 // p.581
 We see that the electric field does have a constant magnitude around a circle of radius $r$, just as we expected. But we also see that if we have a wire loop of greater radius, the $E$ field at that greater radius must be proportionally smaller, since the product of the field times the circumference must always equal the negative of the rate of change of flux.
@@ -182,10 +199,12 @@ We see that the electric field does have a constant magnitude around a circle of
 But in Chapter 28 the electric field was defined to describe the force per charge regardless of whether a charge is really there or not. Maxwell pointed out that the law of induction should hold whether or not there are any actual circuits, that the lines of $E$ around a cylinder of changing magnetic flux would also exist in empty space, as indicated in Fig. 31-13. That this field is really there can be tested experimentally with charged particles not confined to a conducting circuit. There is a modern high-energy accelerating machine, the betatron, which speeds up the individual charged particles to high energies by using just such circular electric fields. In this machine, electrons in an evacuated ring are caused to move faster and faster around a changing magnetic flux (Fig. 31-14). They speed up in exactly the way we/* p.582 */ predict from the action of the electric field that arises from electromagnetic induction.
 
 // FIG 31-14: 线条图（betatron 示意：中央立柱与外圈环形磁铁段，中部环形真空室），印刷页 p.581 下部通栏；原书图题全文：31-14 A schematic diagram of a betatron. The changing flux in the center produces an electric field which accelerates electrons. The electrons are made to move in circular paths by the outer ring of magnets. We correctly predict the paths from the local magnetic field for deflection and from the induced electric field giving the acceleration along the path.
-#todofig("31-14")[A schematic diagram of a betatron. The changing flux in the center produces an electric field which accelerates electrons. The electrons are made to move in circular paths by the outer ring of magnets. We correctly predict the paths from the local magnetic field for deflection and from the induced electric field giving the acceleration along the path.]
+// 图来源：CeTZ 重绘
+#fig("31-14", fig-31-14())[A schematic diagram of a betatron. The changing flux in the center produces an electric field which accelerates electrons. The electrons are made to move in circular paths by the outer ring of magnets. We correctly predict the paths from the local magnetic field for deflection and from the induced electric field giving the acceleration along the path.]
 
 // FIG 31-15: 线条图（四幅 (a)(b)(c)(d)：感应电场矢量 E⃗ 沿环形路径的分布；(a) 圆路径环绕减小中的磁通，(b) 不对心，(c) 非圆路径，(d) 不共面；(a)(d) 含带 Δφ_B 的阴影圆柱），印刷页 p.582 上部通栏；原书图题全文：31-15 The circulation law for the induced electric field around a changing magnetic flux. Divide the path into small segments. For each one take the component of E along the segment times the length of that segment. The sum of the contributions along the entire path is the circulation of E, or the induced EMF, and equals minus the rate of change of magnetic flux through the region bounded by the path, no matter what the shape of the path. In (a) the path is circular and is centered around a region of decreasing magnetic flux, as in Fig. 31-12. When viewed from directly above, the electric field vectors have the same length at every point on the path. In (b) the path is not centered around the changing flux; in (c) the path is not circular, and in (d) the path is not even in one plane. In these three cases the magnitude of E is not the same at every point on the path. Yet the circulation of E still equals minus the rate of change of the magnetic flux enclosed by the path.
-#todofig("31-15")[The circulation law for the induced electric field around a changing magnetic flux. Divide the path into small segments. For each one take the component of $arrow(E)$ along the segment times the length of that segment. The sum of the contributions along the entire path is the circulation of $arrow(E)$, or the induced EMF, and equals minus the rate of change of magnetic flux through the region bounded by the path, no matter what the shape of the path. In (a) the path is circular and is centered around a region of decreasing magnetic flux, as in Fig. 31-12. When viewed from directly above, the electric field vectors have the same length at every point on the path. In (b) the path is not centered around the changing flux; in (c) the path is not circular, and in (d) the path is not even in one plane. In these three cases the magnitude of $arrow(E)$ is not the same at every point on the path. Yet the circulation of $arrow(E)$ still equals minus the rate of change of the magnetic flux enclosed by the path.]
+// 图来源：CeTZ 重绘
+#fig("31-15", fig-31-15())[The circulation law for the induced electric field around a changing magnetic flux. Divide the path into small segments. For each one take the component of $arrow(E)$ along the segment times the length of that segment. The sum of the contributions along the entire path is the circulation of $arrow(E)$, or the induced EMF, and equals minus the rate of change of magnetic flux through the region bounded by the path, no matter what the shape of the path. In (a) the path is circular and is centered around a region of decreasing magnetic flux, as in Fig. 31-12. When viewed from directly above, the electric field vectors have the same length at every point on the path. In (b) the path is not centered around the changing flux; in (c) the path is not circular, and in (d) the path is not even in one plane. In these three cases the magnitude of $arrow(E)$ is not the same at every point on the path. Yet the circulation of $arrow(E)$ still equals minus the rate of change of the magnetic flux enclosed by the path.]
 
 We have considered only a special and very simple example of the description of the law of induction in "field" language. In the general case, when we do not have the nice symmetry of Fig. 31-12, we must take the component of $arrow(E)$ along the path times the length of path for which $arrow(E)$ has that component, and add up these contributions once around the given loop. We find that the resulting EMF still equals the negative of the rate of change of flux through the region bounded by the loop. Indeed, the loop need not be circular; it need not even lie in a plane; the law of induction still holds (Fig. 31-15). It is one of the fundamental laws of physics. It is often called a "circulation law" for electric fields.
 
@@ -201,13 +220,16 @@ $ 2 pi r E = - (Delta phi_B)/(Delta t), $ /* p.583 */
 the circulation law for $arrow(E)$, in Fig. 31-16 (a) and 31-16 (b).
 
 // FIG 31-16a: 立体喷修示意图（竖直导线/针状电极通电流 I，周围画圆形磁场线，标 1/r），印刷页 p.583 左栏下部；原书图题全文：31-16a The magnetic field of an electric current circles the current, falling off in magnitude as 1/r.
-#todofig("31-16a")[The magnetic field of an electric current circles the current, falling off in magnitude as $1\/r$.]
+// 图来源：CeTZ 重绘
+#fig("31-16a", fig-31-16a())[The magnetic field of an electric current circles the current, falling off in magnitude as $1\/r$.]
 
 // FIG 31-16b: 立体喷修示意图（带阴影圆柱标 Δφ_B/Δt 下箭头，周围圆形电场线，标 1/r），印刷页 p.583 右栏上部；原书图题全文：31-16b Similarly the electric field around a changing magnetic flux circles the flux and falls off as 1/r far from the region of strong magnetic field.
-#todofig("31-16b")[Similarly the electric field around a changing magnetic flux circles the flux and falls off as $1\/r$ far from the region of strong magnetic field.]
+// 图来源：CeTZ 重绘
+#fig("31-16b", fig-31-16b())[Similarly the electric field around a changing magnetic flux circles the flux and falls off as $1\/r$ far from the region of strong magnetic field.]
 
 // FIG 31-17: 立体喷修示意图（两幅 (a)(b)：长直导线中断接入两块平行圆板，电流 I 沿导线与板轴流动，导线周围画圆形磁场线标 B），印刷页 p.583 右栏中部；原书图题全文：31-17 (a) A long straight wire has been broken and two parallel circular plates have been connected into the current path. (b) While the current flows, charging the plates, there will be circular magnetic field lines around the wire.
-#todofig("31-17")[(a) A long straight wire has been broken and two parallel circular plates have been connected into the current path. (b) While the current flows, charging the plates, there will be circular magnetic field lines around the wire.]
+// 图来源：CeTZ 重绘
+#fig("31-17", fig-31-17())[(a) A long straight wire has been broken and two parallel circular plates have been connected into the current path. (b) While the current flows, charging the plates, there will be circular magnetic field lines around the wire.]
 
 In the first case, the magnetic field $arrow(bold(B))$ circles the current, and its magnitude falls off as $1\/r$ if the current remains constant; in the second case, the electric field $arrow(E)$ circles the changing magnetic flux, and its magnitude also falls off as $1\/r$ if the rate of change of magnetic flux remains constant. Only the direction of the arrows along the axes of the loops are different, as expected from the minus sign of the second equation. Also, both of these equations are only simple cases of the more general laws. For example, the general form of Ampère's circulation law tells us that the component of $arrow(bold(B))$ along a closed path times the length of path having that component, summed over the complete loop, is equal to $2 pi K$ times the total current crossing the surface bounded by the loop.
 
@@ -218,7 +240,8 @@ $ 2 pi r B = 2 pi K I $
 with $I$ the instantaneous current through the surface bounded by the circular line of $B$. But here we run into a paradox! There was nothing in Ampère's circulation law that said that the surface bounded by the loop had to be plane. In fact, when we had a very long wire alone, we could readily consider a cuplike surface (or any other shape bounded by the loop) and it made no difference to the statement of the circulation law [Fig. 31-18 (a) and (b)]. When the plates are in the circuit, however, suppose that we choose the cuplike surface so that it passes through the space between the plates across which there is no flow of charge, hence no current through the surface [Fig. 31-18 (c) and (d)]. Yet, there is a $arrow(bold(B))$ field, so the circulation $(2 pi r B)$ is not zero. The circulation law seems to have failed. We have a genuine paradox.
 
 // FIG 31-18: 线条图（四幅 (a)(b)(c)(d)：(a)(b) 长直导线穿过平面/杯形曲面，均围绕圆形磁场线标 B；(c)(d) 导线中断接入两块平行圆板，杯形曲面穿过板间，仍围绕磁场线 B），印刷页 p.584 底部通栏；原书图题全文：31-18 (a) and (b). Nothing in Ampère's circulation law (applied here to the field of a long, straight wire carrying a current) said that the surface bounded by the loop had to be plane. (c) and (d). Applying the same reasoning when parallel plates are in the circuit, however, leads to a genuine paradox.
-#todofig("31-18")[(a) and (b). Nothing in Ampère's circulation law (applied here to the field of a long, straight wire carrying a current) said that the surface bounded by the loop had to be plane. (c) and (d). Applying the same reasoning when parallel plates are in the circuit, however, leads to a genuine paradox.]
+// 图来源：CeTZ 重绘
+#fig("31-18", fig-31-18())[(a) and (b). Nothing in Ampère's circulation law (applied here to the field of a long, straight wire carrying a current) said that the surface bounded by the loop had to be plane. (c) and (d). Applying the same reasoning when parallel plates are in the circuit, however, leads to a genuine paradox.]
 
 To resolve this problem we must do one of two things: either we must say that the circulation law for $arrow(bold(B))$ holds only for steady currents, or we must amend the law so that it holds also for this case where charges build up at some place in the circuit. We shall follow Maxwell's lead and do the latter.
 
@@ -277,7 +300,8 @@ The fact that a changing electric flux produces a magnetic field has always been
 
 // p.586
 // FIG 31-19: 线条图（两幅 (a)(b)：(a) 磁场 B⃗ 在 sharp boundary 左侧均匀、右侧为零，边界平行 y–z 平面以 v⃗ 向 +x 移动，x–y 平面矩形线圈标 l、L；(b) 感应电场在 x–z 平面产生变化电通量，感应磁场 B⃗′ 与原 B⃗ 同向），印刷页 p.586 左栏上部与中部；原书图题全文：31-19 (a) A region of space containing magnetic field B = constant to the left, and B = 0 to the right of a sharp boundary. The boundary, a plane parallel to the y-z plane, is assumed to move to the right with a velocity v. Magnetic flux through a rectangular loop in the x-y plane increases at a rate Blv, inducing an electric field in the left leg of the loop. (b) The induced electric field causes a changing electric flux in a rectangular loop in the x-z plane at the rate Elv, inducing a magnetic field B′ in the same direction as the original B.
-#todofig("31-19")[(a) A region of space containing magnetic field $B =$ constant to the left, and $B = 0$ to the right of a sharp boundary. The boundary, a plane parallel to the $y-z$ plane, is assumed to move to the right with a velocity $arrow(v)$. Magnetic flux through a rectangular loop in the $x-y$ plane increases at a rate $B l v$, inducing an electric field in the left leg of the loop. (b) The induced electric field causes a changing electric flux in a rectangular loop in the $x-z$ plane at the rate $E l v$, inducing a magnetic field $arrow(bold(B))'$ in the same direction as the original $arrow(bold(B))$.]
+// 图来源：CeTZ 重绘
+#fig("31-19", fig-31-19())[(a) A region of space containing magnetic field $B =$ constant to the left, and $B = 0$ to the right of a sharp boundary. The boundary, a plane parallel to the $y-z$ plane, is assumed to move to the right with a velocity $arrow(v)$. Magnetic flux through a rectangular loop in the $x-y$ plane increases at a rate $B l v$, inducing an electric field in the left leg of the loop. (b) The induced electric field causes a changing electric flux in a rectangular loop in the $x-z$ plane at the rate $E l v$, inducing a magnetic field $arrow(bold(B))'$ in the same direction as the original $arrow(bold(B))$.]
 
 == The Mechanism of Electromagnetic Radiation
 
@@ -328,7 +352,8 @@ For simplicity we have considered fields with an abrupt front edge. The same arg
 == Evidence for Electromagnetic Radiation; The Electromagnetic Spectrum
 
 // FIG 31-20: 线条漫画图（两幅 (a)(b)：(a) 观察者与匀速运动的点电荷 v⃗ 并排走，只看到径向 Coulomb 电场 E⃗；(b) 电荷从观察者身边掠过，除电场外还看到环绕的磁场 B⃗），印刷页 p.588 右栏上部；原书图题全文：31-20 (a) If we walk along beside a moving charge, we see only its Coulomb field. (b) If the charge moves past us, we also see a magnetic field in the same region.
-#todofig("31-20")[(a) If we walk along beside a moving charge, we see only its Coulomb field. (b) If the charge moves past us, we also see a magnetic field in the same region.]
+// 图来源：CeTZ 重绘
+#fig("31-20", fig-31-20())[(a) If we walk along beside a moving charge, we see only its Coulomb field. (b) If the charge moves past us, we also see a magnetic field in the same region.]
 
 All electric and magnetic fields arise from charges and their motions. When should we expect these fields to radiate away from the electric particles from which they originate? An electric charge at rest has only a radial Coulomb field which falls off as the inverse square of the distance and does not propagate away from it. A charge in constant-velocity motion is really no different from a charge at rest (Fig. 31-20). If we walk alongside it, we see the charge at rest and the field around it is a Coulomb field. If we move past it, or it moves past us, its electric field stays with the charge. Because of the changes of the electric flux through any region, we shall also see a magnetic field. But this magnetic field is as much attached to the moving charge as the Coulomb field. So the electric and magnetic fields stay with a charge in constant-velocity motion. They do not radiate away.
 
@@ -339,7 +364,8 @@ Let us check up experimentally on what happens when we accelerate charges. A rad
 In a synchrotron—a machine designed to accelerate electrons to high speeds—electrons of tremendous energies are forced around large orbits by deflecting magnetic fields. If we look around the orbit, we see light coming out. The energy to which we can bring the electrons is limited in practice by the energy they radiate in light as they are accelerated by the deflecting magnetic fields. We feed in energy from a huge electrical oscillator as rapidly as we can, but at some speed of motion of the electrons it is radiated away as fast as we can supply it. Ordinary visible light is therefore electromagnetic radiation with its origin in the acceleration of electric particles. The coincidence between the speed of light and the speed of electromagnetic radiation as calculated by Maxwell was no accident. All of the radiations we have mentioned travel at $3 times 10^8$ meters per second; all of them are electrical in origin; they are all electromagnetic radiation (Fig. 31-21).
 
 // FIG 31-21: 坐标/频谱条带图（log 横轴 f in cycles/sec 10^4…10^20 与 λ in meters 10^4…10^-20，标注 radio waves、microwaves、infrared、visible、ultraviolet、x-rays、γ-rays 各波段；原书图题无图号前缀，正文 Fig. 31-21 的引用在本页右栏），印刷页 p.589 顶部通栏；原书图题全文：The electromagnetic spectrum: this is a continuous range of radiation spreading from gamma rays to radio waves. The descriptive names for sections of the spectrum are historical; they merely give a convenient classification according to the source of the radiation. The physical nature of radiation is the same throughout the whole range. In all sections it has the same speed, the same electromagnetic nature, and the only difference from one part of the spectrum to another is in frequency and wavelength. The regions with historical names overlap, but the names still give a hint of the common sources: radio waves and microwaves from electrons moving in conductors; infrared from hot objects; visible light from very hot objects; ultraviolet from arcs and gas discharges; X rays from electrons striking a target; gamma rays from nuclei of radioactive atoms.
-#todofig("31-21")[The electromagnetic spectrum: this is a continuous range of radiation spreading from gamma rays to radio waves. The descriptive names for sections of the spectrum are historical; they merely give a convenient classification according to the source of the radiation. The physical nature of radiation is the same throughout the whole range. In all sections it has the same speed, the same electromagnetic nature, and the only difference from one part of the spectrum to another is in frequency and wavelength. The regions with historical names overlap, but the names still give a hint of the common sources: radio waves and microwaves from electrons moving in conductors; infrared from hot objects; visible light from very hot objects; ultraviolet from arcs and gas discharges; X rays from electrons striking a target; gamma rays from nuclei of radioactive atoms.]
+// 图来源：CeTZ 重绘
+#fig("31-21", fig-31-21())[The electromagnetic spectrum: this is a continuous range of radiation spreading from gamma rays to radio waves. The descriptive names for sections of the spectrum are historical; they merely give a convenient classification according to the source of the radiation. The physical nature of radiation is the same throughout the whole range. In all sections it has the same speed, the same electromagnetic nature, and the only difference from one part of the spectrum to another is in frequency and wavelength. The regions with historical names overlap, but the names still give a hint of the common sources: radio waves and microwaves from electrons moving in conductors; infrared from hot objects; visible light from very hot objects; ultraviolet from arcs and gas discharges; X rays from electrons striking a target; gamma rays from nuclei of radioactive atoms.]
 
 The common speed of these radiations and their origin from accelerated charges is not the only evidence we have for their electromagnetic nature. There is other evidence connecting the whole spectrum of radiation from X rays to radio waves. If we accelerate charged particles back and forth with a given frequency, the radiant electric and magnetic fields that we shake off from them should have this frequency of oscillation. Each radio-transmitting station pulses charge back and forth through its antenna at a definite frequency. It must impart this frequency to the radio waves which it sends out. The oscillating electric field in these waves should in turn drive charges back and forth in the receiving antenna at the same frequency. Are those oscillating currents really there? We detect the radio sig/* p.589 */nals by tuning the radio receiver, and we pick up a particular radio station when we have tuned our receiver to exactly the same frequency that the transmitter puts out. The oscillation frequency has been carried from the transmitter to us by the electromagnetic radiation.
 
@@ -404,7 +430,8 @@ All these electromagnetic radiations carry energy. When they are absorbed, the b
     #h(1em)\(b) How should the wire loop be oriented in the magnetic field when the commutator interchanges the connections between the ends of the loop and the wires of the outside circuit?
 
     // FIG 31-22: 线条电路图（整页宽框图：矩形导线回路 A–B–C–D，左方虚线轴 P₁，中部虚线轴 P₂，P₂ 处画旋转箭头，右边 B 点接至电磁铁 N 极；标 A、B、C、D、P₁、P₂），印刷页 p.591 左栏下部；原书图题全文：31-22 For Problem 15.
-    #todofig("31-22")[For Problem 15.]
+    // 图来源：CeTZ 重绘
+    #fig("31-22", fig-31-22())[For Problem 15.]
 
   + The rectangular wire loop shown in Fig. 31-22 is in a uniform magnetic field. \
     #h(1em)\(a) In what direction (clockwise or counter-clockwise) is the induced current when the loop is in the plane of the paper and _BC_ is moving into the page about $P_1$ as an axis? About $P_2$? \
@@ -413,7 +440,8 @@ All these electromagnetic radiations carry energy. When they are absorbed, the b
     #h(1em)\(d) If the magnetic field has a magnitude of 1.5 newtons/amp-m, _AB_ = 10 cm, and _BC_ = 4 cm, what is the maximum induced EMF (in volts) when the loop is rotating about $P_1$ at 19.1 revolutions per second ($120/(2 pi)$ rps)?
 
     // FIG 31-23: 线条电路图（整页宽框图：细长 U 形导线，上边长 15 cm 标 A 端接电流表，下边距上端 2 cm 标 B 端；U 形可动导线 AB），印刷页 p.591 右栏下部；原书图题全文：31-23 For Problem 16.
-    #todofig("31-23")[For Problem 16.]
+    // 图来源：CeTZ 重绘
+    #fig("31-23", fig-31-23())[For Problem 16.]
 
   + A U-shaped wire (Fig. 31-23) has a movable wire _AB_ connected to it. This arrangement is in a uniform field perpendicular to, and into, the page. \
     #h(1em)\(a) If the magnetic field strength is 40 newtons/amp-m, what is the induced EMF (in volts) when _AB_ is in the position shown and moving at 20 cm/sec? Calculate this first from the rate of flux change, and then from the magnetic force on elementary charges in the wire. \
@@ -432,7 +460,8 @@ All these electromagnetic radiations carry energy. When they are absorbed, the b
     #h(1em)\(c) How does the pointer move when the loop is turned over from the first position to the second without being taken out of the field of the magnet?
 
     // FIG 31-24: 线条装置图（两幅 (a)(b)，每幅上为 S 极、下为 N 极磁体，中间导线框标 J、K、L（b 中标 J′）与电流表 P、Q，磁场 B⃗ 向上），印刷页 p.592 顶部通栏；原书图题全文：31-24 For Problem 19.
-    #todofig("31-24")[For Problem 19.]
+    // 图来源：CeTZ 重绘
+    #fig("31-24", fig-31-24())[For Problem 19.]
 
   + \(a) Will the earth's magnetic field induce currents in an artificial satellite with a metal surface that is in orbit around the equator? Around the poles? \
     #h(1em)\(b) If so, how would these currents affect the motion of the satellite?
@@ -442,12 +471,14 @@ All these electromagnetic radiations carry energy. When they are absorbed, the b
     #h(1em)\(b) Neglecting air resistance, will the acceleration of the falling magnet be constant?
 
     // FIG 31-25: 线条示意图（条形磁铁 S 上 N 下、箭头向下，穿过椭圆导线环，标 wire loop），印刷页 p.592 右栏下部；原书图题全文：31-25 For Problem 21.
-    #todofig("31-25")[For Problem 21.]
+    // 图来源：CeTZ 重绘
+    #fig("31-25", fig-31-25())[For Problem 21.]
 
   + A rectangular loop of copper wire is dropped between the poles of a magnet as shown in Fig. 31-26. Describe qualitatively the motion of the loop. Neglect air friction.
 
     // FIG 31-26: 线条立体图（竖直矩形线圈高 10 cm、宽 2 cm，虚线轴穿过方块形磁体 N/S（宽 3 cm、高 4 cm）），印刷页 p.593 左栏顶部；原书图题全文：31-26 For Problem 22.
-    #todofig("31-26")[For Problem 22.]
+    // 图来源：CeTZ 重绘
+    #fig("31-26", fig-31-26())[For Problem 22.]
 
   + #short-problem("31-6")[Do the lines of an electric field induced by a change in magnetic flux have a beginning and an end? (Section 6.)]
 
