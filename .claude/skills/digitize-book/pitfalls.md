@@ -43,3 +43,6 @@
 - **CeTZ 函数体内 `import cetz.draw: *` 会遮蔽标准库 `rotate`**：`rotate(90deg)[...]` 会被解析成 `cetz.draw.rotate` 而报 "Rotate takes a single z-angle"；要么用全限定标准库写法，要么避免旋转文字，改为标题式说明（ch27-20/21）。
 - **CeTZ `polygon()` 只画正多边形**：任意四边形用 `line(p1, p2, p3, p4, close: true, fill: ..., stroke: ...)`；`range(a, b, step: n)` 的步长必须命名传入（ch27-12/27-7）。
 - **CeTZ 画椭圆不要用 bezier 手凑控制点**：控制点顺序写反会渲染成 X 形交叉（ch28-9a/b、28-11 首轮全部作废）。用项目已验证的 49 点参数折线：`for i in range(49) { let a = i * 360deg / 48; pts.push((cx + rx * calc.cos(a), cy + ry * calc.sin(a))) }`，再 `cetz.draw.line(..pts, stroke: ...)`（见 `ch03-figures.typ`）。
+- **多段 bezier 首尾拼接容易打结**：控制点没衔接好会画出错乱交叉的线（ch29-3 导线环、ch29-12 螺旋线首轮作废）。闭合/回环曲线用 Catmull-Rom 样条一次采样成平滑折线（`ch29-figures.typ` 的 `smooth-path`），螺旋用参数化正弦折线（`coil-down`），不要手接 bezier。
+- **半色调照片裁剪可用 numpy 灰度检测辅助定位**：在 ROI 内迭代求灰像素（灰度 165~248）占比最高的连续行/列区间，比目测网格更准（见 `build/agents/fig29self/refine.py`）；但**白底描线的图**（如 29-8/29-9）灰占比不足会失效，仍须按网格图人工放宽并逐张 ViewImage 确认。左栏照片右界要注意别被相邻右栏图误导（ch29-1 曾裁断平行板）。
+- **CeTZ 坐标图最右刻度与横轴标签易重叠**：`axes()` 的 xlabel 固定在 `(ex-4, oy-4)`，最右刻度若也在 `oy-4` 会叠字（如 `600otential difference`）；把最右刻度上移到轴线上方（ch29-10b/11/22a/b）。
