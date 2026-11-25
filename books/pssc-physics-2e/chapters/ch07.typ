@@ -147,6 +147,7 @@ For a uniform material such as water, the local density for any _visible_ volume
 
 Table 2 is a brief table of densities. It is rather a surprise that the whole range of density of the solid or liquid substances we normally encounter does not span much more than a single order of magnitude. Only gases or vapors, like air or steam, have values outside this rather small range. As we shall see in Chapter 9, their low densities provide an important clue for unraveling the nature of all matter.
 
+#block(breakable: false)[
 #align(center)[
   #text(weight: "bold")[TABLE 2] \
   _Some Densities of Substances Over a Wide Range_
@@ -192,6 +193,7 @@ Table 2 is a brief table of densities. It is rather a surprise that the whole ra
   [The gases of the space between the galaxies], [(poorly known) \ ≈$10^(-26)$], [≈$10^(-29)$],
   table.hline(stroke: 0.8pt),
 )
+]
 
 Let us consider the use of the indirect method to find a value for the mass of the earth. The earth is, of course, a large and nonuniform and complicated chunk of matter (Fig. 7-5). On the surface we can find a wide variety of materials of differing compositions and densities; in some special places, such as the Grand Canyon of the Colorado River (Fig. 7-6), we can see down into the earth a few kilometers and we still find rocks similar to those on the surface. If we rashly assume that the deep, high-pressure interior has the same density as these exposed rocks, it is not hard to estimate the mass of the earth, using the known radius to compute the volume (see Table 1 of Chapter 3). The answer we obtain is about/* p.112 */ $3 times 10^(24)$ kg. It is interesting to compare this estimate with the value of $5.98 times 10^(24)$ kg given in Table 1B of this chapter. The tabulated value is very much more precise; it rests upon yet another indirect method, a laboratory measurement of gravitation which you will study in Part III of this course. Comparison of the two values demonstrates that the unseen interior of our earth consists of rather denser stuff than the familiar rocks of the surface.
 

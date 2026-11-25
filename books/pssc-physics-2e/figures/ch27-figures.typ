@@ -270,8 +270,8 @@
   ar(P, (88, 395), (88, 740), both: true, stroke: dashy)
   dsh(P, (88, 745), (330, 778))
   tx(P, 128, 630, [height])
-  tx(P, 470, 625, text(size: fig-font-size)[shaded patch is \ area of plane visible \ through same cone \ as above])
-  ar(P, (470, 650), (500, 735))
+  tx(P, 565, 600, text(size: fig-font-size)[shaded patch is \ area of plane visible \ through same cone \ as above])
+  ar(P, (565, 650), (520, 738))
 })
 
 // 27-13 为多重曝光照片，见 figures/fig27-13.png。
@@ -464,7 +464,7 @@
   let P = mkP(820)
   let xs = (180, 200, 219, 239, 258, 277, 297, 316, 334, 355, 374, 393, 412, 433, 452, 471, 491, 510, 529, 548, 568, 587, 607, 626, 645, 664)
   let hs = (12.5, 13.4, 27.0, 20.6, 6.7, 6.8, 13.0, 6.8, 20.7, 6.7, 13.2, 13.5, 13.5, 27.4, 6.5, 16.4, 13.6, 26.6, 13.6, 6.2, 13.6, 19.4, 28.2, 20.4, 13.6, 13.2)
-  barchart(P, xs, hs, 35, 710, 140, 105)
+  barchart(P, xs, hs, 35, 710, 105, 67)
 })
 
 // ---------------------------------------------------------------------------

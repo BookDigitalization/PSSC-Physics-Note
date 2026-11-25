@@ -149,7 +149,7 @@ Now we shall settle on a definite unit of magnetic field by defining it in terms
 
 $ F = I l B_perp $
 
-and the unit of $B$ is $ ("1 newton")/(("1 ampere")("1 meter")) $. A magnetic field of 1 newton/amp-meter exerts a force of 1 newton on a current of 1 ampere running perpendicularly across it for a distance of 1 meter. Another unit of magnetic field strength, frequently used in practical work, is the _gauss_.#footnote[This unit is named for the great mathematician Carl Friedrich Gauss, who initiated absolute measurements of the earth's field, developing a unit of magnetic field strength independent of "standard" magnets. One gauss turns out to be the field strength at the center of a circular wire loop having a radius of $2 pi$ cm and carrying a current of 10 amperes.] One gauss is $10^(-4)$ newton/amp-meter.
+and the unit of $B$ is $display(("1 newton")/(("1 ampere")("1 meter")))$. A magnetic field of 1 newton/amp-meter exerts a force of 1 newton on a current of 1 ampere running perpendicularly across it for a distance of 1 meter. Another unit of magnetic field strength, frequently used in practical work, is the _gauss_.#footnote[This unit is named for the great mathematician Carl Friedrich Gauss, who initiated absolute measurements of the earth's field, developing a unit of magnetic field strength independent of "standard" magnets. One gauss turns out to be the field strength at the center of a circular wire loop having a radius of $2 pi$ cm and carrying a current of 10 amperes.] One gauss is $10^(-4)$ newton/amp-meter.
 
 == Meters and Motors
 
@@ -223,7 +223,7 @@ Let us show experimentally that this expression for the magnetic force on a movi
 
 We already have the information for protons with which we can make this test. In Section 28-1 we measured the mass of a proton and found it was $1.7 times 10^(-27)$ kg. We also learned that when protons are accelerated from rest through a 90-volt potential difference, they/* p.558 */ emerge with a speed of $1.3 times 10^5$ meters per second. In this way we can produce protons of known momentum
 
-$ m v = 1.7 times 10^(-27) "kg" times 1.3 times 10^5 "m\/sec" = 2.2 times 10^(-22) frac("kg-m", "sec"). $
+$ m v = 1.7 times 10^(-27) "kg" times 1.3 times 10^5 "m/sec" = 2.2 times 10^(-22) frac("kg-m", "sec"). $
 
 Now we shoot test protons perpendicularly into a magnetic field. A good practical magnetic field, for example, might be $1.0 times 10^(-2)$ newtons/amp-m, and in elementary-charge units this is
 
@@ -235,7 +235,7 @@ $ r = (m v)/(q B_perp) = (2.2 times 10^(-22))/(1 times 1.6 times 10^(-21)) = 0.1
 
 This expected radius is actually observed when protons of 90 electron-volts energy are shot into that magnetic field. Thus, experiments show that the magnetic deflecting force is indeed given by $q v B_perp$, in agreement with our reasoning from the magnetic force on currents.
 
-== Using Magnetic Fields to Measure the Masses of Charged Particles
+== #text(hyphenate: false)[Using Magnetic Fields to Measure the Masses of Charged Particles]
 
 To measure the masses of electrons and protons in Section 28-1, we used a known potential difference to accelerate electrons or protons to a known kinetic energy, $1\/2 m v^2$. Then we determined the speed $v$ of these particles by doing a time-of-flight experiment.
 

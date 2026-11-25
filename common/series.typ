@@ -13,10 +13,25 @@
 // 带 heading.where(level: 2) 的 show-set 比模板内部的通用 set 更具体，故能覆盖。
 #let section-numbering = (..nums) => numbering("1-1", ..nums.pos())
 
+// 书末 Appendix / Index / Answers 用的页眉：这些一级标题无章号，不能沿用模板按章号取的页眉
+// （否则显示上一章残留的 "Chapter 34." / "34.7"）。标题取最近的一级标题；章首页不显示页眉。
+#let back-header = context {
+  set text(size: 9pt)
+  let n = counter(page).at(here()).first()
+  if query(heading.where(level: 1)).any(it => it.location().page() == n) { return }
+  let before = query(selector(heading.where(level: 1)).before(here()))
+  if before == () { return }
+  let ttl = before.last().body
+  box(width: 100%, inset: (bottom: 5pt), stroke: (bottom: 0.5pt))[
+    #set par(justify: false)
+    #if calc.odd(n) [#ttl #h(1fr) #n] else [#n #h(1fr) #ttl]
+  ]
+}
+
 #let series(doc) = {
   show: book.with(
     title: "Physics",
-    subtitle: "Second Edition — Physical Science Study Committee",
+    subtitle: "Second Edition — Unofficial Digital Reset",
     author: "Physical Science Study Committee",
     lang: "en",
     main-color: main-color,
@@ -24,12 +39,17 @@
     supplement-part: "Part",
     part-style: 0,
     outline-depth: 2,
+    outline-small-depth: 1,
     lowercase-references: false,
     copyright: [
       Unofficial digital reset of PSSC Physics, Second Edition (D. C. Heath and Company, 1965).
       Not an official edition of the original publisher.
     ],
   )
+  // PDF 元数据：明确这是非官方数字重排版（CLAUDE.md「质量要求」）
+  set document(title: "Physics, Second Edition — Unofficial Digital Reset of the PSSC Physics (1965)", author: "Physical Science Study Committee (original); digital reset")
+  // 原书脚注每页从 * 重新计起；符号序列在序号 >6 时会重复符号（¶¶¶¶），故每页清零脚注计数器。
+  set page(background: counter(footnote).update(0))
   // 原书行间公式无编号；模板默认给 block equation 编号 (1.1)，在此关闭。
   // `=== 小标题` 不编号（模板默认会生成 1.2.1）。
   show heading.where(level: 2): set heading(numbering: section-numbering)

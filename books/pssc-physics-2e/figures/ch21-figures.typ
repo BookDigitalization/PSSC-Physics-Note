@@ -169,9 +169,9 @@
     "Jan. 1", (11.7, 58.2), (14.8, 59.6),
     "Dec. 1", (19.4, 53.3), (22.4, 54.7),
     "Sept. 1", (19.9, 50.1), (15.2, 50.9),
-    "Nov. 1", (25.4, 50.1), (28.3, 52.3),
+    "Nov. 1", (25.4, 50.1), (27.4, 53.4),
     "Oct. 1", (25.1, 48.4), (27.4, 45.9),
-    "Aug 1", (26.3, 49.5), (30.3, 50.8),
+    "Aug 1", (26.3, 49.5), (30.8, 50.6),
     "July 1", (34.1, 46.9), (36.9, 48.9),
     "June 1", (45.3, 46.7), (48.6, 48.3),
   )
@@ -188,11 +188,11 @@
     (12.1, 45.7),
   )
   for d in dots { circle(d, radius: 0.55, stroke: none, fill: fig-ink) }
-  lab((8.7, 68.6), [Aries])
+  lab((10.2, 68.6), [Aries])
   lab((21.6, 63.4), [Pegasus])
   lab((47, 65.9), [Altair])
-  lab((35.6, 51.2), [Aquarius])
-  lab((30, 40.3), [Fomalhaut])
+  lab((37, 56.3), [Aquarius])
+  lab((32, 41.2), [Fomalhaut])
   star((51.2, 64), 1.1, 0.45)
   star((27.3, 38.9), 1.1, 0.45)
 })
@@ -332,13 +332,13 @@
   }
 
   // 行星与太阳标注
-  lab((39.5, 50.3), [Mercury])
+  lab((17.4, 49.3), [Mercury])
   lab((43, 40), [Venus])
   circle((37.2, 29.5), radius: 0.9, stroke: none, fill: fig-ink)
   lab((41.5, 29.9), [Sun])
-  lab((56, 48.8), [Mars])
-  lab((58.6, 60.9), [Jupiter])
-  lab((83, 43.8), [Saturn])
+  lab((65.5, 41), [Mars])
+  lab((79, 64), [Jupiter])
+  lab((88, 42.8), [Saturn])
 
   // Earth（左上）与月轨圆、新月 Moon
   circle((20, 64.7), radius: 8.9, stroke: fig-thin-stroke, fill: none)
@@ -431,7 +431,7 @@
   // IIII 圈：扫描读作 bima（旧稿猜作 biennis，字形不符），见 REVISIONS 第十五节 Fig. 21-6
   arc-text(c, 26, 130deg, 78deg, ("IIII. Martis bima revolutio.",))
   arc-text(c, 20, 170deg, 118deg, ("V. Telluris",))
-  arc-text(c, 20, 88deg, 15deg, ("cum orbe Lunari",))
+  arc-text(c, 20, 76deg, 15deg, ("cum orbe Lunari",))
   arc-text(c, 20, -5deg, -78deg, ("annua revolutio.",))
   // VI 圈：扫描清楚是 Venus（旧稿作 Veneris）；后半漫漶，据哥白尼原图标准铭文补全，见 REVISIONS
   arc-text(c, 14.5, 166deg, -92deg, ("VI. Venus nono mense reducitur.",))
@@ -515,7 +515,7 @@
     ..curve-pts(a => (24 + 21 * calc.cos(a), 45.5 + 21 * calc.sin(a)), -60deg, -33deg, 14),
     stroke: fig-stroke, mark: (end: ">"),
   )
-  lab((17, 22), [(a) Saturn])
+  lab((8, 24), [(a) Saturn])
 
   // (b) Jupiter：圆内接四面体
   circle((28, 10.5), radius: 15.5, stroke: fig-thin-stroke, fill: none)
@@ -531,7 +531,7 @@
     ..curve-pts(a => (28 + 18 * calc.cos(a), 10.5 + 18 * calc.sin(a)), -57deg, -32deg, 14),
     stroke: fig-stroke, mark: (end: ">"),
   )
-  lab((48, 3.5), [(b) Jupiter])
+  lab((49, 3.5), [(b) Jupiter])
 
   // (c) Mars：圆内接十二面体（前后双五边形 + 连线）
   circle((76, 10), radius: 10.5, stroke: fig-thin-stroke, fill: none)
@@ -549,7 +549,7 @@
     line(fp.at(k), bp.at(k), stroke: fig-thin-stroke)
     line(fp.at(k), bp.at(calc.rem(k + 4, 5)), stroke: fig-thin-stroke)
   }
-  lab((83.5, 1.5), [(c) Mars])
+  lab((85, -3), [(c) Mars])
 
   // (d) Earth：圆内接二十面体（前后双三角 + 连线）
   circle((79, 25), radius: 11.5, stroke: fig-thin-stroke, fill: none)
@@ -561,7 +561,7 @@
     line(t1.at(k), t2.at(k), stroke: fig-thin-stroke)
     line(t1.at(k), t2.at(calc.rem(k + 1, 3)), stroke: fig-thin-stroke)
   }
-  lab((94.5, 23), [(d) Earth])
+  lab((95.2, 23), [(d) Earth])
 
   // (e) Venus：圆内接八面体
   circle((81, 41.5), radius: 10, stroke: fig-thin-stroke, fill: none)
@@ -571,7 +571,7 @@
     line((82.5, 50), m, stroke: fig-stroke)
     line((82, 33.5), m, stroke: fig-stroke)
   }
-  lab((69.5, 42), [(e) Venus])
+  lab((62.5, 42), [(e) Venus])
 
   // (f) Mercury：八面体（外无球——球内接于其中）
   let mids2 = ((84.5, 55.5), (89.5, 57.3), (91.5, 54.5), (86, 52.8))

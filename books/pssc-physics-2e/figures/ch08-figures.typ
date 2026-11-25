@@ -242,7 +242,7 @@
   import cetz.draw: *
   let draw-vector = (a,b,lbl,pos) => {
     line(a,b,stroke:fig-stroke,mark:(end:">"))
-    content(pos,text(size:fig-font-size)[#lbl])
+    content(pos,box(fill: white, inset: 1pt, text(size:fig-font-size)[#lbl]))
   }
   for (off,fish) in ((25,false),(120,true)) {
     let p = (x,y) => (off+x,y+10)
@@ -271,8 +271,8 @@
     draw-vector(p(32,36),p(32,44),[$arrow(B)$],p(35,43))
     content(p(0,78),text(size:fig-font-size)[#if fish { [(b)] } else { [(a)] }])
     if not fish {
-      for (x,y,lbl) in ((44,67,[edge 1]),(61,46,[edge 2]),(37,15,[edge 3]),(6,8,[edge 4]),(10,46,[edge 5])) {
-        content(p(x,y),text(size:fig-font-size)[#lbl])
+      for (x,y,lbl) in ((52,70,[edge 1]),(65,46,[edge 2]),(37,15,[edge 3]),(9,10,[edge 4]),(10,46,[edge 5])) {
+        content(p(x,y),box(fill: white, inset: 1pt, text(size:fig-font-size)[#lbl]))
       }
       // Top: 2A+B is horizontal.
       draw-vector(p(28,76),p(44,76),[$2 arrow(A)+arrow(B)$],p(37,72))
@@ -285,11 +285,11 @@
       content(p(-5,36),text(size:fig-font-size)[$arrow(A)$])
       content(p(1,48),text(size:fig-font-size)[$2 arrow(B)$])
       // Lower-right edge: A+B.
-      draw-vector(p(40,5),p(48,9),[$arrow(A)+arrow(B)$],p(42,12))
+      draw-vector(p(40,5),p(48,9),[$arrow(A)+arrow(B)$],p(55,12))
       line(p(40,5),p(48,1),p(48,9),stroke:dashy)
       content(p(44,-2),text(size:fig-font-size)[$arrow(A)$])
       content(p(51,5),text(size:fig-font-size)[$arrow(B)$])
-      draw-vector(p(0,3),p(8,-1),[$arrow(A)$],p(3,6))
+      draw-vector(p(0,3),p(8,-1),[$arrow(A)$],p(4,-3))
       draw-vector(p(62,56),p(62,64),[$arrow(B)$],p(66,60))
     }
   }

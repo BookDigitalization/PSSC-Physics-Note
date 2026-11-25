@@ -444,7 +444,7 @@
   for x in (300, 328, 358, 420, 452, 485, 516, 548) {
     cetz.draw.line(P(x, 214), P(x, 176), stroke: fig-stroke, mark: (end: ">", fill: fig-ink, scale: 0.6))
   }
-  lab(P(430, 150), [*$l$ = 6 cm*])
+  lab(P(430, 140), [*$l$ = 6 cm*])
   // 两条虚线轨迹
   cetz.draw.line(P(203, 194), P(1245, 191), stroke: dd)
   cetz.draw.line(P(565, 200), P(1245, 305), stroke: dd)
@@ -452,7 +452,7 @@
   cetz.draw.content(P(1035, 248), angle: -9deg, text(size: fig-font-size)[*beam deflected*])
   // 板端位移标注
   cetz.draw.line(P(562, 195), P(562, 214), stroke: fig-stroke, mark: (start: "|", end: "|", scale: 0.6))
-  lab(P(718, 135), [*distance beam*]); lab(P(718, 162), [*pushed sideways*])
+  lab(P(718, 128), [*distance beam*]); lab(P(718, 153), [*pushed sideways*])
   cetz.draw.bezier(P(630, 170), P(572, 204), P(618, 195), P(595, 203), stroke: fig-thin-stroke)
   // E 标注及引线
   lab(P(555, 283), [*E = 1000 newtons/coulomb*])
@@ -462,7 +462,7 @@
   cetz.draw.line(P(748, 417), P(962, 417), stroke: (paint: fig-ink, thickness: 2pt), mark: (end: ">", fill: fig-ink, scale: 0.6))
   cetz.draw.line(P(962, 417), P(962, 452), stroke: (paint: fig-ink, thickness: 2pt), mark: (end: ">", fill: fig-ink, scale: 0.6))
   cetz.draw.line(P(748, 417), P(1090, 468), stroke: dd)
-  lab(P(858, 390), [*$arrow(v)$*]); lab(P(992, 432), [*$arrow(v)_s$*])  // 旧作 v_x；下标按题 12(d) "sidewise velocity" 订正为 s，见 REVISIONS
+  lab(P(858, 384), [*$arrow(v)$*]); lab(P(1003, 432), [*$arrow(v)_s$*])  // 旧作 v_x；下标按题 12(d) "sidewise velocity" 订正为 s，见 REVISIONS
 })
 
 // 29-20：量热器校准安培计装置（习题17，p.543 左栏）。依据扫描 @200 dpi 裁图像素坐标（P 换算）；立体图以轮廓线简化重绘。

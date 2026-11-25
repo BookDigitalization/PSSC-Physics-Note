@@ -196,7 +196,7 @@ In this chapter we tried to develop a model of light based on the behavior of pa
 We are now in a situation in which physicists often find themselves. From time to time, a theory which successfully connects a whole group of experimental results and observations fails to account for a new observation. Then we must modify the theory, or start over again and try to invent a new one. It is almost always true, however, that the efforts spent on the old model have not been wasted. The theory has served two purposes: it has shown that some of the things that were observed can be related to each other; and it has suggested new experiments. The particle picture of light, which here appears unsatisfactory, has played a very important part in the history of physics, and it still contributes to our understanding of light. We shall have more to say about it in Part IV. For the moment we put it aside and try a different model.
 
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("14-1")[Why should a Ping-Pong table have a more even surface than the floor of a basketball court? (Section 1.)]
 

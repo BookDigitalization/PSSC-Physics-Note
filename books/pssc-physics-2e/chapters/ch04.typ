@@ -124,6 +124,7 @@ Since the equation for the areas of any set of similar figures can always be wri
 
 We can make the same kind of graphical representation for the volumes of similar figures. The table shows a few values of the relation for the volume of a cube, $V = L^3$.
 
+#block(breakable: false)[
 *Volume of a Cube versus Length of Edge*
 
 #table(
@@ -137,6 +138,7 @@ We can make the same kind of graphical representation for the volumes of similar
   [.], [.],
   [.], [.],
 )
+]
 
 We have graphed these values in Fig. 4-5. Again we can use this figure for all sets of similar volumes by adjusting the vertical scale for the value of $k$ in $V = k L^3$. For example, if we read the radius of a sphere on the horizontal scale, the volume is $frac(4 pi, 3)$ times the number on the vertical scale.
 

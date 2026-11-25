@@ -94,7 +94,7 @@
   cetz.draw.circle((70, 29), radius: 3.2, stroke: fig-stroke, fill: none)
   lab((70, 29), [$+$])
   pnt((10, 29))
-  lab((11, 35), [electron])
+  lab((19, 33.5), [electron])
 })
 
 // 32-6：势能山机械模型切开示意（p.599 右栏）。坐标取自扫描裁图 650x520 px（y 向下），经 P() 换算。

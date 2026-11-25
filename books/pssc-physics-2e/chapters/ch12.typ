@@ -384,7 +384,7 @@ A two-ray diagram (Fig. 12-28) now makes it easy to see that whenever the object
 
   + The distances of an object and its image in a concave mirror are often measured from the center of the mirror, instead of from the principal focus. We call these distances $D_o$ and $D_i$, respectively. We have $S_o = D_o - f$ and $S_i = D_i - f$ where $f$ is the focal length. Using these relations, show that from $S_o S_i = f^2$ follows
 
-  $ 1/D_o + 1/D_i = 1/f. $
+    $ 1/D_o + 1/D_i = 1/f. $
 
   + #short-problem("12-10")[Is a real image formed by a parabolic mirror ever larger than the actual object? (Section 10.)]
 

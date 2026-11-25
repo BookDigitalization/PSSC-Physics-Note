@@ -52,6 +52,10 @@
 #include "/books/pssc-physics-2e/chapters/ch33.typ"
 #include "/books/pssc-physics-2e/chapters/ch34.typ"
 
+// 后置部分：标题计数器清零（否则无编号一级标题继承 34.7，出现在 Part 小目录与页眉里），并改用 back-header
+#counter(heading).update(0)
+#set page(header: back-header)
+
 #include "/books/pssc-physics-2e/back-matter/appendix.typ"
 #include "/books/pssc-physics-2e/back-matter/index.typ"
 #include "/books/pssc-physics-2e/back-matter/answers.typ"

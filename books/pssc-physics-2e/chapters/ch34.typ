@@ -73,7 +73,7 @@ Notice that the longer wavelength lines of mercury correspond to jumps between s
 
 // p.644 — 整页栏目框（box）
 #sidebar[
-  #align(center)[#smallcaps[The Dissection of the Spectrum of Mercury]]
+  #block(sticky: true)[#align(center)[#smallcaps[The Dissection of the Spectrum of Mercury]]]
 
   // FIG 34-4: 照片与能级图组合（四组 (a) 7.0 ev、(b) 8.4 ev、(c) 8.9 ev、(d) 9.9/10.4 ev 的水银蒸气受电子轰击光谱照片，右侧配 ev above ground state 能级图，标 6.67、4.86、7.8±0.1、8.8 与 2537A 跃迁），印刷页 p.644 整页栏目框；原书图题全文：34-4 The photographs show the spectral lines that appear when mercury vapor is bombarded with electrons. In each case the bombarding electrons have a definite energy which is recorded at the side of the photograph. (Photos from: John A. Eldridge, "The Spectrum of Mercury Below Ionization," Physical Review, Vol. 23, Series 2, 1924.)
   // 图来源：扫描裁剪 p.644

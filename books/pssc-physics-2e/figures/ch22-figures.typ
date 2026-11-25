@@ -167,9 +167,9 @@
   person(tf(550, 0).at(0), tf(0, 453).at(1), dir: 1, scale: 1.8)
   person(tf(735, 0).at(0), tf(0, 453).at(1), dir: -1, scale: 1.9)
   lab(tf(510, 322), [(b)])
-  lab(tf(527, 364), [.40 m/sec])
+  lab(tf(513, 357), [.40 m/sec])
   line(tf(575, 380), tf(500, 380), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
-  lab(tf(795, 364), [.25 m/sec])
+  lab(tf(795, 357), [.25 m/sec])
   line(tf(765, 380), tf(826, 380), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
 })
 
@@ -209,9 +209,9 @@
   lab(tf(385, 638), [#Pp(2)#sym.space\= .481 kg-])
   lab(tf(375, 655), [m/sec])
   leader((355, 664), (345, 672), (310, 652))
-  lab(tf(185, 695), [#Pp(1)#sym.space\= .247 kg-])
-  lab(tf(190, 713), [m/sec])
-  leader((172, 683), (168, 680), (158, 677))
+  lab(tf(165, 722), [#Pp(1)#sym.space\= .247 kg-])
+  lab(tf(170, 740), [m/sec])
+  leader((170, 708), (160, 696), (163, 685))
   lab(tf(268, 1000), [(a)])
 
   // (b) 求 Δp₁ = p₁′ − p₁
@@ -220,19 +220,19 @@
   vec((613, 725), (527, 676))
   vec((527, 676), (518, 913))
   line(tf(613, 725), tf(518, 913), stroke: dashy, mark: hv)
-  lab(tf(655, 855), [#P(1)#sym.space\= .559 kg-])
-  lab(tf(660, 873), [m/sec])
+  lab(tf(675, 855), [#P(1)#sym.space\= .559 kg-])
+  lab(tf(680, 873), [m/sec])
   leader((650, 878), (635, 878), (618, 860))
-  lab(tf(595, 650), [#Pp(1)#sym.space\= .247 kg-])
-  lab(tf(600, 667), [m/sec])
+  lab(tf(585, 650), [#Pp(1)#sym.space\= .247 kg-])
+  lab(tf(590, 667), [m/sec])
   leader((575, 675), (570, 690), (560, 685))
-  lab(tf(715, 633), [#Pp(2)#sym.space\= .481 kg-])
-  lab(tf(715, 652), [m/sec])
-  lab(tf(712, 675), [\= $Delta arrow(bold(p))_2$])
+  lab(tf(735, 633), [#Pp(2)#sym.space\= .481 kg-])
+  lab(tf(735, 652), [m/sec])
+  lab(tf(735, 675), [\= $Delta arrow(bold(p))_2$])
   leader((672, 660), (665, 672), (650, 655))
   lab(tf(497, 818), [$-arrow(bold(p))_1$])
   leader((507, 832), (512, 842), (520, 848))
-  lab(tf(585, 885), [$arrow(bold(p))'_1 - arrow(bold(p))_1 =$])
+  lab(tf(581, 885), [$arrow(bold(p))'_1 - arrow(bold(p))_1 =$])
   lab(tf(582, 917), [$Delta arrow(bold(p))_1$])
   leader((552, 878), (540, 876), (528, 872))
   lab(tf(613, 1000), [(b)])
@@ -565,8 +565,8 @@
   }
   lab(tf(370, 468), [$1\/10$ bursts])
   line(tf(345, 480), tf(297, 545), stroke: fig-thin-stroke, mark: hv)
-  lab(tf(228, 607), [continuous ejection])
-  line(tf(292, 598), tf(318, 585), stroke: fig-thin-stroke, mark: hv)
+  lab(tf(200, 640), [continuous ejection])
+  line(tf(268, 628), tf(318, 585), stroke: fig-thin-stroke, mark: hv)
 })
 
 // ---------------------------------------------------------------------------
@@ -594,9 +594,9 @@
     lab(tf(235, y), t)
   }
   for (x, t) in ((262, [0]), (474, [$1\/9 v_"e"$]), (687, [$2\/9 v_"e"$])) {
-    lab(tf(x, 930), t)
+    lab(tf(x, 936), t)
   }
-  lab(tf(470, 955), [Speed $v$])
+  lab(tf(470, 962), [Speed $v$])
   content(tf(197, 485), text(size: fig-font-size)[Fraction of mass remaining, $m\/m_0$], angle: 90deg)
 
   // 1/1000 抛射：连续曲线（实线）
@@ -616,14 +616,14 @@
   }
 
   // Key 图例
-  lab(tf(503, 170), [Key])
-  circle(tf(498, 193), radius: 6 * u, stroke: fig-stroke, fill: none)
-  circle(tf(498, 193), radius: 2 * u, stroke: none, fill: fig-ink)
-  content(tf(525, 193), anchor: "west", text(size: fig-font-size * 0.7)[$1\/10$ mass bursts])
-  circle(tf(505, 218), radius: 3 * u, stroke: none, fill: fig-ink)
-  content(tf(525, 218), anchor: "west", text(size: fig-font-size * 0.7)[$1\/100$ mass bursts])
-  line(tf(497, 243), tf(520, 243), stroke: fig-stroke)
-  content(tf(535, 243), anchor: "west", text(size: fig-font-size * 0.7)[$1\/1000$ mass bursts])
+  lab(tf(458, 170), [Key])
+  circle(tf(453, 193), radius: 6 * u, stroke: fig-stroke, fill: none)
+  circle(tf(453, 193), radius: 2 * u, stroke: none, fill: fig-ink)
+  content(tf(480, 193), anchor: "west", text(size: fig-font-size * 0.65)[$1\/10$ mass bursts])
+  circle(tf(460, 218), radius: 3 * u, stroke: none, fill: fig-ink)
+  content(tf(480, 218), anchor: "west", text(size: fig-font-size * 0.65)[$1\/100$ mass bursts])
+  line(tf(452, 243), tf(475, 243), stroke: fig-stroke)
+  content(tf(490, 243), anchor: "west", text(size: fig-font-size * 0.65)[$1\/1000$ mass bursts])
 })
 
 // ---------------------------------------------------------------------------

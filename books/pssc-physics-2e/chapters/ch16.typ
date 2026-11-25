@@ -141,7 +141,7 @@ The values of $sin i$ and $sin r$ change from case to case, but their ratio is a
 
 $ (sin i)/(sin r) = lambda_1/(A B) thin (A B)/lambda_2 = lambda_1/lambda_2 = "constant". $
 
-The relation $sin i/sin r = "constant"$ is Snell's law, this time for waves. We shall again call the/* p.275 */ constant the index of refraction and denote it as in optics by $n_(12)$. Thus
+The relation $(sin i)/(sin r) = "constant"$ is Snell's law, this time for waves. We shall again call the/* p.275 */ constant the index of refraction and denote it as in optics by $n_(12)$. Thus
 
 $ (sin i)/(sin r) = n_(12), quad "and" quad n_(12) = lambda_1/lambda_2. $
 

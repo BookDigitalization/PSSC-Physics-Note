@@ -221,7 +221,7 @@ $ (sin theta_"air")/(sin theta_"glass") = n_"glass", $
 
 where $n_"glass"$ is the index of refraction of light passing from air into glass (very nearly the absolute index of glass). When the light approaches the second surface on its way from glass to air, it is incident on the surface at the angle $theta_"glass"$ because the two surfaces are parallel. Furthermore we found experimentally that the rays entering and leaving the glass are parallel; and since the two normals are parallel, the two angles in air are equal. Therefore the rays leave the glass at the angle $theta_"air"$. We can therefore conclude that in leaving the glass the angles of incidence and of refraction are related as
 
-$ sin i/sin r = (sin theta_"glass")/(sin theta_"air") = 1/n_"glass". $
+$ (sin i)/(sin r) = (sin theta_"glass")/(sin theta_"air") = 1/n_"glass". $
 
 This is Snell's law again, the ratio of $sin i$ to $sin r$ is a constant; and the index of refraction for light going from glass to air is just the inverse of the index for light going the other way. Because one index is the inverse of the other, we do not need two indices of refraction, one from air to glass and another from glass to air. We can use the single air-to-glass index, and write the relation of the angles in passing either from air to glass or from glass to air as
 
@@ -269,7 +269,7 @@ no matter which way the light is going. The symmetry of this form of Snell's law
 
 It may seem that in going from the form $sin i\/sin r = "const"$ to $n_1 sin theta_1 = n_2 sin theta_2$, we have substantially modified Snell's law. That this is not the case, we can see by a slight rearrangement of the above equation. In going from material 1 to material 2, $theta_1$ is the angle of incidence, and $theta_2$ is the angle of refraction. Our general statement can then be read
 
-$ sin i/sin r = (sin theta_1)/(sin theta_2) = n_2/n_1. $
+$ (sin i)/(sin r) = (sin theta_1)/(sin theta_2) = n_2/n_1. $
 
 It still says that the ratio of the sines of the angle of incidence and refraction is a constant since $n_2\/n_1$ is constant. This constant is called the _relative_ index of the two materials or the index of refraction of light passing from material 1 into material 2. It is often written $n_(12)$ (read $n_"one two"$).
 

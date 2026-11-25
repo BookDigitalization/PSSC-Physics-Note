@@ -135,6 +135,7 @@ Kepler then set to work to find a connection between the size of a planet's orbi
 
 The values of the orbits and periods in this table are those used by Kepler. In Kepler's day, the radii were known only in terms of the radius of the earth's orbit. The radius of the earth's orbit is called an astronomical unit (A.U.) of length. The nearly constant values of $R^3/T^2$ illustrate Kepler's third law. The last column is based on accurate modern measurements of the orbits and periods.
 
+#block(breakable: false)[
 #align(center)[
   *TABLE 2* \
   _The Solar System_
@@ -161,6 +162,7 @@ The values of the orbits and periods in this table are those used by Kepler. In 
   [Moon], [$7.34 times 10^(22)$], [$1.74 times 10^(6)$], [$2.36 times 10^(6)$], [$3.8 times 10^(8)$], [$2.36 times 10^(6)$],
   table.hline(),
 )
+]
 
 With this triumph Kepler wrote, ". . . what sixteen years ago I urged as a thing to be sought . . . that for which I joined Tycho Brahe . . . at last I have brought to light and recognize its truth beyond my fondest expectations. . . . The die is cast, the book is written to be read now or by posterity. I care not which—it may well wait a century for a reader as God has waited six thousand years for an observer."
 

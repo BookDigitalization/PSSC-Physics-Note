@@ -148,6 +148,7 @@ Suppose somebody gives you a set of stiff paper bags, sealed shut, with various 
 
 On the other hand, if there are huge numbers of marbles in each bag, you probably will not suspect that every marble has the same mass. For example, suppose that the collections of marbles have masses of 5.76 kg, 6.27 kg, 3.24 kg, 4.82 kg, etc., that is, about 1030, 1120, 580, 860 . . . marbles. With such masses, even if you suspect that the marbles are identical, you will find it hard to convince yourself. In order to be sure that all the collections are whole numbers of identical marbles, you would have to measure to a small fraction of 1-marble accuracy. That means weighing to something like 1 part in 10,000, which is a much more difficult and much less convincing job. If the numbers of identical objects involved are still larger, like the numbers of atoms in a mole—$6 times 10^23$ of them—the job would be hopeless.
 
+#block(breakable: false)[
 #align(center)[TABLE 1]
 
 #table(
@@ -169,6 +170,7 @@ On the other hand, if there are huge numbers of marbles in each bag, you probabl
   [D], [0.01120 kg], [], [],
   [E], [0.02240 kg], [], [],
 )
+]
 
 // FIG 27-19: 柱状图（灰底，五根竖直箭头柱 A–E，高度对应 Table 1 各袋质量：A 0.0280、B 0.0056、C 0.0168、D 0.0112、E 0.0224 kg；y 轴标 mass in kg，刻度 0.0100、0.0200、0.0300，图中画横向虚线便于比较），印刷页 p.495 左栏下部；原书图题未印图号（正文称 Fig. 27-19，疑似原书漏印图号），图题全文：The masses of the five bags of marbles. The horizontal broken lines are to make comparison easier.
 #fig("27-19", fig-27-19())[The masses of the five bags of marbles. The horizontal broken lines are to make comparison easier.]

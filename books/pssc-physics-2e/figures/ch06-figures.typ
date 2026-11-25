@@ -697,8 +697,8 @@
     line((xx, 3), (xx, 4.5), stroke: fig-thin-stroke)
     content((xx, -1), text(size: fig-font-size)[#lab])
   }
-  content((64, 7), text(size: fig-font-size)[Velocity Scale])
-  content((88, -1), text(size: fig-font-size)[m/sec])
+  content((73, -6), text(size: fig-font-size)[Velocity Scale])
+  content((97, -1), text(size: fig-font-size)[m/sec])
 })
 
 // ---------------------------------------------------------------- 6-23 p.95

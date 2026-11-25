@@ -1472,3 +1472,70 @@ ch31
 | 42 | 04 | L80 | `*not*` `*all*` | `_not_` `_all_` | 强调 | 高 |
 | 44 | 04 | L149 | `*mathematical function*` | `_mathematical function_` | 强调 | 高 |
 | 44 | 04 | L149 | `*height and*` | `height _and_`（仅 and 为斜体，height 无强调） | 强调范围缩小 | 高 |
+
+### 六、版面／导航订正（2026-11-25，页面通读后，主会话）
+
+| 项 | 位置 | 处理 | 依据 |
+|---|---|---|---|
+| Part 扉页小目录重叠 | PDF 13、253、459、651（Part I–IV 扉页） | `common/series.typ` 给 `book()` 加 `outline-small-depth: 1`：Part 小目录只列章、不列节，不再溢出而压住大标题。 | 通读 V1、V4、V9 发现大标题与小目录重叠、小目录被截 |
+| 后置部分页眉与小目录编号残留 | Appendix、Index、Answers 的页眉（`Chapter 34. …`、`34.7 …`）及 Part IV 小目录里的 `34.7` | `main.typ` 在后置部分前把标题计数器清零，使这些无编号一级标题不再继承 34.7；并为后置部分单独设页眉（左页：页码＋标题，右页：标题＋页码，标题取最近的一级标题，章首页不显示）。 | 通读 V12 |
+| Index 栏流错位 | back-matter/index.typ，PDF 约 922–936 | 原源码每个原书页一个 `#columns(3)` 块，每块内容多于数字版一页的三栏容量，被拆开后最后几条溢成页底的一行三列横排，与父条目分离或叠行。**合并为一个连续的三栏流**（去掉块间的 `]`／`#columns(3…)[`，原书页界改为行内 `/* p.N */` 注释），由 Typst 自动分页。条目顺序、内容、强调均不变。 | 通读 V12 发现 924/926/928/930/932 页栏流错位 |
+| 脚注标记显示为重复符号串 | 全书各章脚注（ch16、23、24、25–28、30、31 等） | 各章 `#set footnote(numbering: "*")` 的符号序列 `* † ‡ § ¶ ‖` 在序号超过 6 后重复符号（如 `¶¶¶¶`），而脚注计数器从全书开头累计，越往后符号越多。原书每页脚注重新从 `*` 开始。`common/series.typ` 在每页背景里把脚注计数器清零，使每页脚注标记从 `*` 起、不再累积。 | 通读 V8、V9、V10 发现 |
+| 封面与文档元数据 | 封面（PDF 1）与 PDF 元数据 | 封面副标题由重复作者的 `Second Edition — Physical Science Study Committee` 改为 `Second Edition — Unofficial Digital Reset`（作者行仍为 Physical Science Study Committee）；PDF 元数据 title 设为 `Physics, Second Edition — Unofficial Digital Reset of the PSSC Physics (1965)`，明确这是非官方数字重排版，不含糊成官方版本。第 2 页的版权说明小字保留。 | CLAUDE.md「版权与发版」「质量要求」 |
+
+### 七、通读后的图标注与版面修复（2026-11-25，F1／L1）
+
+| 项 | 位置 | 处理 | 依据 |
+|---|---|---|---|
+| Fig. 6-22 | p.94 | 调整：标签 "Velocity Scale" 原压在 "0.40 sec" 上，移到比例尺刻度数字下方（y 7 → -6，x 64 → 73，居于比例尺下）；"m/sec" 原紧贴刻度 3，右移 88 → 97 | 渲染复查 |
+| Fig. 21-2 | p.358 | 调整：标签 Aries 原压在恒星点 (6.4,68.1) 上，右移 8.7→10.2；Nov. 1 原压在 Aug 1 与恒星点上，移到点右上 (28.3,52.3)→(27.4,53.4)；Aug 1 微移 (30.3,50.8)→(30.8,50.6)；Aquarius 原压在恒星点上，移到点群上方 (35.6,51.2)→(37,56.3)；Fomalhaut 原被星标压住，移到 (30,40.3)→(32,41.2) | 渲染复查 |
+| Fig. 21-4 | p.360 | 调整：标签 Mars 原被均轮弧与本轮辐线穿过，移到本轮圆右侧 (56,48.8)→(65.5,41)；Mercury 原被均轮弧穿过，移到本轮圆左侧 (39.5,50.3)→(17.4,49.3)；Jupiter 原贴本轮辐线箭头，移到本轮圆右侧 (58.6,60.9)→(79,64)；Saturn 原压在本轮圆与均轮弧上，移到圆右侧 (83,43.8)→(88,42.8)；Sun、Venus 无需调整 | 渲染复查 |
+| Fig. 21-6 | p.361 | 调整：放大复查沿环铭文总体可读；仅将环 V 外侧铭文 "cum orbe Lunari" 起点角 88°→76°（字距略收紧），使首字 "cum" 不再压在 Terra 月轨小圆上；铭文内容、其余环及 Moon/Terra/Sol 标注不变 | 渲染复查 |
+| Fig. 21-8 | p.363 | 调整：标签 (c) Mars 原压在圆线上，移到圆下方 (83.5,1.5)→(85,-3)；(e) Venus 原被圆线穿过，左移 (69.5,42)→(62.5,42)；(d) Earth 原贴圆线，右移 (94.5,23)→(95.2,23)；(a) Saturn 原被 (b) 圆线穿过，移到 (17,22)→(8,24)；(b) Jupiter 右移 (48,3.5)→(49,3.5) | 渲染复查 |
+| Fig. 27-12 | p.492 | 调整：下图标注 "shaded patch is area of plane visible through same cone as above" 原被锥面虚线与实线穿过，右移到锥线右侧（中心 (470,625)→(565,600)，指向阴影面的箭头起点 (470,650)→(565,650)、终点 (500,735)→(520,738)） | 渲染复查 |
+| Fig. 27-20 | p.496 | 调整：纵轴刻度数字 0–30 原居中压在纵轴线上，左移到轴线左侧（刻度标签 x 140→105），纵轴标题相应左移（105→67），与 Fig. 27-21 的相对位置一致 | 渲染复查 |
+| Fig. 22-5 | p.383 | 调整：标签 ".40 m/sec" 原压在男孩头部且贴箭头，移到 (527,364)→(513,357)（扫描像素坐标，居中，使其落在头部左侧、箭头上方）；".25 m/sec" 原紧贴箭头，上移 (795,364)→(795,357) | 渲染复查 |
+| Fig. 22-10 | p.384 | 调整（扫描像素坐标，居中）：(a) 标注 p1′=.247 kg-m/sec 原压在矢量线上，下移并左移 (185,695)/(190,713)→(165,722)/(170,740)，引导箭头相应改为 (170,708)→(163,685)；(b) 标注 p1=.559 原压在竖直矢量上，右移 (655,855)/(660,873)→(675,855)/(680,873)；(b) p2′=.481、=Δp2 右移 715/712→735 以离开矢量线；(b) p1′=.247 左移 595/600→585/590；(b) p1′−p1= 与 Δp1 位置 585/582→581/580，引导箭头起点相应调整 | 渲染复查 |
+| Fig. 22-20a | p.394 | 调整：标签 "continuous ejection" 原压在曲线上，移到曲线左下方空白处 (228,607)→(200,640)（扫描像素坐标，居中），指向曲线的箭头起点 (292,598)→(268,628) | 渲染复查 |
+| Fig. 22-20b | p.395 | 调整：横轴刻度数字下移 930→936、"Speed v" 955→962；Key 图例整体左移 45 像素并将图例文字略缩（0.7→0.65 倍），使 "1/1000 mass bursts" 不再贴右侧坐标框 | 渲染复查 |
+| Fig. 29-19 | p.543 | 调整：标签 l = 6 cm 原贴上偏转板，上移 (430,150)→(430,140)；distance beam / pushed sideways 上移 (718,135)/(718,162)→(718,128)/(718,153)，离开束线与板端；v 上移 (858,390)→(858,384)；v_s 右移 (992,432)→(1003,432)，离开竖直箭头（扫描像素坐标） | 渲染复查 |
+| Fig. 32-4 | p.599 | 调整：标签 "electron" 原被椭圆线穿过，移到椭圆内、电子点右上方 (11,35)→(19,33.5) | 渲染复查 |
+| Fig. 8-16 | p.147 | 调整：图内矢量标注与 edge 1–5 标注加白底（box fill white, inset 1pt），使其不被六边形线／鱼形图案／虚线穿过；edge 1 上移到 (44,67)→(52,70)；edge 2 右移 (61,46)→(65,46)；edge 4 (6,8)→(9,10)；A+B 标注右移 (42,12)→(55,12)；左下单独矢量 A 的标注 (3,6)→(4,-3)（原与 edge 4 重叠）；文字内容不变 | 渲染复查 |
+| Fig. 2-9 | p.34 | 调整（扫描像素坐标）：标签 "disc of carbon paper over disc of polar coordinate paper" 原末行 paper 压在胶带与转盘椭圆上，整块上移 16 像素（y 320…422 → 304…406）；标签 "phonograph turntable" 原压在木箱边线上，移到木箱左侧面内 (98,622)/(98,643)→(125,592)/(125,612)，引导箭头起点相应改为 (192,592) | 渲染复查 |
+| Fig. 4-6 | p.46 | 复查无问题（6m、12m 为嵌在箭头线中的白底文字，4 m²、16 m² 与引线箭头间距足够），未改 | 渲染复查 |
+| 表不跨页 | ch03 Table 1（"Distance"，p.28） | 表题+表体外包 `#block(breakable: false)`，整表同页 | 成书通读：表在 PDF 51–52 页断页；纯版式 |
+| 表不跨页 | ch04 "Volume of a Cube versus Length of Edge" 表（p.43） | 表题+表体外包 `#block(breakable: false)` | 成书通读：表题与表体分居两页；纯版式 |
+| 表不跨页 | ch07 Table 2（Densities） | 表题+表体外包 `#block(breakable: false)` | 成书通读：续页缺列头；纯版式 |
+| 表不跨页 | ch08 Table 3 | 表题+表体外包 `#block(breakable: false)` | 成书通读：末行 Zinc 孤立；纯版式 |
+| 表不跨页 | ch21 Table 2（The Solar System） | 表题+表体外包 `#block(breakable: false)` | 成书通读：Moon 行孤立且无表头；纯版式 |
+| 表不跨页 | ch27 Table 1 | 表题+表体外包 `#block(breakable: false)` | 成书通读：末行 E 孤立；纯版式 |
+| 栏目框标题孤立 | ch14 FOR HOME, DESK, AND LAB 标题（p.251 起） | 标题行包 `#block(sticky: true)`，与首题同页 | 成书通读：标题条在页底、首题在下页；纯版式 |
+| 栏目框标题孤立 | ch34 "The Dissection of the Spectrum of Mercury" 标题 | 标题行包 `#block(sticky: true)`，与框体同页 | 成书通读：标题在页底、框体在下页；纯版式 |
+| 页界断行 | ch08 §8-2 "making thin gold / leaves for the glittering…"（p.127/128 页界） | 删除句中空行与独占一行的 `// p.128`，改为行内 `/* p.128 */`，句子连成一段 | CLAUDE.md 页界规则；原文为同一句 |
+| 页界断行 | ch08 §8-5 "common sugar 1.0 gram / of hydrogen to 6.5 grams…"（p.133/134 页界） | 删除句中空行与独占一行注释，改为行内 `/* p.133 */ /* p.134 */`（保留"p.133 为 Fig. 8-6 整页插图"说明于行内注释） | CLAUDE.md 页界规则；原文为同一句 |
+| 图题被裁 | ch08 Fig. 8-3（p.129） | 图宽 `width: 100%` 改 `78%`，使图题末行（Courtesy … Oxford University Press）完整落在版心内 | 成书通读：图题末行掉出版心；纯版式 |
+| 句号另起一行 | ch30 §30-4 单位分式 `1 newton/(1 ampere)(1 meter)` 后的句号（p.554） | 行间公式 `$ … $` 改为行内 `$display(…)$`，句号紧随分式（与扫描一致：分式右侧即句号，句子不断） | 扫描 p.554：". A magnetic field of 1 newton/amp-meter…" 紧接分式 |
+| 多余反斜杠 | ch30 §30-7 公式 `1.3 × 10^5 "m\/sec"` | 字符串内的 `\/` 照字面输出反斜杠，改为 `"m/sec"` | 排版伪影，非原书内容；全书其余处均作 m/sec |
+| 标题自动断字 | ch30 §30-7 标题 "…Charged Particles" 行末出现 "Parti-/cles" | 标题文字包 `#text(hyphenate: false)`；源码无手写连字符（软连字符由 Typst 自动断字产生） | 原书标题即 "Particles"，不应断字 |
+| 习题编号重启 | ch12 题 24 之后的行间公式 `1/D_o + 1/D_i = 1/f`（p.219） | 公式行缩进由 2 格改为 4 格，使其仍属题 24 的列表项（原先缩进不足致列表中断，后续题号从 1 重启）；原书为连续编号 25 起 | 源码结构错误，非原书内容 |
+| 公式错排 | ch13 §13-5 `sin i/sin r = …`（p.227；另一处 §13-8 同式 `sin i/sin r = (sin θ_1)/(sin θ_2) = n_2/n_1`） | 左端 `sin i/sin r` 被 Typst 解析成 sin(i/sin) r，改写为 `(sin i)/(sin r)`，其余不动 | 渲染核对：左端显示为 "sin i/sin · r"；正文明言 "ratio of sin i to sin r" |
+| 公式错排 | ch16 §16-? 行内 `sin i/sin r = "constant"`（Snell 定律，波） | 同上，改为 `(sin i)/(sin r)` | 同 ch13：被解析成 sin(i/sin) r |
+
+### 八、Index 核对订正（2026-11-25，R4）
+
+> 页码为原书页码（Index 里的页码一律是原书页码，数字版页码不同）。强调订正约 1000 条：扫描里条目只有逗号前主词粗体，源码此前整条粗体；`see` 引用只有 `see` 斜体。
+
+| 页 | 章 | 位置 | 源码原作 | 订正为（扫描） | 类别 | 置信度 |
+|---|---|---|---|---|---|---|
+| 672 | Index | `Graininess` 子条 "of light" (index.typ 约 L.679) | of light, 612–615 | of light, 613–615 | 页码数字 | 高（400dpi 放大） |
+| 673 | Index | `Incidence` 条 (L.766) | 205, 221–223, 244, 270–271 | 205, 221–223, 242–244, 270–271（原书折行 242-/244） | 漏字（页码范围） | 高（400dpi） |
+| 675 | Index | `Potential energy` 条末 (L.1295，p.675 末栏末行) | `#h(1em)electric, 520` 之后无下一行 | 补 `#h(1em)escape and binding energy, 434–437`（p.675 第3栏末行，扫描有） | 漏录一行 | 高（400dpi） |
+| 676 | Index | `Radiation, electromagnetic` 条后 (L.1356) | 无子条 | 补 `#h(1em)spectrum, 589`（p.676 第1栏末行） | 漏录一行 | 高（400dpi） |
+| 676 | Index | `Rhombic crystals` 条后 (L.~1425) | 无下一条 | 补 `Right-hand rule, 548, 550, 553`（p.676 第2栏末行；字母序 Rhombic < Right-hand < Ripple 合） | 漏录一条 | 高（400dpi） |
+| 678 | Index | `Virus protein crystal` 条后 (L.~1737) | `#h(1em)fine structure of, 300` | 删除该多余子条（扫描 Virus protein crystal, 126–127 与 Visible spectrum, 300 之间无此行） | 多录一行 | 高（400dpi） |
+| 669–678 全页 | Index | 主条（顶格条目） | 整条（含逗号后限定语）设粗体，如 `*Cell, electrolytic*, 512` | 仅逗号前主词（含逗号）粗体：`*Cell,* electrolytic, 512`；限定语正体 | 强调 | 高（每页逐栏看图，约 1000 条） |
+| 669–678 全页 | Index | 人名条（Surname, Given[, Title]） | `*Curie, Marie*, 6, 130` | 整个人名含称号及其后逗号粗体：`*Curie, Marie,* 6, 130`（共约 90 条） | 强调 | 高 |
+| 669–678 | Index | 带括号限定语的主条 | `*Force (electrical)*, 465` 等（Absolute ampere、Ampere/Coulomb/Gauss/Joule/Newton/Watt (unit)、Atomic masses/Masses (tables)、Planets (tables)、Kepler’s third law (table)、Light (models)、Mercury (planet)、Lambda (wavelength)、Electron volt (unit)） | 仅括号前主词粗体，括号限定语及其逗号正体：`*Force* (electrical), 465` | 强调 | 高 |
+| 673 | Index | Idealizations and approximations | 整条粗体 | 仅 `Idealizations` 粗体：`*Idealizations* and approximations, 263–264` | 强调 | 高 |
+| 677/678 | Index | Star, Barnard’s；Unit, atomic mass；Units, of area；Zero, absolute | 主词粗体后其余正体 | 扫描整段粗体（含逗号后词）：`*Star, Barnard’s,* 26` 等 4 条 | 强调 | 高 |
+| 669–678 | Index | `_see X_` 交叉引用（含 Brahe/Electric charge/Electric current/Field×3/Flux×2/Force field/Magnitude/Particles/Thermal energy/Vector acceleration 及子条 kinetic/potential/atomic/electromagnetic/standing） | `_see Electric field_` 整段斜体 | 仅 `see` 斜体，被引条目正体：`_see_ Electric field`；`See also` 原即仅该词斜体，未动 | 强调 | 高 |

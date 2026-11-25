@@ -116,6 +116,7 @@ The planets are close enough so that even a small telescope will show most of th
 But not even the Palomar telescope shows up any such clear discs for the stars. They are too far away. Astronomers have special means of measuring the sizes of stars. For the present we want to stress that we have a consistent picture. The stars are very far away, and hence they show no parallax, no disc. Closer to us they would be so many glowing suns.
 
 // p.28
+#block(breakable: false)[
 #align(center)[TABLE 1]
 
 #align(center)[#text(size: 1.15em, weight: "bold", style: "italic")[Distance]]
@@ -141,6 +142,7 @@ But not even the Palomar telescope shows up any such clear discs for the stars. 
   [$10^7$], [Radius of Earth], [$10^(-4)$], [Thickness of a piece of paper],
   [], [], [$10^(-5)$], [Diameter of red blood corpuscle],
 )
+]
 
 // 图来源：扫描裁剪 p.28
 #fig("3-7", image("/books/pssc-physics-2e/figures/fig3-7.png", width: 100%))[The globular star cluster in the constellation Hercules is so far from the earth that its distance cannot be measured by geometric methods. This photograph, made with the 200-in. Palomar telescope, shows one of the finest examples of a globular cluster in the northern sky. It is visible to the naked eye, under good conditions, as a small hazy patch of light. Its diameter subtends an angle of about 18 minutes at the eye. Actually, as you can see in the photograph, it consists of thousands of stars, most of which are larger and more brilliant than the sun. Although they seem to be crowding one another, in reality they are separated from each other by an average distance that is about 50,000 times the distance from the earth to the sun. The great distance between the cluster and the earth makes the stars appear close together. How could we go about measuring how far from the earth these stars are located?]
