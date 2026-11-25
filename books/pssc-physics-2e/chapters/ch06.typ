@@ -446,7 +446,7 @@ We have pointed out earlier that from everyday experiences we can develop a wide
 
   + #short-problem("6-5")[If the $x$ and $y$ axes are perpendicular reference directions, what is the component in the $y$ direction of a vector of length 2 in the $x$ direction? (Section 5.)]
 
-  + What is the magnitude of a displacement whose components along the perpendicular $x$, $y$, and $z$ axes are respectively 4.00 m. 2.50 m, and 8.50 m?
+  + What is the magnitude of a displacement whose components along the perpendicular $x$, $y$, and $z$ axes are respectively 4.00 m, 2.50 m, and 8.50 m? // 原书作 `4.00 m.`（句点，印刷错误），订正为逗号，见 REVISIONS 第十六节
 
   + #short-problem("6-6")[Suppose you were told that Fig. 6-18 represented two balls thrown _upward_. In what way would Fig. 6-21 have to be changed in order to correspond to the motion of the right-hand ball? (Section 6.)]
 
