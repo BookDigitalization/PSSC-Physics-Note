@@ -156,7 +156,7 @@ The second important wave property is that of partial reflection and partial tra
 These two wave properties which appear in light lead us to go on exploring a wave model for light; but they are far from demonstrating that a wave picture is an adequate model for light. For example, when a light beam hits a glass surface the angle of reflection equals the angle of incidence, and the direction of the refracted beam is described by Snell's law. On the basis of what we have studied so far, we cannot say whether a wave model accounts for the observed changes of direction. The waves on our spring are confined to move along one line or one dimension. Therefore, there is no way of changing the direction of propagation except to reverse it. To find if waves can really account for the behavior of light, we must have waves which move in space or at least in a plane, so that we can make a direct comparison. This we shall do in the next chapter, where we shall study waves on the surface of water.
 
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("15-1")[What is similar in all examples of waves discussed in Section 1? (Section 1.)]
 

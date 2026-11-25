@@ -331,7 +331,7 @@ The idea of force as a cause of motion is valuable because it enables us to pred
 
 // p.332
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("19-1")[What is the difference between _kinematics_ and _dynamics_? (Section 1.)]
 

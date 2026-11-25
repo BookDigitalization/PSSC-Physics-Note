@@ -396,7 +396,7 @@ In the next chapter we shall investigate whether there is yet a more basic unit 
 
 // p.122
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("7-2")[What is the mass of 1 cubic meter of water at 4°C and atmospheric pressure? (Section 2.)]
 

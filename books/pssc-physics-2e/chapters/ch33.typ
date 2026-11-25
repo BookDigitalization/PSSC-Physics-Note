@@ -369,7 +369,7 @@ The physicists of the early twentieth century who lived through the development 
 
 // p.635 章末栏目：FOR HOME, DESK, AND LAB（p.635–637，题 1–25；章末无独立 Problems 标题，习题全部并入本栏目）
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("33-1")[How would the two graphs in Fig. 33-2 look if the electrons were ejected according to the wave model of light? (Section 1.)]
 

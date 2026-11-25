@@ -271,7 +271,7 @@ We can also use the same kind of measurement to measure the charge of the partic
 
 // p.502 章末栏目：FOR HOME, DESK, AND LAB（本章习题栏，习题 1–5 在原书 p.502；p.503、p.505 页眉均为 FOR HOME, DESK, AND LAB，章末无独立 Problems 标题，习题 1–24 全部并入本栏目）
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("27-1")[Two small electrified objects _A_ and _B_ are separated by 0.03 meter, and repel each other with a force of $4.0 times 10^(-5)$ newton. If we move body _A_ an additional 0.03 meter away, what is the electric force now? (Section 1.)]
 

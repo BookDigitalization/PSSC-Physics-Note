@@ -147,7 +147,7 @@
 
 // 数字版注（脚注）。
 #let dnote(body) = {
-  footnote[数字版注：#body]
+  footnote[Digital edition note: #body]
 }
 
 // ---- CeTZ 插图画布（插图批次启用，2026-11-12）----

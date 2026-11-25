@@ -158,7 +158,7 @@ The first determination of the speed of light over a distance short enough to be
 
 // p.198
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("11-1")[Which of these objects are luminous (when in normal operation)? (Section 1.)
     #grid(

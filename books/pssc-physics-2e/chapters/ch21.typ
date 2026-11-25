@@ -392,7 +392,7 @@ Such a theory was provided by Albert Einstein in his general theory of relativit
 
 // p.376
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + Three fireflies _X_, _Y_, and _Z_ are on a moving bicycle at night. _X_ is in the very center of one of the axles, which turns with the wheel. _Y_ is on the rim of the wheel. _Z_ is on the frame of the bike outside the circumference of the rim. Draw sketches and use a few words to describe the motions \
     #h(1em)\(a) of _X_ and _Y_ as viewed by _Z_. \

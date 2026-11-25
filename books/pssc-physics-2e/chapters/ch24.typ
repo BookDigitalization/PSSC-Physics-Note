@@ -431,7 +431,7 @@ But sometimes we get into trouble; frictional interactions frequently cannot be 
 
 // FOR HOME, DESK, AND LAB 栏目原书印于 p.438–443（p.439–443 页眉均为 FOR HOME, DESK, AND LAB），全部编号题即本章习题，按 ch21/ch23 先例并入 #sidebar；带 * 的题用 #short-problem。
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("24-1")[In Fig. 24-1, where is the acceleration of the block the greatest? (Section 1.)]
 

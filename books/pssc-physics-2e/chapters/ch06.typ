@@ -401,7 +401,7 @@ We have pointed out earlier that from everyday experiences we can develop a wide
 
 // p.103
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("6-2")[You may walk the following distances, one after another, in any order you choose: (a) go 3 meters due east; (b) go 2 meters due north; (c) go 3 meters due west. What is the farthest you can be from your starting point at the end of your walk? (Section 2.)]
 

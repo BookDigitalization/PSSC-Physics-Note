@@ -392,7 +392,7 @@ All these electromagnetic radiations carry energy. When they are absorbed, the b
 
 // p.590 起章末栏目：FOR HOME, DESK, AND LAB（习题 1–31 跨 p.590–593；章末无独立 Problems 标题，全部并入本 sidebar；带 * 的题用 #short-problem）。
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("31-1")[Where will the charges shown in Fig. 31-1 be located if the wire is moved in the opposite direction? (Section 1.)]
 

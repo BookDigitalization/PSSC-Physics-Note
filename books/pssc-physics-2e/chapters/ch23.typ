@@ -404,7 +404,7 @@ Even in the course of an elastic collision, the total kinetic energy of the bodi
 
 // FOR HOME, DESK, AND LAB 栏目原书印于 p.418 右栏下部至 p.421（页眉均为 FOR HOME, DESK, AND LAB），全部编号题即本章习题，按 ch21 先例并入 #sidebar；带 * 的题用 #short-problem。
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + Coal is burned in a city electric power plant to make steam to run a steam turbine that drives an electric generator. The city water department uses this electric supply to run an electric motor to pump water from a well into a standpipe on a hilltop. List, in order, all the energy changes that take place.
 

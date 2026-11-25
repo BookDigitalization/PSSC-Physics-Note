@@ -232,7 +232,7 @@ These and other difficulties cannot be solved by a mere revision of the atomic m
 
 // p.608
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + Suppose you have a large collection of small steel balls which you can fire at different targets in turn. You cannot see the targets directly, but you can observe the paths of the balls before and after striking. In each case below, tell what you know about the target from the behavior of the balls. The balls are all fired at the target in the same direction.
     (a) All the balls bounce off the target with angle of reflection equal to angle of incidence.

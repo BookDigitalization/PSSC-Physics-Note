@@ -459,7 +459,7 @@ Optical instruments of all sortsâ€”cameras, projectors, telescopes, microscopesâ
 
 // p.237
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("13-1")[Which is the angle of incidence in the drawing in Fig. 13-24? Which is the angle of refraction? (Section 1.)]
 

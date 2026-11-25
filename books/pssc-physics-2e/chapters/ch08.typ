@@ -569,7 +569,7 @@ Here is one of the most exciting branches of science today; the frontier beyond 
 
 // p.157
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + Figure 8-2 shows a crystal of necrosis virus protein magnified about $8 times 10^4$ times. Measure the diameters of several individual protein molecules and find the volume of one molecule. Use the known radius of a carbon atom, about $10^(-10)$ m, to find the order of magnitude of the number of atoms in the virus molecule.
 

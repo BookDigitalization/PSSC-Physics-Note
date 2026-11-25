@@ -224,26 +224,30 @@
 #align(center)[#text(weight: "bold")[APPENDIX 2]]
 #heading(level: 2, numbering: none)[Physical Constants and Conversion Factors]
 
+#v(1.2em)
+#[
+#set par(leading: 1.4em, spacing: 2.2em)
 PHYSICAL CONSTANTS
 
 *Avogadro's number:* $N_0 = 6.02 times 10^23$
 
 *Speed of light:* $c = 2.99793 times 10^8 thin "m/sec"$
 
-*Gravitational constant:* $G = 6.670 times 10^(-11) thin m^3 / ("kg" sec^2)$
+*Gravitational constant:* $G = 6.670 times 10^(-11) thin display("m"^3 / ("kg-sec"^2))$
 
-*Boltzmann's constant:* $k = 1.3805 times 10^(-23) thin "joule"/"°K"$
+*Boltzmann's constant:* $k = 1.3805 times 10^(-23) thin display("joule"/"°K")$
 
-*Constant in Coulomb's law:* $k = 2.306 times 10^(-28) thin ("newton"-m^2)/("elem. ch.")^2 = 8.988 times 10^9 thin ("newton"-m^2)/("coulomb"^2)$
+*Constant in Coulomb's law:* $k = 2.306 times 10^(-28) thin display(("newton-m"^2)/("elem. ch.")^2) = 8.988 times 10^9 thin display(("newton-m"^2)/("coulomb"^2))$
 
 *Mass of electron:* $m_e = 9.109 times 10^(-31) thin "kg"$
 
 *Mass of proton:* $m_p = 1.672 times 10^(-27) thin "kg"$
 
-*Constant in Ampère's circuital law:* $K = 2 times 10^(-7) thin "newton"/"amp"^2$ (exact, by definition)
+*Constant in Ampère's circuital law:* $K = 2 times 10^(-7) thin display("newton"/"amp"^2)$ (exact, by definition)
 
-*Planck's constant:* $h = 6.626 times 10^(-34) thin "joule"-"sec" = 4.136 times 10^(-15) thin "ev"-"sec"$
+*Planck's constant:* $h = 6.626 times 10^(-34) thin "joule-sec" = 4.136 times 10^(-15) thin "ev-sec"$
 
+#v(1.8em)
 CONVERSION FACTORS
 
 *1 atomic mass unit* = $1.66 times 10^(-27) thin "kg"$
@@ -251,8 +255,10 @@ CONVERSION FACTORS
 *1 electron volt* = $1.602 times 10^(-19) thin "joule"$
 
 *1 coulomb* = $6.242 times 10^18 thin "elem. ch."$
+]
 
 // p.668
+#pagebreak(weak: true)
 #align(center)[#text(weight: "bold")[APPENDIX 3]]
 #heading(level: 2, numbering: none)[Table of the Elements]
 

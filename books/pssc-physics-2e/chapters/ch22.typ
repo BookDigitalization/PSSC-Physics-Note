@@ -382,7 +382,7 @@ By examining the emission and absorption of light (as we shall do to some extent
 // p.397
 // 章末习题栏目 FOR HOME, DESK, AND LAB（p.397–401，题 1–32；带 * 的题有书末答案，用 short-problem）。
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("22-1")[You push a body with a force of 3 newtons for $1/2$ sec. What impulse do you give the body? (Section 1.)]
 

@@ -339,7 +339,7 @@ We have therefore come to the threshold of many new developments. In the years s
 
 // p.657 章末栏目：FOR HOME, DESK, AND LAB（p.657–659，题 1–24；章末无独立 Problems 标题，习题全部并入本 sidebar；带 * 的题用 #short-problem）
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("34-1")[An electron whose kinetic energy is 4.2 ev collides with a mercury atom. What will be the kinetic energy of the electron after the collision? (Section 1.)]
 

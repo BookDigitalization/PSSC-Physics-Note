@@ -251,7 +251,7 @@
   ar(P, (88, 80), (88, 255), both: true, stroke: dashy)
   dsh(P, (88, 262), (225, 288))
   ar(P, (262, 272), (352, 276), stroke: dashy)
-  tx(P, 128, 190, [height])
+  tx(P, 138, 225, [height])
   tx(P, 478, 185, text(size: fig-font-size)[shaded patch is \ area of plane visible \ through cone])
   ar(P, (375, 222), (358, 262))
   // ---- 下图 ----

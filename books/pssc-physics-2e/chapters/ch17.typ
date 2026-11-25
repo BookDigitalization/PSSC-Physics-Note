@@ -230,7 +230,7 @@ Even for the same wavelength and source spacing, different interference patterns
 When the distance between the sources is fixed and we generate waves of one particular wavelength, the interference pattern depends on the phase delay between the sources. Consequently, to maintain a fixed interference pattern, the phase delay must also remain constant. For two sources which run continuously at the same frequency, the phase delay will remain constant. But if each of the two sources is turned on and off in an irregular fashion, the phase delay will vary and with it the interference pattern. This shifting of the interference pattern will be of great importance in the next chapter, where we shall discuss the interference of light waves.
 
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("17-1")[If a periodic wave whose pulses each had the shape shown in Fig. 17-19 were traveling along a spring, and you wanted to produce nodes by sending appropriate periodic pulses in the opposite direction, what shape pulses would you use? (Section 1.)]
 

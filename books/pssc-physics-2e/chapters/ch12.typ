@@ -303,7 +303,7 @@ A two-ray diagram (Fig. 12-28) now makes it easy to see that whenever the object
 
 // p.217
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("12-1")[In Fig. 12-2, is it possible to place the screen in such a way as to obtain the penumbra without the umbra? (Section 1.)]
 

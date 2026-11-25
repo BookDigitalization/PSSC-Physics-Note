@@ -232,9 +232,9 @@
   leader((672, 660), (665, 672), (650, 655))
   lab(tf(497, 818), [$-arrow(bold(p))_1$])
   leader((507, 832), (512, 842), (520, 848))
-  lab(tf(581, 885), [$arrow(bold(p))'_1 - arrow(bold(p))_1 =$])
-  lab(tf(582, 917), [$Delta arrow(bold(p))_1$])
-  leader((552, 878), (540, 876), (528, 872))
+  lab(tf(566, 895), [$arrow(bold(p))'_1 - arrow(bold(p))_1 =$])
+  lab(tf(570, 922), [$Delta arrow(bold(p))_1$])
+  leader((552, 881), (545, 881), (537, 877))
   lab(tf(613, 1000), [(b)])
 })
 
@@ -572,18 +572,17 @@
 // ---------------------------------------------------------------------------
 // Fig. 22-20b (p.395) 初始段放大图：m/m₀ 对 v，三种抛射方式 + Key 图例。
 // ---------------------------------------------------------------------------
-#let fig-22-20b() = fig-canvas(100, 180.8, width: 36%, {
+#let fig-22-20b() = fig-canvas(100, 184.6, width: 36%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   // 扫描页图像素坐标（100 dpi，取窗口 x180–700、y40–980，y 向下）换算到画布
-  let tf(x, y) = ((x - 180) * 100 / 520, (980 - y) * 100 / 520)
+  let tf(x, y) = ((x - 180) * 100 / 520, (1000 - y) * 100 / 520)
   let u = 100 / 520
 
   // 坐标框与左右缘刻度（每 0.010 一格）
   line(tf(262, 62), tf(262, 915), stroke: fig-stroke)
   line(tf(262, 915), tf(687, 915), stroke: fig-stroke)
   line(tf(687, 62), tf(687, 915), stroke: fig-stroke)
-  line(tf(472, 62), tf(472, 76), stroke: fig-thin-stroke)
   for i in range(0, 23) {
     let y = 62 + i * 38.8
     let l = if calc.rem(i, 5) == 0 { 14 } else { 9 }
@@ -594,9 +593,9 @@
     lab(tf(235, y), t)
   }
   for (x, t) in ((262, [0]), (474, [$1\/9 v_"e"$]), (687, [$2\/9 v_"e"$])) {
-    lab(tf(x, 936), t)
+    lab(tf(x, 932), t)
   }
-  lab(tf(470, 962), [Speed $v$])
+  lab(tf(470, 978), [Speed $v$])
   content(tf(197, 485), text(size: fig-font-size)[Fraction of mass remaining, $m\/m_0$], angle: 90deg)
 
   // 1/1000 抛射：连续曲线（实线）

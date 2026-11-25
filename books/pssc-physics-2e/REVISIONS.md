@@ -1,5 +1,8 @@
 # REVISIONS — PSSC Physics, Second Edition（数字重排版）
 
+> **现行状态说明（2026-11-25）**：本文件按批次追加，较早各节里的「待办」「待确认」「待修订」是**当时**的状态，不随后续批次改写。现行状态以第十三至十六节（Part I–IV 复核、数字/图类订正、版面订正）、以及第十六节下「四」至「十」各小节的处理记录为准；插图占位 `#todofig` 已全部清零。
+
+
 > 相对原书的全部改动。**先登记，再改源码**。页码一律从源码 `/* p.N */` / `// p.N` 标记取，不要估。
 > 第一批正文逐章核对明细见 `notes/ch01-notes.md` … `notes/ch06-notes.md`；
 > 插图批次明细见 `notes/ch01-figures-notes.md` … `notes/ch06-figures-notes.md`。
@@ -1539,3 +1542,41 @@ ch31
 | 673 | Index | Idealizations and approximations | 整条粗体 | 仅 `Idealizations` 粗体：`*Idealizations* and approximations, 263–264` | 强调 | 高 |
 | 677/678 | Index | Star, Barnard’s；Unit, atomic mass；Units, of area；Zero, absolute | 主词粗体后其余正体 | 扫描整段粗体（含逗号后词）：`*Star, Barnard’s,* 26` 等 4 条 | 强调 | 高 |
 | 669–678 | Index | `_see X_` 交叉引用（含 Brahe/Electric charge/Electric current/Field×3/Flux×2/Force field/Magnitude/Particles/Thermal energy/Vector acceleration 及子条 kinetic/potential/atomic/electromagnetic/standing） | `_see Electric field_` 整段斜体 | 仅 `see` 斜体，被引条目正体：`_see_ Electric field`；`See also` 原即仅该词斜体，未动 | 强调 | 高 |
+| 栏目题头孤立（全书统一） | 各章 `FOR HOME, DESK, AND LAB` 栏目框首行 | 页面通读发现 ch14、ch21 等处栏目题头落在页底而首题在下页。L1 先给 ch14 加了 `#block(sticky: true)`，现把其余章同样的题头行（ch02、03、05–13、15–34）统一包进 `#block(sticky: true)[…]`，使题头与首题同页；ch04 的写法不同（`*FOR HOME, DESK, AND LAB*`），随 X1 的 ch04 订正处理。内容不变。 | 页面通读 W4（ch21 p.543）、V5（ch14） |
+
+### 九、第二轮页面通读后的订正（2026-11-25，W1–W7 发现，X1／Y1／Y2 处理）
+
+| 项 | 位置 | 处理 | 依据 |
+|---|---|---|---|
+| 书末答案符号 ℰ | answers.typ ch28 题28、ch31 题11、12（原书 p.684、p.685） | 替换：字面 `&` 改为 `$cal(E)$`（与 ch28 正文一致）；同时删去"照录为 &"的旧注释 | 扫描 p.684/685 三处均为花体 ℰ（EMF）；答案区无其它同类 `&` |
+| 答案分段小标题 | answers.typ `part 1, chapter 2` | 订正：`part 1` 改为 `part I`；其余小写 `chapter N`、`part II/III/IV` 保持 | 扫描 p.679 印作 "part I, chapter 2"（小写无衬线、罗马数字 I）；p.684 "part IV, chapter 26"；小写为原书印法，保持 |
+| Appendix 2 单位排版 | appendix.typ p.667 常数表 | 调整：分式改 `display()` 并加大行距（`par(leading)`/段间距），单位 `m` 改正体 `"m"`（`m^3`→`"m"^3`、`newton-m^2`→`"newton-m"^2`），"CONVERSION FACTORS" 与 "PHYSICAL CONSTANTS" 小标题前加垂直间距；APPENDIX 1/2/3 标号行统一为居中并在其后保持一致间距 | 扫描 p.667：单位 m、kg、newton 全为正体，分式竖排且行距舒展，"APPENDIX 2" 居中，小标题上方留白；p.668 同为居中 |
+| ch04 §4-3 公式 (1)(2) 行距 | ch04.typ p.45 `#grid`（means/and that/means） | 调整：grid 加 `row-gutter: 1.4em`，仅版式，公式内容不变 | 竖向紧贴、A′ 与下行 A ∝ d² 重叠 |
+| ch04 题15 温度—压强表 | ch04.typ 习题 15 表 | 调整：`#block(breakable: false)[#table…]`，整表不跨页 | 表被拆页（首行在上页） |
+| Appendix 3 起页 | appendix.typ p.668 | 调整：APPENDIX 3 前加 `#pagebreak(weak: true)`（原书 p.668 另起页）；单位连字符写入文本（`"joule-sec"`、`"ev-sec"`），避免被排成减号 | 扫描 p.667/668；APPENDIX 1/2/3 源码均为居中，渲染一致 |
+| Fig. 18-14 | p.306 | CeTZ 调整：画布加高、(a)(b) 子图间距拉开，barrier/pinhole/screen/point sources 标签移出线条，I1/I2 移到屏轮廓线右侧；内容与元素不变 | 扫描 p.306 @100 dpi 网格图 |
+| Fig. 8-16 | p.149 | CeTZ 调整标签位置：中央 A、B 标签移离箭头与六边形线，edge 3、edge 4 移到虚线外侧不被穿过；几何与内容不变 | 扫描 p.149 @100 dpi 网格图 |
+| Fig. 2-9 | p.19 | CeTZ 调整标签：多行标注行距加大；左侧 disc of carbon paper 一组左移不再压立柱；phonograph turntable 移入木箱前侧面内、不被底座边线穿过；内容不变 | 扫描 p.19 @100 dpi 网格图 |
+| Fig. 30-3 | p.547 | 位图重裁 fig30-3a.png、fig30-3b.png：3a 下边界下延约 50 px 使 (a) 标签入图，3b 下边界下延约 25 px 使 (b) 标签完整；内容不变 | 扫描 p.547 @200 dpi 裁图 |
+| Fig. 21-6 | p.361 | 调整沿环铭文：各铭文半径移到相邻两环之间的带中线（旧稿与环线同半径，被环线穿过）；调整弧段角度范围/字距避免叠字，VII 环文字缩入内带；罗马数字上的长横线改为逐字母加横线，不再斜出；铭文内容不变 | 扫描 p.361 @200 dpi 裁图 |
+| Fig. 21-14 | p.370 | 调整：外圈椭圆（Mars 轨道）改为完整闭合（旧稿取 24°–336° 弧段，右端被硬切；新图 0°–360°，中心与半轴按扫描重定，画布加宽以容纳右端）；其余元素与扫描一致未动 | 扫描 p.370 @200 dpi 裁图 |
+| Fig. 22-10(b) | p.384 | 调整标签位置：`p′1 − p1 =` 及其下 `Δp1` 左移下移，离开竖直 p1 线与虚线箭头，引导箭头相应缩短；文字不变 | 扫描 p.384 @100 dpi 裁图 |
+| Fig. 22-20b | p.395 | 调整：删除图顶 x=1/9 v_e 处孤立短刻度（扫描无此刻度）；`Speed v` 下移并略增画布底边，与 `1/9 v_e`、`2/9 v_e` 刻度标签拉开间距；文字与数据点不变 | 扫描 p.395 @100 dpi 裁图 |
+| Fig. 27-12 | p.491 | 调整：上图 `height` 标签下移右靠（(128,190)→(138,225)），离开斜实线；文字不变 | 扫描 @200 dpi 裁图 |
+| Fig. 29-19 | p.542 | 调整：`distance beam` / `pushed sideways` 两行拉开行距并上移（行距 25→38 个坐标单位），不再相碰；文字不变 | 扫描 @200 dpi 裁图 |
+
+#### W7 对照扫描的订正（页码为原书页码）
+
+| 页 | 章 | 位置 | 源码原作 | 订正为（扫描） | 类别 | 置信度 |
+|---|---|---|---|---|---|---|
+| p.481 | 26 | figures/fig26-27.png | 位图右缘裁掉（FOCUS、POWER/SCALE 旋钮被切） | 重裁 rect 255,1020,885,1530 @200dpi，含完整右缘 | 图裁剪 | 高 |
+| p.20 | 2 | figures/ch02-figures.typ fig-2-10 `tc(293, 368, [plastic disc])` | x=293,y=368（标注压到圆盘边缘） | x=282,y=372（扫描中标注在圆盘左侧不接触） | 图标注位置 | 中 |
+| p.647 | 34 | figures/ch34-figures.typ fig-34-6 多行标注 y 间距仅约 25 单位 | energy/levels/of atom、energy/of atom、photon/absorbed、same/as 行距 ≈25，行间重叠 | 行距加到约 38 单位（中心位置不变）；文字内容不变 | 图标注排版 | 高 |
+| p.648 | 34 | figures/ch34-figures.typ fig-34-7a 左轴刻度标注 `t(158, y, s)` | 标注居中于 x=158，"13.6" 右端压到刻度线/轴 | 改为右对齐（anchor east，x=168），内容不变 | 图标注排版 | 高 |
+| ch04 栏目题头 | ch04.typ `*FOR HOME, DESK, AND LAB*` | 同其他章，包进 `#block(sticky: true)[…]`，使题头与首题同页。 | 页面通读 |
+| Index 数字版注 | back-matter/index.typ 开头 | 在 `Index` 标题后加一行小号斜体的数字版注：`Digital edition note: page numbers in this Index refer to the pages of the original book, not of this digital edition.`（Index 条目后的页码是原书页码，数字版页码不同，读者否则无法定位；R1、W6 均建议。）条目文字不变。 | CLAUDE.md「数字版注只能用脚注并标明数字版注」的精神；通读 V12 |
+
+### 十、BACK-03 对应记录：章内带 * 的 short problems ↔ 书末答案（2026-11-25）
+
+> 方法：按各章习题列表中 `#short-problem` 所在的**章内习题序号**（原书的答案以该序号编号）与 `answers.typ` 中该章的答案序号逐题比对（ch04 用源码里直接写出的序号 1,2,5,6,7,10,12,13,19,26）。结果：**ch02–ch34 每章的带 * 题与书末答案逐题一一对应，无缺无多**（ch01、ch10 无带 * 题与答案）。章内带 * 题数：ch02 11、ch03 11、ch04 10、ch05 6、ch06 10、ch07 6、ch08 10、ch09 11、ch11 6、ch12 12、ch13 14、ch14 8、ch15 9、ch16 9、ch17 9、ch18 10、ch19 16、ch20 14、ch21 8、ch22 10、ch23 9、ch24 8、ch25 15、ch26 13、ch27 7、ch28 14、ch29 10、ch30 16、ch31 16、ch32 11、ch33 6、ch34 11。此前 CHECKLIST 里"ch6 多 3 条、ch9 少 4 条、ch33 少 1 条"的差异是早期按节号数条数的口径差异，按章内序号对应后不存在。
+| 数字版注用英文 | back-matter/index.typ、common/series.typ `dnote` | 环境没有 CJK 字体（`fonts/` 为空、只用 OFL 字体且 `--ignore-system-fonts`），中文会显示成方块；本书又是英文版，故 Index 开头的数字版注与 `dnote` 的前缀都改为英文 `Digital edition note:`。 | 渲染核对 |

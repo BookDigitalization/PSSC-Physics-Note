@@ -360,7 +360,7 @@ We have seen how to handle numbers when they represent physical quantities. But 
 Every physical quantity must have: a unit, to tell what was counted; an order of magnitude; and a statement about its reliability, which for the present we can make in a rough way by writing only the correct number of significant figures. There is no technique in physics more important than the writing of physical quantities with all these facts made clear.
 
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + Choose an arbitrary unit such as the length of the first joint of the thumb or the length of a fingernail. Mark off a scale, using this unit, along the edge of a piece of paper. Use this scale to measure the length and the width of this page. Determine the ratio of the length to the width. What are the units of this ratio? Compare the ratio that you obtained with the ratios that others obtained for this same object using different units. What is the effect of different units in measuring ratios?
 

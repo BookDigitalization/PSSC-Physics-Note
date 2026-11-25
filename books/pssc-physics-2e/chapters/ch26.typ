@@ -279,7 +279,7 @@ The cathode-ray oscilloscope has many applications. Television and radar tubes a
 
 // p.481 章末栏目：FOR HOME, DESK, AND LAB（本章习题栏，习题 1–9 在原书 p.481）
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("26-1")[If two charged rods repel each other, what can be said about the sign of the charge on each rod? (Section 1.)]
 

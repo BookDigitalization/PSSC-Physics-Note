@@ -319,7 +319,7 @@ Here is one of the live scientific questions of today. Cosmologists are working 
 
 // FOR HOME, DESK, AND LAB 栏目原书印于 p.458 左栏下部至 p.460（页眉均为 FOR HOME, DESK, AND LAB），全部编号题即本章习题，按 ch23 先例并入 #sidebar；带 * 的题用 #short-problem（节号照题末括注）。
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("25-1")[If a molecule of mass $m$ and velocity $v$ hits a wall head on and rebounds with velocity $-v$, what is the impulse given to the wall? (Section 1.)]
 

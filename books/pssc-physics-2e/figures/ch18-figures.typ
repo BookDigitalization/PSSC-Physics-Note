@@ -385,35 +385,35 @@
   let r = if small { 7 } else { 3.2 }
   circle((10, cy + 5), radius: 1.2, stroke: none, fill: fig-ink)
   circle((10, cy - 5), radius: 1.2, stroke: none, fill: fig-ink)
-  lab((6, cy + 9), [$S_1$])
-  lab((6, cy - 10), [$S_2$])
-  lab((10, cy - 15), [point sources])
+  lab((6, cy + 8), [$S_1$])
+  lab((6, cy - 8), [$S_2$])
+  lab((14, cy - 18), [point sources])
 
   line((38, cy - 14), (44, cy - 10), (44, cy + 10), (38, cy + 14), close: true, stroke: fig-stroke, fill: none)
   circle((41, cy), radius: ph, stroke: none, fill: fig-ink)
-  lab((38, cy + 17), [barrier])
-  lab((34, cy - 2), [pinhole])
+  lab((41, cy + 18), [barrier])
+  lab((54, cy + 7), [pinhole])
 
   line((80, cy - 14), (86, cy - 10), (86, cy + 10), (80, cy + 14), close: true, stroke: fig-stroke, fill: none)
-  lab((82, cy + 17), [screen])
+  lab((83, cy - 18), [screen])
   line((11, cy + 5), (41, cy), (83, cy + 4), stroke: fig-thin-stroke)
   line((11, cy - 5), (41, cy), (83, cy - 4), stroke: fig-thin-stroke)
   for rr in (r, r * 0.72, r * 0.44) {
     circle((83, cy + 4), radius: rr, stroke: fig-thin-stroke, fill: none)
     circle((83, cy - 4), radius: rr, stroke: fig-thin-stroke, fill: none)
   }
-  lab((88, cy + 6), [$I_2$])
-  lab((88, cy - 6), [$I_1$])
+  lab((96, cy + 6), [$I_2$])
+  lab((96, cy - 6), [$I_1$])
 }
 
-#let fig-18-14() = fig-canvas(100, 70, {
+#let fig-18-14() = fig-canvas(100, 80, width: 88%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  res-panel(48, false)
-  res-panel(17, true)
-  lab((4, 67), [(a)])
-  lab((4, 36), [(b)])
+  res-panel(59, false)
+  res-panel(20, true)
+  lab((24, 74), [(a)])
+  lab((24, 35), [(b)])
 })
 
 // ---------------------------------------------------------------------------

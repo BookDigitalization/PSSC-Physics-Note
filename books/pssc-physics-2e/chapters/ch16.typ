@@ -204,7 +204,7 @@ We can get a little more information from our experiments with light if we retur
 Briefly then, from our discussion in this chapter, light can be described as waves of very small wavelengths.
 
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("16-1")[If a stick 10 cm long were placed horizontally in the ripple tank shown in Fig. 16-2, about how long would its shadow be? (Section 1.)]
 

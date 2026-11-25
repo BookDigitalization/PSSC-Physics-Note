@@ -357,7 +357,7 @@ While using the ripple tank you have undoubtedly seen waves hitting a reflecting
 
 // p.312
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("18-1")[In a ripple tank the size of a lake, with long waves on it, how would you search for nodal lines with a boat in the dark? (Section 1.)]
 

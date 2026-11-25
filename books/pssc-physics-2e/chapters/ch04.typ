@@ -177,6 +177,7 @@ $ I prop frac(1, A) $
 #grid(
   columns: (auto, 1fr, auto),
   column-gutter: 1em,
+  row-gutter: 1.4em,
   align: (left + horizon, center + horizon, right + horizon),
   [means], [$ frac(I', I) = frac(A, A') $], [(1)],
   [and that], [$ A prop d^2 $], [],
@@ -319,7 +320,7 @@ Even within our present technology our scaling arguments are important. If we de
 
 // p.52
 #sidebar[
-  *FOR HOME, DESK, AND LAB*
+  #block(sticky: true)[*FOR HOME, DESK, AND LAB*]
 
   #short-problem("4-1")[1\. If $W = k V$, what is the effect on $W$ of tripling $V$? (Section 1.)]
 
@@ -367,7 +368,7 @@ Even within our present technology our scaling arguments are important. If we de
 
   (One atmosphere is the pressure exerted by the air at sea level.)
 
-  #table(
+  #block(breakable: false)[#table(
     columns: (auto, auto, auto, auto),
     align: center,
     [TEMP. \ ($degree C.$)], [PRESSURE \ (_atmospheres_)], [TEMP. \ ($degree C.$)], [PRESSURE \ (_atmospheres_)],
@@ -378,7 +379,7 @@ Even within our present technology our scaling arguments are important. If we de
     [40], [$7.30 times 10^(-2)$], [110], [1.43],
     [50], [$1.22 times 10^(-1)$], [120], [1.96],
     [60], [$1.97 times 10^(-1)$], [130], [2.67],
-  )
+  )]
 
   (b) Notice that your graph does not present the data for low pressures clearly. Make a special plot for temperatures up to 60°. What do you observe?
 

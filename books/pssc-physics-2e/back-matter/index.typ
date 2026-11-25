@@ -6,6 +6,9 @@
 
 #heading(level: 1, numbering: none)[Index]
 
+#text(size: 8.5pt, style: "italic")[Digital edition note: page numbers in this Index refer to the pages of the original book, not of this digital edition.]
+
+
 #set text(size: 9pt)
 #set par(leading: 0.95em)
 

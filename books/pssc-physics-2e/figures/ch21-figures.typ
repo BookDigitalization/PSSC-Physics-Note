@@ -11,7 +11,7 @@
 
 // 沿圆弧逐字排布文字（原书雕刻体铭文、曲线标注）。items 里字符串按字符逐个上弧；
 // 其余 content 按默认权重 3 个字符位计，也可传 (content, 权重) 元组指定占位宽。
-#let arc-text(c, r, a0, a1, items) = {
+#let arc-text(c, r, a0, a1, items, size: fig-font-size) = {
   let ws = items.map(it => {
     if type(it) == str { calc.max(it.clusters().len(), 1) }
     else if type(it) == array { it.at(1) }
@@ -30,7 +30,7 @@
         if ch != " " {
           cetz.draw.content(
             (c.at(0) + r * calc.cos(a), c.at(1) + r * calc.sin(a)),
-            text(size: fig-font-size)[#ch],
+            text(size: size)[#ch],
             angle: a - 90deg,
           )
         }
@@ -409,34 +409,35 @@
   let c = (50, 50)
   let yb = body => box(fill: note-color, inset: (x: 1.5pt, y: 0.3pt), radius: 1.5pt)[#body]
 
-  for rr in (47, 40, 33, 26, 20, 14.5, 10) {
+  for rr in (47, 40, 33, 26.5, 21, 16.5, 11.7) {
     circle(c, radius: rr, stroke: fig-stroke, fill: none)
   }
 
   // 中心太阳 Sol（无放射线）
-  circle((50, 50), radius: 3, stroke: fig-stroke, fill: none)
-  circle((50, 50), radius: 0.9, stroke: none, fill: fig-ink)
-  lab((44.5, 44), [Sol.])
+  circle((50, 50), radius: 2.4, stroke: fig-stroke, fill: none)
+  circle((50, 50), radius: 0.8, stroke: none, fill: fig-ink)
+  lab((50, 45.6), [Sol.])
 
   // 地球圈顶部的小月亮轨道（Terra）
-  circle((50, 70), radius: 3.2, stroke: fig-stroke, fill: none)
-  circle((50, 70.6), radius: 1.2, stroke: none, fill: fig-ink)
-  circle((50.5, 70.8), radius: 0.95, stroke: none, fill: white)
-  lab((46.5, 65.6), [Terra])
+  circle((50, 71), radius: 3.2, stroke: fig-stroke, fill: none)
+  circle((50, 71.6), radius: 1.2, stroke: none, fill: fig-ink)
+  circle((50.5, 71.8), radius: 0.95, stroke: none, fill: white)
+  lab((46.5, 66.4), [Terra])
 
-  // 沿弧铭文
-  arc-text(c, 47, 150deg, 62deg, ("I. Stellarum fixarum sphaera immobilis.",))
-  arc-text(c, 40, 134deg, 70deg, ("II. Saturnus anno ", ($overline("xxx")$, 4), " revoluitur."))
-  arc-text(c, 33, 130deg, 74deg, ("III. Iovis ", ($overline("xii")$, 4), " annorum revolutio."))
+  // 沿弧铭文：半径取相邻两环之间的带中线；罗马数字上的横线逐字母加，避免弦向斜出
+  let ol(t, sz) = t.clusters().map(ch => ([#text(size: sz)[#math.overline(ch)]], 1))
+  arc-text(c, 43.5, 150deg, 62deg, ("I. Stellarum fixarum sphaera immobilis.",))
+  arc-text(c, 36.5, 140deg, 62deg, ("II. Saturnus anno ", ..ol("XXX", fig-font-size), " revoluitur."))
+  arc-text(c, 29.7, 145deg, 55deg, ("III. Iovis ", ..ol("XII", fig-font-size), " annorum revolutio."))
   // IIII 圈：扫描读作 bima（旧稿猜作 biennis，字形不符），见 REVISIONS 第十五节 Fig. 21-6
-  arc-text(c, 26, 130deg, 78deg, ("IIII. Martis bima revolutio.",))
-  arc-text(c, 20, 170deg, 118deg, ("V. Telluris",))
-  arc-text(c, 20, 76deg, 15deg, ("cum orbe Lunari",))
-  arc-text(c, 20, -5deg, -78deg, ("annua revolutio.",))
+  arc-text(c, 23.7, 175deg, 100deg, ("IIII. Martis bima revolutio.",))
+  arc-text(c, 19.2, 172deg, 121deg, ("V. Telluris",))
+  arc-text(c, 19.2, 70deg, 3deg, ("cum orbe Lunari",))
+  arc-text(c, 19.2, -8deg, -82deg, ("annua revolutio.",))
   // VI 圈：扫描清楚是 Venus（旧稿作 Veneris）；后半漫漶，据哥白尼原图标准铭文补全，见 REVISIONS
-  arc-text(c, 14.5, 166deg, -92deg, ("VI. Venus nono mense reducitur.",))
+  arc-text(c, 14.1, 165deg, -35deg, ("VI. Venus nono mense reducitur.",))
   // VII 圈：扫描清楚是 Mercurius … dierum（旧稿作 Mercurii … diebus reducitur）；末尾 spacio circuit 漫漶，据原图补全，见 REVISIONS
-  arc-text(c, 10, 170deg, -118deg, ("VII. Mercurius ", ($overline("lxxx")$, 4), " dierum spacio circuit."))
+  arc-text(c, 8.2, 170deg, -151deg, ("VII. Mercurius ", ..ol("LXXX", 0.8 * fig-font-size), " dierum spacio circuit."), size: 0.8 * fig-font-size)
 })
 
 // ---------------------------------------------------------------------------
@@ -811,7 +812,7 @@
 // 轨道）与外椭圆（火星轨道），F_e、F_M 指向太阳，R_1、R_2 为日行距离线，
 // 公式标注上下。
 // ---------------------------------------------------------------------------
-#let fig-21-14() = fig-canvas(100, 94.5, width: 75%, {
+#let fig-21-14() = fig-canvas(120, 94.5, width: 90%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   // 扫描像素坐标（550×520，y 向下）换算到画布
@@ -819,13 +820,13 @@
   let u = 100 / 550
   let hv = (end: ">", fill: fig-ink)
 
-  // 内椭圆（地球轨道）与外椭圆（火星轨道，右端越出图框，截断）
+  // 内椭圆（地球轨道）与外椭圆（火星轨道，闭合）
   line(
     ..curve-pts(a => tf(325 + 160 * calc.cos(a), 239 - 59 * calc.sin(a)), 0deg, 360deg, 72),
     stroke: fig-stroke,
   )
   line(
-    ..curve-pts(a => tf(325 + 280 * calc.cos(a), 258 - 122 * calc.sin(a)), 24deg, 336deg, 90),
+    ..curve-pts(a => tf(306 + 262 * calc.cos(a), 261 - 124 * calc.sin(a)), 0deg, 360deg, 96),
     stroke: fig-stroke,
   )
 

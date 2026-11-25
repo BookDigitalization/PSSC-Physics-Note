@@ -463,7 +463,7 @@ These experiments show that the earth is indeed a rotating frame of reference in
 
 // p.354
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("20-1")[If the gravitational force on an object is 49.0 newtons where the gravitational field is 9.80 nt/kg, what is the object's mass? (Section 1.)]
 

@@ -452,7 +452,7 @@
   cetz.draw.content(P(1035, 248), angle: -9deg, text(size: fig-font-size)[*beam deflected*])
   // 板端位移标注
   cetz.draw.line(P(562, 195), P(562, 214), stroke: fig-stroke, mark: (start: "|", end: "|", scale: 0.6))
-  lab(P(718, 128), [*distance beam*]); lab(P(718, 153), [*pushed sideways*])
+  lab(P(718, 108), [*distance beam*]); lab(P(718, 146), [*pushed sideways*])
   cetz.draw.bezier(P(630, 170), P(572, 204), P(618, 195), P(595, 203), stroke: fig-thin-stroke)
   // E 标注及引线
   lab(P(555, 283), [*E = 1000 newtons/coulomb*])

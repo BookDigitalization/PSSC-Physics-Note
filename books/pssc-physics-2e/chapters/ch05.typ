@@ -496,7 +496,7 @@ Although we have gone far in our study of motion, there are still questions we c
 // p.76：整页仅含 Fig. 5-35、Fig. 5-36、Fig. 5-37 三幅图及图题（For Problem 5 / 7 / 8），无正文；三图占位已置于对应习题之后。
 // p.77
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("5-2")[What is the displacement of a car which travels at a steady velocity of 40 mi/hr (a) for 3 hr, (b) for $1/2$ hr? (Section 2.)]
 

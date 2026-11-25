@@ -169,7 +169,7 @@ We have seen how the potential differences and the currents actually come into a
 #fig("29-16", fig-29-16())[I-V curve for the equivalent circuit element when the circuit elements of Fig. 29-13 are connected in series. It is obtained by adding the potential differences across the two circuit elements when the current has the same value through both. You can visualize this addition by looking at the picture from the left. There if you pick a given current, the potential difference needed to produce it in circuit element 1 is given by the distance along the $V$ axis to the dotted curve. The potential difference needed to produce this current in circuit element 2 is given by the distance along the $V$ axis to the dashed curve. The sum of these two potentials is the potential difference needed across the circuit elements in series to produce the same current.]
 // p.541 章末栏目：FOR HOME, DESK, AND LAB 从本页开始（习题 1–27 跨 p.541–545；p.542–545 页眉均为 FOR HOME, DESK, AND LAB，章末无独立 Problems 标题，习题全部并入本栏目）。
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("29-1")[What can you conclude about the field in a current-carrying wire from the fact that the current is always in the direction of the wire? (Section 1.)]
 

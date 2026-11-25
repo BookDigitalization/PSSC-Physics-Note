@@ -266,7 +266,7 @@ However, in most of the calculations of physics, the difference between past and
 There are many cases in physics, however, where time does seem to have an inevitable direction. If you think of the moving-picture analogy, you can certainly think of several things that would look pretty "wrong" if projected backward—a glass falling off the table and smashing on the floor, Mickey Mantle hitting a home run, a painter stirring red and white paint together, a house being blown down in a storm. These are all complicated situations, involving many parts, and when run backward in the projector they seem "wrong" primarily because they require too many chance coincidences. We will encounter more of these cases later in the book. But for now, we can at least say that the distinction between past and future seems to be extremely important in the description of complicated events.
 
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + Compare the apparent heights of columns 1, 2, and 3 in Fig. 2-8. What is the actual relationship of heights? Did you use a device to check up on your senses?
 

@@ -102,7 +102,7 @@ Light is not matter, but sometimes it issues from matter. It is something differ
 
 // p.185（章末栏目）
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + Analyze the series of decisions you make in discovering that your watch reads 37 minutes and 23 seconds past eleven o'clock. How will the set of decisions change if the watch is turned 90 degrees from its normal position? If you read the face in a mirror what decisions would you make?
 

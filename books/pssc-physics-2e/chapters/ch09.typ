@@ -238,7 +238,7 @@ The star cluster of Fig. 9-15 is another sort of gas without walls. Its "molecul
 
 // p.175
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + (a) Outline the atomic model of solids that was discussed briefly in the last chapter. \
     #h(1em)\(b) How is the volume of a solid related to the volumes of the individual atoms? For instance, is the volume of a solid about the same as the total volume of the individual atoms? Much greater? Much less? \

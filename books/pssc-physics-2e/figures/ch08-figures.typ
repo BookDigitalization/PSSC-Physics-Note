@@ -267,11 +267,11 @@
       }
     }
     line(p(0,16),p(16,8),p(56,28),p(56,64),p(32,64),close:true,stroke:dashy)
-    draw-vector(p(32,36),p(40,32),[$arrow(A)$],p(40,29))
-    draw-vector(p(32,36),p(32,44),[$arrow(B)$],p(35,43))
+    draw-vector(p(32,36),p(40,32),[$arrow(A)$],p(44,30))
+    draw-vector(p(32,36),p(32,44),[$arrow(B)$],p(29,42))
     content(p(0,78),text(size:fig-font-size)[#if fish { [(b)] } else { [(a)] }])
     if not fish {
-      for (x,y,lbl) in ((52,70,[edge 1]),(65,46,[edge 2]),(37,15,[edge 3]),(9,10,[edge 4]),(10,46,[edge 5])) {
+      for (x,y,lbl) in ((52,70,[edge 1]),(65,46,[edge 2]),(31,7,[edge 3]),(-8,16,[edge 4]),(10,46,[edge 5])) {
         content(p(x,y),box(fill: white, inset: 1pt, text(size:fig-font-size)[#lbl]))
       }
       // Top: 2A+B is horizontal.

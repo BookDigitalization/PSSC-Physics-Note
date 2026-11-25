@@ -345,7 +345,7 @@ In the next chapter, we shall look in more detail at energy flow and electric cu
 
 // p.524 章末栏目：FOR HOME, DESK, AND LAB 从本页右栏开始（习题 1–30 跨 p.524–527；p.525–527 页眉均为 FOR HOME, DESK, AND LAB，章末无独立 Problems 标题，习题全部并入本栏目）。
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("28-1")[Suppose we use two 90-volt batteries in the apparatus of Fig. 28-1, and use doubly charged ions: what energy will each ion have when it hits the negative plate? (Section 1.)]
 

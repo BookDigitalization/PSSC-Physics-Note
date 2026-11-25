@@ -61,5 +61,5 @@
 #include "/books/pssc-physics-2e/back-matter/answers.typ"
 
 // 书末 Appendix / Index / Answers 均已接入，一级标题不编号、照原书写全称。
-// 剩余事项：正文插图占位（#todofig）的后续插图批次；书末 4 幅无编号习题图（AN-1…AN-4）。
+// 状态（2026-11-25）：#todofig 占位已全部清零，书末 AN-1…AN-4 已重画；Part I–IV 复核与成书页面通读已完成，见 CHECKLIST.md。
 // ch34 p.660 空白、p.661 分隔页、p.662 空白，正文 p.638–659 已录完。

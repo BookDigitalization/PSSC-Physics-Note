@@ -10,7 +10,7 @@
 #heading(level: 1, numbering: none)[Answers to Short Problems]
 
 // p.679
-#heading(level: 2, numbering: none)[part 1, chapter 2]
+#heading(level: 2, numbering: none)[part I, chapter 2]
 
 5. The same event would be recorded with fewer pictures; between frames the bullet would move farther and the balloon would collapse more.
 
@@ -626,8 +626,7 @@ Angle of refraction = $angle 4$.
 
 22. $arrow(E) = 9 times 10^(-18)$ newton/elem. ch., pointing toward the object. $V = -5 times 10^(-18)$ joule/elem. ch.
 
-28. & = $1.9 times 10^(-18)$ joule/elem. ch. = 12 volts.
-// 原书此处符号为花体 E（形似 &），照录为 &；见 notes。
+28. $cal(E)$ = $1.9 times 10^(-18)$ joule/elem. ch. = 12 volts.
 
 29. $I = 5.00$ amp.
 
@@ -708,10 +707,9 @@ Angle of refraction = $angle 4$.
 
 10. At high speed, since the pulling force would have to be greater.
 
-11. & = $1 times 10^(-4)$ volt.
-// 原书符号为花体 E（形似 &），照录为 &；见 notes。
+11. $cal(E)$ = $1 times 10^(-4)$ volt.
 
-12. & = 0.5 volt.
+12. $cal(E)$ = 0.5 volt.
 
 18. No; the magnetic force on the charges in the moving loop, which is proportional to the speed of the loop, would increase until it exactly canceled the applied force, and the loop would then move with constant velocity.
 

@@ -430,7 +430,7 @@ Looking back at the contents of this and the previous chapters, you will realize
 
 // p.566 章末栏目：FOR HOME, DESK, AND LAB（习题 1–34 跨 p.566–570；p.567–570 页眉均为 FOR HOME, DESK, AND LAB，章末无独立 Problems 标题，习题全部并入本栏目）。
 #sidebar[
-  #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
+  #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]]
 
   + #short-problem("30-2")[If a long straight wire carrying a current were placed flat on a paper and iron filings were sprinkled on the paper, what would you expect the iron filings to do? (Section 2.)]
 
