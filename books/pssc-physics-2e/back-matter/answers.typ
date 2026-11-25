@@ -112,11 +112,11 @@
 
 18. If the motion is along a curved path, the _direction_ of the velocity changes, requiring that there be an acceleration.
 
+// p.680
 21. The swing will appear to be at rest.
 
 22. It appears to move away at constant velocity.
 
-// p.680
 #heading(level: 2, numbering: none)[chapter 7]
 
 1. $1 times 10^3 thin "kg"$.

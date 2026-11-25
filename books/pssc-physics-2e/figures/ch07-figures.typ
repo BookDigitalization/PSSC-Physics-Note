@@ -6,74 +6,8 @@
 #import "/common/series.typ": fig-canvas, fig-ink, fig-stroke, fig-thin-stroke, fig-font-size
 
 // ---------- Fig. 7-1b  Egyptian wooden balance with bronze weights (扫描 p.106) ----------
-// 横梁（略倾斜）、中央立柱与三角底座、两秤盘及三根悬绳；下方为青铜砝码：
-// 左下一枚卧兽形大砝码，其右一碗形砝码、数枚小兽形与零散小砝码。图内无文字标注。
-#let fig-7-1b() = fig-canvas(100, 72, {
-  import "@preview/cetz:0.4.2" as cetz
-  import cetz.draw: *
-  let hair = (paint: fig-ink, thickness: fig-thin-stroke)
-  let shade = fig-ink.lighten(86%)
-
-  // 椭圆辅助（两条三次贝塞尔半弧闭合）
-  let ell(cx, cy, rx, ry, fill: none) = {
-    let k = 0.5523
-    bezier((cx - rx, cy), (cx + rx, cy), (cx - rx, cy + ry * k), (cx + rx, cy + ry * k), stroke: hair, fill: fill)
-    bezier((cx + rx, cy), (cx - rx, cy), (cx + rx, cy - ry * k), (cx - rx, cy - ry * k), stroke: hair, fill: fill)
-  }
-  let blob(x, y, r) = circle((x, y), radius: r, fill: shade, stroke: hair)
-
-  // 外框
-  rect((1.5, 2), (98.5, 70), stroke: hair)
-
-  // 横梁（微倾，浅灰填充）
-  line((12, 53), (88, 50), (88, 48.8), (12, 51.8), close: true, fill: shade, stroke: fig-stroke)
-  circle((12, 52.4), radius: 0.8, fill: fig-ink, stroke: none)
-  circle((88, 49.4), radius: 0.8, fill: fig-ink, stroke: none)
-
-  // 中央立柱与三角底座
-  line((50, 50.5), (50, 22), stroke: fig-stroke)
-  line((43, 16), (57, 16), (50, 27), close: true, fill: shade, stroke: fig-stroke)
-  // 立柱顶端指针
-  line((50, 51), (50, 61), stroke: fig-stroke)
-  rect((49, 60), (51, 63), fill: none, stroke: fig-stroke)
-
-  // 左秤盘与三根悬绳
-  line((13.5, 52), (14.5, 25), stroke: hair)
-  line((13.5, 52), (20, 26), stroke: hair)
-  line((13.5, 52), (26, 25), stroke: hair)
-  ell(20, 23.5, 7.5, 2.2, fill: shade)
-
-  // 右秤盘（篮状）与三根悬绳
-  line((86.5, 49), (74, 23), stroke: hair)
-  line((86.5, 49), (81, 24), stroke: hair)
-  line((86.5, 49), (88, 23), stroke: hair)
-  ell(81, 21, 8.5, 3.2, fill: shade)
-  line((74, 20.5), (88, 20.5), stroke: hair)
-
-  // 砝码：左下卧兽（身体 + 头 + 四足）
-  ell(17, 8, 8.5, 3.2, fill: shade)
-  circle((8, 10), radius: 2.0, fill: shade, stroke: hair)
-  line((8.8, 8.5), (10, 6), stroke: hair)
-  line((13, 5.5), (13, 3), stroke: hair)
-  line((18, 5.2), (18, 3), stroke: hair)
-  line((22, 6), (22.5, 3.5), stroke: hair)
-  // 碗形砝码
-  ell(34, 7.5, 4, 1.4, fill: shade)
-  // 小兽形砝码
-  ell(47, 8, 3, 1.3, fill: shade)
-  circle((43.5, 8.8), radius: 1.1, fill: shade, stroke: hair)
-  ell(58, 8.5, 3.2, 1.4, fill: shade)
-  circle((54.5, 9.2), radius: 1.1, fill: shade, stroke: hair)
-  ell(69, 9, 3.5, 1.5, fill: shade)
-  circle((65.2, 9.8), radius: 1.2, fill: shade, stroke: hair)
-  // 零散小砝码
-  for p in ((36, 4, 1.0), (41, 4, 1.2), (46, 3.5, 0.9), (51, 4, 1.1), (56, 3.5, 0.9),
-            (61, 4, 1.2), (66, 3.5, 1.0), (71, 4, 1.3), (76, 4, 0.9), (81, 4, 1.1),
-            (86, 4, 1.0), (91, 4.5, 1.2), (44, 2, 0.8), (52, 2, 0.9), (60, 2, 0.8),
-            (68, 2, 0.9), (76, 2, 0.8), (84, 2, 0.9)) {
-    blob(p.at(0), p.at(1), p.at(2))
-  }
-})
+// 半色调照片式图像：从扫描页裁剪的灰度位图（figures/fig7-1b.png），图内无文字标注。
+#let fig-7-1b() = image("/books/pssc-physics-2e/figures/fig7-1b.png", width: 80%)
 
 // ---------- Fig. 7-7  Basic idea of spectroscopy (扫描 p.117) ----------
 // 左煤气灯火焰、上方 NEON 灯牌；左右两人各持 RYB 三色滤片屏观察光源；
@@ -177,55 +111,57 @@
 // ---------- Fig. 7-8  Using an LP record as a crude spectroscope (扫描 p.118) ----------
 // 左侧灯泡与开狭缝的竖直屏；中间转盘上的 LP 唱片；唱片反射出的扇形光束射入右侧人眼。
 // 图中无文字标注。
-#let fig-7-8() = fig-canvas(110, 60, {
+#let fig-7-8() = fig-canvas(76, 41, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   let hair = (paint: fig-ink, thickness: fig-thin-stroke)
-  let dash = (paint: fig-ink, thickness: fig-thin-stroke, dash: "dashed")
+  let dd = (paint: fig-ink, thickness: fig-thin-stroke, dash: "dash-dotted")
   let bg = fig-ink.lighten(94%)
-
-  rect((0, 0), (110, 60), fill: bg, stroke: none)
-
-  // 左：灯座与灯泡
-  rect((7, 13), (14, 31), fill: white, stroke: fig-stroke)
-  rect((8.5, 31), (12.5, 33), fill: white, stroke: fig-stroke)
-  circle((10.5, 35), radius: 2, fill: none, stroke: fig-stroke)
-  line((9.3, 35), (11.7, 35), stroke: hair)
-  line((10.5, 33.8), (10.5, 36.2), stroke: hair)
-
-  // 开狭缝的竖直屏（透视平行四边形）
-  line((17, 12), (28, 55), (35, 55), (24, 12), close: true, fill: white, stroke: fig-stroke)
-  line((25, 33), (30, 34.4), stroke: 1.4pt)
-  line((30, 34.4), (45, 25), stroke: dash)   // 入射光：灯->狭缝->唱片
-
-  // 转盘（正面 + 顶面）
-  rect((40, 6), (80, 16), fill: white, stroke: fig-stroke)
-  line((40, 16), (48, 24), (88, 24), (80, 16), close: true, fill: white, stroke: fig-stroke)
-  line((80, 6), (88, 14), (88, 24), (80, 16), close: true, fill: bg, stroke: fig-stroke)
-
-  // LP 唱片（椭圆 + 中心标签 + 主轴）
-  let cx = 64
-  let cy = 21
-  let k = 0.5523
-  bezier((cx - 17, cy), (cx + 17, cy), (cx - 17, cy + 6 * k), (cx + 17, cy + 6 * k), fill: none, stroke: fig-stroke)
-  bezier((cx + 17, cy), (cx - 17, cy), (cx + 17, cy - 6 * k), (cx - 17, cy - 6 * k), fill: none, stroke: fig-stroke)
-  bezier((cx - 4, cy), (cx + 4, cy), (cx - 4, cy + 1.5 * k), (cx + 4, cy + 1.5 * k), fill: none, stroke: hair)
-  bezier((cx + 4, cy), (cx - 4, cy), (cx + 4, cy - 1.5 * k), (cx - 4, cy - 1.5 * k), fill: none, stroke: hair)
-  circle((cx, cy), radius: 0.5, fill: fig-ink, stroke: none)
-
-  // 扇形反射光束射向人眼
-  for dy in (0, 1.6, 3.2, 4.8, 6.4, 8) {
-    line((80, 20), (98, 20 + dy), stroke: hair, mark: (end: ">"))
+  // 扫描裁图像素坐标 (x, y 向下) -> 画布坐标
+  let P(x, y) = (x / 10, 41 - y / 10)
+  let ell(cx, cy, rx, ry, fill: none, stroke: fig-stroke) = {
+    let k = 0.5523
+    bezier(P(cx - rx, cy), P(cx + rx, cy), P(cx - rx, cy - ry * k), P(cx + rx, cy - ry * k), stroke: stroke, fill: fill)
+    bezier(P(cx + rx, cy), P(cx - rx, cy), P(cx + rx, cy + ry * k), P(cx - rx, cy + ry * k), stroke: stroke, fill: fill)
   }
 
-  // 右：人眼侧脸轮廓（朝左）
-  line((98, 41), (95, 38), (94, 34), (95.5, 30), (94, 27), (97, 26), stroke: fig-stroke)
-  line((97, 26), (99, 23), (105, 22), stroke: fig-stroke)
-  circle((96, 33.5), radius: 0.7, fill: fig-ink, stroke: none)
-  circle((101, 30), radius: 1.8, fill: none, stroke: hair)
-  // 头发（短斜线）
-  for p in ((98, 43), (101, 43.5), (104, 43), (106, 41.5), (107.5, 39.5)) {
-    line(p, (p.at(0) - 1, p.at(1) - 1.6), stroke: hair)
+  rect((0, 0), (76, 41), fill: bg, stroke: none)
+
+  // 左：灯箱与灯泡（灯箱被屏遮住一部分）
+  line(P(42, 104), P(78, 104), P(78, 218), P(42, 218), close: true, fill: white, stroke: fig-stroke)
+  line(P(78, 104), P(95, 98), P(95, 222), P(78, 218), close: true, fill: white, stroke: fig-stroke)
+  circle(P(80, 90), radius: 0.7, fill: white, stroke: fig-stroke)
+  line(P(76, 99), P(84, 96), stroke: hair)
+
+  // 开狭缝的竖直屏（透视四边形）
+  line(P(95, 65), P(228, 52), P(228, 170), P(95, 262), close: true, fill: white, stroke: fig-stroke)
+  line(P(155, 138), P(183, 134), stroke: 1.6pt)
+  line(P(183, 134), P(262, 184), stroke: dd)
+
+  // 转盘（顶面 + 左右两侧面）
+  line(P(142, 205), P(225, 168), P(372, 190), P(292, 245), close: true, fill: white, stroke: fig-stroke)
+  line(P(142, 205), P(292, 245), P(292, 297), P(142, 258), close: true, fill: white, stroke: fig-stroke)
+  line(P(292, 245), P(372, 190), P(372, 240), P(292, 297), close: true, fill: bg, stroke: fig-stroke)
+
+  // LP 唱片（椭圆 + 中心标签）
+  ell(262, 195, 85, 30, fill: white)
+  ell(262, 187, 17, 7)
+  circle(P(262, 187), radius: 0.2, fill: fig-ink, stroke: none)
+
+  // 反射光束：四条点划线箭头射向人眼
+  for y in (176, 187, 198, 209) {
+    line(P(318, 196), P(548, y), stroke: dd, mark: (end: ">", fill: fig-ink))
   }
-  line((99, 23), (101, 14), (108, 12), stroke: fig-stroke)
+
+  // 右：人头侧影（朝左）与上身
+  line(P(702, 105), P(640, 105), P(600, 133), P(586, 152), P(580, 172), P(570, 196), P(566, 206), P(574, 213),
+       P(570, 226), P(580, 238), P(592, 262), stroke: fig-stroke)
+  line(P(702, 105), P(716, 150), P(712, 235), stroke: fig-stroke)
+  ell(640, 215, 8, 12, stroke: hair)
+  circle(P(584, 186), radius: 0.35, fill: fig-ink, stroke: none)
+  line(P(592, 262), P(612, 300), P(596, 345), P(588, 370), stroke: fig-stroke)
+  line(P(712, 235), P(704, 290), P(660, 330), P(622, 358), stroke: fig-stroke)
+  for p in ((640, 105), (660, 112), (680, 108)) {
+    line(P(..p), P(p.at(0) - 8, p.at(1) + 22), stroke: hair)
+  }
 })

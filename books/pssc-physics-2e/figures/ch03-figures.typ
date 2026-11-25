@@ -45,17 +45,18 @@
 })
 
 // ---- Fig. 3-2  base line / two directions  (扫描 p.25) ----
-// 竖直虚线 direction 1、斜虚线 direction 2、水平实线 base line，
-// 三顶点为 far object 与基线两端。
-#let fig-3-2() = fig-canvas(100, 80, {
+// 浅灰底板上：竖直虚线 direction 1、斜虚线 direction 2（文字沿斜线斜写）、水平实线 base line，
+// 三顶点为 far object 与基线两端。坐标取自 200 dpi 扫描（底板 625×455 px，1 单位 = 6.25 px）。
+#let fig-3-2() = fig-canvas(100, 73, width: 90%, {
   let trotate = rotate  // 捕获 Typst 原生 rotate（cetz.draw 里也有同名变换）
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   let dash = (paint: fig-ink, thickness: fig-stroke, dash: "dashed")
-  let apex = (30, 66)
-  let bl = (30, 16)
-  let br = (74, 16)
+  let apex = (35.2, 66.1)
+  let bl = (35.5, 10.9)
+  let br = (67.2, 10.9)
 
+  rect((0, 0), (100, 73), fill: rgb("#EEEEEE"), stroke: none)
   line(apex, bl, stroke: dash)
   line(apex, br, stroke: dash)
   line(bl, br, stroke: fig-stroke)
@@ -64,29 +65,28 @@
   circle(bl, radius: 1.0, fill: fig-ink)
   circle(br, radius: 1.0, fill: fig-ink)
 
-  content((52, 66), text(size: fig-font-size)[far object])
-  content((23, 41), trotate(90deg)[#text(size: fig-font-size)[direction 1]])
-  // direction 2 原书沿斜线斜写；为让 pdftotext 文本层可检索，改为水平排布（内容照录）
-  content((56, 44), text(size: fig-font-size)[direction 2])
-  content((52, 11), text(size: fig-font-size)[base line])
+  content((50.4, 67.2), text(size: fig-font-size)[far object])
+  content((30.4, 34.4), trotate(90deg)[#text(size: fig-font-size)[direction 1]])
+  content((58.2, 40.2), trotate(-60deg)[#text(size: fig-font-size)[direction 2]])
+  content((52, 7.2), text(size: fig-font-size)[base line])
 })
 
 // ---- Fig. 3-4  Finding the distance to a near star by geometry.  (扫描 p.26) ----
 // 两条「to far star」竖虚线（顶端箭头），near star 在左虚线上；
 // 大三角形：竖直边 d、水平基线 b、斜边；相机内相似小三角形：l、s；
 // 相机底片两端分别为 image of far star / image of near star。
-#let fig-3-4() = fig-canvas(100, 250, {
+#let fig-3-4() = fig-canvas(100, 220, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   let dash = (paint: fig-ink, thickness: fig-stroke, dash: "dashed")
   let hair = (paint: fig-ink, thickness: fig-thin-stroke)
 
   // 外围矩形边框
-  rect((2, 248), (98, 2), stroke: hair)
+  rect((2, 218), (98, 2), stroke: hair)
 
   // 左虚线上段（near star 以上）带向上箭头；右虚线整段带向上箭头
-  line((30, 180), (30, 246), stroke: dash, mark: (end: ">"))
-  line((72, 73), (72, 246), stroke: dash, mark: (end: ">"))
+  line((30, 180), (30, 216), stroke: dash, mark: (end: ">"))
+  line((72, 73), (72, 216), stroke: dash, mark: (end: ">"))
 
   // 大三角形：竖直边 d、斜边、水平基线 b
   line((30, 180), (30, 70), stroke: fig-stroke)
@@ -107,19 +107,19 @@
   circle((81, 29), radius: 1.0, fill: fig-ink)
 
   // 指示箭头（细线）
-  line((88, 82), (78.5, 73.5), stroke: hair, mark: (end: ">"))   // camera
+  bezier((88, 80), (78.5, 73.5), (88, 76), (83, 74), stroke: hair, mark: (end: ">"))   // camera
   line((42, 59), (52, 69), stroke: hair, mark: (end: ">"))        // base line
-  line((36, 40), (69.5, 48), stroke: hair, mark: (end: ">"))      // length of path
-  line((50, 16), (69.5, 28.5), stroke: hair, mark: (end: ">"))    // image of far star
-  line((86, 16), (81.5, 28.5), stroke: hair, mark: (end: ">"))    // image of near star
+  bezier((46, 40), (69.5, 48), (58, 40), (66, 44), stroke: hair, mark: (end: ">"))      // length of path
+  bezier((52, 16), (69.5, 28.5), (62, 18), (68, 24), stroke: hair, mark: (end: ">"))    // image of far star
+  bezier((86, 17), (81.5, 28.5), (86, 22), (84, 26), stroke: hair, mark: (end: ">"))    // image of near star
 
   // 图中文字（真文字）
-  content((22, 234), text(size: fig-font-size)[to])
-  content((22, 230), text(size: fig-font-size)[far])
-  content((22, 226), text(size: fig-font-size)[star])
-  content((78, 234), text(size: fig-font-size)[to])
-  content((78, 230), text(size: fig-font-size)[far])
-  content((78, 226), text(size: fig-font-size)[star])
+  content((22, 204), text(size: fig-font-size)[to])
+  content((22, 200), text(size: fig-font-size)[far])
+  content((22, 196), text(size: fig-font-size)[star])
+  content((78, 204), text(size: fig-font-size)[to])
+  content((78, 200), text(size: fig-font-size)[far])
+  content((78, 196), text(size: fig-font-size)[star])
 
   content((22, 181), text(size: fig-font-size)[near])
   content((22, 177), text(size: fig-font-size)[star])
@@ -135,14 +135,14 @@
   content((90, 84), text(size: fig-font-size)[camera])
   content((26, 42), text(size: fig-font-size)[length of path of])
   content((26, 38), text(size: fig-font-size)[light in camera])
-  content((74, 50), text(size: fig-font-size)[l])
+  content((74, 50), text(size: fig-font-size)[$ell$])
   content((75, 32), text(size: fig-font-size)[s])
 
   content((44, 14), text(size: fig-font-size)[image of])
   content((44, 10), text(size: fig-font-size)[far star])
   content((84, 14), text(size: fig-font-size)[image of])
   content((84, 10), text(size: fig-font-size)[near star])
-}, width: 60%)
+}, width: 46%)
 
 // ---- Fig. 3-10b  micrometer caliper  (扫描 p.30 右栏) ----
 // 横尺 10、20；圆盘下/左/上/右依次为 0、25、50、75。
@@ -262,7 +262,7 @@
 // (a) 扇形环：外弧刻度 0–10（刻度线朝外），内弧中部断开；指针（双线）自外弧约 3.1 处斜落至内缘，
 //     指针右侧小尺 0–6；黑点在指针左侧。(b) 剖开的圆筒：顶部竖线 0–8、右壁竖尺 0–9、
 //     活塞面上带 0–3 刻度的径向臂与黑点。
-#let fig-3-12() = fig-canvas(100, 160, {
+#let fig-3-12() = fig-canvas(100, 160, width: 42%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   let hair = (paint: fig-ink, thickness: fig-thin-stroke)
@@ -350,7 +350,7 @@
 // 扫描：单位方格只在手形轮廓之内（左缘、四指下方的 4 列×若干行），
 // 加密细网格（阴影）只在左缘一小块、右侧（第四指与掌右缘）和拇指内。
 // 坐标取自 200 dpi 裁剪图像素（y 向下），细网格按轮廓多边形求交裁剪，均为真线条。
-#let fig-3-13() = fig-canvas(100, 114, {
+#let fig-3-13() = fig-canvas(100, 114, width: 60%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   let hair = (paint: fig-ink, thickness: fig-thin-stroke)
@@ -451,43 +451,6 @@
 })
 
 // ---- Fig. 3-15  sight lines from a small boat  (扫描 p.38 左栏, For Problem 12) ----
-// 小艇俯视（船头朝右、船尾在左带舷外马达），观测者坐在船中偏上，船长在下方；
-// 四支箭头：观测者处左上 45°、垂直向上、右上 45° 三支视线，
-// 另有自船长位置沿船头方向（水平向右）一支。坐标按扫描裁剪图像素换算（y 取反）。
-#let fig-3-15() = fig-canvas(118, 50, {
-  import "@preview/cetz:0.4.2" as cetz
-  import cetz.draw: *
-  let hair = (paint: fig-ink, thickness: fig-thin-stroke)
-  let dot = (paint: fig-ink, thickness: fig-stroke)
-  let s = 118 / 891
-  let P(x, y) = (x * s, 49.5 - y * s)
-  let poly(..pts) = pts.pos().map(p => P(p.at(0), p.at(1)))
-
-  // 船体外形（船头在右端）
-  let hull = poly((168, 148), (300, 132), (450, 122), (540, 125), (610, 150),
-    (670, 185), (712, 225), (712, 235), (670, 285), (610, 325), (540, 345),
-    (450, 350), (300, 340), (172, 322))
-  line(..hull, close: true, stroke: dot)
-  // 内舷线
-  line(..poly((190, 160), (300, 148), (450, 138), (520, 140)), stroke: hair)
-  line(..poly((190, 312), (300, 328), (450, 336), (520, 332)), stroke: hair)
-  // 风挡
-  line(..poly((520, 145), (545, 175), (552, 240), (548, 300), (520, 335)), stroke: hair)
-  // 舷外马达（船尾）
-  rect(P(115, 222), P(215, 266), radius: 3, stroke: dot)
-  line(..poly((130, 244), (205, 244)), stroke: hair)
-  // 观测者（上方）：座椅与身体
-  line(..poly((420, 190), (445, 150), (475, 165), (460, 210)), close: true, stroke: hair)
-  circle(P(480, 170), radius: 15 * s, stroke: dot)
-  // 船长（下方）：座椅与身体
-  rect(P(420, 258), P(445, 308), stroke: hair)
-  circle(P(458, 284), radius: 14 * s, stroke: dot)
-  rect(P(492, 262), P(520, 300), stroke: hair)
-
-  // 四支箭头
-  let ar = fig-stroke
-  line(P(412, 145), P(345, 85), stroke: ar, mark: (end: ">"))   // 左上 45°
-  line(P(452, 135), P(452, 40), stroke: ar, mark: (end: ">"))   // 垂直向上
-  line(P(490, 160), P(570, 70), stroke: ar, mark: (end: ">"))   // 右上 45°
-  line(P(520, 280), P(860, 272), stroke: ar, mark: (end: ">"))  // 船长处沿船头方向
-})
+// 小艇俯视写实线条画（含船尾浪花、观测者与船长）+ 四支箭头：为保留细节，改用扫描裁剪的灰度位图
+// figures/fig3-15.png（印刷页 p.38，200 dpi，rect 140,1380,960,1700）。
+#let fig-3-15() = image("/books/pssc-physics-2e/figures/fig3-15.png", width: 100%)

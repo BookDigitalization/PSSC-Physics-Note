@@ -8,7 +8,7 @@
 // 三幅小图：观察者（侧面人头）手持带狭缝圆盘，透过狭缝看唱机转盘上的箭头。
 // 第 1、3 幅有虚线视线（狭缝转到眼前的一瞥），第 2 幅无视线；圆盘狭缝方位互换。
 // 图中无文字标注。
-#let fig-2-7() = fig-canvas(60, 108, width: 55%, {
+#let fig-2-7() = fig-canvas(60, 108, width: 38%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   let dash = (paint: fig-ink, thickness: fig-thin-stroke, dash: "dashed")
@@ -65,194 +65,200 @@
 })
 
 // ---- Fig. 2-8  For Problem 1（三柱视错觉图）(扫描 p.18) ----
-// 外框内约 7 条向右收敛的透视斜线；三根圆顶柱实际等高，仅由左至右竖向上移；数字为真文字。
-#let fig-2-8() = fig-canvas(100, 47, {
+// 外框内向右收敛的透视斜线（含上方两条自顶边出发的斜线、底部地面线）；三根圆端柱实际等高，
+// 由左至右竖向上移；数字 1、2、3 为真文字。坐标取自 200 dpi 扫描：1 单位 = 6.56 px。
+#let fig-2-8() = fig-canvas(100, 56, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  rect((3, 44), (97, 3), stroke: fig-stroke)
-
-  // 透视收敛线：左端间距大、右端间距小
-  for i in range(0, 7) {
-    let ly = 42 - i * 5.6
-    let ry = 26 - i * 3.0
-    line((4, ly), (96, ry), stroke: fig-thin-stroke)
+  rect((0, 0), (100, 56), stroke: fig-stroke)
+  let py = v => (365 - v) * 0.1524
+  let px = v => (v - 12) * 0.1524
+  // 自左边出发的斜线 (左端 py, 右端 py)
+  for (l, r) in ((8, 150), (85, 175), (150, 200), (212, 222), (277, 250)) {
+    line((0, py(l)), (100, py(r)), stroke: fig-thin-stroke)
   }
-  // 底部两条地面线
-  line((4, 8.4), (96, 8), stroke: fig-stroke)
-  line((4, 5), (96, 3.6), stroke: fig-stroke)
-
-  // 三根圆顶柱等高（23 个坐标单位），上下端一起平移，不改变第 1 题的测量判断。
-  let pillar = (x, base) => {
-    let top = base + 23
-    line(
-      (x - 2, base), (x - 2, top - 2), (x - 1.2, top), (x + 1.2, top),
-      (x + 2, top - 2), (x + 2, base),
-      close: true, fill: white, stroke: fig-stroke,
-    )
+  // 自顶边出发的两条斜线
+  line((px(240), 56), (100, py(100)), stroke: fig-thin-stroke)
+  line((px(420), 56), (100, py(70)), stroke: fig-thin-stroke)
+  // 底部地面线
+  line((0, py(335)), (100, py(278)), stroke: fig-stroke)
+  line((0, py(327)), (100, py(272)), stroke: fig-thin-stroke)
+  line((px(255), 0.5), (100, py(298)), stroke: fig-thin-stroke)
+  line((px(350), 0.5), (100, py(310)), stroke: fig-thin-stroke)
+  // 三根等高圆端柱
+  let pillar = (cx, top, bot) => {
+    rect((cx - 2, bot), (cx + 2, top), radius: 0.9, fill: white, stroke: fig-stroke)
   }
-  pillar(30, 4.5)
-  pillar(56, 6.8)
-  pillar(82, 9)
-
-  content((25.5, 9.7), text(size: fig-font-size)[1])
-  content((51.5, 12), text(size: fig-font-size)[2])
-  content((77.5, 14.2), text(size: fig-font-size)[3])
+  pillar(px(190), py(122), py(348))
+  pillar(px(365), py(98), py(325))
+  pillar(px(532), py(80), py(303))
+  content((px(158), py(297)), text(size: fig-font-size)[1])
+  content((px(338), py(282)), text(size: fig-font-size)[2])
+  content((px(510), py(270)), text(size: fig-font-size)[3])
 })
 
 // ---- Fig. 2-9  For Problem 14（落球计时装置）(扫描 p.19) ----
-// 铁架台 + 顶部试管夹、上下两片 masonite 圆盘（上盘带槽）、中央立柱、底部唱机转盘
-// 与复写纸／极坐标纸、胶带；图中所有英文标注均为真文字。
-#let fig-2-9() = fig-canvas(60, 104, width: 55%, {
+// 铁架台（环架）+ 试管夹、上盘（带槽）、中央立柱（顶端虚线小方块）、底盘（复写纸／极坐标纸
+// 盘，四处胶带，立柱旁有切口）、唱机转盘木箱；图中英文标注均为真文字。
+// 坐标取自 200 dpi 扫描裁图（宽 700 px，高 735 px，1 单位 = 7 px）。
+#let fig-2-9() = fig-canvas(100, 105, width: 66%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let dash = (paint: fig-ink, thickness: fig-thin-stroke, dash: "dashed")
-  rect((1, 103), (59, 1), stroke: fig-thin-stroke)
+  let X = v => v * 0.1429
+  let Y = v => (735 - v) * 0.1429
+  let P = (x, y) => (X(x), Y(y))
+  let t = (x, y, body) => content(P(x, y), anchor: "west", text(size: fig-font-size)[#body])
+  let tc = (x, y, body) => content(P(x, y), text(size: fig-font-size)[#body])
+  rect((0.4, 0.4), (99.6, 104.6), stroke: fig-thin-stroke)
 
-  // 木质底座（平行六面体）
-  line((8, 34), (40, 41), (53, 24), (21, 17), (8, 34), stroke: fig-stroke)
-  line((21, 17), (53, 24), (53, 17), (21, 10), (21, 17), stroke: fig-stroke)
-  line((8, 34), (21, 17), (21, 10), (8, 27), stroke: fig-thin-stroke)
-  // 唱机转盘（双层椭圆盘）
-  circle((30.5, 29), radius: (16, 7), stroke: fig-stroke)
-  circle((30.5, 29), radius: (15, 6), stroke: fig-thin-stroke)
-  circle((30.5, 29), radius: (12, 5.2), stroke: fig-thin-stroke)
-  // 复写纸黑块
-  line((19, 31.5), (24, 32), (23, 29.5), (18, 29), close: true, fill: fig-ink, stroke: none)
-  line((38, 28), (43, 28.5), (42, 25.5), (37, 25), close: true, fill: fig-ink, stroke: none)
+  // 木箱（平行六面体）
+  line(P(75, 497), P(480, 440), P(695, 570), P(330, 668), close: true, fill: white, stroke: fig-stroke)
+  line(P(75, 497), P(75, 605), P(330, 735), P(330, 668), stroke: fig-stroke)
+  line(P(330, 735), P(695, 595), P(695, 570), stroke: fig-stroke)
+
+  // 环架立柱
+  line(P(143, 70), P(143, 462), stroke: fig-stroke)
+  line(P(162, 70), P(162, 462), stroke: fig-stroke)
+  circle(P(152.5, 68), radius: (X(9.5), Y(0) - Y(5)), stroke: fig-stroke)
+
+  // 底盘与唱机转盘（多层椭圆）
+  circle(P(330, 490), radius: (X(152), Y(0) - Y(78)), fill: white, stroke: fig-stroke)
+  circle(P(330, 490), radius: (X(145), Y(0) - Y(72)), stroke: fig-thin-stroke)
+  circle(P(330, 490), radius: (X(135), Y(0) - Y(66)), stroke: fig-thin-stroke)
+  // 切口径线
+  line(P(345, 473), P(450, 482), stroke: fig-stroke)
+  line(P(345, 480), P(450, 489), stroke: fig-thin-stroke)
   // 胶带
-  line((15.5, 23.5), (19, 24.5), (18, 22), (14.5, 21), close: true, fill: fig-ink, stroke: none)
-  line((44, 24), (47, 23), (47.5, 25.5), (44.5, 26), close: true, fill: fig-ink, stroke: none)
+  for (x, y) in ((242, 432), (452, 468), (460, 497), (238, 530)) {
+    line(P(x - 14, y + 4), P(x + 12, y - 5), P(x + 14, y + 4), P(x - 12, y + 13), close: true, fill: fig-ink, stroke: none)
+  }
 
-  // 中央立柱（穿过两盘，顶端虚线表示切口）
-  rect((29, 29), (32, 72), fill: white, stroke: fig-stroke)
-  circle((30.5, 72), radius: (1.5, 0.8), stroke: dash)
-  line((29, 72), (29, 76), stroke: dash)
-  line((32, 72), (32, 76), stroke: dash)
-  line((29, 76), (32, 76), stroke: dash)
+  // 中央立柱
+  rect(P(298, 478), P(345, 245), fill: white, stroke: fig-stroke)
+  line(P(298, 230), P(298, 270), stroke: (paint: fig-ink, thickness: fig-thin-stroke, dash: "dashed"))
+  line(P(345, 230), P(345, 270), stroke: (paint: fig-ink, thickness: fig-thin-stroke, dash: "dashed"))
+  line(P(298, 230), P(345, 230), P(345, 245), stroke: (paint: fig-ink, thickness: fig-thin-stroke, dash: "dashed"))
+  // 上盘
+  circle(P(322, 237), radius: (X(152), Y(0) - Y(44)), fill: white, stroke: fig-stroke)
+  // 柱穿过上盘处遮挡补线
+  line(P(298, 258), P(298, 478), stroke: fig-stroke)
+  line(P(345, 258), P(345, 478), stroke: fig-stroke)
+  // 槽
+  rect(P(196, 266), P(272, 246), radius: X(10), fill: white, stroke: fig-stroke)
 
-  // 上 masonite 圆盘与狭缝
-  circle((30.5, 72), radius: (17, 6), stroke: fig-stroke)
-  circle((20, 71), radius: (3, 0.8), fill: white, stroke: fig-stroke)
+  // 试管夹：夹头 + 蝶形螺丝 + 斜管
+  circle(P(155, 150), radius: X(11), fill: white, stroke: fig-stroke)
+  line(P(130, 140), P(147, 150), stroke: fig-stroke)
+  line(P(130, 160), P(147, 152), stroke: fig-stroke)
+  line(P(180, 150), P(248, 170), P(240, 188), P(172, 166), close: true, fill: white, stroke: fig-stroke)
+  circle(P(244, 180), radius: (X(11), Y(0) - Y(8)), fill: white, stroke: fig-stroke)
 
-  // 铁架台立柱 + 试管夹 + 夹住的小管
-  line((10, 34), (10, 88), stroke: fig-stroke)
-  circle((10, 86), radius: 1.2, fill: white, stroke: fig-stroke)
-  line((8.5, 88), (11.5, 88), stroke: fig-thin-stroke)
-  line((10, 86), (28, 86), stroke: fig-stroke)
-  rect((28, 82), (30, 88), fill: white, stroke: fig-stroke)
-  line((28, 86), (26, 85), stroke: fig-thin-stroke)
-
-  // 标注（真文字）+ 细引线
-  line((35, 89), (30, 87), stroke: fig-thin-stroke, mark: (end: ">"))
-  content((38, 98), text(size: fig-font-size)[tube clamp])
-  content((38, 95), text(size: fig-font-size)[to drop ball])
-  content((38, 92), text(size: fig-font-size)[through slot])
-
-  line((12, 64), (10, 64), stroke: fig-thin-stroke, mark: (end: ">"))
-  content((2.5, 66), text(size: fig-font-size)[ring])
-  content((2.5, 63), text(size: fig-font-size)[stand])
-
-  line((16, 73), (19, 72), stroke: fig-thin-stroke, mark: (end: ">"))
-  content((13, 78), text(size: fig-font-size)[slot])
-
-  line((14, 45), (24, 31), stroke: fig-thin-stroke, mark: (end: ">"))
-  content((2.5, 54), text(size: fig-font-size)[disc of])
-  content((2.5, 51), text(size: fig-font-size)[carbon])
-  content((2.5, 48), text(size: fig-font-size)[paper over])
-  content((2.5, 45), text(size: fig-font-size)[disc of polar])
-  content((2.5, 42), text(size: fig-font-size)[coordinate])
-  content((2.5, 39), text(size: fig-font-size)[paper])
-
-  line((41, 66), (43, 73), stroke: fig-thin-stroke, mark: (end: ">"))
-  content((41, 63), text(size: fig-font-size)[masonite discs])
-  content((41, 60), text(size: fig-font-size)[fastened to two])
-  content((41, 57), text(size: fig-font-size)[ends of wood block])
-  content((41, 54), text(size: fig-font-size)[6 inches between])
-  content((41, 51), text(size: fig-font-size)[top of discs])
-
-  line((25, 8), (29, 29), stroke: fig-thin-stroke, mark: (end: ">"))
-  content((20, 7), text(size: fig-font-size)[cut to get disc])
-  content((20, 4), text(size: fig-font-size)[around post])
-
-  line((47, 18), (46, 24), stroke: fig-thin-stroke, mark: (end: ">"))
-  content((49, 14), text(size: fig-font-size)[tape])
-
-  line((14, 8), (19, 16), stroke: fig-thin-stroke, mark: (end: ">"))
-  content((3, 8), text(size: fig-font-size)[phonograph])
-  content((3, 5), text(size: fig-font-size)[turntable])
+  // 标注
+  tc(268, 107, [tube clamp])
+  tc(268, 126, [to drop ball])
+  tc(268, 145, [through slot])
+  line(P(205, 150), P(190, 156), stroke: fig-thin-stroke, mark: (end: ">"))
+  tc(252, 224, [slot])
+  tc(113, 273, [ring])
+  tc(113, 293, [stand])
+  t(198, 320, [disc of])
+  t(198, 341, [carbon])
+  t(198, 361, [paper over])
+  t(198, 382, [disc of polar])
+  t(198, 402, [coordinate])
+  t(198, 422, [paper])
+  line(P(256, 440), P(288, 478), stroke: fig-thin-stroke, mark: (end: ">"))
+  t(414, 300, [masonite discs])
+  t(414, 320, [fastened to two])
+  t(414, 340, [ends of wood block])
+  t(414, 358, [6 inches between])
+  t(414, 376, [top of discs])
+  line(P(414, 288), P(382, 256), stroke: fig-thin-stroke, mark: (end: ">"))
+  line(P(414, 408), P(394, 420), stroke: fig-thin-stroke, mark: (end: ">"))
+  t(282, 497, [cut to get disc])
+  t(282, 517, [around post])
+  line(P(412, 500), P(452, 484), stroke: fig-thin-stroke, mark: (end: ">"))
+  t(494, 508, [tape])
+  line(P(492, 502), P(474, 492), stroke: fig-thin-stroke, mark: (end: ">"))
+  t(98, 622, [phonograph])
+  t(98, 643, [turntable])
+  line(P(185, 620), P(215, 600), P(250, 563), stroke: fig-thin-stroke, mark: (end: ">"))
 })
 
 // ---- Fig. 2-10  For Problem 18（光源／狭缝／转盘／屏）(扫描 p.20) ----
-// 筒状光源 → 竖直狭缝板 → 四象限（两黑两斜线）旋转塑料圆盘 → 屏；标注为真文字。
+// 筒状光源 → 带竖直狭缝的椭圆板 → 一束平行光穿过四象限（两黑两斜线）倾斜椭圆圆盘 → 屏；
+// 外加边框与顺时针转动弧箭头；标注（light source / slot / plastic disc / screen）为真文字，无引线。
+// 坐标取自 200 dpi 扫描裁图（框 635×420 px，1 单位 = 6.35 px）。
 #let fig-2-10() = fig-canvas(100, 66, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  let X = v => (v - 5) * 0.1575
+  let Y = v => (425 - v) * 0.1575
+  let P = (x, y) => (X(x), Y(y))
+  let rad = v => v * 0.1575
+  let tc = (x, y, body) => content(P(x, y), text(size: fig-font-size)[#body])
+  rect(P(5, 5), P(640, 425), stroke: fig-stroke)
 
-  // 屏（先画，圆盘叠在其前）
-  line((82, 60), (98, 58), (98, 18), (82, 16), close: true, fill: white, stroke: fig-stroke)
+  // 屏
+  line(P(410, 28), P(615, 55), P(612, 303), P(410, 272), close: true, fill: white, stroke: fig-stroke)
+
+  // 光束（平行细线，自狭缝穿过圆盘射向屏）
+  for i in range(0, 10) {
+    line(P(195, 192 + i * 5.5), P(510, 148 + i * 3.4), stroke: fig-thin-stroke)
+  }
+
+  // 带狭缝的椭圆板
+  circle(P(190, 218), radius: (rad(60), rad(78)), fill: white, stroke: fig-stroke)
+  for i in range(0, 9) {
+    line(P(190, 192 + i * 7), P(197, 192 + i * 7), stroke: fig-thin-stroke)
+  }
+  circle(P(193, 220), radius: (rad(5.5), rad(30)), stroke: fig-stroke)
 
   // 筒状光源
-  circle((11, 40), radius: (3, 6), fill: white, stroke: fig-stroke)
-  line((11, 46), (25, 44), stroke: fig-stroke)
-  line((11, 34), (25, 36), stroke: fig-stroke)
-  circle((25, 40), radius: (1.8, 4), fill: white, stroke: fig-stroke)
-  line((14, 40), (16, 38.5), (18, 41), (20, 38.5), (22, 40.5), stroke: fig-thin-stroke)
+  line(P(50, 202), P(135, 205), stroke: fig-stroke)
+  line(P(50, 268), P(135, 266), stroke: fig-stroke)
+  circle(P(50, 235), radius: (rad(17), rad(33)), fill: white, stroke: fig-stroke)
+  circle(P(135, 235), radius: (rad(13), rad(33)), stroke: fig-stroke)
+  circle(P(122, 233), radius: (rad(14), rad(37)), stroke: fig-stroke)
 
-  // 光束（平行细线）：光源→狭缝、狭缝→圆盘、圆盘→屏
-  for yy in (37, 38.4, 39.8, 41.2, 42.6) {
-    line((26, yy), (30, yy), stroke: fig-thin-stroke)
-    line((40, yy), (51, yy), stroke: fig-thin-stroke)
-    line((78, yy), (82, yy), stroke: fig-thin-stroke)
+  // 圆盘：椭圆，四象限（左上、右下黑；右上、左下斜线）
+  let C = (385, 262)
+  let rx = 98
+  let ry = 138
+  let rot = 6deg
+  let pt = (a, k: 1) => {
+    let ex = k * rx * calc.cos(a)
+    let ey = k * ry * calc.sin(a)
+    P(C.at(0) + ex * calc.cos(rot) - ey * calc.sin(rot), C.at(1) - (ex * calc.sin(rot) + ey * calc.cos(rot)))
   }
+  let wedge = (a0, a1, fillc) => {
+    let pts = (P(C.at(0), C.at(1)),)
+    for a in range(a0, a1 + 1, step: 5) { pts.push(pt(a * 1deg)) }
+    line(..pts, close: true, fill: fillc, stroke: none)
+  }
+  wedge(90, 180, fig-ink)
+  wedge(270, 360, fig-ink)
+  wedge(0, 90, fig-ink.lighten(90%))
+  wedge(180, 270, fig-ink.lighten(90%))
+  // 斜线纹理（仅两个浅色扇区）
+  for k in (0.25, 0.4, 0.55, 0.7, 0.85) {
+    line(pt(25deg, k: k), pt(65deg, k: k), stroke: fig-thin-stroke)
+    line(pt(205deg, k: k), pt(245deg, k: k), stroke: fig-thin-stroke)
+  }
+  line(pt(90deg), pt(270deg), stroke: fig-thin-stroke)
+  line(pt(0deg), pt(180deg), stroke: fig-thin-stroke)
+  let pts = ()
+  for a in range(0, 361, step: 5) { pts.push(pt(a * 1deg)) }
+  line(..pts, close: true, stroke: fig-stroke)
+  circle(P(380, 263), radius: rad(5), fill: white, stroke: fig-stroke)
 
-  // 狭缝板（椭圆盘 + 中央窄缝）
-  circle((35, 40), radius: (6, 12), fill: white, stroke: fig-stroke)
-  rect((34, 36), (36, 44), fill: fig-ink, stroke: none)
+  // 顺时针转动弧箭头
+  bezier(P(310, 150), P(345, 112), P(318, 128), P(330, 118), stroke: fig-stroke, mark: (end: ">"))
+  bezier(P(480, 392), P(425, 408), P(465, 402), P(445, 408), stroke: fig-stroke, mark: (end: ">"))
 
-  // 旋转塑料圆盘：四象限，两黑两斜线
-  circle((64, 32), radius: 14, fill: white, stroke: fig-stroke)
-  let wedge = (a0, a1, shade) => {
-    let pts = ((64, 32),)
-    for a in range(a0, a1 + 1, step: 10) {
-      pts.push((64 + 14 * calc.cos(a * 1deg), 32 + 14 * calc.sin(a * 1deg)))
-    }
-    pts.push((64 + 14 * calc.cos(a1 * 1deg), 32 + 14 * calc.sin(a1 * 1deg)))
-    line(..pts, close: true, fill: shade, stroke: none)
-  }
-  wedge(90, 180, fig-ink)                    // 左上黑扇区
-  wedge(270, 360, fig-ink)                   // 右下黑扇区
-  wedge(0, 90, fig-ink.lighten(88%))         // 右上斜线扇区（浅底）
-  wedge(180, 270, fig-ink.lighten(88%))      // 左下斜线扇区（浅底）
-  // 斜线纹理
-  for a in range(10, 90, step: 14) {
-    line(
-      (64 + 3 * calc.cos(a * 1deg), 32 + 3 * calc.sin(a * 1deg)),
-      (64 + 13 * calc.cos(a * 1deg), 32 + 13 * calc.sin(a * 1deg)),
-      stroke: fig-thin-stroke,
-    )
-  }
-  for a in range(190, 270, step: 14) {
-    line(
-      (64 + 3 * calc.cos(a * 1deg), 32 + 3 * calc.sin(a * 1deg)),
-      (64 + 13 * calc.cos(a * 1deg), 32 + 13 * calc.sin(a * 1deg)),
-      stroke: fig-thin-stroke,
-    )
-  }
-  // 分界半径与中心轴孔
-  line((64, 46), (64, 18), stroke: fig-thin-stroke)
-  line((50, 32), (78, 32), stroke: fig-thin-stroke)
-  circle((64, 32), radius: 1.2, fill: white, stroke: fig-stroke)
-  // 顺时针转动箭头
-  line((54, 45), (62, 47.5), (70, 46), stroke: fig-stroke, mark: (end: ">"))
-  line((74, 19), (66, 16.5), (58, 18), stroke: fig-stroke, mark: (end: ">"))
-
-  // 标注（真文字）+ 引线
-  line((12, 48), (11, 46), stroke: fig-thin-stroke, mark: (end: ">"))
-  content((10, 55), text(size: fig-font-size)[light source])
-  line((33, 27), (35, 28), stroke: fig-thin-stroke, mark: (end: ">"))
-  content((31, 24), text(size: fig-font-size)[slit])
-  line((58, 15), (62, 20), stroke: fig-thin-stroke, mark: (end: ">"))
-  content((51, 11), text(size: fig-font-size)[plastic disc])
-  line((88, 16), (90, 18), stroke: fig-thin-stroke, mark: (end: ">"))
-  content((89, 11), text(size: fig-font-size)[screen])
+  tc(78, 188, [light source])
+  tc(188, 318, [slot])
+  tc(293, 368, [plastic disc])
+  tc(558, 330, [screen])
 })
+

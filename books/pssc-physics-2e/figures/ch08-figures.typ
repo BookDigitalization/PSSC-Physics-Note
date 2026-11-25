@@ -16,38 +16,56 @@
 // 一部分打到右侧 Screen；显微镜从右侧观察屏；chamber 下方接真空泵。
 // 图中文字：Source / Screen / Microscope / To Vacuum Pump。
 // ---------------------------------------------------------------------------
-#let fig-8-4() = fig-canvas(100, 60, {
+#let fig-8-4() = fig-canvas(63, 42, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描裁图像素坐标 (x, y 向下) -> 画布坐标
+  let P(x, y) = (x / 10, 42 - y / 10)
+  let bold(t) = text(size: fig-font-size, weight: "bold")[#t]
+  let dd = (paint: fig-ink, thickness: fig-thin-stroke, dash: "dash-dotted")
+  let ds = (paint: fig-ink, thickness: fig-thin-stroke, dash: "dashed")
+  let ell(cx, cy, rx, ry, fill: none) = {
+    let k = 0.5523
+    bezier(P(cx - rx, cy), P(cx + rx, cy), P(cx - rx, cy - ry * k), P(cx + rx, cy - ry * k), stroke: fig-stroke, fill: fill)
+    bezier(P(cx + rx, cy), P(cx - rx, cy), P(cx + rx, cy + ry * k), P(cx - rx, cy + ry * k), stroke: fig-stroke, fill: fill)
+  }
 
   // 双层壁真空室
-  rect((9, 20), (60, 48), stroke: fig-stroke, fill: none)
-  rect((10.6, 21.6), (58.4, 46.4), stroke: fig-thin-stroke, fill: none)
+  rect(P(38, 25), P(412, 215), stroke: fig-stroke, fill: none)
+  rect(P(46, 33), P(404, 207), stroke: fig-thin-stroke, fill: none)
+  // 源的支杆（从左壁伸入）
+  rect(P(46, 117), P(140, 123), stroke: fig-stroke, fill: none)
 
-  // 源与发散粒子射线
-  circle((17, 34), radius: 1.7, fill: fig-ink, stroke: none)
-  for yy in (23, 27, 31, 37, 43, 46) {
-    line((18.4, 34), (55, yy), stroke: fig-thin-stroke, mark: (end: ">"))
+  // 向各方向射出的粒子线（虚线／点划线／实线）
+  let o = (143, 120)
+  for (e, st) in (((228, 42), ds), ((325, 60), dd), ((268, 78), fig-thin-stroke), ((392, 120), dd),
+                  ((262, 140), fig-thin-stroke), ((345, 160), dd), ((268, 188), ds), ((196, 198), ds),
+                  ((100, 208), ds), ((123, 84), ds), ((250, 100), fig-thin-stroke)) {
+    line(P(..o), P(..e), stroke: st)
   }
-  // 荧光屏
-  line((55, 22), (55, 45), stroke: fig-stroke)
+  // 荧光屏与显微镜
+  rect(P(404, 102), P(417, 130), stroke: fig-stroke, fill: none)
+  rect(P(417, 95), P(505, 145), stroke: fig-stroke, fill: none)
+  ell(440, 120, 8, 20)
+  rect(P(487, 102), P(497, 138), stroke: fig-thin-stroke, fill: none)
+  // 眼
+  ell(545, 115, 14, 22)
+  circle(P(545, 112), radius: 0.35, fill: fig-ink, stroke: none)
+  for (a, b) in (((525, 85), (548, 98)), ((545, 82), (565, 98)), ((560, 125), (590, 120)), ((528, 150), (580, 130))) {
+    line(P(..a), P(..b), stroke: fig-thin-stroke)
+  }
 
-  content((17, 39), text(size: fig-font-size)[Source])
-  content((49, 41), text(size: fig-font-size)[Screen])
+  // 真空泵接口与烧瓶
+  line(P(262, 215), P(262, 232), stroke: fig-stroke)
+  line(P(250, 232), P(285, 232), P(280, 278), P(254, 278), close: true, stroke: fig-stroke, fill: none)
+  line(P(268, 285), P(268, 320), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
 
-  // 显微镜（镜筒 + 目镜）
-  line((55, 34), (63, 34), stroke: fig-stroke)
-  rect((63, 30.5), (79, 37.5), stroke: fig-stroke, fill: none)
-  line((79, 34), (87, 34), stroke: fig-stroke)
-  circle((90, 34), radius: 3.6, stroke: fig-stroke, fill: none)
-  line((93.6, 34), (98, 34), stroke: fig-stroke)
-  content((71, 43), text(size: fig-font-size)[Microscope])
-
-  // 真空泵与连接管
-  line((32, 20), (32, 12), stroke: fig-stroke)
-  rect((26, 6), (38, 12), stroke: fig-stroke, fill: none)
-  line((32, 6), (32, 3), stroke: fig-stroke)
-  content((32, 1), text(size: fig-font-size)[To Vacuum Pump])
+  content(P(118, 62), bold[Source])
+  line(P(138, 75), P(143, 110), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
+  content(P(375, 82), bold[Screen])
+  content(P(495, 45), bold[Microscope])
+  line(P(470, 58), P(466, 90), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
+  content(P(270, 345), bold[To Vacuum Pump])
 })
 
 // ---------------------------------------------------------------------------
@@ -58,8 +76,8 @@
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  line((16, 8), (16, 54), stroke: fig-stroke, mark: (end: ">"))
-  line((16, 8), (96, 8), stroke: fig-stroke, mark: (end: ">"))
+  line((16, 8), (16, 54), stroke: fig-stroke)
+  line((16, 8), (96, 8), stroke: fig-stroke)
 
   // 网格（原图为浅灰方格纸）
   for v in (0, 20, 40, 60, 80, 100) {
@@ -80,7 +98,7 @@
   line(..range(0, 701, step: 5).map(t => (
     16 + t * 0.111,
     8 + 46 * calc.pow(2, -t / 138),
-  )), stroke: fig-stroke)
+  )), stroke: (paint: fig-ink, thickness: 2 * fig-stroke))
 })
 
 // ---------------------------------------------------------------------------
@@ -88,7 +106,7 @@
 // 组名 Sample / Binary / Ternary / Quaternary / Quinquenary & Senary / Septenary。
 // 每个元素与化合物的符号和组合均逐项依 p.135 扫描，不循环替代。
 // ---------------------------------------------------------------------------
-#let fig-8-7() = fig-canvas(100, 180, {
+#let fig-8-7() = fig-canvas(100, 180, width: 38%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   let sym = (x, y, k) => {
@@ -166,78 +184,56 @@
 // 左框（分两格）黑白成对双原子分子；箭头；右两框白球对 / 黑球对，中间加号。
 // 文字：Hydrochloric acid vapor / Hydrogen / Chlorine。
 // ---------------------------------------------------------------------------
-#let fig-8-8() = fig-canvas(120, 42, {
+#let fig-8-8() = fig-canvas(157, 36, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描裁图像素坐标 (x, y 向下) -> 画布坐标
+  let P(x, y) = (x / 10, 36 - y / 10)
+  let lab(x, t) = content(P(x, 45), text(size: fig-font-size, weight: "bold")[#t])
+  let white-ball(p) = circle(P(..p), radius: 1.05, stroke: fig-stroke, fill: white)
+  let black-ball(p) = circle(P(..p), radius: 1.05, stroke: fig-stroke, fill: fig-ink)
 
-  // HCl 蒸气：一个框分两格
-  rect((5, 8), (45, 31), stroke: fig-stroke, fill: none)
-  line((25, 8), (25, 31), stroke: fig-stroke)
-  content((25, 35), text(size: fig-font-size)[Hydrochloric acid vapor])
-
-  let hcl-pairs = (((11, 26), (14, 25)), ((18, 22), (21, 21)),
-                   ((10, 17), (13, 16)), ((19, 13), (22, 12)),
-                   ((14, 11), (17, 10)), ((8, 21), (11, 20)),
-                   ((29, 26), (32, 25)), ((36, 23), (39, 22)),
-                   ((28, 18), (31, 17)), ((37, 16), (40, 15)),
-                   ((30, 12), (33, 11)), ((38, 10), (41, 9)))
-  for (pa, pb) in hcl-pairs {
-    circle(pa, radius: 1.2, stroke: fig-thin-stroke, fill: white)
-    circle(pb, radius: 1.2, stroke: none, fill: fig-ink)
+  // HCl 蒸气：一个框分两格，16 个 HCl 分子（白球 H + 黑球 Cl 相接）
+  rect(P(150, 77), P(622, 312), stroke: fig-stroke, fill: none)
+  line(P(386, 77), P(386, 312), stroke: fig-stroke)
+  lab(385, [Hydrochloric acid vapor])
+  let hcl = (((176, 100), (198, 102)), ((290, 103), (268, 113)), ((328, 132), (348, 146)), ((220, 172), (198, 172)),
+             ((266, 192), (265, 172)), ((215, 232), (238, 232)), ((350, 228), (328, 226)), ((275, 258), (262, 272)),
+             ((467, 100), (488, 100)), ((422, 135), (420, 157)), ((570, 115), (548, 128)), ((483, 182), (502, 163)),
+             ((460, 225), (483, 225)), ((572, 196), (552, 213)), ((535, 257), (528, 278)), ((428, 282), (412, 267)))
+  for (w, b) in hcl {
+    black-ball(b)
+    white-ball(w)
   }
 
-  // 箭头
-  line((48, 19), (58, 19), stroke: fig-stroke, mark: (end: ">"))
+  // 灰色箭头与加号
+  line(P(690, 195), P(775, 193), stroke: (paint: fig-ink.lighten(65%), thickness: 1.6pt), mark: (end: ">", fill: fig-ink.lighten(65%)))
+  line(P(1145, 193), P(1167, 193), stroke: (paint: fig-ink.lighten(65%), thickness: 1pt))
+  line(P(1156, 182), P(1156, 204), stroke: (paint: fig-ink.lighten(65%), thickness: 1pt))
 
-  // Hydrogen：白球成对
-  rect((60, 8), (83, 31), stroke: fig-stroke, fill: none)
-  content((71.5, 35), text(size: fig-font-size)[Hydrogen])
-  let h2-pairs = (((64, 26), (67, 26)), ((75, 25), (78, 25)),
-                  ((69, 21), (72, 21)), ((64, 17), (67, 17)),
-                  ((75, 15), (78, 15)), ((69, 11), (72, 11)))
-  for (pa, pb) in h2-pairs {
-    circle(pa, radius: 1.2, stroke: fig-thin-stroke, fill: white)
-    circle(pb, radius: 1.2, stroke: fig-thin-stroke, fill: white)
+  // Hydrogen：8 个 H2 分子（白球成对）
+  rect(P(848, 77), P(1052, 312), stroke: fig-stroke, fill: none)
+  lab(950, [Hydrogen])
+  for (a, b) in (((874, 105), (896, 108)), ((955, 98), (970, 117)), ((1035, 138), (1035, 160)), ((935, 155), (937, 180)),
+                 ((885, 210), (898, 228)), ((972, 210), (995, 213)), ((916, 268), (937, 270)), ((1045, 248), (1032, 262))) {
+    white-ball(a)
+    white-ball(b)
   }
-  content((88, 19), text(size: 11pt)[$+$])
 
-  // Chlorine：黑球成对
-  rect((93, 8), (118, 31), stroke: fig-stroke, fill: none)
-  content((105.5, 35), text(size: fig-font-size)[Chlorine])
-  let cl-pairs = (((97, 26), (100, 26)), ((108, 25), (111, 25)),
-                  ((102, 21), (105, 21)), ((97, 17), (100, 17)),
-                  ((108, 15), (111, 15)), ((102, 11), (105, 11)))
-  for (pa, pb) in cl-pairs {
-    circle(pa, radius: 1.2, stroke: none, fill: fig-ink)
-    circle(pb, radius: 1.2, stroke: none, fill: fig-ink)
+  // Chlorine：8 个 Cl2 分子（黑球成对）
+  rect(P(1240, 77), P(1445, 312), stroke: fig-stroke, fill: none)
+  lab(1385, [Chlorine])
+  for (a, b) in (((1265, 122), (1282, 138)), ((1352, 104), (1375, 105)), ((1382, 153), (1400, 168)), ((1320, 190), (1340, 194)),
+                 ((1272, 238), (1278, 260)), ((1342, 250), (1365, 255)), ((1412, 218), (1405, 240)), ((1418, 272), (1437, 288))) {
+    black-ball(a)
+    black-ball(b)
   }
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 8-15 (p.148): two blocks across for every one-block rise.
-#let fig-8-15() = fig-canvas(100, 140, {
-  import "@preview/cetz:0.4.2" as cetz
-  import cetz.draw: *
-  let p = (x,y,z) => (50 + 2.5*x - 2.5*y, 5 + 1.2*x + 1.2*y + 8*z)
-  for z in range(8) {
-    let n = 16-2*z
-    for i in range(n) {
-      line(p(i,n,z),p(i+1,n,z),p(i+1,n,z+1),p(i,n,z+1),close:true,stroke:fig-thin-stroke)
-      line(p(n,i,z),p(n,i+1,z),p(n,i+1,z+1),p(n,i,z+1),close:true,stroke:fig-thin-stroke)
-      for j in range(2) {
-        line(p(i, n - j, z+1),p(i+1, n - j, z+1),p(i+1, n - j - 1, z+1),p(i, n - j - 1, z+1),close:true,stroke:fig-thin-stroke)
-        line(p(n - j, i, z+1),p(n - j, i+1, z+1),p(n - j - 1, i+1, z+1),p(n - j - 1, i, z+1),close:true,stroke:fig-thin-stroke)
-      }
-    }
-  }
-  line(p(0,16,1),(50,136),stroke:dashy)
-  line(p(0,2,8),(50,136),stroke:dashy)
-  for (pos,lbl) in ((p(0,16,1),[E]),(p(0,6,6),[$f$]),(p(0,4,7),[$d'$]),(p(0,2,8),[$h$])) {
-    content((pos.at(0)-3,pos.at(1)+2),text(size:fig-font-size)[#lbl])
-  }
-  content((50,138),text(size:fig-font-size)[$s$])
-  content((50,76),text(size:fig-font-size)[$s'$])
-})
+#let fig-8-15() = image("/books/pssc-physics-2e/figures/fig8-15.png", width: 46%)
+
 
 // Fig. 8-16 (p.149): A=(8,-4), B=(0,8); all five edges follow
 // the scanned integer combinations, in both panels.
@@ -303,86 +299,35 @@
 // Fig. 8-18 (p.152) 乙醇与二甲醚结构式（同分异构体），标签 ethyl alcohol /
 // dimethyl ether；图中 C、H、O 与键均为真文字／真线条。
 // ---------------------------------------------------------------------------
-#let fig-8-18() = fig-canvas(100, 56, {
+#let fig-8-18() = fig-canvas(62, 46, width: 88%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描裁图像素坐标 (x, y 向下) -> 画布坐标
+  let P(x, y) = ((x - 120) / 10, 46 - y / 10)
+  let at(x, y, t) = content(P(x, y), text(size: fig-font-size, weight: "bold")[#t])
+  // 键线在原子字母处断开
+  let hb(x1, x2, y) = line(P(x1 + 13, y), P(x2 - 13, y), stroke: fig-stroke)
+  let vb(x, y1, y2) = line(P(x, y1 + 14), P(x, y2 - 14), stroke: fig-stroke)
 
-  // 乙醇：H-C-C-O-H 主链，两个 C 各带上下 H
-  let bond = (p, q) => line(p, q, stroke: fig-stroke)
-  bond((22, 43), (34, 43)); bond((34, 43), (46, 43))
-  bond((46, 43), (58, 43)); bond((58, 43), (70, 43))
-  bond((34, 43), (34, 52)); bond((34, 43), (34, 34))
-  bond((46, 43), (46, 52)); bond((46, 43), (46, 34))
-  for (x, y, s) in ((22, 43, [H]), (34, 43, [C]), (46, 43, [C]),
-                    (58, 43, [O]), (70, 43, [H]),
-                    (34, 53, [H]), (34, 33, [H]),
-                    (46, 53, [H]), (46, 33, [H])) {
-    content((x, y), text(size: fig-font-size)[#s])
-  }
-  content((86, 43), text(size: fig-font-size)[ethyl alcohol])
+  // ethyl alcohol: H-C-C-O-H
+  hb(140, 217, 88); hb(217, 295, 88); hb(295, 372, 88); hb(372, 447, 88)
+  vb(217, 8, 88); vb(217, 88, 170); vb(295, 8, 88); vb(295, 88, 170)
+  for (x, y, s) in ((140, 88, [H]), (217, 88, [C]), (295, 88, [C]), (372, 88, [O]), (447, 88, [H]),
+                    (217, 8, [H]), (295, 8, [H]), (217, 170, [H]), (295, 170, [H])) { at(x, y, s) }
+  at(570, 198, [ethyl alcohol])
 
-  // 二甲醚：H-C-O-C-H 主链
-  bond((22, 18), (34, 18)); bond((34, 18), (46, 18))
-  bond((46, 18), (58, 18)); bond((58, 18), (70, 18))
-  bond((34, 18), (34, 27)); bond((34, 18), (34, 9))
-  bond((58, 18), (58, 27)); bond((58, 18), (58, 9))
-  for (x, y, s) in ((22, 18, [H]), (34, 18, [C]), (46, 18, [O]),
-                    (58, 18, [C]), (70, 18, [H]),
-                    (34, 28, [H]), (34, 8, [H]),
-                    (58, 28, [H]), (58, 8, [H])) {
-    content((x, y), text(size: fig-font-size)[#s])
-  }
-  content((86, 18), text(size: fig-font-size)[dimethyl ether])
+  // dimethyl ether: H-C-O-C-H
+  hb(140, 217, 345); hb(217, 295, 345); hb(295, 372, 345); hb(372, 447, 345)
+  vb(217, 262, 345); vb(217, 345, 430); vb(372, 262, 345); vb(372, 345, 430)
+  for (x, y, s) in ((140, 345, [H]), (217, 345, [C]), (295, 345, [O]), (372, 345, [C]), (447, 345, [H]),
+                    (217, 262, [H]), (372, 262, [H]), (217, 430, [H]), (372, 430, [H])) { at(x, y, s) }
+  at(570, 440, [dimethyl ether])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 8-21b (p.156): explicit, continuous backbone in the scanned projection.
-#let fig-8-21b() = fig-canvas(120, 320, {
-  import "@preview/cetz:0.4.2" as cetz
-  import cetz.draw: *
-  let nodes = (
-    (140,70,"N"),(118,130,"C"),(225,230,"C"),(325,184,"N"),
-    (420,255,"C"),(405,340,"C"),(366,312,"N"),(344,397,"C"),
-    (267,480,"C"),(170,447,"N"),(95,528,"C"),(154,615,"C"),
-    (215,560,"N"),(276,650,"C"),(345,730,"C"),(420,675,"N"),
-    (480,756,"C"),(407,846,"C"),(330,810,"N"),(265,893,"C"),
-    (221,986,"C"),(170,947,"N"),(148,1039,"C"),(230,1110,"C"),
-    (333,1050,"N"),(433,1130,"C"),(440,1220,"C"),(454,1175,"N"),
-    (485,1265,"C"),(396,1349,"C"),(289,1318,"N"),(210,1404,"C"),
-  )
-  let p = (x,y) => (x/5,315-y/5)
-  let bond = (a,b) => line(p(a.at(0),a.at(1)),p(b.at(0),b.at(1)),stroke:fig-stroke)
-  for i in range(nodes.len()-1) { bond(nodes.at(i),nodes.at(i+1)) }
-  let branches = (
-    (1,135,217,"O"),(2,215,335,"O"),(4,485,225,"R"),(5,417,447,"O"),
-    (7,317,350,"R"),(8,292,585,"O"),(10,35,505,"R"),(11,157,727,"O"),
-    (13,324,610,"R"),(14,340,845,"O"),(16,540,697,"R"),(17,441,952,"O"),
-    (19,192,872,"R"),(20,242,1090,"O"),(22,103,999,"R"),(23,224,1216,"O"),
-    (25,485,1110,"R"),(26,456,1328,"O"),(28,499,1215,"R"),(29,425,1455,"O"),
-    (31,125,1384,"R"),
-    (1,70,197,""),(3,337,85,"O"),(4,437,294,""),(6,356,234,""),
-    (7,394,418,""),(9,157,370,""),(10,70,575,""),(12,211,486,""),
-    (13,232,680,""),(15,418,596,""),(16,513,775,""),(18,318,738,""),
-    (19,294,929,""),(21,167,874,""),(22,91,1070,""),(24,335,975,""),
-    (25,420,1160,""),(27,449,1097,""),(28,553,1273,""),(30,277,1245,""),
-    (31,197,1446,""),
-  )
-  for (i,x,y,lbl) in branches { bond(nodes.at(i),(x,y)) }
-  for (a,b) in (((135,217),(157,370)),((215,335),(211,486)),((417,447),(418,596)),
-    ((292,585),(318,738)),((157,727),(167,874)),((340,845),(335,975)),
-    ((441,952),(449,1097)),((242,1090),(277,1245))) {
-    line(p(..a),p(..b),stroke:dashy)
-  }
-  let atom = (x,y,lbl) => {
-    let r = if lbl == "" { 1.4 } else { 2.8 }
-    circle(p(x,y),radius:r,stroke:fig-stroke,fill:white)
-    if lbl != "" { content(p(x,y),text(size:6pt)[#lbl]) }
-  }
-  for (x,y,lbl) in nodes { atom(x,y,lbl) }
-  for (i,x,y,lbl) in branches { atom(x,y,lbl) }
-})
+#let fig-8-21b() = image("/books/pssc-physics-2e/figures/fig8-21b.png", width: 29%)
 
-// p.153, unnumbered: all 18 carbon atoms, 36 hydrogens, and both oxygens.
 #let stretched-formula-8() = fig-canvas(210, 34, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
