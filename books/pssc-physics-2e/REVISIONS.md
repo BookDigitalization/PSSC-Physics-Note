@@ -1454,3 +1454,21 @@ ch31
 | Fig. 3-4 高度 | ch03 p.26 | **接受现状**：原图本身为满栏高度，相似三角形比例须保持；实测约 15.9 cm，不再压缩。 | 版面取舍 |
 | 其余强调差异 | ch05 Fig. 5-28 `mi/hr-sec` | 暂不改：扫描图题为无衬线体，是否斜体无法判定，保持源码。 | 无法判定 |
 | 小型大写 | ch01、ch04 Further Reading 作者名 | 暂不改：扫描为小型大写、源码为全大写，属呈现问题，与全书口径一并另行处理。 | 呈现 |
+| Appendix 正弦表 | p.663 | **原书印刷错误（项目负责人授权按正确内容订正并标明原书写法）**：12° 行 .8 列，原书印作 `.2115`，正确值为 `.2215`（= sin 12.8°；行内逐项增量 .2198→.2215→.2233 也要求如此）。源码保持 `.2215`，注释记原书作 `.2115`。R1 复核时曾一度改成 `.2115` 照录，现回到正确值。 | 精确三角函数值；行间递推 |
+| Index | p.670 | **录入订正**：`Corno, Marie Alfred` → `Cornu, Marie Alfred`（扫描和 OCR 均读作 Cornu；Marie Alfred Cornu 为法国物理学家）。 | 扫描 p.670 第 2 栏 |
+
+### 五、强调字体订正（ch02–04，2026-11-25，E1）
+
+> 扫描均为斜体，源码旧作 `*词*`（Typst 粗体）；改为 `_词_`。
+
+| 页 | 章 | 位置 | 源码原作 | 订正为（扫描） | 类别 | 置信度 |
+|---|---|---|---|---|---|---|
+| 10 | 02 | L61 | `*between*` | `_between_`（斜体） | 强调 粗体→斜体 | 高 |
+| 23 | 03 | L22 | `*metron*` | `_metron_` | 强调 | 高 |
+| 24 | 03 | L44 | `*kilo*` `*centi*` `*milli*` `*micro*` `*mega*` `*megohm*` `*microfarad*` `*millisecond*` | 各改 `_..._`（全部斜体） | 强调 | 高 |
+| 24 | 03 | L50 | `*triangulation*` | `_triangulation_` | 强调 | 高 |
+| 41 | 04 | L47 | `*proportionality constant*` `*any*` | `_proportionality constant_` `_any_` | 强调 | 高 |
+| 42 | 04 | L56 | `*linear equation*` `*linear relation*` | `_linear equation_` `_linear relation_` | 强调 | 高 |
+| 42 | 04 | L80 | `*not*` `*all*` | `_not_` `_all_` | 强调 | 高 |
+| 44 | 04 | L149 | `*mathematical function*` | `_mathematical function_` | 强调 | 高 |
+| 44 | 04 | L149 | `*height and*` | `height _and_`（仅 and 为斜体，height 无强调） | 强调范围缩小 | 高 |

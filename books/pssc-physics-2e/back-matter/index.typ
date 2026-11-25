@@ -299,7 +299,7 @@
 *Copernicus’ planetary system*, 360–361 \
 #h(1em)objections to, 361–362 \
 *Corex*, 193–194 \
-*Corno, Marie Alfred*, 249 \
+*Cornu, Marie Alfred*, 249 \
 *Correspondence principle*, 649 \
 *Cosmic rays*, ionization by, 475 \
 *Coulomb, Charles*, 483 \
