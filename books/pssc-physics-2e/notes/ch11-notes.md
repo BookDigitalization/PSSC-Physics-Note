@@ -76,3 +76,37 @@
 ## ⑦ 障碍与停点
 
 无障碍。本段之外未录入的页：无（全章 12 页完整）。Part II 扉页 p.187 由 main.typ 处理，未写。后续插图批次需处理 12 张照片的裁剪（均为半色调照片，建议灰度位图）。
+
+## 2026-11-24 Part II 内容终校（ProofCh11Ch12，只核未改）
+
+### 实际核对范围与证据
+
+- 本轮实际逐页打开并阅读 p.188、189、190、191、192、193、194、195、196、197、198、199，12/12 页；200 dpi 扫描证据为 `build/agents/ProofCh11Ch12/scans/p0188.png` … `p0199.png`，另看 p.680 Answers。
+- 逐段对照 `chapters/ch11.typ` 全文（含被工具截断的长行另读 raw），核正文、公式、数字、标点、强调、栏目题 1–19、图题、正文引用与书目。12 张现有灰度 PNG 均看图，与原扫描逐图比对，比较图为同目录上级的 `bitmaps-11-0.png` … `bitmaps-11-2.png`。本章确无 `ch11-figures.typ`，不是遗漏检查。
+- 以下行号指本轮读取的章源码快照；所有条目均为**待主会话处理，未修复**。未编译、未测试、未改 `.typ`、位图或共享登记表。
+
+### 确定的扫描—源码差异
+
+| 印刷页 / 源码位置 | 当前 → 扫描原文 / 应还原内容 | 证据 |
+|---|---|---|
+| p.188，ch11.typ:13 | `above 600 degrees Celsius` → `above 800 degrees Celsius`。后接原文 `(about 1400 degrees Fahrenheit)` 不改；不能为了温标自洽自行选择 600 | `p188-temperature.png`（450 dpi） |
+| p.189，:26 | `_transparent_` → `transparent`：原书此处为正体，不是斜体 | `p189-glass.png`（450 dpi） |
+| p.189，:28 | `A single piece of glass` → `A single piece of the glass`，漏 `the` | `p189-glass.png` |
+| p.193→194，:93 | `elec-/* p.194 */ tric current` → `elec/* p.194 */tric current`，应还原完整单词 `electric`，不能保留行末断字连字符及词内空格 | `scans/p0193.png` 右栏末与 `scans/p0194.png` 左栏首 |
+| p.194，:93 | `the mercury lamp emits ultraviolet light` → `the mercury lamp emits _ultraviolet_ light`，原文 ultraviolet 斜体 | `p194-ultraviolet.png`（450 dpi） |
+| p.195，:119 两处 | 外括号 `(Fig. 11-9 (a))` / `(Fig. 11-9 (b))` → 原书方括号 `[Fig. 11-9 (a)]` / `[Fig. 11-9 (b)]`；在 Typst 中需按真实方括号排出，不把它们误作内容分组 | `p195-brackets.png`（450 dpi） |
+| p.199，:223–224 后、第 19 题 | 第 19 题漏整个 (c)：应在 (b) 后补 `(c) Extend (a) to an astronaut traveling close to the next nearest star, from which the light requires 4.3 years to reach us.` | `scans/p0199.png` 右栏最上方 |
+| p.198/199，:203 页界 | 当前 `// p.199` 位于第 14 题前；第 14–16 题实际仍在 p.198，应把界标放在第 17 题 `(a) How long does it take light…` 前 | `scans/p0198.png` 右栏、`scans/p0199.png` 左栏首 |
+
+### 指定编号疑点与原书疑点（不擅改）
+
+- 既有 REVISIONS 第三节把 `11-2a` / `Fig. 11-2(a)` 的混用标为 **p.188**，页码不准确：本轮证实正文引用在 **p.189**，实际图与图注 `11-2a` / `11-2b` 在 **p.190**。p.188 为章首页、并无该图或引用。源码 :36–44 已说明两种形式；本轮保留既有决定，不统一括号。
+- 同型 `11-9a` / `11-9b` 图注在 p.196；正文 p.195 用 `Fig. 11-9 (a)` 与 `Fig. 11-9 (b)`。只恢复上表外层方括号，不擅统一子图号。
+- p.188 扫描确实印 `800 degrees Celsius (about 1400 degrees Fahrenheit)`，两温标近似值不协调是原书疑点；源码 600 是录入差异，应与原书疑点分开处理。本轮未改数值，亦不提出未经负责人批准的温标订正。
+- p.197 的 `1.47 × 10^11 m`、`980 sec`、`3.00 × 10^8 m/sec`、1676、1848、11 min/22 min/16 min 20 sec 均与扫描一致；不以现代常数替换。
+
+### 图像、图题与 Answers 关联
+
+- 12 幅照片（11-1、11-2a/b、11-3…11-8、11-9a/b、11-10）主体、方向、图内语义与现有 PNG 相符，未发现确定的语义裁失；11-1 尺刻度、11-6 对应点连接线、11-9b 灯丝支架黑线仍保留。图题全文与扫描一致，未发现漏出处（这些原图题无额外 Courtesy 行）。
+- 原扫描 p.198 星号题恰为 **1、2、4、11、12、13**；与正文 `#short-problem` 六处、Answers p.680 Chapter 11 的六条题号一一对应。答案原文与 `answers.typ:183–196` 相符，没有多答、漏答或串章。普通题 3、5–10、14–19 不补造答案。
+- 未核范围：本章扫描内容无未看页；本轮未对整章成书版面作验收，版面问题按任务留后。已核照片不意味着对全书其它章节或共享答案图作验收。

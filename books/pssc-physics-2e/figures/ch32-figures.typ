@@ -97,269 +97,356 @@
   lab((11, 35), [electron])
 })
 
-// 32-6：势能山机械模型立体线描（p.599 右栏）。
-#let fig-32-6() = fig-canvas(106, 70, {
+// 32-6：势能山机械模型切开示意（p.599 右栏）。坐标取自扫描裁图 650x520 px（y 向下），经 P() 换算。
+#let fig-32-6() = fig-canvas(62, 46, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  // 底面平面（透视平行四边形）
-  cetz.draw.line((12, 12), (70, 9), (98, 26), (38, 30), close: true, stroke: fig-stroke)
-  // 势能山：峰顶与放射状经线
-  let peak = (66, 48)
-  for a in (200deg, 230deg, 260deg, 290deg, 320deg, 350deg, 20deg, 50deg, 80deg, 110deg) {
-    let bx = 66 + 26 * calc.cos(a)
-    let by = 19 + 7 * calc.sin(a)
-    cetz.draw.line(peak, (bx, by), stroke: fig-thin-stroke)
-  }
-  // 等高线（由大到小的椭圆）
-  ell(66, 19, 28, 8, st: fig-thin-stroke)
-  ell(66, 27, 19, 6, st: fig-thin-stroke)
-  ell(66, 35, 12, 4, st: fig-thin-stroke)
-  ell(66, 42, 6, 2.2, st: fig-thin-stroke)
-  // 剖面：h = k/r 的阴影三角形与双曲线
-  cetz.draw.line((44, 12), (66, 48), (80, 11), close: true, fill: shade, stroke: fig-thin-stroke)
-  let hp = ()
-  for i in range(17) {
-    let t = i / 16
-    hp.push((46 + t * 32, 13 + 34 / (1 + 5 * t)))
-  }
-  cetz.draw.line(..hp, stroke: fig-stroke)
-  lab((50, 27), [$h = k \/ r$])
-  lab((63, 7), [nucleus])
+  let P(x, y) = (x / 10, 46 - y / 10)
+  let cur(..pts) = cetz.draw.line(..smooth-path(pts.pos().map(p => P(..p))), stroke: fig-thin-stroke)
+  // 右半山：外缘、切口边、放射线与等高线
+  cetz.draw.line(..smooth-path(((296, 50), (400, 62), (490, 100), (530, 165), (520, 235), (470, 305), (425, 360), (335, 393)).map(p => P(..p))), stroke: fig-stroke)
+  cetz.draw.line(P(283, 52), P(335, 393), stroke: fig-stroke)
+  cetz.draw.line(P(289, 55), P(338, 390), stroke: fig-thin-stroke)
+  cur((300, 52), (385, 150), (475, 290), (435, 355))
+  cur((300, 52), (350, 200), (400, 320), (385, 385))
+  cur((300, 52), (420, 120), (505, 190), (525, 220))
+  cur((300, 52), (440, 85), (500, 120))
+  cur((290, 110), (350, 100), (440, 112), (525, 170))
+  cur((286, 170), (350, 165), (430, 190), (510, 240))
+  cur((286, 235), (340, 230), (400, 255), (470, 300))
+  // 山顶火山口
+  cetz.draw.line(..smooth-path(((250, 50), (262, 36), (280, 30), (300, 34), (318, 40), (310, 52)).map(p => P(..p))), stroke: fig-thin-stroke)
+  // 左半山外缘与等高线
+  cetz.draw.line(..smooth-path(((33, 243), (33, 200), (60, 165), (130, 118), (205, 80), (245, 54)).map(p => P(..p))), stroke: fig-stroke)
+  cur((60, 160), (140, 135), (215, 115), (255, 100))
+  cur((150, 175), (200, 150), (232, 125))
+  cur((36, 215), (60, 195), (110, 185))
+  // 剖面（阴影）：h = k/r 曲线、底边与竖壁
+  let prof = smooth-path(((35, 242), (110, 215), (170, 180), (215, 130), (240, 85), (250, 52)).map(p => P(..p)))
+  cetz.draw.line(..prof, P(283, 52), P(280, 203), P(35, 268), close: true, fill: shade, stroke: none)
+  cetz.draw.line(..prof, stroke: (paint: fig-ink, thickness: 1.4pt))
+  cetz.draw.line(P(250, 52), P(283, 52), P(280, 203), P(35, 268), P(35, 242), stroke: fig-stroke)
+  // 高度 h 与距离 r 的箭头
+  cetz.draw.line(P(190, 226), P(190, 150), stroke: fig-stroke, mark: (end: ">"))
+  cetz.draw.line(P(277, 226), P(190, 226), stroke: fig-stroke, mark: (end: ">"))
+  lab(P(225, 172), [$h = k / r$])
+  lab(P(238, 245), [$r$])
+  cetz.draw.circle(P(280, 203), radius: 0.45, fill: fig-ink, stroke: none)
+  // nucleus 标注及指向
+  lab(P(155, 290), text(size: fig-font-size)[nucleus])
+  cetz.draw.line(P(215, 296), P(272, 208), stroke: fig-thin-stroke, mark: (end: ">"))
 })
 
-// 32-8：瞄准误差 b 与散射角 θ（p.600 右栏）。
-#let fig-32-8() = fig-canvas(100, 48, {
+// 32-8：瞄准误差 b 与散射角 θ（p.600 右栏）。坐标取自扫描裁图 660x310 px（y 向下），经 P() 换算。
+#let fig-32-8() = fig-canvas(66, 31, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  dsh((8, 18), (94, 18))
-  pnt((56, 30))
-  lab((56, 34), [nucleus])
-  cetz.draw.line((56, 18), (56, 30), stroke: fig-stroke, mark: (start: "|", end: "|"))
-  lab((49, 23), [$b$])
-  // 入射并被向下偏折的径迹
-  cetz.draw.line(..smooth-path(((10, 30), (30, 28), (48, 26), (56, 22), (70, 15), (90, 7))), stroke: fig-stroke, mark: (end: ">"))
-  // θ 角弧（在折转处，水平方向与出射方向之间）
-  let tharc = arcpts(50, 24, 12, -32deg, 0deg, n: 12)
-  cetz.draw.line(..tharc, stroke: fig-thin-stroke)
-  lab((64, 19), [$theta$])
+  let P(x, y) = (x / 10, 31 - y / 10)
+  cetz.draw.line(P(110, 48), P(305, 48), stroke: (paint: fig-ink, dash: "dashed"))
+  cetz.draw.line(P(275, 95), P(550, 95), stroke: (paint: fig-ink, dash: "dashed"))
+  cetz.draw.circle(P(320, 48), radius: 0.8, fill: fig-ink, stroke: none)
+  lab(P(372, 35), [nucleus])
+  cetz.draw.line(P(178, 48), P(178, 96), stroke: fig-stroke, mark: (start: ">", end: ">"))
+  lab(P(205, 74), [$b$])
+  // 粒子路径：沿未偏折方向入射，在原子核下方折向
+  cetz.draw.line(P(35, 97), P(270, 97), P(635, 285), stroke: fig-stroke)
+  // θ：原方向（虚线）与偏折后方向间的角，两端带箭头
+  let r = 2 * 10.3
+  let tharc = arcpts(27.5, 31 - 9.7, 20.5, 0deg, -28deg, n: 14)
+  cetz.draw.line(..tharc, stroke: fig-stroke, mark: (start: ">", end: ">"))
+  lab(P(490, 138), [$theta$])
 })
 
-// 32-9：圆锥曲线（p.600 栏目框内）。
-#let fig-32-9() = fig-canvas(112, 76, {
+// 32-9：圆锥曲线（p.600 栏目框内）。坐标取自扫描裁图 620x800 px（y 向下），经 P() 换算。
+#let fig-32-9() = fig-canvas(62, 76, width: 55%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let cones = ((22, [ellipse], 12deg), (56, [parabola], 35deg), (90, [hyperbola], 68deg))
-  for c in cones {
-    let cx = c.at(0)
-    // 双锥：上下两个锥面
-    cetz.draw.line((cx - 13, 58), (cx, 37), (cx + 13, 58), stroke: fig-stroke)
-    cetz.draw.line((cx - 13, 16), (cx, 37), (cx + 13, 16), stroke: fig-stroke)
-    ell(cx, 58, 13, 3.6, st: fig-stroke)
-    ell(cx, 16, 13, 3.6, st: fig-stroke)
-    lab((cx, 66), c.at(1))
-    // 截平面（用平行四边形近似）
-    let tilt = c.at(2)
-    let w = 15
-    let dy = w * calc.tan(tilt)
-    if tilt < 20deg {
-      cetz.draw.line((cx - 11, 51), (cx + 11, 51), (cx + 11, 54), (cx - 11, 54), close: true, fill: shade, stroke: fig-stroke)
-    } else if tilt < 50deg {
-      cetz.draw.line((cx - 11, 54 - dy / 2), (cx + 11, 54 + dy / 2), (cx + 11, 58 + dy / 2), (cx - 11, 58 - dy / 2), close: true, fill: shade, stroke: fig-stroke)
-    } else {
-      cetz.draw.line((cx - 3, 60), (cx + 3, 18), (cx + 8, 18), (cx + 2, 60), close: true, fill: shade, stroke: fig-stroke)
+  let P(x, y) = (x / 10, 76 - y / 10)
+  let thick = (paint: fig-ink, thickness: 1.5pt)
+  let cone(cx) = {
+    cetz.draw.line(P(cx - 78, 135), P(cx, 322), P(cx + 78, 505), stroke: fig-stroke)
+    cetz.draw.line(P(cx + 78, 135), P(cx, 322), P(cx - 78, 505), stroke: fig-stroke)
+    ell(cx / 10, 76 - 13.5, 7.8, 3.0, st: fig-stroke)
+    ell(cx / 10, 76 - 50.5, 7.8, 3.5, st: fig-stroke)
+  }
+  let sec(pts, fill: none) = {
+    cetz.draw.line(..smooth-path(pts.map(p => P(..p))), fill: fill, stroke: thick)
+  }
+  cone(112)
+  cone(300)
+  cone(480)
+  lab(P(95, 50), [*ellipse*])
+  lab(P(295, 50), [*parabola*])
+  lab(P(480, 50), [*hyperbola*])
+  // 椭圆截面（斜切上锥）
+  let epts = ()
+  for i in range(41) {
+    let a = i * 360deg / 40
+    let x = 66 * calc.cos(a)
+    let y = 24 * calc.sin(a)
+    let rot = 18deg
+    epts.push(((102 + x * calc.cos(rot) + y * calc.sin(rot)) / 10, 76 - (162 + x * calc.sin(rot) - y * calc.cos(rot)) / 10))
+  }
+  cetz.draw.line(..epts, fill: shade, stroke: thick)
+  // 抛物线截面
+  let ppts = ((240, 153), (250, 188), (278, 222), (310, 232), (342, 208), (368, 168), (376, 150)).map(p => P(..p))
+  cetz.draw.line(..smooth-path(ppts), P(240, 153), fill: shade, stroke: none)
+  cetz.draw.line(..smooth-path(ppts), stroke: thick)
+  cetz.draw.line(P(240, 153), P(376, 150), stroke: fig-stroke)
+  // 双曲线截面：上下两支
+  let hp1 = ((420, 158), (432, 215), (468, 262), (498, 274), (526, 245), (543, 195), (548, 152)).map(p => P(..p))
+  cetz.draw.line(..smooth-path(hp1), P(420, 158), fill: shade, stroke: none)
+  cetz.draw.line(..smooth-path(hp1), stroke: thick)
+  cetz.draw.line(P(420, 158), P(548, 152), stroke: fig-stroke)
+  let hp2 = ((437, 512), (452, 475), (480, 448), (505, 470), (521, 518)).map(p => P(..p))
+  cetz.draw.line(..smooth-path(hp2), P(437, 535), P(521, 520), fill: shade, stroke: none)
+  cetz.draw.line(..smooth-path(hp2), stroke: thick)
+  cetz.draw.line(P(437, 535), P(521, 520), stroke: fig-stroke)
+  // 下方小示意：沙漏形双锥与截面（虚线）
+  for cx in (100, 290, 483) {
+    cetz.draw.line(P(cx - 25, 622), P(cx + 25, 722), P(cx - 25, 722), P(cx + 25, 622), close: true, stroke: fig-stroke)
+  }
+  cetz.draw.line(P(68, 608), P(138, 640), stroke: (paint: fig-ink, dash: "dashed"))
+  cetz.draw.line(P(278, 598), P(318, 668), stroke: (paint: fig-ink, dash: "dashed"))
+  cetz.draw.line(P(483, 598), P(498, 740), stroke: (paint: fig-ink, dash: "dashed"))
+})
+
+// 32-11：b 对 θ 的关系曲线（p.601 右栏）。坐标取自扫描裁图 680x800 px（y 向下），经 P() 换算；原图无坐标轴线，只有浅色方格背景。
+#let fig-32-11() = fig-canvas(68, 80, width: 55%, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+  let P(x, y) = (x / 10, 80 - y / 10)
+  let grid = (paint: rgb("#E2E2E2"), thickness: 0.6pt)
+  for x in (122, 195, 267, 340, 412, 485, 555) {
+    cetz.draw.line(P(x, 40), P(x, 690), stroke: grid)
+  }
+  for y in (40, 112, 184, 256, 328, 400, 472, 545, 617, 690) {
+    cetz.draw.line(P(122, y), P(555, y), stroke: grid)
+  }
+  let pts = ((135, 45), (141, 110), (150, 200), (175, 330), (195, 400), (230, 490), (267, 545), (340, 620), (412, 655), (485, 675), (550, 684))
+  cetz.draw.line(..smooth-path(pts.map(p => P(..p))), stroke: (paint: fig-ink, thickness: 1.5pt))
+  for (x, a) in ((122, 0), (195, 30), (267, 60), (340, 90), (412, 120), (485, 150), (555, 180)) {
+    lab(P(x, 718), [$#a degree$])
+  }
+  lab(P(330, 752), [scattering angle $theta$])
+  cetz.draw.content(P(62, 380), angle: 90deg, text(size: fig-font-size)[aiming error $b$])
+})
+
+// 32-12：瞄准误差越小散射角越大（p.602 左栏）。坐标取自扫描裁图 650x740 px（y 向下），经 P() 换算。
+#let fig-32-12() = fig-canvas(65, 74, width: 56%, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+  let P(x, y) = (x / 10, 74 - y / 10)
+  let trk(..pts) = cetz.draw.line(..smooth-path(pts.pos().map(p => P(..p)), samples: 8), stroke: fig-thin-stroke)
+  // 八条入射径迹：上四条向上偏折，下四条向下偏折（越靠近核，偏折越大）
+  trk((35, 363), (255, 363), (300, 352), (400, 255), (645, 25))
+  trk((35, 373), (255, 373), (292, 362), (305, 320), (440, 25))
+  trk((35, 383), (255, 383), (288, 372), (298, 300), (310, 10))
+  trk((35, 393), (255, 393), (285, 385), (270, 330), (40, 135))
+  trk((35, 410), (255, 410), (285, 420), (270, 470), (60, 668))
+  trk((35, 423), (255, 423), (290, 435), (298, 500), (300, 740))
+  trk((35, 436), (255, 436), (292, 448), (330, 520), (430, 740))
+  trk((35, 449), (255, 449), (295, 458), (360, 530), (570, 740))
+  // 原方向与 θ 方向（虚线）
+  cetz.draw.line(P(322, 402), P(620, 402), stroke: (paint: fig-ink, dash: "dashed"))
+  cetz.draw.line(P(322, 402), P(615, 100), stroke: (paint: fig-ink, dash: "dashed"))
+  cetz.draw.line(P(248, 360), P(322, 360), stroke: (paint: fig-ink, dash: "dashed"))
+  cetz.draw.circle(P(322, 402), radius: 0.9, fill: fig-ink, stroke: none)
+  // b 小箭头
+  cetz.draw.line(P(322, 396), P(322, 362), stroke: fig-stroke, mark: (end: ">"))
+  lab(P(306, 380), [$b$])
+  // θ 弧
+  cetz.draw.line(..arcpts(32.2, 74 - 40.2, 11.5, 0deg, 45deg, n: 14), stroke: fig-stroke, mark: (start: ">", end: ">"))
+  lab(P(447, 350), [$theta$])
+  // nucleus 标注
+  lab(P(415, 442), [nucleus])
+  cetz.draw.line(P(372, 438), P(337, 413), stroke: fig-thin-stroke, mark: (end: ">"))
+})
+
+// 32-13：球面上的散射帽（p.602 右栏）。坐标取自扫描裁图 650x1210 px（y 向下），经 P() 换算。
+#let fig-32-13() = fig-canvas(65, 121, width: 37%, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+  let P(x, y) = (x / 10, 121 - y / 10)
+  let dsh2(a, b) = cetz.draw.line(P(..a), P(..b), stroke: (paint: fig-ink, dash: "dashed"))
+  let thick = (paint: fig-ink, thickness: 1.5pt)
+  // 椭圆（帽边缘）
+  let elp(cx, cy, rx, ry, a0, a1, st) = {
+    let pts = ()
+    for i in range(25) {
+      let a = a0 + (a1 - a0) * i / 24
+      pts.push(P(cx + rx * calc.cos(a), cy - ry * calc.sin(a)))
     }
-    // 下方侧视小示意：锥截面夹角
-    cetz.draw.line((cx - 7, 6), (cx, 12), (cx + 7, 6), stroke: fig-thin-stroke)
-    cetz.draw.line((cx - 6, 9), (cx + 6, 9), stroke: fig-thin-stroke, mark: (end: ">"))
+    cetz.draw.line(..pts, stroke: st)
   }
+  // 入射箭头
+  cetz.draw.line(P(35, 130), P(150, 130), stroke: fig-stroke, mark: (end: ">"))
+  cetz.draw.line(P(35, 495), P(130, 495), stroke: fig-stroke, mark: (end: ">"))
+  cetz.draw.line(P(35, 945), P(130, 945), stroke: fig-stroke, mark: (end: ">"))
+  // 145°：薄帽（侧视）
+  cetz.draw.line(..smooth-path(((165, 25), (135, 80), (130, 135), (140, 200), (165, 238)).map(p => P(..p))), stroke: thick)
+  elp(165, 130, 30, 105, 0deg, 360deg, fig-stroke)
+  cetz.draw.line(P(150, 130), P(310, 130), stroke: fig-stroke)
+  cetz.draw.line(P(310, 125), P(135, 10), stroke: (paint: fig-ink, dash: "dashed"), mark: (end: ">"))
+  cetz.draw.rect(P(303, 118), P(317, 130), stroke: fig-thin-stroke)
+  cetz.draw.line(P(317, 128), P(590, 130), stroke: fig-stroke, mark: (end: ">"))
+  lab(P(340, 42), [$145 degree$])
+  cetz.draw.line(P(300, 45), P(268, 95), stroke: fig-thin-stroke, mark: (end: ">"))
+  cetz.draw.line(P(385, 55), P(373, 125), stroke: fig-thin-stroke, mark: (end: ">"))
+  // 75°：半球
+  elp(305, 495, 170, 170, 90deg, 270deg, fig-stroke)
+  cetz.draw.line(..arcpts(30.5, 121 - 49.5, 17, 90deg, 270deg, n: 24), P(305, 325), close: true, fill: shade, stroke: none)
+  elp(305, 495, 170, 170, 90deg, 270deg, fig-stroke)
+  elp(352, 495, 47, 180, 0deg, 360deg, fig-stroke)
+  elp(352, 495, 47, 180, 90deg, 270deg, thick)
+  dsh2((135, 495), (305, 495))
+  cetz.draw.line(P(317, 495), P(590, 495), stroke: fig-stroke, mark: (end: ">"))
+  cetz.draw.line(P(312, 498), P(370, 290), stroke: (paint: fig-ink, dash: "dashed"), mark: (end: ">"))
+  cetz.draw.rect(P(305, 485), P(320, 498), stroke: fig-thin-stroke)
+  lab(P(358, 462), [$75 degree$])
+  // 5°：几乎整个球面
+  cetz.draw.circle(P(320, 940), radius: 18, fill: shade, stroke: fig-stroke)
+  dsh2((130, 945), (320, 940))
+  cetz.draw.line(P(320, 940), P(490, 935), stroke: fig-stroke)
+  cetz.draw.rect(P(487, 930), P(502, 948), stroke: fig-thin-stroke)
+  cetz.draw.line(P(502, 940), P(600, 945), stroke: fig-stroke, mark: (end: ">"))
+  cetz.draw.line(P(502, 935), P(570, 905), stroke: fig-thin-stroke, mark: (end: ">"))
+  lab(P(588, 897), [$5 degree$])
 })
 
-// 32-11：b 对 θ 的关系曲线（p.601 右栏）。
-#let fig-32-11() = fig-canvas(112, 78, {
+// 32-14：α 粒子均匀喷洒在靶区（p.603 右栏）。坐标取自扫描裁图 680x500 px（y 向下），经 P() 换算；无外框。
+#let fig-32-14() = fig-canvas(68, 50, width: 87%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let ox = 16
-  let ex = 104
-  let oy = 12
-  let degx(a) = ox + a / 180 * (ex - ox)
-  axes(ox, oy, ex, 72, [$theta$], [aiming error $b$], xt: (degx(0), degx(30), degx(60), degx(90), degx(120), degx(150), degx(180)))
-  lab((degx(0) - 1, 8), [$0 degree$])
-  lab((degx(30) - 3, 8), [$30 degree$])
-  lab((degx(60) - 3, 8), [$60 degree$])
-  lab((degx(90) - 3, 8), [$90 degree$])
-  lab((degx(120) - 4, 8), [$120 degree$])
-  lab((degx(150) - 4, 15), [$150 degree$])
-  lab((degx(180) - 7, 21), [$180 degree$])
-  let bpts = ((0, 70), (30, 48), (60, 35), (90, 27), (120, 22), (150, 19), (180, 17))
-  let pts = ()
-  for p in bpts { pts.push((degx(p.at(0)), p.at(1))) }
-  cetz.draw.line(..smooth-path(pts, samples: 8), stroke: fig-stroke)
-})
-
-// 32-12：瞄准误差越小散射角越大（p.602 左栏）。
-#let fig-32-12() = fig-canvas(100, 72, {
-  import "@preview/cetz:0.4.2" as cetz
-  import cetz.draw: *
-  pnt((26, 36))
-  lab((26, 31), [nucleus])
-  // 四条不同瞄准误差的入射径迹，越靠近核偏折越大
-  let tracks = (
-    ((6, 44), (22, 44), (30, 42), (42, 34), (58, 22), (78, 10)),
-    ((6, 40), (22, 40), (30, 37), (40, 29), (54, 18), (72, 8)),
-    ((6, 32), (22, 32), (30, 34), (40, 42), (54, 55), (70, 66)),
-    ((6, 28), (22, 28), (30, 30), (40, 36), (54, 47), (72, 58)),
-  )
-  for t in tracks {
-    cetz.draw.line(..smooth-path(t, samples: 8), stroke: fig-stroke, mark: (end: ">"))
-  }
-  cetz.draw.line((26, 36), (26, 44), stroke: fig-stroke, mark: (start: "|", end: "|"))
-  lab((20, 40), [$b$])
-  let th = arcpts(34, 44, 10, -55deg, 0deg, n: 12)
-  cetz.draw.line(..th, stroke: fig-thin-stroke)
-  lab((46, 41), [$theta$])
-})
-
-// 32-13：球面上的散射帽（p.602 右栏）。
-#let fig-32-13() = fig-canvas(100, 92, {
-  import "@preview/cetz:0.4.2" as cetz
-  import cetz.draw: *
-  let spheres = ((35, 75, 11, 62deg, [$145 degree$]), (35, 47, 19, 48deg, [$75 degree$]), (35, 18, 26, 18deg, [$5 degree$]))
-  for s in spheres {
-    let cx = s.at(0)
-    let cy = s.at(1)
-    let r = s.at(2)
-    let a = s.at(3)
-    ell(cx, cy, r, r, st: fig-stroke, fill: shade)
-    let cap = arcpts(cx, cy, r, -a, a, n: 20)
-    cetz.draw.line(..cap, close: true, fill: rgb("#9A9A9A"), stroke: fig-stroke)
-    arw((cx - r - 14, cy), (cx - r - 1, cy))
-    lab((cx + r + 5, cy + 3), s.at(4))
-  }
-})
-
-// 32-14：α 粒子均匀喷洒在靶区（p.603 右栏）。
-#let fig-32-14() = fig-canvas(106, 72, {
-  import "@preview/cetz:0.4.2" as cetz
-  import cetz.draw: *
-  cetz.draw.rect((10, 8), (98, 64), stroke: fig-thin-stroke, fill: none)
-  for i in range(16) {
-    for j in range(10) {
-      let x = 13 + i * 5.3 + calc.rem(i * 7 + j * 3, 3)
-      let y = 11 + j * 5.2 + calc.rem(i * 5 + j * 11, 3)
-      pnt((x, y))
+  let P(x, y) = (x / 10, 50 - y / 10)
+  for i in range(24) {
+    for j in range(17) {
+      let x = 8 + i * 28 + calc.rem(i * 7 + j * 3, 7) * 3.6
+      let y = 8 + j * 29 + calc.rem(i * 5 + j * 11, 7) * 3.4
+      cetz.draw.circle(P(x, y), radius: 0.22, fill: fig-ink, stroke: none)
     }
   }
-  for c in ((33, 47), (75, 47), (33, 24), (75, 24)) {
-    ell(c.at(0), c.at(1), 11, 11, st: fig-stroke, fill: rgb("#F4F4F4"))
-    ell(c.at(0), c.at(1), 5, 5, st: fig-thin-stroke, fill: shade)
-    pnt(c)
-    arw((c.at(0) - 16, c.at(1) + 16), (c.at(0) - 4, c.at(1) + 4))
+  for c in ((215, 90), (455, 90), (217, 280), (457, 280)) {
+    cetz.draw.circle(P(..c), radius: 8.2, fill: rgb("#EDEDED"), stroke: none)
+    cetz.draw.circle(P(..c), radius: 0.7, fill: fig-ink, stroke: none)
+    cetz.draw.line(P(c.at(0) + 6, c.at(1) - 4), P(c.at(0) + 56, c.at(1) - 55), stroke: fig-stroke, mark: (end: ">"))
+    cetz.draw.rect(P(c.at(0) + 22, c.at(1) - 28), P(c.at(0) + 38, c.at(1) - 14), fill: rgb("#EDEDED"), stroke: none)
+    lab(P(c.at(0) + 26, c.at(1) - 21), [$b$])
   }
 })
 
-// 32-15：N_θ 对 θ：库仑曲线 + Geiger-Marsden 数据 + 小角度插图（p.603 右栏）。
-#let fig-32-15() = fig-canvas(116, 82, {
+// 32-15：N_θ 对 θ：库仑曲线 + Geiger-Marsden 数据 + 小角度插图（p.603 右栏）。坐标取自扫描裁图 680x820 px（y 向下），经 P() 换算；原图无坐标轴线，仅浅色方格背景。
+#let fig-32-15() = fig-canvas(68, 82, width: 58%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let ox = 18
-  let ex = 108
-  let oy = 12
-  let degx(a) = ox + a / 180 * (ex - ox)
-  axes(ox, oy, ex, 74, [$theta$], [$N_theta$], xt: (degx(0), degx(30), degx(60), degx(90), degx(120), degx(150), degx(180)))
-  lab((degx(0) - 1, 8), [$0 degree$])
-  lab((degx(30) - 3, 8), [$30 degree$])
-  lab((degx(60) - 3, 8), [$60 degree$])
-  lab((degx(90) - 3, 8), [$90 degree$])
-  lab((degx(120) - 4, 8), [$120 degree$])
-  lab((degx(150) - 4, 8), [$150 degree$])
-  lab((degx(180) - 7, 18), [$180 degree$])
-  let dat = ((0, 71), (30, 44), (60, 30), (90, 23), (120, 19), (150, 17), (180, 16))
-  let pts = ()
-  for d in dat { pts.push((degx(d.at(0)), d.at(1))) }
-  cetz.draw.line(..smooth-path(pts, samples: 8), stroke: fig-stroke)
-  for d in dat {
-    cetz.draw.rect((degx(d.at(0)) - 0.9, d.at(1) - 0.9), (degx(d.at(0)) + 0.9, d.at(1) + 0.9), stroke: fig-stroke, fill: none)
-  }
+  let P(x, y) = (x / 10, 82 - y / 10)
+  let grid = (paint: rgb("#E6E6E6"), thickness: 0.6pt)
+  for x in (122, 193, 264, 335, 406, 477, 548) { cetz.draw.line(P(x, 70), P(x, 725), stroke: grid) }
+  for y in (70, 152, 234, 316, 398, 480, 562, 644, 725) { cetz.draw.line(P(122, y), P(548, y), stroke: grid) }
+  for x in (370, 405, 440, 475, 510) { cetz.draw.line(P(x, 95), P(x, 530), stroke: grid) }
+  for y in (95, 130, 165, 200, 235, 270, 305, 340, 375, 410, 445, 480, 530) { cetz.draw.line(P(370, y), P(510, y), stroke: grid) }
+  let thick = (paint: fig-ink, thickness: 1.5pt)
+  let sq(c) = cetz.draw.rect(P(c.at(0) - 6, c.at(1) - 6), P(c.at(0) + 6, c.at(1) + 6), fill: rgb("#FFFFFF"), stroke: fig-stroke)
+  // 主曲线
+  let main = ((182, 395), (186, 440), (195, 490), (210, 560), (225, 617), (262, 673), (297, 698), (365, 715), (405, 718), (440, 720), (548, 724))
+  cetz.draw.line(..smooth-path(main.map(p => P(..p))), stroke: thick)
+  for c in ((186, 442), (210, 560), (225, 617), (262, 673), (297, 698), (365, 716), (405, 718), (440, 720)) { sq(c) }
   // 小角度插图
-  let ix = 40
-  let iy = 30
-  cetz.draw.line((ix, iy), (ix + 30, iy), stroke: fig-thin-stroke, mark: (end: ">"))
-  cetz.draw.line((ix, iy), (ix, iy + 22), stroke: fig-thin-stroke, mark: (end: ">"))
-  lab((ix + 12, iy - 5), [0° 15° 30° 45° 60°])
-  lab((ix - 6, iy + 20), [$N_theta$])
-  let ip = ()
-  for i in range(7) { ip.push((ix + 2 + i * 4.4, iy + 20 - i * i * 0.45)) }
-  cetz.draw.line(..smooth-path(ip, samples: 6), stroke: fig-stroke)
+  let ins = ((370, 108), (372, 168), (373, 365), (378, 435), (396, 483), (413, 508), (430, 521), (467, 525), (505, 527))
+  cetz.draw.line(..smooth-path(ins.map(p => P(..p))), stroke: thick)
+  for c in ((372, 168), (375, 365), (380, 435), (396, 483), (413, 508), (430, 521), (467, 525)) { sq(c) }
+  for (x, t) in ((368, [$0 degree$]), (402, [$15 degree$]), (438, [$30 degree$]), (473, [$45 degree$]), (512, [$60 degree$])) { lab(P(x, 549), t) }
+  lab(P(332, 268), [$N_theta$])
+  lab(P(92, 420), [$N_theta$])
+  for (x, a) in ((122, 0), (198, 30), (265, 60), (332, 90), (408, 120), (475, 150), (550, 180)) { lab(P(x, 752), [$#a degree$]) }
+  lab(P(325, 795), [$theta$])
 })
 
-// 32-16：骤然上升短程力与实验曲线的比较（p.604 左栏）。
-#let fig-32-16() = fig-canvas(112, 78, {
+// 32-16：骤然上升短程力与实验曲线的比较（p.604 左栏）。坐标取自扫描裁图 680x830 px（y 向下），经 P() 换算；无坐标轴箭头，浅色方格背景。
+#let fig-32-16() = fig-canvas(68, 83, width: 55%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let ox = 16
-  let ex = 104
-  let oy = 12
-  let degx(a) = ox + a / 180 * (ex - ox)
-  axes(ox, oy, ex, 70, [$theta$], [$N_theta$], xt: (degx(0), degx(30), degx(60), degx(90), degx(120), degx(150), degx(180)))
-  lab((degx(0) - 1, 8), [$0 degree$])
-  lab((degx(30) - 3, 8), [$30 degree$])
-  lab((degx(60) - 3, 8), [$60 degree$])
-  lab((degx(90) - 3, 8), [$90 degree$])
-  lab((degx(120) - 4, 8), [$120 degree$])
-  lab((degx(150) - 4, 8), [$150 degree$])
-  lab((degx(180) - 7, 18), [$180 degree$])
-  // 实线：短程力
-  let solid = ((0, 57), (30, 57), (60, 54), (90, 42), (120, 24), (150, 18), (180, 15))
-  let sp = ()
-  for d in solid { sp.push((degx(d.at(0)), d.at(1))) }
-  cetz.draw.line(..smooth-path(sp, samples: 8), stroke: fig-stroke)
-  // 虚线：实验点，120° 处与实线对齐
-  let expts = ((60, 66), (90, 44), (120, 24), (150, 18), (180, 15))
-  let ep = ()
-  for d in expts { ep.push((degx(d.at(0)), d.at(1))) }
-  cetz.draw.line(..smooth-path(ep, samples: 8), stroke: (paint: fig-ink, dash: "dashed"))
-  for d in expts {
-    cetz.draw.rect((degx(d.at(0)) - 1, d.at(1) - 1), (degx(d.at(0)) + 1, d.at(1) + 1), stroke: fig-stroke, fill: none)
+  let P(x, y) = (x / 10, 83 - y / 10)
+  let grid = (paint: rgb("#E2E2E2"), thickness: 0.6pt)
+  for x in (122, 195, 267, 340, 412, 485, 555) { cetz.draw.line(P(x, 52), P(x, 705), stroke: grid) }
+  for y in (52, 125, 197, 270, 345, 415, 490, 562, 633, 705) { cetz.draw.line(P(122, y), P(555, y), stroke: grid) }
+  let thick = (paint: fig-ink, thickness: 1.5pt)
+  cetz.draw.line(P(122, 230), P(122, 525), ..smooth-path(((122, 525), (190, 535), (260, 570), (340, 625), (412, 672), (480, 697), (555, 704)).map(p => P(..p))), stroke: thick)
+  cetz.draw.line(..smooth-path(((267, 262), (290, 360), (305, 458), (340, 545), (376, 620), (412, 658), (450, 683), (484, 698)).map(p => P(..p))), stroke: (paint: fig-ink, dash: "dashed"))
+  for c in ((267, 262), (305, 458), (376, 620), (412, 658), (450, 683), (484, 698)) {
+    cetz.draw.rect(P(c.at(0) - 6, c.at(1) - 6), P(c.at(0) + 6, c.at(1) + 6), fill: rgb("#FFFFFF"), stroke: fig-stroke)
   }
+  for (x, a) in ((122, 0), (195, 30), (267, 60), (340, 90), (412, 120), (485, 150), (555, 180)) { lab(P(x, 735), [$#a degree$]) }
+  lab(P(345, 775), [$theta$])
+  lab(P(80, 418), [$N_theta$])
 })
 
-// 32-19：圆形孔与中央圆锥（Problem 13，p.609 左栏）。
-#let fig-32-19() = fig-canvas(100, 58, {
+// 32-19／32-20 共用：桌面上圆孔中的圆锥／截顶圆锥线描（p.609 左栏）。
+// 坐标取自扫描裁图（650 px 宽，y 向下），P() 换算；frame 为外框，cy 为孔椭圆中心 y，
+// apex/rim/bot 分别为锥顶（或截顶面中心）、锥底圆周前缘、圆柱底前缘的 y；top-rx > 0 时为截顶圆锥。
+#let hole-cone(H, frame-top, frame-bot, cy, apex, rim, bot, top-rx: 0) = {
   import "@preview/cetz:0.4.2" as cetz
-  import cetz.draw: *
-  cetz.draw.rect((8, 5), (92, 53), stroke: fig-thin-stroke, fill: none)
-  ell(50, 26, 38, 11, st: fig-stroke)
-  // 圆锥
-  cetz.draw.line((39, 29), (50, 48), (61, 29), stroke: fig-stroke)
-  ell(50, 29, 11, 3, st: fig-stroke)
-  // 钢球路径：远处平行，靠近锥体被侧向弹开
-  for yy in (18, 22, 30, 34) {
-    cetz.draw.line((12, yy), (39, yy), stroke: fig-thin-stroke, mark: (end: ">"))
-    cetz.draw.line((61, yy), (88, yy), stroke: fig-thin-stroke, mark: (end: ">"))
+  let P(x, y) = (x / 10, H - y / 10)
+  let thick = (paint: fig-ink, thickness: 1.4pt)
+  cetz.draw.rect(P(12, frame-top), P(640, frame-bot), stroke: fig-stroke)
+  // 桌面纹理短横线
+  let tex = ((110, -88, 270), (140, -70, 230), (50, -50, 140), (440, -50, 580), (30, -30, 130), (455, -28, 610), (40, -10, 90), (570, -8, 625), (20, 8, 80), (580, 20, 635), (50, 30, 90), (150, 78, 520), (210, 100, 460), (230, 115, 400))
+  for (a, dy, b) in tex {
+    cetz.draw.line(P(a, cy + dy), P(b, cy + dy), stroke: fig-thin-stroke)
   }
-  for s in (-1, 1) {
-    cetz.draw.line((50 + s * 12, 30), (50 + s * 20, 37), stroke: fig-stroke, mark: (end: ">"))
-    for k in range(4) {
-      cetz.draw.line((50 + s * (21 + k), 22), (50 + s * (24 + k), 30), stroke: fig-thin-stroke)
+  // 孔（椭圆）
+  let epts = ()
+  for i in range(61) {
+    let a = i * 360deg / 60
+    epts.push(P(330 + 245 * calc.cos(a), cy - 62 * calc.sin(a)))
+  }
+  cetz.draw.line(..epts, fill: rgb("#FFFFFF"), stroke: thick)
+  // 孔内壁左右两侧竖向阴影线
+  for k in range(7) {
+    cetz.draw.line(P(97 + k * 5, cy - 18 + k), P(97 + k * 5, cy + 22 - k), stroke: fig-thin-stroke)
+    cetz.draw.line(P(528 + k * 5, cy - 22 + k * 2), P(528 + k * 5, cy + 20 - k * 2), stroke: fig-thin-stroke)
+  }
+  // 圆柱：两侧、底前缘弧
+  cetz.draw.line(P(232, rim), P(232, bot), stroke: thick)
+  cetz.draw.line(P(425, rim), P(425, bot), stroke: thick)
+  // 圆柱底前缘（下半椭圆）
+  let bp = ()
+  for i in range(21) {
+    let a = i * 180deg / 20
+    bp.push(P(328 + 96.5 * calc.cos(a), bot + 18 * calc.sin(a)))
+  }
+  cetz.draw.line(..bp, stroke: thick)
+  // 圆锥与圆柱交界前缘弧
+  let rp = ()
+  for i in range(21) {
+    let a = i * 180deg / 20
+    rp.push(P(328 + 96.5 * calc.cos(a), rim + 18 * calc.sin(a)))
+  }
+  cetz.draw.line(..rp, stroke: thick)
+  if top-rx == 0 {
+    cetz.draw.line(P(232, rim), P(328, apex), P(425, rim), stroke: thick)
+  } else {
+    let tp = ()
+    for i in range(41) {
+      let a = i * 360deg / 40
+      tp.push(P(322 + top-rx * calc.cos(a), apex - 17 * calc.sin(a)))
     }
+    cetz.draw.line(P(232, rim), P(322 - top-rx, apex), stroke: thick)
+    cetz.draw.line(P(425, rim), P(322 + top-rx, apex), stroke: thick)
+    cetz.draw.line(..tp, fill: rgb("#E2E2E2"), stroke: thick)
   }
-})
+  // 锥面与圆柱右侧斜阴影线
+  for k in range(6) {
+    let y0 = apex + 25 + k * ((rim - apex - 25) / 6)
+    cetz.draw.line(P(360 + k * 7, y0), P(380 + k * 7, y0 + 12), stroke: fig-thin-stroke)
+  }
+  for k in range(5) {
+    cetz.draw.line(P(386, rim + 25 + k * 9), P(418, rim + 33 + k * 9), stroke: fig-thin-stroke)
+  }
+}
 
-// 32-20：截顶圆锥与圆形孔（Problem 14，p.609 左栏）。
-#let fig-32-20() = fig-canvas(100, 58, {
-  import "@preview/cetz:0.4.2" as cetz
-  import cetz.draw: *
-  cetz.draw.rect((8, 5), (92, 53), stroke: fig-thin-stroke, fill: none)
-  ell(50, 26, 38, 11, st: fig-stroke)
-  // 截顶圆锥
-  cetz.draw.line((39, 29), (46, 43), stroke: fig-stroke)
-  cetz.draw.line((61, 29), (54, 43), stroke: fig-stroke)
-  ell(50, 43, 4, 1.6, st: fig-stroke, fill: shade)
-  ell(50, 29, 11, 3, st: fig-stroke)
-  for yy in (18, 22, 30, 34) {
-    cetz.draw.line((12, yy), (39, yy), stroke: fig-thin-stroke, mark: (end: ">"))
-    cetz.draw.line((61, yy), (88, yy), stroke: fig-thin-stroke, mark: (end: ">"))
-  }
-  cetz.draw.line((50, 44), (50, 34), stroke: fig-stroke, mark: (end: ">"))
-  cetz.draw.line((47, 41), (50, 35), stroke: fig-stroke, mark: (end: ">"))
-})
+// 32-19：圆孔中的圆锥（Problem 13，p.609 左栏）。
+#let fig-32-19() = fig-canvas(65, 27, hole-cone(27, 5, 262, 128, 22, 118, 168))
+
+// 32-20：圆孔中的截顶圆锥（Problem 14，p.609 左栏）。
+#let fig-32-20() = fig-canvas(65, 32, hole-cone(32, 33, 305, 178, 155, 190, 235, top-rx: 52))

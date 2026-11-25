@@ -68,7 +68,7 @@ The balance has for a long time been about the most accurate and at the same tim
     table.cell(align: center)[*MASS*],
   ),
   table.hline(stroke: 0.4pt),
-  [A check mark written in pencil], [≃ a microgram],
+  [A check mark written in pencil], [≈ a microgram],
   [A fly wing], [50 micrograms],
   [A postage stamp], [20 milligrams],
   [A dime], [2.5 grams],
@@ -77,7 +77,7 @@ The balance has for a long time been about the most accurate and at the same tim
   [A paperback book], [200 grams],
   [A pound], [453.5924277 grams \ (legal definition)],
   [A pint of water\*], [473 grams],
-  [A quart of water], [≃ 950 grams],
+  [A quart of water], [≈ 950 grams],
   [One liter of water], [$10^(3)$ grams],
   [A metric ton], [$10^(3)$ kilograms, about \ one long ton],
   table.hline(stroke: 0.8pt),
@@ -99,15 +99,15 @@ The balance has for a long time been about the most accurate and at the same tim
     table.cell(align: center)[*MASS*],
   ),
   table.hline(stroke: 0.4pt),
-  [A house], [≃200 tons],
+  [A house], [≈200 tons],
   [_S.S. Queen Elizabeth_], [several times $10^(4)$ tons],
-  [Mt. Whitney], [≃$10^(12)$ tons],
+  [Mt. Whitney], [≈$10^(12)$ tons],
   [The moon], [$7.35 times 10^(22)$ kilograms],
   [The earth], [$5.98 times 10^(24)$ kilograms],
   [The sun], [$1.99 times 10^(30)$ kilograms],
   [A red corpuscle], [$10^(-13)$ kilograms \ ($10^(-4)$ micrograms)],
   [A bacterial cell], [$5 times 10^(-12)$ kilograms \ ($5 times 10^(-3)$ micrograms)],
-  [A molecule of egg-white protein], [≃$10^(-22)$ kilograms],
+  [A molecule of egg-white protein], [≈$10^(-22)$ kilograms],
   [A molecule of stearic acid], [$8.9 times 10^(-25)$ kilograms],
   [A molecule of oxygen], [$5.3 times 10^(-26)$ kilograms],
   [An electron], [$9.1 times 10^(-31)$ kilograms],
@@ -141,9 +141,9 @@ For a uniform material such as water, the local density for any _visible_ volume
 // 图来源：扫描裁剪 p.109
 #fig("7-3b", image("/books/pssc-physics-2e/figures/fig7-3b.png", width: 100%))[Some idea of the small size of the quartz-fiber balance can be gained from this photograph, in which one of the pans and its gossamerlike supporting frame are compared with a dime. In use, the pans are suspended in the cylindrical chambers that project below the case as shown above. (Photos Courtesy: Microtech Services Co.)]
 
-// FIG 7-4: 照片（四幅拼图：葡萄干面包切片、海滩砂放大 20X、细粒花岗岩放大 8X、铁的金相照片 100X），印刷页 p.110 通栏；原书图注全文：7-4 Here are four different materials, (upper left) a slice of raisin bread, (upper right) clean beach sand, magnified 20X; (lower left) fine-grained granite, magnified 8X, and (lower right) 100X magnified metallographic photograph of an etched specimen of iron. Each of them shows up as a collection of differing parts, more or less intimately mixed. Nobody would expect to be able to understand these materials without knowing about their patchy nature. The average density, for example, would tell only a small part of the story. How can we be sure that an apparently uniform substance such as clean sea water is not patchy like these at some small scale? Answering this question led physicists to the atom, and later inside it. (Photograph of iron: Courtesy British Cast Iron Research Association.)
+// FIG 7-4: 照片（四幅拼图：葡萄干面包切片、海滩砂放大 20X、细粒花岗岩放大 8X、铁的金相照片 100X），印刷页 p.110 通栏；原书图注全文：7-4 Here are four different materials: (upper left) a slice of raisin bread; (upper right) clean beach sand, magnified 20X; (lower left) fine-grained granite, magnified 8X; and (lower right) 100X magnified metallographic photograph of an etched specimen of iron. Each of them shows up as a collection of differing parts, more or less intimately mixed. Nobody would expect to be able to understand these materials without knowing about their patchy nature. The average density, for example, would tell only a small part of the story. How can we be sure that an apparently uniform substance such as clean sea water is not patchy like these at some small scale? Answering this question led physicists to the atom, and later inside it. (Photograph of iron: Courtesy British Cast Iron Research Association.)
 // 图来源：扫描裁剪 p.110
-#fig("7-4", image("/books/pssc-physics-2e/figures/fig7-4.png", width: 100%))[Here are four different materials, (upper left) a slice of raisin bread, (upper right) clean beach sand, magnified 20X; (lower left) fine-grained granite, magnified 8X, and (lower right) 100X magnified metallographic photograph of an etched specimen of iron. Each of them shows up as a collection of differing parts, more or less intimately mixed. Nobody would expect to be able to understand these materials without knowing about their patchy nature. The average density, for example, would tell only a small part of the story. How can we be sure that an apparently uniform substance such as clean sea water is not patchy like these at some small scale? Answering this question led physicists to the atom, and later inside it. (Photograph of iron: Courtesy British Cast Iron Research Association.)]
+#fig("7-4", image("/books/pssc-physics-2e/figures/fig7-4.png", width: 100%))[Here are four different materials: (upper left) a slice of raisin bread; (upper right) clean beach sand, magnified 20X; (lower left) fine-grained granite, magnified 8X; and (lower right) 100X magnified metallographic photograph of an etched specimen of iron. Each of them shows up as a collection of differing parts, more or less intimately mixed. Nobody would expect to be able to understand these materials without knowing about their patchy nature. The average density, for example, would tell only a small part of the story. How can we be sure that an apparently uniform substance such as clean sea water is not patchy like these at some small scale? Answering this question led physicists to the atom, and later inside it. (Photograph of iron: Courtesy British Cast Iron Research Association.)]
 
 Table 2 is a brief table of densities. It is rather a surprise that the whole range of density of the solid or liquid substances we normally encounter does not span much more than a single order of magnitude. Only gases or vapors, like air or steam, have values outside this rather small range. As we shall see in Chapter 9, their low densities provide an important clue for unraveling the nature of all matter.
 
@@ -172,7 +172,7 @@ Table 2 is a brief table of densities. It is rather a surprise that the whole ra
   [The compressed gases in the centers of dense stars], [$10^(8)$], [$10^(5)$],
   [24-carat gold], [$1.93 times 10^(4)$], [19.3],
   [Mercury], [$1.36 times 10^(4)$], [13.6],
-  [The compressed iron core of the earth], [≃$1.2 times 10^(4)$], [≃12],
+  [The compressed iron core of the earth], [≈$1.2 times 10^(4)$], [≈12],
   [Lead], [$1.13 times 10^(4)$], [11.3],
   [Steel], [7.6-7.8 × $10^(3)$], [7.6-7.8],
   [Titanium], [$4.5 times 10^(3)$], [4.5],
@@ -188,8 +188,8 @@ Table 2 is a brief table of densities. It is rather a surprise that the whole ra
   [Liquid hydrogen], [$7.1 times 10^(1)$], [0.07],
   [Room air], [1.2], [$1.2 times 10^(-3)$],
   [Air at 20 km altitude], [$9 times 10^(-2)$], [$9 times 10^(-5)$],
-  [The gases of interstellar space], [(poorly known) \ ≃$10^(-20)$], [≃$10^(-23)$],
-  [The gases of the space between the galaxies], [(poorly known) \ ≃$10^(-26)$], [≃$10^(-29)$],
+  [The gases of interstellar space], [(poorly known) \ ≈$10^(-20)$], [≈$10^(-23)$],
+  [The gases of the space between the galaxies], [(poorly known) \ ≈$10^(-26)$], [≈$10^(-29)$],
   table.hline(stroke: 0.8pt),
 )
 
@@ -344,7 +344,7 @@ Colors can be sorted out in other ways. It is not necessary to use dyed filters 
 
 Take a long-playing phonograph record and look at the reflection in the record of a small or distant light. When the angles between the light and the surface of the disc and between your eye and the surface are both small, the reflection is colored like a rainbow. The reflected red light and reflected blue light are actually seen at slightly different positions. Colors are also separated when a light is viewed through a prism from an old glass chandelier. Either the record or the prism gives you a crude spectroscope. In such instruments the order of the colors is no longer whimsical. As we shall find in Part II, the order depends on the nature of the light. It follows the color order of the rainbow.
 
-Now place a piece of cardboard containing a narrow slit cut in it between a mercury or neon lamp and the record or prism so that the only/* p.119 */ light reaching the record or prism from the source comes through the slit (see Fig. 7-8). When the long dimension of the slit is perpendicular to the direction in which the colors are spread out, you will see a number of narrow, colored lines. Each of these is a separate projection of the slit formed in a different color and at a different position from the others. They are called _spectral lines_. The arrangement of lines typical of any light source is again called the _spectrum_ of the source (plural: _spectra_). Even in a spectroscope that is not very elaborate, the number of distinct slit images which can appear, the number of possible colors, is not the few dozen that could be obtained with filters, but typically a thousand or two, and it can be made many more. How these devices work will be studied in Part II. Here they serve us as would a very large set of dyed filters.
+Now place a piece of cardboard containing a narrow slit cut in it between a mercury or neon lamp and the record or prism so that the only/* p.119 */ light reaching the record or prism from the source comes through the slit (see Fig. 7-8). When the long dimension of the slit is perpendicular to the direction in which the colors are spread out, you will see a number of narrow, colored lines. Each of these is a separate projection of the slit formed in a different color and at a different position from the others. They are called _spectral lines_. The arrangement of lines typical of any light source is again called the _spectrum_ of the source (plural: _spectra_). Even in a spectroscope that is not very elaborate the number of distinct slit images which can appear, the number of possible colors, is not the few dozen that could be obtained with filters, but typically a thousand or two, and it can be made many more. How these devices work will be studied in Part II. Here they serve us as would a very large set of dyed filters.
 
 // FIG 7-8: 线条图（唱机转盘上的 LP 唱片把灯光反射成彩色扇状光束进入人眼，屏上开狭缝），印刷页 p.118 右栏底部；原书图注全文：7-8 Using an LP record as a crude spectroscope.
 // 图来源：CeTZ 重绘 p.118
@@ -386,11 +386,11 @@ In the 1860's a spectral pattern was seen which had never before been found. It 
 
 To see if there were still other elements that had not yet been found, every region of the sky was examined spectroscopically. Curious spectral patterns were found in nebulae, in the sun, and in the glow of the northern lights, but it has always turned out that these patterns could be made by known elements under appropriate conditions here on earth. Only in helium, the first example, did we recognize a new element before we had any sample of it in the laboratory.
 
-We have seen that chemist and spectroscopist agree: complex as a sample may appear, it will yield in the end to the attack of the chemist with reagent and furnace, or to the spectroscopist with flame, arc, and spark. The sample will be resolved by the chemist into some of a hundred or so unresolvable substances; the elements. It will present to the spectroscopist a superposition of some of the hundred or so typical spectral patterns which go with these elements.
+We have seen that chemist and spectroscopist agree: complex as a sample may appear, it will yield in the end to the attack of the chemist with reagent and furnace, or to the spectroscopist with flame, arc, and spark. The sample will be resolved by the chemist into some of a hundred or so unresolvable substances: the elements. It will present to the spectroscopist a superposition of some of the hundred or so typical spectral patterns which go with these elements.
 
 The invariable agreement of the analyses made by two such different means—one with light and the spectroscope, one with crucible, balance, and acid—confirms our idea that all matter is put together out of the same set of elements.
 
-In the next chapter we shall investigate whether there is yet a more basic unit for matter than the chemical elements. We shall look first at physical evidence and then at the original chemical evidence which led people to a belief in small particles of matter. From this we shall put together an atomic-molecular theory which allows us to understand and explain some of the similarities and some of the differences apparent in the wide array of substances around us—of solids and liquids and gases, of paint and of mountains, of hair and skin, of carrots and steel beams and planets. All are but different collections of the atoms of the elements.
+In the next chapter we shall investigate whether there is yet a more basic unit for matter than the chemical elements. We shall look first at physical evidence and then at the original chemical evidence which led people to a belief in small particles of matter. From this we shall put together an atomic-molecular theory which allows us to understand and explain some of the similarities and some of the differences apparent in the wide array of substances around us—of solids and liquids and gases, of paint and mountains, of hair and skin, of carrots and steel beams and planets. All are but different collections of the atoms of the elements.
 
 // p.122
 #sidebar[
@@ -400,7 +400,7 @@ In the next chapter we shall investigate whether there is yet a more basic unit 
 
   + #short-problem("7-2")[Which is larger, the mass ratio of the sun to the earth, or of an oxygen molecule to an electron? (Section 2.)]
 
-  + If you have an equal-arm balance and a 1-kg mass, describe how you would make $1/4$-kg masses.
+  + If you have an equal-arm balance and a 1-kg mass, describe how you would make $1/2$-kg masses.
 
   + Suppose you had a 1-kg mass and you wanted to make another, but the only balance you had was an equal-arm balance that you did not quite trust. You put the 1-kg mass on one pan of the balance and worked over the new mass until the beam of the balance stood horizontal when the new mass was placed on the other pan.
 
@@ -455,7 +455,7 @@ In the next chapter we shall investigate whether there is yet a more basic unit 
   + #h(1em)\(a) According to one theory, the solar system began as a great, rotating, spherical cloud of dust, out of which the sun and the planets were condensed by gravitational attraction. Calculate the average density of this dust cloud at a time when its radius was twice the mean radius of the orbit of Pluto, the outermost known planet. You will find the necessary information on page 365. \
     #h(1em)\(b) What is the approximate ratio of this density to the density of room air and to the density of the gases in interstellar space?
 
-  + Cork is only one fourth as dense as water. Could/* p.123 */ you lift a sphere of cork one meter in diameter?
+  + Cork is only one fourth as dense as water. Could you lift a sphere of cork one meter in diameter?
 
 // p.123
   + During World War I a number of cargo vessels were made of concrete. It is known that any object which floats must have an average density less than that of water. How can you account for the fact that these vessels floated?

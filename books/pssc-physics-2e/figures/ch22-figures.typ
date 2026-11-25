@@ -9,6 +9,15 @@
 #let dashy = (paint: fig-ink, dash: "dashed")
 #let lab(p, body) = cetz.draw.content(p, text(size: fig-font-size)[#body])
 
+// 参数曲线点列：f(a) 返回 (x, y)。
+#let curve-pts(f, a0, a1, n) = {
+  let pts = ()
+  for i in range(n + 1) {
+    pts = pts + (f(a0 + (a1 - a0) * i / n),)
+  }
+  pts
+}
+
 // 均布阴影斜线（沿 (x0,y0)->(x1,y1) 线段）。
 #let hatch(x0, y0, x1, y1, n: 8, len: 2.2) = {
   for i in range(0, n + 1) {
@@ -32,641 +41,872 @@
 // ---------------------------------------------------------------------------
 // Fig. 22-1 (p.379) 恒力 F 对时间作图：矩形高 F、宽 Δt，阴影面积 FΔt。
 // ---------------------------------------------------------------------------
-#let fig-22-1() = fig-canvas(100, 64, {
+#let fig-22-1() = fig-canvas(100, 107.7, width: 60%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描裁图像素坐标（取窗口 x90–545、y40–530，y 向下）换算到画布
+  let tf(x, y) = ((x - 90) * 100 / 455, (530 - y) * 100 / 455)
+  let wl(p, body) = content(tf(..p), box(fill: white, inset: 1pt, text(size: fig-font-size)[#body]))
+  let dv = (start: ">", end: ">", fill: fig-ink)
 
-  line((20, 12), (20, 54), stroke: fig-stroke, mark: (end: ">"))
-  line((20, 12), (96, 12), stroke: fig-stroke, mark: (end: ">"))
-  rect((38, 12), (82, 44), fill: shade, stroke: fig-thin-stroke)
-  line((38, 44), (82, 44), stroke: fig-stroke)
+  // 坐标轴（无箭头）
+  line(tf(130, 60), tf(130, 407), stroke: fig-thin-stroke)
+  line(tf(130, 407), tf(545, 407), stroke: fig-thin-stroke)
 
-  line((28, 12), (28, 44), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  line((38, 6), (82, 6), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  line((38, 11), (38, 46), stroke: fig-thin-stroke)
-  line((82, 11), (82, 46), stroke: fig-thin-stroke)
+  rect(tf(302, 193), tf(528, 407), fill: shade, stroke: fig-thin-stroke)
+  line(tf(302, 193), tf(528, 193), stroke: fig-stroke)
+  line(tf(218, 193), tf(302, 193), stroke: dashy)
 
-  lab((15, 55), [Force])
-  lab((11, 40), [(newtons)])
-  lab((92, 8), [Time])
-  lab((88, 5), [(seconds)])
-  lab((24, 28), [$F$])
-  lab((60, 3), [$Delta t$])
-  lab((37, 8), [$t_1$])
-  lab((81, 8), [$t_2$])
-  lab((60, 29), [$F Delta t$])
+  line(tf(229, 193), tf(229, 407), stroke: fig-thin-stroke, mark: dv)
+  wl((231, 300), [$F$])
+  wl((408, 305), [$F Delta t$])
+
+  line(tf(302, 407), tf(302, 450), stroke: fig-thin-stroke)
+  line(tf(528, 407), tf(528, 450), stroke: fig-thin-stroke)
+  line(tf(302, 435), tf(528, 435), stroke: fig-thin-stroke, mark: dv)
+  wl((410, 435), [$Delta t$])
+  lab(tf(300, 475), [$t_1$])
+  lab(tf(527, 475), [$t_2$])
+  lab(tf(358, 513), [Time (seconds)])
+  content(tf(110, 245), text(size: fig-font-size)[Force (newtons)], angle: 90deg)
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 22-2 (p.379) 阶梯状力-时间图：F₁ 历时 Δt₁，F₂ 历时 Δt₂。
 // ---------------------------------------------------------------------------
-#let fig-22-2() = fig-canvas(100, 64, {
+#let fig-22-2() = fig-canvas(100, 81.7, width: 93%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描裁图像素坐标（取窗口 x100–700、y130–620）换算到画布
+  let tf(x, y) = ((x - 100) * 100 / 600, (620 - y) * 100 / 600)
+  let wl(p, body) = content(tf(..p), box(fill: white, inset: 1pt, text(size: fig-font-size)[#body]))
+  let dv = (start: ">", end: ">", fill: fig-ink)
 
-  line((20, 12), (20, 54), stroke: fig-stroke, mark: (end: ">"))
-  line((20, 12), (96, 12), stroke: fig-stroke, mark: (end: ">"))
-  rect((28, 12), (58, 36), fill: shade, stroke: fig-thin-stroke)
-  rect((58, 12), (84, 48), fill: shade, stroke: fig-thin-stroke)
-  line((28, 36), (58, 36), (58, 48), (84, 48), stroke: fig-stroke)
+  line(tf(152, 150), tf(152, 430), stroke: fig-thin-stroke)
+  line(tf(152, 430), tf(655, 430), stroke: fig-thin-stroke)
 
-  line((24, 12), (24, 36), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  line((88, 12), (88, 48), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  line((28, 6), (58, 6), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  line((58, 6), (84, 6), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  rect(tf(243, 239), tf(463, 430), fill: shade, stroke: none)
+  rect(tf(463, 180), tf(572, 430), fill: shade, stroke: none)
+  line(tf(243, 239), tf(463, 239), tf(463, 180), tf(572, 180), stroke: fig-stroke)
+  for x in (243, 463, 572) {
+    line(tf(x, if x == 572 { 180 } else { 239 }), tf(x, 470), stroke: dashy)
+  }
 
-  lab((16, 55), [Force])
-  lab((88, 8), [Time])
-  lab((20, 33), [$F_1$])
-  lab((90, 46), [$F_2$])
-  lab((43, 3), [$Delta t_1$])
-  lab((71, 3), [$Delta t_2$])
-  lab((27, 8), [$t_1$])
-  lab((57, 8), [$t_2$])
-  lab((83, 8), [$t_3$])
-  lab((38, 24), [$F_1 Delta t_1$])
-  lab((62, 28), [$F_2 Delta t_2$])
+  // F_1、F_2 双向箭头及上端横线
+  line(tf(203, 239), tf(243, 239), stroke: fig-thin-stroke)
+  line(tf(222, 239), tf(222, 430), stroke: fig-thin-stroke, mark: dv)
+  lab(tf(203, 335), [$F_1$])
+  line(tf(572, 180), tf(640, 180), stroke: fig-thin-stroke)
+  line(tf(615, 180), tf(615, 430), stroke: fig-thin-stroke, mark: dv)
+  wl((613, 293), [$F_2$])
+  lab(tf(352, 335), [$F_1 Delta t_1$])
+  lab(tf(517, 318), [$F_2 Delta t_2$])
+
+  line(tf(243, 462), tf(463, 462), stroke: fig-thin-stroke, mark: dv)
+  wl((340, 462), [$Delta t_1$])
+  line(tf(463, 462), tf(572, 462), stroke: fig-thin-stroke, mark: dv)
+  wl((520, 462), [$Delta t_2$])
+  lab(tf(245, 505), [$t_1$])
+  lab(tf(465, 505), [$t_2$])
+  lab(tf(573, 505), [$t_3$])
+  lab(tf(365, 550), [Time])
+  content(tf(122, 310), text(size: fig-font-size)[Force], angle: 90deg)
 })
 
 // ---------------------------------------------------------------------------
-// Fig. 22-3 (p.379) 连续变化力曲线下的许多小矩形近似（阴影 FΔt）。
+// Fig. 22-3 (p.379) 连续变化力的 F-t 曲线：取一窄条 Δt，面积 FΔt。
 // ---------------------------------------------------------------------------
-#let fig-22-3() = fig-canvas(100, 64, {
+#let fig-22-3() = fig-canvas(100, 68, width: 97%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描裁图像素坐标（取窗口 x60–700、y215–650）换算到画布
+  let tf(x, y) = ((x - 60) * 100 / 640, (650 - y) * 100 / 640)
+  let wl(p, body) = content(tf(..p), box(fill: white, inset: 1pt, text(size: fig-font-size)[#body]))
+  let dv = (start: ">", end: ">", fill: fig-ink)
 
-  line((20, 12), (20, 54), stroke: fig-stroke, mark: (end: ">"))
-  line((20, 12), (96, 12), stroke: fig-stroke, mark: (end: ">"))
-  line((20, 40), (56, 40), stroke: dashy)
+  line(tf(152, 255), tf(152, 545), stroke: fig-thin-stroke)
+  line(tf(152, 545), tf(690, 545), stroke: fig-thin-stroke)
 
-  // 用离散点画出连续变化力曲线（钟形）。
-  let curve = ()
-  for i in range(0, 41) {
-    let t = i / 40
-    let px = 24 + t * 66
-    let py = 12 + 32 * calc.sin(t * calc.pi)
-    curve = curve + ((px, py),)
-  }
-  line(..curve, stroke: fig-stroke)
+  // 窄条 Δt（右缘虚线）与曲线
+  rect(tf(337, 238), tf(358, 545), fill: shade, stroke: fig-thin-stroke)
+  line(tf(358, 238), tf(358, 545), stroke: dashy)
+  line(tf(152, 238), tf(358, 238), stroke: dashy)
+  catmull(
+    ..(
+      (172, 545), (195, 520), (215, 492), (240, 440), (265, 375), (290, 305), (315, 255), (340, 225),
+      (365, 210), (395, 205), (430, 208), (470, 225), (500, 250), (525, 300), (545, 350),
+      (575, 420), (605, 480), (625, 520), (631, 545),
+    ).map(q => tf(q.at(0), q.at(1))),
+    tension: 0.5, stroke: fig-stroke,
+  )
 
-  rect((50, 12), (57, 40), fill: shade, stroke: fig-thin-stroke)
-  rect((57, 12), (64, 41), fill: shade, stroke: fig-thin-stroke)
-
-  line((50, 6), (64, 6), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((12, 50), [Force])
-  lab((88, 8), [Time])
-  lab((15, 41), [$F$])
-  lab((56, 3), [$Delta t$])
-  lab((53, 30), [$F Delta t$])
+  line(tf(215, 238), tf(215, 545), stroke: fig-thin-stroke, mark: dv)
+  wl((215, 395), [$F$])
+  lab(tf(347, 578), [$Delta t$])
+  lab(tf(375, 615), [Time])
+  content(tf(130, 400), text(size: fig-font-size)[Force], angle: 90deg)
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 22-5 (p.381) 冰上男孩与男人互推：(a) 互推前，(b) 分开后。
 // ---------------------------------------------------------------------------
-#let fig-22-5() = fig-canvas(100, 60, {
+#let fig-22-5() = fig-canvas(100, 112.3, width: 65%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描页图像素坐标（100 dpi，取窗口 x478–828、y95–488，y 向下）换算到画布
+  let tf(x, y) = ((x - 478) * 100 / 350, (488 - y) * 100 / 350)
 
-  line((10, 26), (90, 26), stroke: fig-stroke)
+  // (a) 互推前：男孩与男人相贴站立
+  line(tf(503, 272), tf(820, 272), stroke: fig-stroke)
+  person(tf(640, 0).at(0), tf(0, 268).at(1), dir: 1, scale: 1.75)
+  person(tf(688, 0).at(0), tf(0, 268).at(1), dir: -1, scale: 2.2)
+  lab(tf(498, 128), [(a)])
 
-  person(35, 27, dir: 1, scale: 1.3)
-  person(63, 27, dir: -1, scale: 1.5)
-
-  lab((13, 54), [(a)])
-  lab((16, 16), [50-kg boy])
-  lab((64, 16), [80-kg man])
-
-  line((10, 7), (90, 7), stroke: fig-stroke)
-  person(30, 8, dir: -1, scale: 1.2)
-  person(72, 8, dir: 1, scale: 1.4)
-  line((27, 14), (13, 14), stroke: fig-stroke, mark: (end: ">"))
-  line((76, 14), (90, 14), stroke: fig-stroke, mark: (end: ">"))
-  lab((17, 3), [.40 m/sec])
-  lab((80, 3), [.25 m/sec])
-  lab((14, 25), [(b)])
+  // (b) 分开后：各自反向退行
+  line(tf(503, 458), tf(820, 458), stroke: fig-stroke)
+  person(tf(550, 0).at(0), tf(0, 453).at(1), dir: 1, scale: 1.8)
+  person(tf(735, 0).at(0), tf(0, 453).at(1), dir: -1, scale: 1.9)
+  lab(tf(510, 322), [(b)])
+  lab(tf(527, 364), [.40 m/sec])
+  line(tf(575, 380), tf(500, 380), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
+  lab(tf(795, 364), [.25 m/sec])
+  line(tf(765, 380), tf(826, 380), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
 })
 
 // ---------------------------------------------------------------------------
-// Fig. 22-10 (p.384) 动量矢量：(a) p₁、p₁′、p₂′；(b) 矢量相减求 Δp₁。
+// Fig. 22-10 (p.384) 动量矢量：(a) p₁、p₁′、p₂′（带完整数值标注与引导箭头）；
+// (b) 矢量相减求 Δp₁（含 −p₁ 竖直向下箭头与 p₁′ − p₁ = Δp₁ 组合标注）。
+// 顶部动量标尺 0/0.10/0.20/0.30，注 momentum scale 与 kg-m/sec。
 // ---------------------------------------------------------------------------
-#let fig-22-10() = fig-canvas(100, 62, {
+#let fig-22-10() = fig-canvas(100, 72, width: 91%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描页图像素坐标（100 dpi，取窗口 x110–805、y510–1010，y 向下）换算到画布
+  let tf(x, y) = ((x - 110) * 100 / 695, (1010 - y) * 100 / 695)
+  let hv = (end: ">", fill: fig-ink)
+  let vec(p, q, st: fig-stroke) = line(tf(..p), tf(..q), stroke: st, mark: hv)
+  // 弯指示箭头（标注 → 矢量）
+  let leader(p, c, q) = bezier(tf(..p), tf(..q), tf(..c), stroke: fig-thin-stroke, mark: hv)
+  let P(sub) = $arrow(bold(p))_#sub$
+  let Pp(sub) = $arrow(bold(p))'_#sub$
 
   // 动量标尺
-  line((78, 56), (96, 56), stroke: fig-thin-stroke)
-  for xx in (78, 84, 90, 96) {
-    line((xx, 55), (xx, 57), stroke: fig-thin-stroke)
+  line(tf(424, 567), tf(552, 567), stroke: fig-thin-stroke)
+  for (xx, t) in ((424, [0]), (467, [0.10]), (510, [0.20]), (552, [0.30])) {
+    line(tf(xx, 562), tf(xx, 572), stroke: fig-thin-stroke)
+    lab(tf(xx, 548), t)
   }
-  lab((76, 59), [0])
-  lab((91, 59), [0.30])
-  lab((80, 60), [momentum scale])
+  lab(tf(488, 530), [momentum scale])
+  lab(tf(488, 584), [kg-m/sec])
 
-  // (a) 碰撞前后动量矢量
-  let o = (28, 10)
-  line(o, (28, 47), stroke: fig-stroke, mark: (end: ">"))
-  line(o, (8, 25), stroke: fig-stroke, mark: (end: ">"))
-  line(o, (48, 32), stroke: fig-stroke, mark: (end: ">"))
-  lab((30, 45), [$arrow(bold(p))_1$])
-  lab((7, 29), [$arrow(bold(p))'_1$])
-  lab((42, 37), [$arrow(bold(p))'_2$])
-  lab((30, 30), [.559])
-  lab((6, 22), [.247])
-  lab((45, 28), [.481])
-  lab((24, 4), [(a)])
+  // (a)
+  vec((268, 978), (268, 725))
+  vec((268, 730), (360, 535))
+  vec((268, 730), (155, 675))
+  lab(tf(330, 855), [#P(1)#sym.space\= .559 kg-])
+  lab(tf(333, 873), [m/sec])
+  leader((300, 868), (285, 878), (270, 862))
+  lab(tf(385, 638), [#Pp(2)#sym.space\= .481 kg-])
+  lab(tf(375, 655), [m/sec])
+  leader((355, 664), (345, 672), (310, 652))
+  lab(tf(185, 695), [#Pp(1)#sym.space\= .247 kg-])
+  lab(tf(190, 713), [m/sec])
+  leader((172, 683), (168, 680), (158, 677))
+  lab(tf(268, 1000), [(a)])
 
   // (b) 求 Δp₁ = p₁′ − p₁
-  let q = (74, 10)
-  line(q, (54, 25), stroke: fig-stroke, mark: (end: ">"))
-  line((54, 25), (54, 8), stroke: fig-thin-stroke, mark: (end: ">"))
-  line(q, (54, 8), stroke: dashy, mark: (end: ">"))
-  line(q, (94, 30), stroke: fig-stroke, mark: (end: ">"))
-  lab((72, 47), [0.30 kg-m/sec])
-  lab((50, 16), [$-arrow(bold(p))_1$])
-  lab((59, 7), [$Delta arrow(bold(p))_1$])
-  lab((90, 35), [$arrow(bold(p))'_2 = Delta arrow(bold(p))_2$])
-  lab((70, 4), [(b)])
+  vec((613, 978), (613, 725))
+  vec((613, 725), (705, 540))
+  vec((613, 725), (527, 676))
+  vec((527, 676), (518, 913))
+  line(tf(613, 725), tf(518, 913), stroke: dashy, mark: hv)
+  lab(tf(655, 855), [#P(1)#sym.space\= .559 kg-])
+  lab(tf(660, 873), [m/sec])
+  leader((650, 878), (635, 878), (618, 860))
+  lab(tf(595, 650), [#Pp(1)#sym.space\= .247 kg-])
+  lab(tf(600, 667), [m/sec])
+  leader((575, 675), (570, 690), (560, 685))
+  lab(tf(715, 633), [#Pp(2)#sym.space\= .481 kg-])
+  lab(tf(715, 652), [m/sec])
+  lab(tf(712, 675), [\= $Delta arrow(bold(p))_2$])
+  leader((672, 660), (665, 672), (650, 655))
+  lab(tf(497, 818), [$-arrow(bold(p))_1$])
+  leader((507, 832), (512, 842), (520, 848))
+  lab(tf(585, 885), [$arrow(bold(p))'_1 - arrow(bold(p))_1 =$])
+  lab(tf(582, 917), [$Delta arrow(bold(p))_1$])
+  leader((552, 878), (540, 876), (528, 872))
+  lab(tf(613, 1000), [(b)])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 22-12 (p.386) 三面板：(a) 速度矢量 (b) 动量矢量 (c) 矢量加法。
+// 每面板顶部独立标尺：(a) 0—4 逐格刻度；(b)(c) 0/0.25/0.50；(c) 补
+// p₁/p₂/p₁′/p₂′ 矢量标注。
 // ---------------------------------------------------------------------------
-#let fig-22-12() = fig-canvas(100, 52, {
+#let fig-22-12() = fig-canvas(100, 50.4, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描裁图像素坐标（1390×700，200 dpi，y 向下）换算到画布
+  let tf(x, y) = (x * 100 / 1390, (700 - y) * 100 / 1390)
+  let hv = (end: ">", fill: fig-ink)
+  let vec(p, q) = line(tf(..p), tf(..q), stroke: fig-stroke, mark: hv)
+  let ruler(x0, x1, ticks) = {
+    line(tf(x0, 43), tf(x1, 43), stroke: fig-thin-stroke)
+    for (xx, t) in ticks {
+      line(tf(xx, 43), tf(xx, 58), stroke: fig-thin-stroke)
+      lab(tf(xx, 66), t)
+    }
+  }
+  let V(sub) = $arrow(bold(v))_#sub$
+  let P(sub) = $arrow(bold(p))_#sub$
 
-  // (a) 速度矢量：v₂、v₁ 自上方进入交叉，碰后 v₂′、v₁′ 向下分开。
-  let a = (18, 30)
-  line((8, 48), a, stroke: fig-stroke, mark: (end: ">"))
-  line((28, 48), a, stroke: fig-stroke, mark: (end: ">"))
-  line(a, (10, 6), stroke: fig-stroke, mark: (end: ">"))
-  line(a, (28, 6), stroke: fig-stroke, mark: (end: ">"))
-  lab((6, 47), [$arrow(bold(v))_2$])
-  lab((29, 47), [$arrow(bold(v))_1$])
-  lab((6, 6), [$arrow(bold(v))'_2$])
-  lab((29, 6), [$arrow(bold(v))'_1$])
-  lab((14, 50), [0 — 4  $arrow(bold(v))$ (m/sec)])
-  lab((16, 2), [(a)])
+  // (a) 速度矢量
+  ruler(160, 462, ((160, [0]), (235, [1]), (310, [2]), (385, [3]), (462, [4])))
+  lab(tf(330, 102), [$arrow(bold(v))$ (m/sec)])
+  vec((248, 220), (283, 392))
+  vec((368, 150), (283, 392))
+  vec((283, 392), (243, 572))
+  vec((283, 392), (355, 595))
+  lab(tf(228, 268), [#V(2)])
+  lab(tf(362, 268), [#V(1)])
+  lab(tf(232, 478), [$arrow(bold(v))'_2$])
+  lab(tf(350, 480), [$arrow(bold(v))'_1$])
+  lab(tf(140, 205), [(a)])
 
-  // (b) 动量矢量：p₂、p₁ 交叉，碰后 p₂′、p₁′ 分开。
-  let b = (50, 30)
-  line((40, 48), b, stroke: fig-stroke, mark: (end: ">"))
-  line((60, 48), b, stroke: fig-stroke, mark: (end: ">"))
-  line(b, (41, 6), stroke: fig-stroke, mark: (end: ">"))
-  line(b, (61, 6), stroke: fig-stroke, mark: (end: ">"))
-  lab((38, 47), [$arrow(bold(p))_2$])
-  lab((61, 47), [$arrow(bold(p))_1$])
-  lab((37, 6), [$arrow(bold(p))'_2$])
-  lab((62, 6), [$arrow(bold(p))'_1$])
-  lab((46, 50), [0 — 0.50  $arrow(bold(p))$ (kg-m/sec)])
-  lab((48, 2), [(b)])
+  // (b) 动量矢量
+  ruler(540, 865, ((540, [0]), (702, [0.25]), (865, [0.50])))
+  lab(tf(700, 102), [$arrow(bold(p))$ (kg-m/sec)])
+  vec((640, 120), (698, 388))
+  vec((755, 225), (698, 388))
+  vec((698, 388), (750, 535))
+  vec((698, 388), (640, 685))
+  lab(tf(640, 268), [#P(2)])
+  lab(tf(757, 312), [#P(1)])
+  lab(tf(762, 448), [$arrow(bold(p))'_1$])
+  lab(tf(652, 495), [$arrow(bold(p))'_2$])
+  lab(tf(547, 205), [(b)])
 
-  // (c) 矢量加法：左碰前、右碰后，首尾相接。
-  line((68, 46), (68, 8), stroke: fig-stroke, mark: (end: ">"))
-  line((68, 46), (80, 26), stroke: fig-stroke, mark: (end: ">"))
-  line((88, 46), (88, 8), stroke: fig-stroke, mark: (end: ">"))
-  line((88, 46), (80, 26), stroke: fig-stroke, mark: (end: ">"))
-  lab((62, 42), [$1/2 arrow(bold(p))_2 + 1/2 arrow(bold(p))_1$])
-  lab((62, 37), [$= 1/2 arrow(bold(P))$])
-  lab((92, 20), [$1/2 arrow(bold(p))'_1 + 1/2 arrow(bold(p))'_2$])
-  lab((92, 15), [$= 1/2 arrow(bold(P))$])
-  lab((78, 2), [(c)])
+  // (c) 动量相加：左为碰前，右为碰后
+  ruler(920, 1245, ((920, [0]), (1083, [0.25]), (1245, [0.50])))
+  lab(tf(1090, 102), [$arrow(bold(p))$ (kg-m/sec)])
+  vec((1015, 155), (962, 320))
+  vec((962, 320), (1015, 585))
+  vec((1015, 155), (1015, 585))
+  lab(tf(970, 215), [#P(1)])
+  lab(tf(978, 500), [#P(2)])
+  content(tf(1042, 365), text(size: fig-font-size)[$1/2 arrow(bold(P)) = 1/2 arrow(bold(p))_1 + 1/2 arrow(bold(p))_2$], angle: 90deg)
+  vec((1190, 160), (1240, 298))
+  vec((1240, 298), (1180, 585))
+  vec((1190, 160), (1180, 585))
+  lab(tf(1257, 215), [$arrow(bold(p))'_1$])
+  lab(tf(1232, 500), [$arrow(bold(p))'_2$])
+  content(tf(1148, 365), text(size: fig-font-size)[$1/2 arrow(bold(P)) = 1/2 arrow(bold(p))'_1 + 1/2 arrow(bold(p))'_2$], angle: 90deg)
+  lab(tf(897, 205), [(c)])
 })
 
 // ---------------------------------------------------------------------------
-// Fig. 22-16 (p.389) 质心系：(a) 速度矢量 (b) 动量矢量。
+// Fig. 22-16 (p.389) 质心系，竖版上下两组：(a) 速度矢量——initial velocities
+// 与 final velocities 两组矢量三角形（v = v_c + V，含 −v_c 分解），顶部标尺
+// 0—4 逐格；(b) 动量——initial / final momenta 两组过 cm 点的矢量，标尺
+// 0/0.25/0.50。
 // ---------------------------------------------------------------------------
-#let fig-22-16() = fig-canvas(120, 64, {
+#let fig-22-16() = fig-canvas(100, 169.4, width: 38%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描裁图像素坐标（620×1050，200 dpi，y 向下）换算到画布
+  let tf(x, y) = (x * 100 / 620, (1050 - y) * 100 / 620)
+  let hv = (end: ">", fill: fig-ink)
+  let vec(p, q) = line(tf(..p), tf(..q), stroke: fig-stroke, mark: hv)
+  // 速度三角形：v 自 A 到 C，−v_c 自 C 到 B，V 自 A 到 B
+  let tri(A, B, C) = {
+    vec(A, C)
+    vec(C, B)
+    vec(A, B)
+  }
+  let V(sub, pr: false) = if pr { $arrow(bold(V))'_#sub$ } else { $arrow(bold(V))_#sub$ }
+  let mvc = $-arrow(bold(v))_c$
 
-  // (a) 速度矢量：V = v + (−v_c)
-  lab((4, 61), [0 — 4  $arrow(bold(v))$ (m/sec)])
-  line((14, 54), (26, 38), stroke: fig-stroke, mark: (end: ">"))
-  line((26, 38), (22, 18), stroke: fig-thin-stroke, mark: (end: ">"))
-  line((14, 54), (22, 18), stroke: fig-stroke, mark: (end: ">"))
-  lab((6, 39), [$arrow(bold(V))_1$])
-  lab((15, 31), [$-arrow(bold(v))_c$])
-  line((38, 54), (46, 36), stroke: fig-stroke, mark: (end: ">"))
-  line((46, 36), (42, 16), stroke: fig-thin-stroke, mark: (end: ">"))
-  line((38, 54), (42, 16), stroke: fig-stroke, mark: (end: ">"))
-  lab((31, 39), [$arrow(bold(V))'_2$])
-  lab((48, 32), [initial velocities])
-  lab((48, 19), [final velocities])
-  lab((10, 2), [(a)])
+  // (a) 标尺 0—4 m/sec
+  line(tf(43, 38), tf(313, 38), stroke: fig-thin-stroke)
+  for (xx, t) in ((43, [0]), (113, [1]), (178, [2]), (248, [3]), (313, [4])) {
+    line(tf(xx, 38), tf(xx, 50), stroke: fig-thin-stroke)
+    lab(tf(xx, 62), t)
+  }
+  lab(tf(155, 97), [$arrow(bold(v))$ (m/sec)])
 
-  // (b) 动量：过 cm 点反向共线
-  lab((68, 61), [0 — 0.50  $arrow(bold(P))$ (kg-m/sec)])
-  line((78, 38), (102, 46), stroke: fig-stroke, mark: (end: ">"))
-  line((78, 38), (54, 30), stroke: fig-stroke, mark: (end: ">"))
-  circle((78, 38), radius: 1, stroke: none, fill: fig-ink)
-  lab((74, 42), [cm])
-  lab((94, 50), [$arrow(bold(P))_1$])
-  lab((52, 26), [$arrow(bold(P))_2$])
-  line((78, 16), (102, 8), stroke: fig-stroke, mark: (end: ">"))
-  line((78, 16), (54, 24), stroke: fig-stroke, mark: (end: ">"))
-  circle((78, 16), radius: 1, stroke: none, fill: fig-ink)
-  lab((74, 20), [cm])
-  lab((94, 6), [$arrow(bold(P))'_1$])
-  lab((50, 22), [$arrow(bold(P))'_2$])
-  lab((104, 32), [initial momenta])
-  lab((104, 12), [final momenta])
-  lab((66, 2), [(b)])
+  tri((330, 87), (265, 148), (292, 318))
+  tri((140, 248), (172, 232), (198, 428))
+  tri((207, 468), (182, 470), (208, 645))
+  tri((315, 472), (388, 472), (420, 650))
+  lab(tf(283, 97), [#V(1)])
+  lab(tf(343, 190), [$arrow(bold(v))_1$])
+  lab(tf(240, 213), [#mvc])
+  lab(tf(146, 215), [#V(2)])
+  lab(tf(137, 305), [$arrow(bold(v))_2$])
+  lab(tf(206, 298), [#mvc])
+  lab(tf(193, 437), [#V(2, pr: true)])
+  lab(tf(160, 538), [#mvc])
+  lab(tf(238, 538), [$arrow(bold(v))'_2$])
+  lab(tf(352, 440), [#V(1, pr: true)])
+  lab(tf(333, 535), [$arrow(bold(v))'_1$])
+  lab(tf(437, 560), [#mvc])
+  lab(tf(495, 155), [initial \ velocities])
+  lab(tf(495, 492), [final \ velocities])
+  lab(tf(30, 622), [(a)])
+
+  line(tf(40, 678), tf(545, 678), stroke: fig-stroke)
+
+  // (b) 标尺 0/0.25/0.50 kg-m/sec
+  line(tf(43, 707), tf(313, 707), stroke: fig-thin-stroke)
+  for (xx, t) in ((43, [0]), (177, [0.25]), (313, [0.50])) {
+    line(tf(xx, 707), tf(xx, 720), stroke: fig-thin-stroke)
+    lab(tf(xx, 735), t)
+  }
+  lab(tf(165, 775), [$arrow(bold(P))$ (kg-m/sec)])
+
+  // initial momenta：两矢量自两端指向 cm
+  line(tf(150, 955), tf(262, 860), stroke: fig-stroke, mark: hv)
+  line(tf(362, 765), tf(262, 860), stroke: fig-stroke, mark: hv)
+  circle(tf(262, 860), radius: 0.7, stroke: none, fill: fig-ink)
+  lab(tf(283, 872), [cm])
+  lab(tf(340, 822), [$arrow(bold(P))_1$])
+  lab(tf(200, 880), [$arrow(bold(P))_2$])
+  lab(tf(495, 822), [initial \ momenta])
+
+  // final momenta：自 cm 向两端
+  line(tf(258, 1042), tf(130, 1042), stroke: fig-stroke, mark: hv)
+  line(tf(258, 1042), tf(390, 1042), stroke: fig-stroke, mark: hv)
+  circle(tf(258, 1042), radius: 0.7, stroke: none, fill: fig-ink)
+  lab(tf(258, 1022), [cm])
+  lab(tf(200, 1005), [$arrow(bold(P))'_2$])
+  lab(tf(330, 1005), [$arrow(bold(P))'_1$])
+  lab(tf(495, 1018), [final \ momenta])
+  lab(tf(30, 1030), [(b)])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 22-18 (p.391) 球1 撞击由 2a、2b（轻弹簧相连）组成的复合体。
 // ---------------------------------------------------------------------------
-#let fig-22-18() = fig-canvas(100, 46, {
+#let fig-22-18() = fig-canvas(100, 45, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描裁图像素坐标（1310×590，200 dpi，y 向下）换算到画布
+  let tf(x, y) = (x * 100 / 1310, (590 - y) * 100 / 1310)
+  let u = 100 / 1310
+  let hv = (end: ">", fill: fig-ink)
+  let ball(c, r) = circle(tf(..c), radius: r * u, stroke: fig-stroke, fill: white)
 
-  line((50, 4), (50, 42), stroke: fig-stroke)
-  // 碰前（左）
-  circle((20, 24), radius: 3.2, stroke: fig-stroke, fill: white)
-  for dx in (-4, -7, -10, -13) {
-    line((20 + dx, 24), (20 + dx - 3, 24), stroke: fig-thin-stroke)
+  line(tf(757, 70), tf(757, 435), stroke: fig-stroke)
+
+  // 碰前：球 1 带运动拖尾，动量 p₁ 向右
+  for (y, x0) in ((246, 160), (252, 140), (258, 135), (264, 150), (270, 175)) {
+    line(tf(x0, y), tf(232, y), stroke: fig-thin-stroke)
   }
-  line((24, 24), (38, 24), stroke: fig-stroke, mark: (end: ">"))
-  lab((32, 28), [$arrow(bold(p))_1$])
-  lab((20, 29), [1])
-  circle((76, 28), radius: 2.4, stroke: fig-stroke, fill: white)
-  circle((76, 18), radius: 2.4, stroke: fig-stroke, fill: white)
-  line((76, 25.6), (76, 20.4), stroke: fig-stroke)
-  line((74.5, 24), (77.5, 22), stroke: fig-thin-stroke)
-  lab((80, 29), [2a])
-  lab((80, 16), [2b])
-  // 碰后（右）
-  circle((78, 36), radius: 3.2, stroke: fig-stroke, fill: white)
-  for d in ((4, 3), (7, 5), (10, 7)) {
-    line((78 - d.at(0), 36 - d.at(1)), (78 - d.at(0) - 2, 36 - d.at(1) - 2), stroke: fig-thin-stroke)
+  ball((248, 258), 17)
+  lab(tf(250, 222), [1])
+  line(tf(283, 258), tf(390, 258), stroke: fig-stroke, mark: hv)
+  lab(tf(325, 237), [$arrow(bold(p))_1$])
+
+  // 碰前：2a、2b 以弹簧相连
+  ball((612, 258), 13)
+  ball((612, 300), 13)
+  line(tf(612, 271), tf(608, 275), tf(616, 279), tf(608, 283), tf(612, 287), stroke: fig-thin-stroke)
+  lab(tf(668, 258), [2a])
+  lab(tf(668, 300), [2b])
+
+  // 碰后：球 1 向右上，带拖尾
+  for k in range(4) {
+    line(tf(1128 - 12 * k, 100 + 4 * k), tf(1070 - 4 * k, 178 + 2 * k), stroke: fig-thin-stroke)
   }
-  lab((82, 39), [$1'$])
-  line((78, 36), (90, 43), stroke: fig-stroke, mark: (end: ">"))
-  lab((88, 44), [$arrow(bold(p))'_1$])
-  circle((68, 10), radius: 2.4, stroke: fig-stroke, fill: white)
-  circle((68, 3.5), radius: 2.4, stroke: fig-stroke, fill: white)
-  line((68, 7.6), (68, 5.9), stroke: fig-stroke)
-  lab((62, 12), [$2a'$])
-  lab((62, 1), [$2b'$])
-  line((66, 8), (54, 1), stroke: fig-stroke, mark: (end: ">"))
-  lab((50, 4), [$arrow(bold(p))'_2$])
+  ball((1150, 85), 17)
+  line(tf(1150, 85), tf(1205, 35), stroke: fig-stroke, mark: hv)
+  content(tf(1208, 78), text(size: fig-font-size)[$arrow(bold(p))'_1$], angle: -50deg)
+
+  // 碰后：2a、2b 一起向右下运动并转动
+  for k in range(3) {
+    line(tf(985 + 14 * k, 280 + 4 * k), tf(1025 + 14 * k, 335 + 4 * k), stroke: fig-thin-stroke)
+  }
+  ball((1050, 368), 14)
+  ball((1105, 350), 14)
+  line(tf(1064, 366), tf(1091, 354), stroke: fig-thin-stroke)
+  for rr in (28, 36, 44) {
+    line(
+      ..curve-pts(a => tf(1078 + rr * calc.cos(a), 360 + rr * 0.8 * calc.sin(a)), 190deg, 330deg, 12),
+      stroke: fig-thin-stroke,
+    )
+  }
+  line(tf(1068, 346), tf(1125, 418), stroke: fig-stroke, mark: hv)
+  content(tf(1140, 358), text(size: fig-font-size)[$arrow(bold(p))'_2$], angle: -55deg)
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 22-19 (p.394) 太空中宇航员抛质量：四幅等时间间隔场景。
 // ---------------------------------------------------------------------------
-#let fig-22-19() = fig-canvas(100, 62, {
+#let fig-22-19() = fig-canvas(100, 65.3, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描裁图像素坐标（1440×940，200 dpi，y 向下）换算到画布
+  let tf(x, y) = (x * 100 / 1440, (940 - y) * 100 / 1440)
+  let u = 100 / 1440
+  let hv = (end: ">", fill: fig-ink)
+  let pol(cx, cy, r, deg) = (cx + r * calc.cos(deg * 1deg), cy - r * calc.sin(deg * 1deg))
 
-  // 四个钟面：7t/0/t/2t 刻度（同心圆 + 指针）
-  let clock(cx, cy, hour-angle) = {
-    circle((cx, cy), radius: 7, stroke: fig-stroke, fill: white)
-    for k in range(0, 8) {
-      let a = k * 45
-      let r0 = 5.6
-      let r1 = 6.6
-      let ra = a * 1deg
-      line((cx + r0 * calc.cos(ra), cy + r0 * calc.sin(ra)),
-           (cx + r1 * calc.cos(ra), cy + r1 * calc.sin(ra)), stroke: fig-thin-stroke)
+  // 四个钟面：8 个刻度（0、t…7t，0 在正上方，顺时针），指针依次指向 0、t、2t、3t
+  let clock(cx, cy, hand, skip) = {
+    circle(tf(cx, cy), radius: 88 * u, stroke: fig-stroke, fill: none)
+    for k in range(8) {
+      let a = 90 - 45 * k
+      line(tf(..pol(cx, cy, 78, a)), tf(..pol(cx, cy, 98, a)), stroke: fig-thin-stroke)
     }
-    // 钟面刻度文字：0、t、2t … 7t（真文字）
-    for (deg, nm) in ((90, "0"), (45, "t"), (0, "2t"), (315, "3t"),
-                      (270, "4t"), (225, "5t"), (180, "6t"), (135, "7t")) {
-      let ra = deg * 1deg
-      cetz.draw.content((cx + 8.4 * calc.cos(ra), cy + 8.4 * calc.sin(ra)),
-                        text(size: 5.5pt)[#nm])
+    let names = ([0], [t], [2t], [3t], [4t], [5t], [6t], [7t])
+    for k in range(8) {
+      if k != skip {
+        let a = 90 - 45 * k
+        let r = if k == 0 { 66 } else if k == 4 { 62 } else { 58 }
+        lab(tf(..pol(cx, cy, r, a)), names.at(k))
+      }
     }
-    let ha = hour-angle * 1deg
-    line((cx, cy), (cx + 4.5 * calc.cos(ha), cy + 4.5 * calc.sin(ha)),
-         stroke: fig-stroke, mark: (end: ">"))
+    line(
+      tf(..pol(cx, cy, 64, hand)), tf(..pol(cx, cy, 6, hand + 90)), tf(..pol(cx, cy, 6, hand - 90)),
+      close: true, fill: white, stroke: fig-stroke,
+    )
   }
-  clock(12, 52, 45)
-  clock(12, 37, 0)
-  clock(12, 22, -45)
-  clock(12, 7, -90)
-  lab((6, 61), [t])
-  lab((6, 46), [2t])
-  lab((6, 31), [3t])
-  lab((6, 16), [4t])
+  clock(225, 135, 90, 0)
+  clock(225, 358, 45, 1)
+  clock(225, 578, -3, 2)
+  clock(225, 795, -45, 3)
 
-  // 四个时刻的宇航员（简笔），位置逐格右移
-  person(38, 44, dir: 1, scale: 1)
-  person(55, 29, dir: 1, scale: 1)
-  person(72, 14, dir: 1, scale: 1)
-  // 第三幅：抛出的小质量（黑方块）与速度线
-  rect((64, 18), (67, 21), fill: fig-ink, stroke: none)
-  line((67, 19.5), (73, 19.5), stroke: fig-thin-stroke, mark: (end: ">"))
-  lab((60, 27), [mass $Delta m$ \ thrown at this time])
-  // 第四幅：ghost（虚线轮廓）与赶上的人
-  circle((80, 22), radius: 2.3, stroke: dashy, fill: none)
-  lab((84, 26), [ghost])
-  person(88, 8, dir: 1, scale: 1)
+  // 宇航员（后仰、向右下方运动；左侧为速度线）
+  let astro(hx, hy, box: none, dashed: false) = {
+    let st = if dashed { dashy } else { fig-stroke }
+    for (dy, x0, x1) in ((8, -190, -60), (45, -150, -62), (90, -110, -66), (125, -190, -80), (140, -170, -78)) {
+      if not dashed { line(tf(hx + x0, hy + dy), tf(hx + x1, hy + dy), stroke: fig-thin-stroke) }
+    }
+    circle(tf(hx, hy), radius: 24 * u, stroke: st, fill: if dashed { none } else { white })
+    line(tf(hx - 6, hy + 24), tf(hx - 30, hy + 100), stroke: st)
+    line(tf(hx - 30, hy + 100), tf(hx - 55, hy + 150), stroke: st)
+    line(tf(hx - 30, hy + 100), tf(hx - 18, hy + 150), stroke: st)
+    line(tf(hx - 4, hy + 40), tf(hx - 40, hy + 55), stroke: st)
+    if box == "open" {
+      rect(tf(hx - 85, hy + 20), tf(hx - 40, hy + 68), stroke: st, fill: none)
+    } else if box == "solid" {
+      rect(tf(hx - 85, hy + 20), tf(hx - 40, hy + 68), stroke: st, fill: fig-ink)
+    }
+  }
+  astro(545, 95, box: "open")
+  astro(745, 310, box: "open")
+  astro(968, 515, box: "solid")
+  astro(1165, 718, box: "open", dashed: true)
+  astro(1390, 718)
+  line(tf(1385, 735), tf(1305, 715), stroke: fig-stroke)
+
+  // 时间间隔分隔线
+  for x in (522, 728, 935, 1140) {
+    line(tf(x, 200), tf(x, 268), stroke: fig-stroke)
+  }
+  lab(tf(1118, 565), [mass $Delta m$ thrown])
+  lab(tf(1118, 598), [at this time])
+
+  // 抛出的小质量（落在 ghost 后方 v_e t 处）
+  rect(tf(543, 755), tf(581, 792), fill: fig-ink, stroke: none)
+  for (y, x1) in ((755, 660), (772, 640), (790, 665)) {
+    line(tf(585, y), tf(x1, y), stroke: fig-thin-stroke)
+  }
 
   // 底部距离标注
-  line((62, 4), (80, 4), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  line((80, 4), (92, 4), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((69, 1), [$v_"e" t$])
-  lab((84, 1), [$(Delta v) t$])
+  line(tf(560, 800), tf(560, 900), stroke: fig-thin-stroke)
+  line(tf(1143, 860), tf(1143, 900), stroke: fig-thin-stroke)
+  line(tf(1365, 840), tf(1365, 900), stroke: fig-thin-stroke)
+  line(tf(560, 882), tf(1143, 882), stroke: fig-thin-stroke, mark: (start: ">", end: ">", fill: fig-ink))
+  line(tf(1143, 882), tf(1365, 882), stroke: fig-thin-stroke, mark: (start: ">", end: ">", fill: fig-ink))
+  content(tf(865, 882), box(fill: white, inset: 1pt, text(size: fig-font-size)[$v_"e" t$]))
+  content(tf(1250, 882), box(fill: white, inset: 1pt, text(size: fig-font-size)[$(Delta v) t$]))
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 22-20a (p.394) 火箭质量比 m/m₀ 对速度 v：指数曲线 + 1/10 抛射散点。
 // ---------------------------------------------------------------------------
-#let fig-22-20a() = fig-canvas(100, 62, {
+#let fig-22-20a() = fig-canvas(100, 102.6, width: 62%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描裁图像素坐标（取窗口 x0–760、y0–780，200 dpi，y 向下）换算到画布
+  let tf(x, y) = (x * 100 / 760, (780 - y) * 100 / 760)
+  let hv = (end: ">", fill: fig-ink)
 
-  let ox = 20
-  let oy = 10
-  line((ox, oy), (ox, 56), stroke: fig-stroke, mark: (end: ">"))
-  line((ox, oy), (96, oy), stroke: fig-stroke, mark: (end: ">"))
-  for yy in (10, 19.2, 28.4, 37.6, 46.8, 56) {
-    line((ox, yy), (96, yy), stroke: fig-thin-stroke)
+  // 网格与坐标框：m/m₀ 0—1.0（每 0.2），v 0—5v_e
+  for y in (8, 145, 280, 415, 550, 683) {
+    line(tf(92, y), tf(698, y), stroke: fig-thin-stroke)
   }
-  for xx in (20, 35.2, 50.4, 65.6, 80.8, 96) {
-    line((xx, oy), (xx, 56), stroke: fig-thin-stroke)
+  for x in (92, 213, 335, 457, 578, 698) {
+    line(tf(x, 8), tf(x, 683), stroke: fig-thin-stroke)
   }
-  for yy in (10, 19.2, 28.4, 37.6, 46.8, 56) {
-    line((ox - 1, yy), (ox + 1, yy), stroke: fig-stroke)
+  for (y, t) in ((8, [1.0]), (145, [0.8]), (280, [0.6]), (415, [0.4]), (550, [0.2]), (683, [0])) {
+    lab(tf(62, y), t)
   }
-  for xx in (20, 35.2, 50.4, 65.6, 80.8, 96) {
-    line((xx, oy - 1), (xx, oy + 1), stroke: fig-stroke)
+  for (x, t) in ((92, [0]), (213, [$v_"e"$]), (335, [$2v_"e"$]), (457, [$3v_"e"$]), (578, [$4v_"e"$]), (698, [$5v_"e"$])) {
+    lab(tf(x, 708), t)
   }
-  lab((12, 58), [$m/m_0$])
-  lab((88, 6), [Speed $v$])
-  lab((14, 10), [0])
-  lab((14, 56), [1.0])
-  lab((34, 6), [$v_"e"$])
-  lab((49, 6), [$2v_"e"$])
-  lab((64, 6), [$3v_"e"$])
-  lab((79, 6), [$4v_"e"$])
-  lab((93, 6), [$5v_"e"$])
+  content(tf(35, 350), text(size: fig-font-size)[$m\/m_0$], angle: 90deg)
+  lab(tf(392, 758), [Speed $v$])
 
   // 连续抛射指数曲线 m/m₀ = exp(−v/v_e)
-  let pts = ()
-  for i in range(0, 41) {
-    let vx = i / 40 * 5
-    let px = 20 + vx / 5 * 76
-    let py = 10 + calc.exp(-vx) * 46
-    pts = pts + ((px, py),)
+  line(
+    ..curve-pts(vx => tf(92 + 121.2 * vx, 683 - 675 * calc.exp(-vx)), 0, 5, 50),
+    stroke: fig-stroke,
+  )
+  // 1/10 抛射散点（空心小圈）
+  for (vx, m) in (
+    (0.1, 0.90), (0.2, 0.81), (0.3, 0.73), (0.4, 0.655), (0.5, 0.59), (0.65, 0.53), (0.75, 0.478),
+    (0.9, 0.43), (1.0, 0.39), (1.33, 0.285), (1.67, 0.205), (2.0, 0.15), (2.33, 0.11),
+    (2.67, 0.08), (3.0, 0.055), (3.33, 0.04), (3.67, 0.03), (4.0, 0.025), (4.33, 0.017),
+    (4.67, 0.012), (5.0, 0.01),
+  ) {
+    circle(tf(92 + 121.2 * vx, 683 - 675 * m), radius: 0.8, stroke: fig-thin-stroke, fill: white)
   }
-  line(..pts, stroke: fig-stroke)
-  // 1/10 抛射散点，略高于曲线
-  for i in range(0, 11) {
-    let vx = i / 10 * 5
-    let px = 20 + vx / 5 * 76
-    let py = 10 + calc.exp(-vx) * 46 + 1.5
-    circle((px, py), radius: 0.9, stroke: fig-ink, fill: white)
-  }
-  lab((24, 18), [continuous ejection])
-  lab((46, 30), [$1/10$ bursts])
+  lab(tf(370, 468), [$1\/10$ bursts])
+  line(tf(345, 480), tf(297, 545), stroke: fig-thin-stroke, mark: hv)
+  lab(tf(228, 607), [continuous ejection])
+  line(tf(292, 598), tf(318, 585), stroke: fig-thin-stroke, mark: hv)
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 22-20b (p.395) 初始段放大图：m/m₀ 对 v，三种抛射方式 + Key 图例。
 // ---------------------------------------------------------------------------
-#let fig-22-20b() = fig-canvas(100, 62, {
+#let fig-22-20b() = fig-canvas(100, 180.8, width: 36%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描页图像素坐标（100 dpi，取窗口 x180–700、y40–980，y 向下）换算到画布
+  let tf(x, y) = ((x - 180) * 100 / 520, (980 - y) * 100 / 520)
+  let u = 100 / 520
 
-  let ox = 18
-  let oy = 8
-  line((ox, oy), (ox, 56), stroke: fig-stroke, mark: (end: ">"))
-  line((ox, oy), (94, oy), stroke: fig-stroke, mark: (end: ">"))
-  for yy in (8, 20, 32, 44, 56) {
-    line((ox - 1, yy), (ox + 1, yy), stroke: fig-stroke)
+  // 坐标框与左右缘刻度（每 0.010 一格）
+  line(tf(262, 62), tf(262, 915), stroke: fig-stroke)
+  line(tf(262, 915), tf(687, 915), stroke: fig-stroke)
+  line(tf(687, 62), tf(687, 915), stroke: fig-stroke)
+  line(tf(472, 62), tf(472, 76), stroke: fig-thin-stroke)
+  for i in range(0, 23) {
+    let y = 62 + i * 38.8
+    let l = if calc.rem(i, 5) == 0 { 14 } else { 9 }
+    line(tf(262, y), tf(262 + l, y), stroke: fig-thin-stroke)
+    line(tf(687, y), tf(687 - l, y), stroke: fig-thin-stroke)
   }
-  for xx in (18, 56, 94) {
-    line((xx, oy - 1), (xx, oy + 1), stroke: fig-stroke)
+  for (y, t) in ((62, [1.000]), (258, [0.950]), (450, [0.900]), (644, [0.850]), (838, [0.800]), (915, [0.780])) {
+    lab(tf(235, y), t)
   }
-  lab((10, 58), [Fraction of mass \ remaining, $m/m_0$])
-  lab((84, 5), [Speed $v$])
-  lab((12, 56), [1.000])
-  lab((12, 44), [0.950])
-  lab((12, 32), [0.900])
-  lab((12, 20), [0.850])
-  lab((12, 8), [0.780])
-  lab((16, 4), [0])
-  lab((52, 4), [$1/9 v_"e"$])
-  lab((90, 4), [$2/9 v_"e"$])
+  for (x, t) in ((262, [0]), (474, [$1\/9 v_"e"$]), (687, [$2\/9 v_"e"$])) {
+    lab(tf(x, 930), t)
+  }
+  lab(tf(470, 955), [Speed $v$])
+  content(tf(197, 485), text(size: fig-font-size)[Fraction of mass remaining, $m\/m_0$], angle: 90deg)
 
-  // 三种抛射：连续曲线（实线）+ 1/100 实心点 + 1/10 空心圈（略高）
-  line((18, 56), (94, 11.5), stroke: fig-stroke)
-  for i in range(1, 17) {
-    let t = i / 17
-    let px = 18 + t * 76
-    let py = 56 - t * 44.5
-    circle((px, py), radius: 0.8, stroke: none, fill: fig-ink)
+  // 1/1000 抛射：连续曲线（实线）
+  catmull(tf(262, 62), tf(474, 464), tf(686, 846), tension: 0.5, stroke: fig-stroke)
+  // 1/100 抛射：实心点
+  for q in (
+    (281, 101), (300, 141), (320, 178), (339, 215), (358, 252), (378, 288), (397, 325), (416, 363),
+    (435, 398), (454, 433), (474, 469), (493, 503), (512, 538), (531, 573), (551, 606), (570, 641),
+    (589, 672), (608, 704), (627, 736), (647, 769), (667, 800), (686, 843),
+  ) {
+    circle(tf(..q), radius: 3 * u, stroke: none, fill: fig-ink)
   }
-  circle((51, 30), radius: 1.4, stroke: fig-ink, fill: white)
-  circle((93, 13.5), radius: 1.4, stroke: fig-ink, fill: white)
+  // 1/10 抛射：圆中带点 ⊙
+  for q in ((262, 62), (474, 451), (687, 799)) {
+    circle(tf(..q), radius: 6 * u, stroke: fig-stroke, fill: none)
+    circle(tf(..q), radius: 2 * u, stroke: none, fill: fig-ink)
+  }
 
-  // Key 图例（文字用普通文本，避免 $1/10$ 堆叠分数挤占行距）
-  lab((62, 52), [Key])
-  circle((64, 46), radius: 1.3, stroke: fig-ink, fill: white)
-  lab((68, 46), [1/10 mass bursts])
-  circle((64, 40), radius: 1, stroke: none, fill: fig-ink)
-  lab((68, 40), [1/100 mass bursts])
-  line((62, 34), (66, 34), stroke: fig-stroke)
-  lab((68, 34), [1/1000 mass bursts])
+  // Key 图例
+  lab(tf(503, 170), [Key])
+  circle(tf(498, 193), radius: 6 * u, stroke: fig-stroke, fill: none)
+  circle(tf(498, 193), radius: 2 * u, stroke: none, fill: fig-ink)
+  content(tf(525, 193), anchor: "west", text(size: fig-font-size * 0.7)[$1\/10$ mass bursts])
+  circle(tf(505, 218), radius: 3 * u, stroke: none, fill: fig-ink)
+  content(tf(525, 218), anchor: "west", text(size: fig-font-size * 0.7)[$1\/100$ mass bursts])
+  line(tf(497, 243), tf(520, 243), stroke: fig-stroke)
+  content(tf(535, 243), anchor: "west", text(size: fig-font-size * 0.7)[$1\/1000$ mass bursts])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 22-21 (p.397) 两小车由细线相连，冲量施于右车时线断。
 // ---------------------------------------------------------------------------
-#let fig-22-21() = fig-canvas(100, 52, {
+#let fig-22-21() = fig-canvas(100, 40.7, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描裁图像素坐标（p.397，200 dpi，窗口 1350×550，y 向下）换算到画布
+  let tf(x, y) = (x * 100 / 1350, (550 - y) * 100 / 1350)
+  let hv = (end: ">", fill: fig-ink)
+  let u = 100 / 1350
 
-  rect((6, 4), (94, 48), stroke: fig-stroke, fill: none)
-  lab((44, 45), [impulse = 10 newton-seconds])
-  // (a) 相连
-  line((10, 30), (90, 30), stroke: fig-stroke)
-  rect((28, 30), (48, 40), stroke: fig-stroke, fill: white)
-  rect((68, 30), (80, 40), stroke: fig-stroke, fill: white)
-  line((48, 35), (68, 35), stroke: fig-stroke)
-  lab((36, 34), [$m_1 = 2$ kg])
-  lab((72, 34), [$m_2 = 1/2$ kg])
-  lab((58, 37), [thread])
-  line((80, 35), (92, 35), stroke: fig-stroke, mark: (end: ">"))
-  lab((9, 46), [(a)])
-
-  // (b) 线断后分开
-  line((10, 10), (90, 10), stroke: fig-stroke)
-  rect((24, 10), (44, 20), stroke: fig-stroke, fill: white)
-  rect((76, 10), (88, 20), stroke: fig-stroke, fill: white)
-  // 断线残段
-  line((44, 15), (50, 15), (53, 17), stroke: fig-stroke)
-  line((76, 15), (70, 15), (67, 17), stroke: fig-stroke)
-  line((44, 24), (58, 24), stroke: fig-stroke, mark: (end: ">"))
-  lab((48, 27), [$v_1 = 20$ cm/sec])
-  line((88, 24), (96, 24), stroke: fig-stroke, mark: (end: ">"))
-  lab((78, 27), [$v_2 = ?$])
-  lab((32, 14), [$m_1 = 2$ kg])
-  lab((80, 14), [$m_2 = 1/2$ kg])
-  lab((9, 7), [(b)])
+  rect(tf(2, 2), tf(1348, 548), stroke: fig-stroke, fill: none)
+  lab(tf(950, 28), [impulse = 10 newton-seconds])
+  // (a)
+  line(tf(35, 172), tf(1315, 172), stroke: fig-stroke)
+  line(tf(35, 181), tf(895, 181), stroke: fig-thin-stroke)
+  line(tf(35, 186), tf(460, 186), stroke: fig-thin-stroke)
+  rect(tf(243, 72), tf(415, 172), stroke: fig-stroke, fill: none)
+  lab(tf(330, 122), [$m_1 = 2$ kg])
+  rect(tf(710, 104), tf(795, 172), stroke: fig-stroke, fill: none)
+  lab(tf(752, 130), [$m_2 =$ \ $1/2$ kg])
+  circle(tf(425, 130), radius: 6 * u, stroke: fig-stroke, fill: none)
+  circle(tf(695, 130), radius: 6 * u, stroke: fig-stroke, fill: none)
+  line(tf(431, 130), tf(689, 130), stroke: fig-thin-stroke)
+  lab(tf(545, 112), [thread])
+  line(tf(810, 130), tf(940, 130), stroke: fig-stroke, mark: hv)
+  lab(tf(95, 215), [(a)])
+  // (b)
+  line(tf(35, 465), tf(1315, 465), stroke: fig-stroke)
+  line(tf(35, 473), tf(895, 473), stroke: fig-thin-stroke)
+  line(tf(35, 478), tf(465, 478), stroke: fig-thin-stroke)
+  lab(tf(480, 300), [$v_1 = 20$ cm/sec])
+  line(tf(418, 335), tf(552, 335), stroke: fig-stroke, mark: hv)
+  rect(tf(393, 365), tf(567, 465), stroke: fig-stroke, fill: none)
+  lab(tf(480, 410), [$m_1 = 2$ kg])
+  circle(tf(575, 423), radius: 6 * u, stroke: fig-stroke, fill: none)
+  catmull(tf(582, 420), tf(615, 410), tf(630, 390), tf(660, 375), tension: 0.5, stroke: fig-thin-stroke)
+  lab(tf(1175, 300), [$v_2 = ?$])
+  line(tf(1080, 360), tf(1275, 360), stroke: fig-stroke, mark: hv)
+  rect(tf(1257, 400), tf(1315, 465), stroke: fig-stroke, fill: none)
+  lab(tf(1287, 432), [$m_2$ \ $1/2$ kg])
+  circle(tf(1245, 425), radius: 6 * u, stroke: fig-stroke, fill: none)
+  catmull(tf(1115, 425), tf(1160, 428), tf(1185, 412), tf(1215, 420), tf(1239, 425), tension: 0.5, stroke: fig-thin-stroke)
+  lab(tf(95, 500), [(b)])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 22-22 (p.398) 两轨道小车：cart A 与 cart B 由销连接，烧断后分开。
 // ---------------------------------------------------------------------------
-#let fig-22-22() = fig-canvas(100, 52, {
+#let fig-22-22() = fig-canvas(100, 31.1, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-
-  rect((6, 4), (94, 48), stroke: fig-stroke, fill: none)
-  // 上层轨道（连接）
-  line((12, 38), (88, 38), stroke: fig-stroke)
-  for xx in (12, 88) {
-    line((xx, 36), (xx, 40), stroke: fig-stroke)
+  // 扫描裁图像素坐标（p.398，200 dpi，窗口 1350×420，y 向下）换算到画布
+  let tf(x, y) = (x * 100 / 1350, (420 - y) * 100 / 1350)
+  let u = 100 / 1350
+  let hv = (end: ">", fill: fig-ink)
+  let hatchp(x0, y0, x1, y1) = {
+    rect(tf(x0, y0), tf(x1, y1), stroke: fig-stroke, fill: none)
+    let n = int((x1 - x0) / 7)
+    for i in range(1, n) {
+      let x = x0 + i * 7
+      line(tf(x, y1), tf(x + (y1 - y0) * 0.4, y0), stroke: fig-thin-stroke)
+    }
   }
-  rect((56, 38), (70, 45), stroke: fig-stroke, fill: white)
-  hatch(57, 39, 69, 44, n: 6, len: 1.4)
-  lab((62, 47), [A])
-  circle((50, 36), radius: 2.6, stroke: fig-stroke, fill: white)
-  circle((56, 36), radius: 2.6, stroke: fig-stroke, fill: white)
-  rect((40, 38), (50, 43), stroke: fig-stroke, fill: white)
-  lab((43, 46), [B])
-  line((50, 40.5), (56, 40.5), stroke: fig-stroke)
-
-  // 下层轨道（分开）
-  line((12, 14), (88, 14), stroke: fig-stroke)
-  for xx in (12, 88) {
-    line((xx, 12), (xx, 16), stroke: fig-stroke)
+  let cart(x0, x1, yb) = {
+    rect(tf(x0, yb - 24), tf(x1, yb), stroke: fig-stroke, fill: none)
+    for xw in (x0 + 18, x1 - 18) {
+      circle(tf(xw, yb), radius: 10 * u, stroke: fig-stroke, fill: white)
+      circle(tf(xw, yb), radius: 1.5 * u, stroke: none, fill: fig-ink)
+    }
   }
-  circle((24, 12), radius: 2.6, stroke: fig-stroke, fill: white)
-  circle((32, 12), radius: 2.6, stroke: fig-stroke, fill: white)
-  rect((22, 14), (34, 20), stroke: fig-stroke, fill: white)
-  line((34, 17), (40, 17), (43, 19), stroke: fig-stroke)
-  circle((70, 12), radius: 2.6, stroke: fig-stroke, fill: white)
-  circle((78, 12), radius: 2.6, stroke: fig-stroke, fill: white)
-  rect((68, 14), (80, 20), stroke: fig-stroke, fill: white)
-  hatch(69, 15, 79, 19, n: 5, len: 1.4)
-  line((68, 17), (62, 17), (59, 19), stroke: fig-stroke)
+  let track(y, xs, xe) = {
+    line(tf(xs, y), tf(xe, y), stroke: fig-stroke)
+    line(tf(xs, y + 9), tf(xe, y + 9), stroke: fig-stroke)
+    for x in (xs, xe) {
+      line(tf(x, y - 22), tf(x, y + 9), stroke: fig-stroke)
+    }
+  }
 
-  // 中心线与尺寸
-  line((56, 22), (56, 40), stroke: dashy)
-  line((16, 26), (56, 26), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((33, 28), [0.87 m])
-  line((56, 26), (86, 26), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((69, 28), [0.45 m])
+  rect(tf(2, 2), tf(1348, 418), stroke: fig-stroke, fill: none)
+  // 上层：连接状态
+  track(88, 75, 1228)
+  cart(657, 790, 70)
+  lab(tf(703, 32), [B])
+  cart(810, 940, 70)
+  hatchp(848, 15, 912, 45)
+  lab(tf(880, 6), [A])
+  rect(tf(790, 52), tf(808, 66), stroke: fig-stroke, fill: shade)
+  line(tf(775, 38), tf(783, 28), tf(795, 38), tf(805, 38), tf(812, 28), tf(820, 38), stroke: fig-thin-stroke)
+  // 中线（双线）
+  line(tf(790, 78), tf(790, 358), stroke: fig-stroke)
+  line(tf(808, 78), tf(808, 358), stroke: fig-stroke)
+  // 下层：分开后
+  track(358, 75, 1228)
+  cart(85, 218, 347)
+  catmull(tf(208, 328), tf(213, 312), tf(206, 304), tf(215, 298), tension: 0.5, stroke: fig-thin-stroke)
+  cart(1090, 1215, 347)
+  hatchp(1122, 295, 1185, 324)
+  line(tf(1048, 342), tf(1090, 326), stroke: (paint: fig-ink, thickness: 2.5pt))
+  catmull(tf(1080, 300), tf(1090, 306), tf(1085, 316), tf(1095, 324), tension: 0.5, stroke: fig-thin-stroke)
+  // 尺寸线
+  line(tf(218, 245), tf(218, 300), stroke: fig-thin-stroke)
+  line(tf(1085, 245), tf(1085, 300), stroke: fig-thin-stroke)
+  line(tf(218, 255), tf(440, 255), stroke: fig-thin-stroke, mark: (start: ">", fill: fig-ink))
+  line(tf(560, 255), tf(780, 255), stroke: fig-thin-stroke, mark: hv)
+  lab(tf(500, 255), [0.87 m])
+  line(tf(815, 255), tf(880, 255), stroke: fig-thin-stroke, mark: (start: ">", fill: fig-ink))
+  line(tf(1000, 255), tf(1085, 255), stroke: fig-thin-stroke, mark: hv)
+  lab(tf(940, 255), [0.45 m])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 22-23 (p.399) 火箭橇 scoop 向两侧直角喷水（tracks and rockets not shown）。
 // ---------------------------------------------------------------------------
-#let fig-22-23() = fig-canvas(100, 50, {
+#let fig-22-23() = fig-canvas(100, 53, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描裁图像素坐标（p.399，200 dpi，窗口 660×350，y 向下）换算到画布
+  let tf(x, y) = (x * 100 / 660, (350 - y) * 100 / 660)
+  let u = 100 / 660
+  let hv = (end: ">", fill: fig-ink)
+  let thin = fig-thin-stroke
 
-  rect((6, 4), (94, 46), stroke: fig-stroke, fill: none)
-  line((12, 24), (88, 24), stroke: fig-stroke)
-  line((12, 23), (88, 23), stroke: fig-stroke)
-  // 水槽中的 scoop
-  rect((46, 20), (62, 30), stroke: fig-stroke, fill: none)
-  line((54, 30), (54, 38), stroke: fig-stroke)
-  line((50, 38), (58, 38), stroke: fig-stroke)
-  lab((63, 37), [water])
-  lab((30, 32), [sled])
-  // 上方来水
-  line((54, 44), (54, 39), stroke: fig-stroke, mark: (end: ">"))
-  lab((57, 44), [water])
-  // 向两侧下喷的水（标记 1、2）
-  line((50, 20), (48, 10), stroke: fig-stroke, mark: (end: ">"))
-  line((58, 20), (60, 10), stroke: fig-stroke, mark: (end: ">"))
-  lab((44, 10), [1])
-  lab((62, 10), [2])
-  // 速度矢量 v 向右
-  line((70, 34), (84, 34), stroke: fig-stroke, mark: (end: ">"))
-  lab((76, 37), [$arrow(bold(v))$])
-  lab((66, 28), [scoop])
-  lab((8, 6), [(tracks and rockets not shown)])
+  rect(tf(8, 8), tf(652, 342), stroke: fig-stroke, fill: none)
+  // 轨道（上粗下细），被 sled 遮住中段
+  line(tf(38, 145), tf(232, 145), stroke: fig-stroke)
+  line(tf(442, 145), tf(612, 145), stroke: fig-stroke)
+  line(tf(38, 221), tf(232, 221), stroke: thin)
+  line(tf(442, 221), tf(612, 221), stroke: thin)
+  // sled
+  rect(tf(232, 118), tf(442, 248), stroke: fig-stroke, fill: white)
+  line(tf(232, 145), tf(345, 145), stroke: dashy)
+  line(tf(232, 227), tf(345, 227), stroke: dashy)
+  // 两路水流（虚线）：自两侧喷口向右汇入 scoop 管
+  catmull(tf(342, 120), tf(368, 150), tf(405, 160), tf(440, 160), tension: 0.5, stroke: dashy)
+  catmull(tf(310, 120), tf(335, 165), tf(380, 183), tf(440, 183), tension: 0.5, stroke: dashy)
+  catmull(tf(338, 252), tf(362, 222), tf(398, 207), tf(440, 205), tension: 0.5, stroke: dashy)
+  catmull(tf(308, 252), tf(330, 205), tf(380, 192), tf(440, 190), tension: 0.5, stroke: dashy)
+  // scoop 两根管
+  for y in (165, 193) {
+    line(tf(442, y - 14), tf(468, y - 14), stroke: fig-stroke)
+    line(tf(442, y + 14), tf(468, y + 14), stroke: fig-stroke)
+    circle(tf(470, y), radius: 14 * u, stroke: fig-stroke, fill: white)
+  }
+  // 喷口 1（上）与 2（下）
+  circle(tf(322, 100), radius: 14 * u, stroke: fig-stroke, fill: white)
+  circle(tf(322, 262), radius: 14 * u, stroke: fig-stroke, fill: white)
+  for x in (315, 322, 329) {
+    line(tf(x, 85), tf(x, 55), stroke: thin, mark: hv)
+    line(tf(x, 280), tf(x, 312), stroke: thin, mark: hv)
+  }
+  lab(tf(322, 40), [water])
+  lab(tf(322, 328), [water])
+  lab(tf(290, 100), [1])
+  lab(tf(293, 262), [2])
+  // 标注
+  lab(tf(210, 52), [sled])
+  catmull(tf(228, 62), tf(250, 80), tf(262, 110), tf(265, 126), tension: 0.5, stroke: thin, mark: hv)
+  lab(tf(515, 115), [scoop])
+  line(tf(492, 123), tf(470, 150), stroke: thin, mark: hv)
+  lab(tf(515, 240), [scoop])
+  line(tf(492, 232), tf(465, 207), stroke: thin, mark: hv)
+  lab(tf(550, 183), [water])
+  circle(tf(541, 210), radius: 2 * u, stroke: none, fill: fig-ink)
+  line(tf(415, 70), tf(465, 70), stroke: fig-stroke, mark: hv)
+  lab(tf(438, 56), [$arrow(bold(v))$])
+  lab(tf(145, 272), [(tracks and rockets not shown)])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 22-25 (p.400) 桌面框架：1 kg 与 4 kg 质量、putty 挡块、v = 12 m/sec。
 // ---------------------------------------------------------------------------
-#let fig-22-25() = fig-canvas(100, 50, {
+#let fig-22-25() = fig-canvas(100, 73.8, width: 88%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描裁图像素坐标（p.400，200 dpi，窗口 650×480，y 向下）换算到画布
+  let tf(x, y) = (x * 100 / 650, (480 - y) * 100 / 650)
+  let u = 100 / 650
+  let hv = (end: ">", fill: fig-ink)
+  let thin = fig-thin-stroke
 
-  rect((6, 4), (94, 46), stroke: fig-stroke, fill: none)
-  // 透视框架
-  line((22, 18), (78, 18), (88, 34), (30, 34), close: true, stroke: fig-stroke)
-  line((22, 18), (30, 34), stroke: fig-thin-stroke)
-  line((78, 18), (88, 34), stroke: fig-thin-stroke)
-  // 四角支承（干冰球）
-  for p in ((22, 18), (78, 18), (88, 34), (30, 34)) {
-    circle(p, radius: 2, stroke: fig-stroke, fill: white)
-  }
+  rect(tf(4, 4), tf(646, 476), stroke: fig-stroke, fill: none)
+  // 桌子
+  line(tf(55, 165), tf(300, 128), stroke: fig-stroke)
+  line(tf(335, 122), tf(515, 95), tf(640, 232), stroke: fig-stroke)
+  line(tf(55, 165), tf(25, 300), tf(150, 418), tf(640, 332), stroke: fig-stroke)
+  line(tf(185, 440), tf(640, 372), stroke: fig-stroke)
+  line(tf(140, 418), tf(140, 458), stroke: fig-stroke)
+  line(tf(185, 436), tf(185, 458), stroke: fig-stroke)
+  // 方框架（双线）
+  line(tf(80, 203), tf(435, 138), tf(570, 222), tf(195, 300), close: true, stroke: fig-stroke)
+  line(tf(92, 207), tf(430, 148), tf(555, 222), tf(198, 288), close: true, stroke: thin)
   // 两端 putty 挡块
-  rect((32, 26), (36, 30), stroke: fig-stroke, fill: shade)
-  rect((76, 26), (80, 30), stroke: fig-stroke, fill: shade)
-  lab((34, 32), [putty])
-  lab((78, 32), [putty])
-  // 中央两质量（爆炸分开）
-  circle((52, 26), radius: 3, stroke: fig-stroke, fill: white)
-  circle((60, 26), radius: 4, stroke: fig-stroke, fill: white)
-  lab((49, 32), [1 kg])
-  lab((58, 33), [4 kg])
-  line((52, 22), (43, 18), stroke: fig-stroke, mark: (end: ">"))
-  line((62, 22), (70, 18), stroke: fig-stroke, mark: (end: ">"))
-  line((44, 12), (72, 12), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((52, 8), [$v = 12$ m/sec])
+  line(tf(112, 222), tf(190, 212), tf(198, 270), tf(150, 268), close: true, stroke: thin, fill: shade)
+  line(tf(450, 155), tf(545, 195), tf(550, 218), tf(470, 190), close: true, stroke: thin, fill: shade)
+  // 四角干冰球
+  for (px, py) in ((78, 215), (437, 135), (575, 242), (193, 325)) {
+    circle(tf(px, py), radius: 13 * u, stroke: fig-stroke, fill: white)
+  }
+  // 两质量
+  circle(tf(308, 210), radius: 9 * u, stroke: fig-stroke, fill: white)
+  circle(tf(335, 210), radius: 14 * u, stroke: fig-stroke, fill: white)
+  // 爆炸后速度箭头与小圈
+  line(tf(300, 240), tf(238, 252), stroke: fig-stroke, mark: hv)
+  line(tf(348, 225), tf(413, 215), stroke: fig-stroke, mark: hv)
+  circle(tf(383, 240), radius: 5 * u, stroke: thin, fill: none)
+  // 标注
+  lab(tf(245, 50), [1 kg])
+  lab(tf(365, 50), [4 kg])
+  catmull(tf(255, 64), tf(262, 120), tf(290, 170), tf(305, 198), tension: 0.5, stroke: thin, mark: hv)
+  catmull(tf(342, 64), tf(350, 110), tf(342, 160), tf(337, 194), tension: 0.5, stroke: thin, mark: hv)
+  lab(tf(335, 328), [$v = 12$ m/sec])
+  catmull(tf(262, 328), tf(258, 300), tf(280, 270), tf(292, 248), tension: 0.5, stroke: thin, mark: hv)
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 22-26 (p.400) 台车置于装滚轮的长平台上，下方相机三脚架向上拍摄。
 // ---------------------------------------------------------------------------
-#let fig-22-26() = fig-canvas(100, 52, {
+#let fig-22-26() = fig-canvas(100, 67.7, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描裁图像素坐标（p.400，200 dpi，窗口 650×440，y 向下）换算到画布
+  let tf(x, y) = (x * 100 / 650, (440 - y) * 100 / 650)
+  let u = 100 / 650
+  let thin = fig-thin-stroke
 
-  rect((6, 4), (94, 48), stroke: fig-stroke, fill: none)
-  // 平台
-  rect((14, 28), (86, 34), stroke: fig-stroke, fill: white)
-  for xx in (20, 32, 44, 56, 68, 80) {
-    circle((xx, 26), radius: 2, stroke: fig-stroke, fill: white)
-    line((xx, 26), (xx, 22), stroke: fig-thin-stroke)
+  rect(tf(4, 4), tf(646, 436), stroke: fig-stroke, fill: none)
+  // 平台：顶面与侧面
+  line(tf(50, 140), tf(95, 85), tf(598, 85), tf(598, 140), stroke: fig-stroke)
+  rect(tf(50, 140), tf(598, 178), stroke: fig-stroke, fill: none)
+  for y in (148, 154, 160, 166, 172) {
+    line(tf(52, y), tf(596, y), stroke: thin)
   }
-  lab((78, 36), [platform])
+  // 六个滚轮
+  for x in (100, 183, 265, 348, 430, 512) {
+    circle(tf(x, 190), radius: 11 * u, stroke: fig-stroke, fill: shade)
+  }
   // 台车
-  rect((30, 34), (52, 43), stroke: fig-stroke, fill: shade)
-  circle((35, 33), radius: 2, stroke: fig-stroke, fill: white)
-  circle((47, 33), radius: 2, stroke: fig-stroke, fill: white)
-  lab((38, 45), [car])
-  // 三脚架相机（向上）
-  rect((44, 10), (56, 16), stroke: fig-stroke, fill: shade)
-  circle((50, 17), radius: 2, stroke: fig-stroke, fill: white)
-  line((50, 10), (42, 5), stroke: fig-stroke)
-  line((50, 10), (58, 5), stroke: fig-stroke)
-  line((50, 10), (50, 4), stroke: fig-stroke)
+  line(tf(75, 62), tf(88, 55), tf(245, 55), tf(245, 112), tf(75, 112), close: true, stroke: fig-stroke)
+  line(tf(85, 66), tf(240, 66), stroke: thin)
+  line(tf(85, 66), tf(85, 100), stroke: thin)
+  for x in (103, 205) {
+    circle(tf(x, 112), radius: 17 * u, stroke: fig-stroke, fill: white)
+    circle(tf(x, 112), radius: 8 * u, stroke: thin, fill: shade)
+  }
+  // 照相机三脚架
+  rect(tf(290, 308), tf(375, 345), stroke: fig-stroke, fill: shade)
+  rect(tf(312, 296), tf(352, 308), stroke: fig-stroke, fill: white)
+  circle(tf(305, 303), radius: 6 * u, stroke: thin, fill: white)
+  circle(tf(360, 303), radius: 6 * u, stroke: thin, fill: white)
+  line(tf(322, 348), tf(295, 405), stroke: fig-stroke)
+  line(tf(332, 348), tf(332, 405), stroke: fig-stroke)
+  line(tf(342, 348), tf(368, 405), stroke: fig-stroke)
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 22-27 (p.401) F-t 图：F₁₋₂ 在轴上方、F₂₋₁ 在轴下方，等宽矩形脉冲。
 // ---------------------------------------------------------------------------
-#let fig-22-27() = fig-canvas(100, 52, {
+#let fig-22-27() = fig-canvas(100, 76.2, width: 80%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描页图像素坐标（p.401，100 dpi，窗口 x122–437、y92–332，y 向下）换算到画布
+  let tf(x, y) = ((x - 122) * 100 / 315, (332 - y) * 100 / 315)
 
-  rect((6, 4), (94, 48), stroke: fig-stroke, fill: none)
-  line((18, 8), (18, 44), stroke: fig-stroke, mark: (end: ">"))
-  line((18, 26), (88, 26), stroke: fig-stroke, mark: (end: ">"))
-  lab((9, 43), [$F$])
-  lab((17, 41), [+])
-  lab((13, 28), [0])
-  lab((13, 10), [$-$])
-  lab((86, 23), [$t$])
-  for xx in (30, 42, 54, 66, 78) {
-    line((xx, 25), (xx, 27), stroke: fig-stroke)
-  }
+  rect(tf(122, 92), tf(437, 332), stroke: fig-stroke, fill: none)
+  // F 轴：上端 + ，下端 −，各带短横；中段两处刻度
+  line(tf(160, 108), tf(160, 302), stroke: fig-stroke)
+  line(tf(160, 108), tf(168, 108), stroke: fig-stroke)
+  line(tf(160, 302), tf(168, 302), stroke: fig-stroke)
+  line(tf(160, 158), tf(168, 158), stroke: fig-stroke)
+  line(tf(160, 258), tf(168, 258), stroke: fig-stroke)
+  lab(tf(143, 112), [$F$ $+$])
+  lab(tf(152, 207), [0])
+  lab(tf(150, 302), [$-$])
+  // t 轴（刻度在脉冲边缘）
+  line(tf(160, 207), tf(428, 207), stroke: fig-stroke)
+  lab(tf(428, 204), [$t$])
   // 上方脉冲 F₁₋₂
-  rect((30, 26), (58, 36), stroke: fig-stroke, fill: none)
-  lab((40, 38), [$F_(1-2)$])
-  // 下方脉冲 F₂₋₁（等宽、错开）
-  rect((42, 26), (70, 14), stroke: fig-stroke, fill: none)
-  lab((50, 10), [$F_(2-1)$])
+  rect(tf(205, 158), tf(398, 207), stroke: fig-stroke, fill: none)
+  lab(tf(298, 150), [$F_(1-2)$])
+  // 下方脉冲 F₂₋₁
+  rect(tf(253, 207), tf(350, 302), stroke: fig-stroke, fill: none)
+  lab(tf(302, 313), [$F_(2-1)$])
 })

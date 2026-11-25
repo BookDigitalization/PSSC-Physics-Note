@@ -224,9 +224,9 @@ It is important to recognize that although the slope is related to the "steepnes
 // FIG 5-19: 线条图（两幅并排）、印刷页 p.65、图题全文：The slopes of the two graphs are the same, although their appearances differ. They will appear the same only when plotted to the same scale or on the same graph.
 // 图来源：CeTZ 重绘 p.65
 
-Our discussion of slope applies to other graphs: nothing restricts us to the graph of distance versus time. We shall shortly see the significance of the slope of a graph of velocity versus time. In fact, we shall be dealing with slopes so often that it will be worthwhile to introduce a shorthand notation to indicate the process used in finding them. For instance, the slope of the position-time graph is always equal to the ratio of an interval of position $(x_2 - x_1)$ to an interval of time $(t_2 - t_1)$. The Greek letter delta, written as $Delta$, is often used as an abbreviation for the phrase "an interval of." The symbol $Delta$ is a Greek capital D chosen to stand for "difference," or "change" or "increase of," or "an interval of." Thus, $Delta x$ means "an interval of position" and $Delta t$ means "an interval of time." We read them "delta ex" and "delta tee."
+Our discussion of slope applies to other graphs: nothing restricts us to the graph of distance versus time. We shall shortly see the significance of the slope of a graph of velocity versus time. In fact, we shall be dealing with slopes so often that it will be worthwhile to introduce a shorthand notation to indicate the process used in finding them. For instance, the slope of the position-time graph is always equal to the ratio of an interval of position $(x_2 - x_1)$ to an interval of time $(t_2 - t_1)$. The Greek letter delta, written as $Delta$, is often used as an abbreviation for the phrase "an interval of." The symbol $Delta$ is a Greek capital D chosen to stand for "difference," or "change of," or "increase of," or "an interval of." Thus, $Delta x$ means "an interval of position" and $Delta t$ means "an interval of time." We read them "delta ex" and "delta tee."
 
-We might compare the symbol "$Delta$" with some other algebraic symbol, for instance with "√," which means "take the square root of." In the expression $sqrt a$, the symbol $a$ stands for a number (or physical quantity) and √ tells us what to do with $a$. In a similar manner, in the expression $Delta t$, the $t$ stands for a physical quantity, and $Delta$ tells us what to do with $t$. It says "take an interval" of $t$ or "take the difference between two values" of $t$.
+We might compare the symbol "$Delta$" with some other algebraic symbol, for instance with "√," which means "take the square root of." In the expression $sqrt(a)$, the symbol $a$ stands for a number (or physical quantity) and √ tells us what to do with $a$. In a similar manner, in the expression $Delta t$, the $t$ stands for a physical quantity, and $Delta$ tells us what to do with $t$. It says "take an interval" of $t$ or "take the difference between two values" of $t$.
 
 When the ratio of two intervals is involved, as it is in determining a velocity, it is customary to write the ratio as a fraction, with the understanding that the interval in the numerator "takes place during" the interval of the denominator.
 
@@ -272,7 +272,7 @@ $ t_1 = 49.86 "sec", quad x_1 = 38.42 "m" \
 
 Consequently, the slope is given by
 
-$ frac(Delta x, Delta t) = frac(x_2 - x_1, t_2 - t_1) = frac(+0.16 "m", 0.30 "sec") ~= +0.53 "m/sec", $
+$ frac(Delta x, Delta t) = frac(x_2 - x_1, t_2 - t_1) = frac(+0.16 "m", 0.30 "sec") approx +0.53 "m/sec", $
 
 and the velocity at the point 50 sec from the start is very close to +0.53 m/sec. Thus, we can say that the velocity of the car at $t = 50$ sec is 0.53 m/sec in the positive direction.
 
@@ -301,7 +301,7 @@ There may be special cases when this procedure is hard to apply or when it has n
 
 To use the procedure we have outlined, we need to have a magnified picture of the position-time graph---obtained, for example, by using a magnifying glass. Is there any simple way of getting the velocity without going through the steps of magnifying? The answer is "yes": draw a tangent and measure its slope. Suppose we drew a straight line tangent to the curve of Fig. 5-22 at the point for which $t = 50 "sec"$, as in Fig. 5-25. In this figure we can easily distinguish the tangent from the graph of $x$ vs. $t$; but at hundredfold magnification as in Fig. 5-26, we see that the tangent line and the curve are hardly distinguishable over a small enough interval around the point of tangency. In this region they have the same slope. We can therefore use the slope of the tangent line to determine the slope of the graph at any particular point. Figure 5-25 shows us how we can use this method to get the speed of the car at $t = 50$ sec. First, we draw the tangent line to the curve at the point chosen. Then we choose two convenient points (labelled 1 and 2) on the tangent line. We read the values of $x_1$, $x_2$ and of $t_1$, $t_2$ to find $x_2 - x_1 = +32 "m"$ and $t_2 - t_1 = 60 "sec"$, so that the slope is
 
-$ frac(x_2 - x_1, t_2 - t_1) = frac(+32 "m", 60 "sec") ~= +0.53 "m/sec". $
+$ frac(x_2 - x_1, t_2 - t_1) = frac(+32 "m", 60 "sec") approx +0.53 "m/sec". $
 
 Therefore, when 50 sec has elapsed, the object has a velocity of 0.53 m/sec in the direction of increasing $x$.
 
@@ -365,7 +365,7 @@ $ a = frac(-30 "mi/hr", 50 "sec") = -0.60 "mi/hr-sec". $
 // 图来源：CeTZ 重绘 p.71
 
 // p.72
-When $Delta v \/ Delta t$ has a minus sign, it means that the motion is backward, in the negative direction. What does a minus sign mean here for the acceleration? In this case the minus sign tells us that during the interval 0 to 67 sec, the car is moving in the positive direction but is slowing down; and from 67 sec to 80 sec it is moving in the negative direction and speeding up. In general, the minus sign means that the change in velocity $Delta v$ is in the negative direction. This happens either when an object which is moving in the positive direction along the $x$ coordinate line slows down, or when an object which is moving in the negative direction speeds up. Indeed, if an object is moving in the positive direction but has a negative acceleration, it will slow down, stop momentarily, and then go backward, retracing its path at an increasing pace.
+When $Delta x \/ Delta t$ has a minus sign, it means that the motion is backward, in the negative direction. What does a minus sign mean here for the acceleration? In this case the minus sign tells us that during the interval 0 to 67 sec, the car is moving in the positive direction but is slowing down; and from 67 sec to 80 sec it is moving in the negative direction and speeding up. In general, the minus sign means that the change in velocity $Delta v$ is in the negative direction. This happens either when an object which is moving in the positive direction along the $x$ coordinate line slows down, or when an object which is moving in the negative direction speeds up. Indeed, if an object is moving in the positive direction but has a negative acceleration, it will slow down, stop momentarily, and then go backward, retracing its path at an increasing pace.
 
 So far we have talked about constant acceleration---that is, about uniform changes of velocity. Let us now consider Fig. 5-31 (a), which shows another graph of velocity against time. What is the acceleration when 20 seconds have elapsed? In other words, what is the instantaneous acceleration at $t = 20$ seconds?
 
@@ -445,9 +445,9 @@ You can check this result for $d$ by using Equation (3). (Try it.)
 
 As another example, suppose a car starts from rest and accelerates at +2 mi/hr-sec for a distance of $1/9$ mi. How fast will it then be traveling and how long does it take to cover this distance?
 
-We have two units of time, hours and seconds. It is convenient to eliminate one in favor of the other. In the following calculations we choose to express all times in hours. For this purpose, we write
+We have two units of time, hours and seconds. It is convenient to eliminate one in favor of the other. In the following calculations we choose to express all time in hours. For this purpose, we write
 
-$ a = +2 frac("mi", "sec") = +2 (frac(1 "mi", 1 "hr" times 1 "sec")). $
+$ a = +2 frac("mi", "hr-sec") = +2 (frac(1 "mi", 1 "hr" times 1 "sec")). $
 
 Then we replace 1 sec by $1/3600$ hr; therefore,
 

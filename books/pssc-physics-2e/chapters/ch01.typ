@@ -4,7 +4,7 @@
 #import "/common/series.typ": *
 
 // p.2
-WHEN A FLASH of lightning shatters the dark, the radio crackles and your eyes are dazzled for a few seconds. A moment later you hear the roll of thunder, and a loose windowpane rattles. Three states away in a storm-location center, a radio-locator can pinpoint the lightning stroke; and downtown the weather forecaster, hearing a faraway rumble, nods as if he had been expecting the storm.
+WHEN A FLASH of lightning shatters the dark, the radio crackles and your eyes are dazzled for a few seconds. A moment later you hear the roll of thunder, and a loose windowpane rattles. Three states away in a storm-location center, a radio-locater can pinpoint the lightning stroke; and downtown the weather forecaster, hearing a faraway rumble, nods as if he had been expecting the storm.
 
 Here is a chain of events, different events, taking place at different places and different times. They are all linked. How are they tied together, and just what is happening to eye, to ear, to the radio, and in the air itself?
 

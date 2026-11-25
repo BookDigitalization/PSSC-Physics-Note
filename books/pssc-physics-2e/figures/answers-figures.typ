@@ -31,46 +31,29 @@
 
 // ---- AN-1：答案 12-5 测绘员 / 塔 / 镜面示意（p.680）----
 // 外框内：first surveyor 与 second surveyor 两个观测点，real position of tower
-// 与 apparent position of tower 两个塔位；三支实线箭头为视线（first←real→mirror→second），
-// 两条虚线为 real / mirror 到 apparent 的延长线，apparent 处另有一支短箭头。
-#let fig-AN-1() = fig-canvas(100, 52, {
+// 与 apparent position of tower 两个塔位；视线为粗实线箭头，两条虚线延长到 apparent，
+// apparent 处另有一支短箭头。按扫描 @200 dpi 的像素坐标重绘。
+#let fig-AN-1() = fig-canvas(660, 360, width: 62%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  let P(x, y) = (x, 360 - y)
+  let t(x, y, s) = content(P(x, y), text(size: fig-font-size)[#s])
+  let mk = (end: (symbol: ">", fill: fig-ink))
+  let thick = fig-stroke * 1.6
   let dash = (paint: fig-ink, thickness: fig-stroke, dash: "dashed")
-  let dot = (28.5, 37.5)
-  let tower = (47.5, 33.5)
-  let second = (21, 16.5)
-  let apparent = (82, 26.5)
-
-  rect((16, 4), (85, 48), stroke: fig-stroke)
-
-  // 虚线：实塔位 / 镜面 → 视塔位
-  line(tower, apparent, stroke: dash)
-  line((32, 17.5), apparent, stroke: dash)
-
-  // 实线视线，箭头指向观测者方向
-  line(tower, dot, stroke: fig-stroke, mark: (end: (symbol: ">", fill: fig-ink)))
-  line(tower, (32.5, 18.5), stroke: fig-stroke, mark: (end: (symbol: ">", fill: fig-ink)))
-  line((31, 17), second, stroke: fig-stroke, mark: (end: (symbol: ">", fill: fig-ink)))
-  // apparent 处短箭头
-  line((79.5, 21.5), apparent, stroke: fig-stroke, mark: (end: (symbol: ">", fill: fig-ink)))
-
-  // 镜面：两道平行短线构成的细长平行四边形
-  line((30.5, 16.2), (33.0, 18.3), (33.8, 17.4), (31.3, 15.3),
-    close: true, stroke: fig-stroke)
-
-  circle(dot, radius: 0.9, fill: fig-ink)
-  circle(tower, radius: 0.9, fill: fig-ink)
-  circle(second, radius: 0.9, fill: fig-ink)
-  circle(apparent, radius: 0.8, fill: fig-ink)
-
-  content((27.5, 40.5), text(size: fig-font-size)[first surveyor])
-  content((51, 40.3), text(size: fig-font-size)[real position])
-  content((51, 38.0), text(size: fig-font-size)[of tower])
-  content((37, 14.5), text(size: fig-font-size)[mirror])
-  content((26, 11.8), text(size: fig-font-size)[second surveyor])
-  content((64, 19.5), text(size: fig-font-size)[apparent position])
-  content((64, 17.0), text(size: fig-font-size)[of tower])
+  rect(P(8, 8), P(648, 352), stroke: fig-stroke)
+  line(P(303, 135), P(622, 194), stroke: dash)
+  line(P(200, 270), P(622, 194), stroke: dash)
+  line(P(303, 135), P(138, 104), stroke: thick, mark: mk)
+  line(P(303, 137), P(178, 270), stroke: thick, mark: (end: (symbol: ">", fill: fig-ink), pos: 0.55))
+  line(P(172, 275), P(66, 293), stroke: thick, mark: mk)
+  line(P(157, 286), P(197, 264), P(204, 271), P(164, 293), close: true, stroke: fig-stroke, fill: white)
+  line(P(607, 214), P(621, 198), stroke: fig-stroke, mark: mk)
+  for p in ((133, 103), (303, 135), (62, 293), (622, 194)) { circle(P(..p), radius: 6, fill: fig-ink, stroke: none) }
+  t(125, 80, [first surveyor])
+  t(380, 91, [real position]); t(352, 118, [of tower])
+  t(228, 291, [mirror]); t(128, 327, [second surveyor])
+  t(540, 248, [apparent position]); t(482, 276, [of tower])
 })
 
 // ---- AN-2：答案 13-12 空气 / 玻璃界面光路（p.681）----
@@ -98,37 +81,30 @@
 })
 
 // ---- AN-3：答案 15-12 入射脉冲示意（p.681）----
-// 外框内一条水平基线上的单个波谷（先缓降后陡升），下方一支向左的空心箭头。
-#let fig-AN-3() = fig-canvas(100, 32, {
+// 外框内一条粗基线，中段缓降成一个波谷后陡升回到基线（基线与脉冲是同一条曲线），
+// 左下方一支向左的空心箭头。按扫描 @200 dpi 的像素坐标重绘。
+#let fig-AN-3() = fig-canvas(700, 220, width: 72%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  rect((5, 3), (95, 29), stroke: fig-stroke)
-  line((10, 20), (88, 20), stroke: fig-stroke)
-
-  let pulse = ((28, 20), (42, 18), (53, 13), (60, 11), (65, 13), (69, 20))
-  line(..smooth-path(pulse, samples: 10), stroke: fig-stroke)
-
-  // 空心左箭头
-  line((17, 14), (22, 16.6), (22, 15.4), (32, 15.4),
-    (32, 12.6), (22, 12.6), (22, 11.4), close: true,
-    fill: white, stroke: fig-stroke)
+  let P(x, y) = (x, 220 - y)
+  rect(P(12, 18), P(690, 215), stroke: fig-stroke)
+  let pts = ((47, 85), (175, 85), (230, 100), (300, 125), (350, 137), (400, 141), (430, 135), (448, 112), (465, 90), (482, 85), (598, 85))
+  line(..smooth-path(pts.map(p => P(..p)), samples: 10), stroke: fig-stroke * 1.8)
+  line(P(95, 128), P(130, 108), P(130, 120), P(200, 120), P(200, 136), P(130, 136), P(130, 148),
+    close: true, fill: white, stroke: fig-stroke)
 })
 
 // ---- AN-4：答案 17-1 入射脉冲与反射脉冲示意（p.682）----
-// 外框内一条水平基线上的脉冲：先小波谷后大波峰，最后回到基线；
-// 脉冲上方一支向左的空心箭头。
-#let fig-AN-4() = fig-canvas(100, 30, {
+// 外框内一条粗基线，先小波谷后大波峰再回到基线（与脉冲为同一条曲线），
+// 左上方一支向左的空心箭头。按扫描 @200 dpi 的像素坐标重绘。
+#let fig-AN-4() = fig-canvas(660, 230, width: 72%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  rect((4, 3), (95, 27), stroke: fig-stroke)
-  line((9, 11.8), (90, 11.8), stroke: fig-stroke)
-
-  let pulse = ((30, 11.8), (33, 10.8), (36, 10.1), (42, 13),
-    (52, 18), (60, 17.5), (71, 11.8))
-  line(..smooth-path(pulse, samples: 10), stroke: fig-stroke)
-
-  // 空心左箭头
-  line((18.6, 18.2), (24, 20.8), (24, 19.4), (34, 19.4),
-    (34, 17.0), (24, 17.0), (24, 15.6), close: true,
-    fill: white, stroke: fig-stroke)
+  let P(x, y) = (x, 230 - y)
+  rect(P(12, 18), P(650, 212), stroke: fig-stroke)
+  let pts = ((45, 143), (195, 143), (215, 146), (235, 153), (255, 148), (290, 110), (320, 98), (350, 95), (390, 103), (440, 125), (490, 141), (615, 141))
+  line(..smooth-path(pts.map(p => P(..p)), samples: 10), stroke: fig-stroke * 1.8)
+  line(P(112, 90), P(150, 68), P(150, 80), P(224, 80), P(224, 100), P(150, 100), P(150, 112),
+    close: true, fill: white, stroke: fig-stroke)
 })
+

@@ -101,3 +101,51 @@
 
 - 本笔记前半 §⑦「本章剩余：p.475–482 / 下一批从 p.475 顶接续」的停点表述**已被本续录批次取代**：全章 **p.464–482 已录完**，无遗留页。旧正文一字未改（本报告为 append-only 追加）。
 - 后续工作：插图批次（26-1…26-27 共 27 张 todofig）、逐章核对。
+
+---
+
+## 终校记录（Part IV，2026-11-24，待主会话登记）
+
+> 本次为**只核对、不修订源码**。渲染、看图、放大脚本与证据均在 `build/agents/ProofIV-ch26/`。
+> 页码一律按源码 `// p.N` / `/* p.N */` 标记取，不估算。
+
+### ① 实际逐页看过（19/19）
+
+- 渲染：`uv run python scripts/render-pages.py "original/Physics, 2nd Edition.pdf" 464-482 --dpi 200 --out build/agents/ProofIV-ch26/scan`，输出 `p0464.png`…`p0482.png` 共 19 张（PDF 488–506）。
+- **逐页 ViewImage 整页看图**：p.464、465、466、467、468、469、470、471、472、473、474、475、476、477、478、479、480、481、482（全部 19 页，无遗漏）。
+- 局部放大：`uv run --with pymupdf python build/agents/ProofIV-ch26/zoom_clips.py` 及 `zoom_clips2.py`，500 dpi，输出 `build/agents/ProofIV-ch26/clips/`（p465 页界两栏、p466 页顶、p472 Fig.26-13、p479 节标题、p480 Fig.26-25/26、p482 公式、几处图号前缀）。
+- 对照对象：`chapters/ch26.typ`（全文）、`figures/ch26-figures.typ`（全文）、ch26 相关位图（抽查 `fig26-17.png`、`fig26-2a.png`）、书末 `back-matter/answers.typ` 与扫描 `build/agents/ProofIV-ch26/answers/p0684.png`。
+
+### ② 逐项结论
+
+1. **正文逐字**：19 页逐字对照。除下表 p.465 页界标记误置外，**未发现文字录入差异**；章名 Title Case、斜体、引号、破折号、标点均与扫描一致。本章脚注 5 条（p.465、466、468、473、474）文字一致。
+2. **公式/分数/指数/正负号/小数点/单位**：本章无正文公式；仅 p.482 题 22、23 各两处科学记数法（`3×10⁻¹⁰`、`6×10⁻⁶ newton`），500 dpi 放大确认系数、指数、单位与源码一致。图注中的数字（180 flashlight cells、107A、349; 1925、26-11 等）一致。
+3. **节标题与小标题**：`26-1`…`26-13` 全部与扫描一致；FURTHER READING 四条书目逐字一致。**p.479 节标题扫描左缘裁去 "26-"，印作 "13 Diodes, Electron Guns, Cathode-Ray Oscilloscopes"**（500 dpi 确认），本批续录笔记 §③ 已登记，源码节号由模板自动生成 26-13，非新发现。
+4. **页界注释 `/* p.N */`**：逐点核对源码全部页界标记，**仅 p.465 一处误置**（见下表）；其余位置：p.464→465 `simple/* p.465 */`、p.465→466 `we say the/* p.466 */ object`、p.466→467 `// p.467`、p.467→468 `The/* p.468 */`、p.468→469 `immediately,/* p.469 */`、p.469→470 `charge/* p.470 */`、p.470→471 `// p.471`、p.471→472 `_A_,/* p.472 */`、p.472→473 `observed/* p.473 */`、p.473→474 `electrom/* p.474 */eter`、p.474→475 `are/* p.475 */`、p.475→476 `// p.476`、p.476→477 `is/* p.477 */`、p.477→478 `particles/* p.478 */`、p.478→479 `// p.479`、p.479→480 `It/* p.480 */`、p.480→481 `and then/* p.481 */`、p.481→482 `// p.482` —— 均与扫描实际跨页点吻合。
+5. **跨页断词**：`electrom-/eter`（p.473→474）、`The leaves fall immediately,`（p.468 末逗号）、`The charged molecular fragments or more complex units are`（p.474 末）等衔接均按扫描还原；p.475 左栏末 `radia-`→右栏首 `tion` 属**同页分栏**（源码未误标页界），正确。
+6. **FOR HOME 栏目题号连续性**：题 1–9 在 p.481、题 10–24 在 p.482，1→24 连续无缺；含 (a)(b)(c) 子问与 (Section N.) 标注均逐字一致。
+7. **Fig. 26-N 图号/图题/出处/正文引用**：Fig. 26-1…26-27 共 27 幅，编号、图题全文、出处（Fig. 26-18 Blackett `107A, 349; 1925`、Fig. 26-14 `"B" batteries` / `180 flashlight cells`、Fig. 26-19 `Dry Ice`/`methanol` 等）与扫描逐字一致；正文引用 26-1…26-27 全部存在且正确。图 26-2 的 (a)(b) 在 p.466 页顶、(c)(d) 在 p.467 页顶，源码合并为单个 `#fig`，图题四段文字齐全，与既有笔记登记一致。部分扫描图题首位数字被左缘裁切（如 p.475 图 26-17、p.477 图 26-21、p.481 图 26-27 印作 `6-N`），属扫描裁切，源码按图序取全号 26-N，非录入错误。
+8. **图中标签/刻度/箭头/子图**：CeTZ 线条图 26-4/5/6/8/9/10/11/13/16/21/24/25/26 的电荷符号、箭头、子图 (a)(b)(c) 结构与扫描一致；**3 处图中英文标签文字与扫描不符**（见下表，Fig. 26-13/25/26）。照片位图抽查 `fig26-17.png`（lead / A / suction pump 标注齐全）、`fig26-2a.png`，与对应扫描一致。
+9. **星号 short problems ↔ 书末 Answers**：正文 13 个星号题（1、2、4、5、8、9、10、11、17、18、19、21、24）；`answers.typ:558–584` 的 chapter 26 块恰好这 13 条，p.684 扫描（PDF 708）左栏 "part IV, chapter 26" 逐条文字与源码答案一致。**普通题 13、22、23 无答案，扫描与源码均无**，未编造。
+
+### ③ 差异清单
+
+| # | 印刷页 | 源码位置 | 当前内容 → 扫描正确内容 | 分类 | 证据文件 |
+|---|---|---|---|---|---|
+| 1 | p.465 | `chapters/ch26.typ:34` | `think that the/* p.466 */ force between two bodies` → `the` 在 p.465 **左栏末**、`force` 在**同页右栏顶**，为同页分栏，此 `/* p.466 */` 应删（真正的跨页点在 `ch26.typ:39` 的 `we say the/* p.466 */ object`，p.466 页顶确为 `object is uncharged…`） | 录入订正（页界标记误置） | `clips/p465-left-bottom.png`、`clips/p465-right-top.png`、`clips/p466-left-top.png`、`scan/p0465.png`、`scan/p0466.png` |
+| 2 | p.472 | `figures/ch26-figures.typ:153`（`fig-26-13`） | CeTZ 只标 1 处 `lens`（(66,14)）→ 扫描有 **2 处 `lens`**：中部（指向细导线右侧透镜）与右端（目镜），源码缺中部一处 | 录入订正（图中标签缺漏） | `clips/p472-fig26-13.png`、`scan/p0472.png` |
+| 3 | p.480 | `figures/ch26-figures.typ:236`（`fig-26-25`） | `[position when no charge]` → `[position of spot when no charge on deflecting plates]`（扫描全称） | 录入订正（图中标签缩写） | `clips/p480-fig26-25.png`、`scan/p0480.png` |
+| 4 | p.480 | `figures/ch26-figures.typ:249, 252`（`fig-26-26`） | `[horizontal deflectors (sweep)]`、`[vertical deflectors (signal)]` → `[horizontal deflectors connected to sweep]`、`[vertical deflectors connected to source of varying charge we want to measure]`（扫描全称） | 录入订正（图中标签缩写） | `clips/p480-fig26-26.png`、`scan/p0480.png` |
+
+### ④ 未决项
+
+- 上述 4 条为本次全部差异，**待主会话登记后按"先登记再改源码"处理**；本次未修改 `chapters/`、`figures/`、`back-matter/`、`REVISIONS.md` 及任何其它源码，未 git add/commit/push，未编译整书。
+- p.479 节标题缺 `26-`、若干图号首位被扫描左缘裁切、Fig. 26-2 四幅图题合并呈现——均为既有笔记已登记项，本次复核一致，不列为新发现。
+- `fig26-17.png` 位图底部带入原书图题首行（`X rays ionize the air at A. When this air with the ions`），与 Typst caption 文字存在视觉重复；属插图裁切范围问题，内容终校不处理，移交插图／版面阶段。
+- 图 26-4、26-6 等在扫描中为示意图，CeTZ 重绘的几何布局与扫描不完全相同（如 Fig. 26-4(b) 金属球上 `+` 号数量），本次按"重现内容、不重现版面"口径未列为差异。
+
+### 主会话复核合入（2026-11-24）
+
+- 已按 `REVISIONS.md` 第十节合入 4 条订正：删除 p.465 误置的 `/* p.466 */`；Fig. 26-13 补第二处 `lens` 与右侧透镜；Fig. 26-25/26 三处标签按扫描恢复全称。主会话已看图确认 p.465 跨栏点与 Fig. 26-13 两处 lens。
+- 成书复核：`just check` 967 页 / 361 书签、无警告；`build/agents/ProofIV-review/book-26-13.png` 目测两处 lens 与长标签均在画布内。
+- 未决：`fig26-17.png` 底部重复图题首行仍属插图/版面阶段；本轮不改位图。

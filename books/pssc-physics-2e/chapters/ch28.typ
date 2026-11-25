@@ -192,7 +192,7 @@ This is exactly what we find; and indeed it is exactly what you would expect on 
 // 图来源：CeTZ 重绘（依扫描页）
 Now we are in a position to answer the question of how much energy a battery supplies to an electrical circuit. This energy is just the product of $cal(E)$, the EMF of the battery, times the total charge $q$ that is transported:
 
-$ cal(E) q = ("elem. ch.")("joules/elem. ch.") = "joules". $
+$ q cal(E) = ("elem. ch.")("joules/elem. ch.") = "joules". $
 
 If no charges are transported the battery supplies no energy.
 
@@ -239,7 +239,7 @@ $ arrow(bold(F)) = G frac(m_1 m_2, r^2), "attractive" $
 
 have a corresponding gravitational potential energy
 
-$ U_G = - G frac(m_1 m_2, r). $
+$ U_g = - G frac(m_1 m_2, r). $
 
 The zero of potential energy is chosen to be at infinite separation, and the minus sign indicates that the potential energy is then negative at any separation $r$. The potential energy is negative because the masses attract each other as indicated.
 
@@ -249,7 +249,7 @@ $ arrow(bold(F)) = k frac(q_1 q_2, r^2), "repulsive (for like charges)." $
 
 So in exactly the same way, they have an electric potential energy
 
-$ U_E = k frac(q_1 q_2, r). $
+$ U_e = k frac(q_1 q_2, r). $
 
 There is no minus sign in this expression because charges of the same sign repel, instead of attracting, each other like gravitating masses. The potential energy of two like charges, which has been taken as zero at infinite distance, will have a positive value for any finite value of $r$. The potential energy of two unlike charges is also taken to be zero at infinite separation, but is negative for finite values of $r$, because the charges attract.
 
@@ -257,7 +257,7 @@ Now, since the potential energy when the charge $q_2$ is a distance $r$ from the
 
 $ V = frac(k q_1, r). $
 
-We shall call this potential energy per elementary charge the _electric potential_ $V$ at the distance $r$, or the _electric potential drop_ between $r$ and infinity. If the charge $q_1$ is held in position and $q_2$ is moved from $r$ to infinity under the influence of the Coulomb force alone, it will gain kinetic energy equal to $V q_2$. Since $V$ is the kinetic energy per elementary charge, it is measured in joules per elementary charge. Like the electric field, the electric potential at a point depends only on the charges producing the field and on the position of the point. However, electric potential is a scalar, not a vector. It is positive when $q_1$ is positive, negative when $q_1$ is negative.
+We shall call this potential energy per elementary charge the _electric potential_ $V$ at the distance $r$, or the _electric potential drop_ between $r$ and infinity. If the charge $q_1$ is held in position and $q_2$ is moved from $r$ to infinity under the influence of the Coulomb force alone, it will gain kinetic energy equal to $V q_2$. Since $V$ is the potential energy per elementary charge, it is measured in joules per elementary charge. Like the electric field, the electric potential at a point depends only on the charges producing the field and on the position of the point. However, electric potential is a scalar, not a vector. It is positive when $q_1$ is positive, negative when $q_1$ is negative.
 
 Just as we can work out the electric field $arrow(bold(E))$ throughout space, so we can work out the electric potential $V$ for every point in space. To illustrate this potential field around a positive charge $q_1$ we start by plotting a graph of $V$ versus $r$. To visualize the field of electric potential at all points on a plane through the charge $q_1$, we swing the graph around a vertical axis passing through $r = 0$ (Fig. 28-13). In other words, we swing it around the position of the charge $q_1$. As it sweeps around, the graph generates a potential "hill" whose height above any point on the plane represents the potential at that point. The potential "hill" for a plane passing through a point charge is shown in Fig. 28-14. We shall find this potential "hill" of great value in Chapter 32 when we discuss the motion of one charged particle in the Coulomb field of another.
 
@@ -323,7 +323,7 @@ In other words, when the current is measured in elementary charges per second an
   We can see that the volt ($1.6 times 10^(-19)$ joule per elementary charge) and the electron volt ($1.6 times 10^(-19)$ joule) are of the right size for atomic affairs by computing the electric potential energy of an electron at the outside of an atom. Since atoms are neutral, such an electron must be acted on by the electric force from one positive elementary charge at about the distance given by the atomic radius. For hydrogen it is the force exerted by the proton. We know that atomic dimensions are in the range of an angstrom, that is $10^(-10)$ meter. Then since the charges are of opposite sign and each is one elementary charge in magnitude, the electric potential energy is
 
   $ U_e = k frac(q_1 q_2, r) \
-    = frac((2.3 times 10^(-28) thin frac("newton" dot "m"^2, ("elem. ch.")^2)) (1 "elem. ch.")(-1 "elem. ch."), 10^(-10) thin "m") \
+    = frac((2.3 times 10^(-28) thin frac("newton-m"^2, ("elem. ch.")^2)) (1 "elem. ch.")(-1 "elem. ch."), 10^(-10) thin "m") \
     = -2.3 times 10^(-18) thin "joule". $
 
   This energy may not be the only energy. For instance, in a planetary model, as we know from Chapter 24, the kinetic energy of the electron is half as great and, of course, positive. But in any case this electric potential energy gives us an estimate of the order of magnitude of the energy we must supply in order to take the electron away from the atom. Therefore, the binding or ionization energy of an atom is of the order of $10^(-18)$ joule. Since electron volts are $1.6 times 10^(-19)$ joule at a throw, this estimate is about 6 electron volts. The actual amount of energy necessary to ionize an atom depends on the kind of atom, but it runs from about 2 to about 20 electron volts. This indicates that the electric forces holding the atom together account for the energy necessary to rearrange or pull apart the electric particles of which it is made.
@@ -387,7 +387,7 @@ In the next chapter, we shall look in more detail at energy flow and electric cu
 
   + A current meter has been built and you want to calibrate its scale. It is connected in series with an electrolytic cell containing a solution of silver nitrate ($"Ag"^(+) "NO"_3^(-)$) and a battery. A steady current which deflects the meter to the upper part of the scale flows for half an hour. At the end of this period, it is found by weighing that the negative electrode has 1.92 gm of silver deposited on it. \
     #h(1em)\(a) How many elementary electric charges per second passed through the circuit? (_Note:_ A mole of silver has a mass of 108 grams.) \
-    #h(1em)\(b) What would you do to complete the calibration of this instrument?
+    #h(1em)\(b) What would you do to complete the calibration of the instrument?
 
   + #short-problem("28-4")[A doubly charged ion is accelerated from rest by a force of $3.10 times 10^(-15)$ newton over a distance of 9.3 millimeters. How much kinetic energy does the ion gain? (Section 4.)]
 
@@ -410,7 +410,7 @@ In the next chapter, we shall look in more detail at energy flow and electric cu
 
   + #short-problem("28-5")[Three 90-volt batteries are connected in series across two parallel plates 1.00 mm apart. What is the force on an elementary charge between the plates? (Section 5.)]
 
-  + #short-problem("28-5")[A battery with an EMF of $2.9 times 10^(-17)$ joule/elementary charge is transporting charge at the rate of $6.0 times 10^18$ elementary charges/second. What is the power supplied by the battery? (Section 5.)]
+  + #short-problem("28-5")[A battery with an EMF of $2.9 times 10^(-17)$ joule/elementary charge is transporting charge at the rate of $6.0 times 10^16$ elementary charges/second. What is the power supplied by the battery? (Section 5.)]
 
   + #short-problem("28-6")[A single elementary charge is now at a distance $r$ from a fixed charge $q$. If the elementary charge is allowed to move freely away under the repulsion of the Coulomb field, what will be its kinetic energy at a very large separation? (Section 6.)]
 
@@ -432,7 +432,7 @@ In the next chapter, we shall look in more detail at energy flow and electric cu
     // FIG 28-18: 线条图（方框内：两块竖直金属板 _A_、_B_，顶端由螺旋弹簧（线圈）连接，各自立在水平底座上，右底座上画一小矩形块（干冰盘），底部为台面横线），印刷页 p.527 左栏下部；原书图注编号印作 "8-18"（"2" 疑漏印，按 28-18 处理，同 p.513 的 28-9b、p.521 的 28-13）；原书图题全文：28-18 For Problem 26.
     #fig("28-18", fig-28-18())[For Problem 26.]
     // 图来源：CeTZ 重绘（依扫描页）
-  + Two identical charges $q$ are nailed in place on the $x$ axis, equal distances $a$ above and below the origin of coordinates. \
+  + Two identical charges $q$ are nailed in place on the $y$ axis, equal distances $a$ above and below the origin of coordinates. \
     #h(1em)\(a) Find an expression for the potential energy due to the interaction of an elementary charge on the $x$ axis, a distance $x$ from the origin, with one of the nailed-down charges; with both of the nailed-down charges. \
     (_Note:_ Measure the potential energy with the zero chosen when the elementary charge is at infinity. Express your answer in terms of the constant $k$ in Coulomb's law, the distances $a$ and $x$, and the charge $q$.) \
     #h(1em)\(b) What would be the potential energy due to the interaction of the elementary charge if the two nailed-down charges were equal and opposite?

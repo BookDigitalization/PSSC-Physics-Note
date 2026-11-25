@@ -108,19 +108,13 @@
 
 16. Each velocity vector would have to be turned around to point in the opposite direction, but its tail would remain in the same place. Its magnitude would be unchanged.
 
-17. No; it can be along a curve.
+17. No; it can be along any path.
 
 18. If the motion is along a curved path, the _direction_ of the velocity changes, requiring that there be an acceleration.
 
 21. The swing will appear to be at rest.
 
 22. It appears to move away at constant velocity.
-
-23. $6.02 times 10^23$ molecules, no matter to which gases it is poured or how many different kinds of gases they belong.
-
-27. Only one.
-
-28. The mirror would not move so much, since at low temperatures the Brownian motion of the gas inside the chamber diminishes.
 
 // p.680
 #heading(level: 2, numbering: none)[chapter 7]
@@ -176,6 +170,14 @@
 16. The two sizes are identical: each represents the same change in temperature.
 
 17. The zero on the centigrade scale corresponds to a temperature about 273 degrees (centigrade or Kelvin) higher than the zero on the Kelvin scale.
+
+22. The Ping-Pong ball speeds up when you shove the paddle toward the ball and slows down when you draw the paddle back.
+
+23. $6.02 times 10^23$ molecules, no matter to which gases or to how many different kinds of gases they belong.
+
+27. Only one.
+
+28. The mirror would not move so much, since at low temperatures the Brownian motion of the gas inside the chamber diminishes.
 
 // p.680（右栏）
 #heading(level: 2, numbering: none)[part II, chapter 11]
@@ -405,9 +407,9 @@ Angle of refraction = $angle 4$.
 
 26. $a = 8 thin "m/sec"^2$ (to the right).
 
-27. $F = 3.7$ newtons, to the right along the dotted line.
+27. $arrow(F) = 3.7$ newtons, to the right along the dotted line.
 
-31. $F = 200$ newtons, in the direction opposite to that of your push.
+31. $arrow(F) = 200$ newtons, in the direction opposite to that of your push.
 
 #heading(level: 2, numbering: none)[chapter 20]
 
@@ -561,7 +563,7 @@ Angle of refraction = $angle 4$.
 
 4. No. The removal of any number of negative charges from a neutral object gives it a net positive charge.
 
-5. (a) Charge flows through the metal rod only onto your hands and through your body, so no charge can accumulate on the rod. (b) Insulate it from everything except what you are charging it with.
+5. (a) Charge flows through the metal rod onto your hand and through your body, so no charge can accumulate on the rod. (b) Insulate it from everything except what you are charging it with.
 
 8. The sign of the charge is the same on the leaves as on the electroscope knob.
 
@@ -726,14 +728,14 @@ Angle of refraction = $angle 4$.
 // p.685（末）/ p.686
 #heading(level: 2, numbering: none)[chapter 32]
 
-4. The large number of particles that come through the foil undeflected, compared with the small number that are deflected; tells us that the chance for one collision is very small; hence, the chance that one alpha particle will have two collisions is much, much smaller.
+4. The large number of particles that come through the foil undeflected, compared with the small number that are deflected, tells us that the chance for one collision is very small; hence, the chance that one alpha particle will have two collisions is much, much smaller.
 
 // p.686
 5. An atom must be mostly empty space, with something in it which can exert a strong force on an alpha particle.
 
 6. It is the angle between the original and final directions of motion of a scattered particle.
 
-9. We cannot measure $b$ directly, because we do not know where each nucleus is; nor do we know the exact trajectories of the incident alpha particles.
+9. We cannot measure $b$ directly, because we do not know where each nucleus is, nor do we know the exact trajectories of the incident alpha particles.
 
 10. $N_theta$ is proportional to the square of the aiming error.
 

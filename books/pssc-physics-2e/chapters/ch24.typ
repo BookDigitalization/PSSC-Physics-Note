@@ -11,13 +11,13 @@
 // p.422
 IN THE LAST chapter we focused our attention on the transfer of kinetic energy from one moving body to another. We found that for completed collisions within an isolated system the loss of kinetic energy of one body must equal the gain of kinetic energy of the other _as long as the force of interaction depends solely on their separation_. Then with the help of the law of conservation of momentum we were able to calculate the final velocities of two bodies colliding head on in terms of their masses and their velocities prior to the interaction.
 
-In this application, the law of the conservation of momentum, $-Delta arrow(bold(p))_1 = Delta arrow(bold(p))_2$, and the law of conservation of kinetic energy, $-Delta E_(K 1) = Delta E_(K 2)$, seem strikingly similar; but there is an important difference. The changes in momentum are equal and opposite in any time interval, and the momentum is therefore conserved instant by instant throughout the interaction. On the other hand, even in elastic collisions the total kinetic energy is not the same at all stages of the interaction. Only at the end of the interaction does it return to its initial value. During the collision, the total kinetic energy first decreases and then increases. At intermediate stages some of the kinetic energy has disappeared.
+In this application, the law of conservation of momentum, $-Delta arrow(bold(p))_1 = Delta arrow(bold(p))_2$, and the law of conservation of kinetic energy, $-Delta E_(K 1) = Delta E_(K 2)$, seem strikingly similar; but there is an important difference. The changes in momentum are equal and opposite in any time interval, and the momentum is therefore conserved instant by instant throughout the interaction. On the other hand, even in elastic collisions the total kinetic energy is not the same at all stages of the interaction. Only at the end of the interaction does it return to its initial value. During the collision, the total kinetic energy first decreases and then increases. At intermediate stages some of the kinetic energy has disappeared.
 
 What happens to this lost kinetic energy? Because it all comes back, it must be stored somehow in the interacting system. We call this stored energy the _potential energy_ of the system.
 
 == The Spring Bumper
 
-Here is a simple example of energy being stored. Consider a mass $m$ sliding with constant velocity on a horizontal frictionless table (Fig. 24-1). The mass collides with a spring bumper attached to a large body so massive that it hardly moves. When the moving mass hits the spring, the spring is compressed. It exerts a force back on the moving mass, slowing it down. The kinetic energy of the moving body decreases until the speed is zero. At this point the kinetic energy of the moving body has disappeared, and the spring is compressed a maximum amount. All the energy is stored as potential energy. After that the mass picks up speed in/* p.423 */ the opposite direction. Finally it leaves the spring with its original speed and kinetic energy. All the kinetic energy lost during the compression has been regained. At intermediate compressions the energy was partly kinetic and partly potential.
+Here is a simple example of energy being stored. Consider a mass $m$ sliding with constant velocity on a horizontal frictionless table (Fig. 24-1). The mass collides with a spring bumper attached to a large body so massive that it hardly moves. When the moving mass hits the spring, the spring is compressed. It exerts a force back on the moving mass, slowing it down. The kinetic energy of the moving body decreases until the speed is zero. At this point the kinetic energy of the moving body has disappeared, and the spring is compressed a maximum amount. All the energy is stored as potential energy. After that the mass picks up speed in/* p.423 */ the opposite direction. Finally it leaves the spring with its original speed and kinetic energy. All the kinetic energy lost during the compression has been regained. At intermediate compressions, the energy was partly kinetic and partly potential.
 
 // FIG 24-1: 线条画序列（灰度，7 幅小图：质量块 m 逼近、压缩、反弹弹簧 bumper，左栏配文字说明，标注 v₀、x = 0、v、v = 0、x、s），印刷页 p.423 上部跨全宽；原书图题全文：24-1 A collision between a mass m and a spring attached to a mass so large that it does not move appreciably.
 #fig("24-1", fig-24-1())[A collision between a mass $m$ and a spring attached to a mass so large that it does not move appreciably.]
@@ -96,7 +96,7 @@ Here this is $T = 2 pi sqrt(frac(8 "kg", 2 "nt/m")) = 4 pi "sec"$, which agrees 
 
 == Potential Energy of Two Interacting Bodies
 
-Now consider one mass colliding head on with another, as in Chapter 23. Suppose mass $A$ is projected toward mass $B$, which is at rest (Fig. 24-7). As we learned in Section 23-5, when $A$ reaches the range of interaction $d$, it begins to slow down and lose kinetic energy while $B$ starts moving faster and faster; but $B$ does not gain as much kinetic energy as $A$ loses. Kinetic energy is disappearing. When $A$ and $B$ are closest together they are both moving with the same velocity, and the total kinetic energy is at a minimum. Suppose that at just that instant a light cage (of negligible mass) is dropped over $A$ and $B$ to prevent them from separating. Then the whole system—$A$ and $B$ and their cage—continues with unchanging velocity and con/* p.427 */stant kinetic energy. It will continue to move with this minimum kinetic energy until we remove the cage. If we look at kinetic energy alone, the system seems to have less energy than it had originally. However, if we remove the cage so that $A$ and $B$ can push apart, we get back to the original kinetic energy, provided that the interaction forces depend on the separation alone. Here we are considering only those interactions which provide the same forces at the same separation, whether $A$ and $B$ are approaching or moving apart. Such forces make the collision elastic.
+Now consider one mass colliding head on with another, as in Chapter 23. Suppose mass $A$ is projected toward mass $B$, which is at rest (Fig. 24-7). As we learned in Section 23-5, when $A$ reaches the range of interaction $d$, it begins to slow down and lose kinetic energy, while $B$ starts moving faster and faster; but $B$ does not gain as much kinetic energy as $A$ loses. Kinetic energy is disappearing. When $A$ and $B$ are closest together they are both moving with the same velocity, and the total kinetic energy is at a minimum. Suppose that at just that instant a light cage (of negligible mass) is dropped over $A$ and $B$ to prevent them from separating. Then the whole system—$A$ and $B$ and their cage—continues with unchanging velocity and con/* p.427 */stant kinetic energy. It will continue to move with this minimum kinetic energy until we remove the cage. If we look at kinetic energy alone, the system seems to have less energy than it had originally. However, if we remove the cage so that $A$ and $B$ can push apart, we get back to the original kinetic energy, provided that the interaction forces depend on the separation alone. Here we are considering only those interactions which provide the same forces at the same separation, whether $A$ and $B$ are approaching or moving apart. Such forces make the collision elastic.
 
 While the cage is on, we have less kinetic energy than we had originally, and we say that the missing kinetic energy is stored as potential energy. We can keep it stored as long as we like. And whenever we allow the two interacting masses to move apart again, the kinetic energy will increase by just the amount that we stored when we trapped them in the cage.
 
@@ -114,11 +114,11 @@ To understand more fully what happens to the atoms, consider what happens when t
 
 Obviously only some "contact" collisions (for example, those of rubber or steel balls) can store the energy in returnable form. Others leave the atomic systems in a jangle of motion; the large masses are left hotter and move apart with less visible kinetic energy. The collision is inelastic. When we look at one large mass colliding inelastically with another, we see that the forces are not the same on the outward trip after collision as on the inward trip. Some of the visible kinetic energy of the motion of the large masses disappears permanently. (We calculate it by using $1/2 m v^2$ for each large mass and do not go into atomic details.) Because this lost kinetic energy is not directly returnable, we do not regard it as potential energy.
 
-For elastic collisions, the potential energy depends only on the separation $s$ between the masses $A$ and $B$. It is given by the work necessary to bring them to this separation from a/* p.429 */ separation larger than the range of interaction. It is the shaded area under the force-separation curve shown in Fig. 24-9. Because the potential energy is only a function of separation, it does not depend on the method of bringing the masses to separation $s$. We have already seen that we can let the masses collide head on with any kinetic energy or push them together by hand. The resulting potential energy is the same.
+For elastic collisions, the potential energy depends only on the separation $s$ between the masses $A$ and $B$. It is given by the work necessary to bring them to this separation from a separation larger than the range of interaction. It is the shaded area under the force-separation curve shown in Fig. 24-9. Because the potential energy is only a function of separation, it does not depend on the method of bringing the masses to separation $s$. We have already seen that we can let the masses collide head on with any kinetic energy or push them together by hand. The resulting potential energy is the same.
 
 The potential energy is useful because it is a function of the state of the system at the moment and not of its history. Because it is independent of history, we do not need to restrict ourselves to collisions that occur along a fixed straight line. So long as the forces of interaction between the two masses depend only on their separation there is a definite potential energy at a given separation. The masses may be moving in any direction.
 
-Let's look at such a collision in somewhat more detail. The motion of each mass during a short time interval $Delta t$ can be split into two components, one along the line joining them and one perpendicularly across it (Fig. 24-10). One of these components is in the direction of the force acting on the mass and the other is perpendicular to it. From Chapter 23 we know that when force and motion are perpendicular to each other, no work is done. So the components of the motions perpendicular to the forces are not involved in any transfer of energy. On the other hand, when force and motion are in the same direction work is done, energy is transferred. Consequently (since the forces are equal in magnitude and along the displacements $Delta arrow(bold(s))_A$ and $Delta arrow(bold(s))_B$), the magnitude of the forces of interaction times the net change in separation measures the transfer from potential to kinetic energy just as it does for a head-on collision.
+Let's look at such a collision in somewhat more detail. The motion of each mass during a short time interval $Delta t$ can be split into two components, one along the line joining them/* p.429 */ and one perpendicularly across it (Fig. 24-10). One of these components is in the direction of the force acting on the mass and the other is perpendicular to it. From Chapter 23 we know that when force and motion are perpendicular to each other, no work is done. So the components of the motions perpendicular to the forces are not involved in any transfer of energy. On the other hand, when force and motion are in the same direction work is done, energy is transferred. Consequently (since the forces are equal in magnitude and along the displacements $Delta arrow(bold(s))_A$ and $Delta arrow(bold(s))_B$), the magnitude of the forces of interaction times the net change in separation measures the transfer from potential to kinetic energy just as it does for a head-on collision.
 
 // FIG 24-10: 线条图（弹性相互作用矢量图，两体 A 与 B，标注 F_B→A、Δs_A、Δs_A、s、s + Δs_A + Δs_B、F_A→B、v_B、Δt_B），印刷页 p.429 右栏上部；原书图题全文：24-10 An elastic interaction between bodies A and B. When the time interval Δt is taken small enough, the force on each body can be considered essentially constant, so the work done on it is F times the component of the displacement in the direction of the force. This equals the potential energy given up by the force field and transferred to the body as kinetic energy.
 #fig("24-10", fig-24-10())[An elastic interaction between bodies $A$ and $B$. When the time interval $Delta t$ is taken small enough, the force on each body can be considered essentially constant, so the work done on it is $F$ times the component of the displacement in the direction of the force. This equals the potential energy given up by the force field and transferred to the body as kinetic energy.]
@@ -134,7 +134,7 @@ A rough analogy may help us to understand kinetic and potential energy. When one
 
 Now suppose that the two men have a shoe box labelled "money" into which they can put dollar bills and out of which they can take them. The first man puts some of the bills into the/* p.430 */ money box, and the bills stay there for some time before the second man takes them out. During the time the bills are in the box, the total number of bills in the pockets of the two men is less. But the other bills are in the box, and the men can take them out later. The store of bills in the box may be compared to potential energy, which acts as a store of energy that can later be taken out as kinetic energy.
 
-The first man might put bills into the box faster than the second man takes them out. The number of bills in the money box then increases. Similarly, one mass interacting with another may lose kinetic energy faster than the second mass takes it up. The potential energy then increases. In neither case is anything lost: the bills are in the box and can be taken out; the potential energy is still available. The total remains the same.
+The first man might put bills into the box faster than the second man takes them out. The number of bills in the money box then increases. Similarly, one mass interacting with another may lose kinetic energy faster than the second mass takes it up. The potential energy then increases. In neither case is anything lost; the bills are in the box and can be taken out; the potential energy is still available. The total remains the same.
 
 == Gravitational Potential Energy Near the Surface of the Earth
 
@@ -148,7 +148,7 @@ From this relation we can compute the ratio between the kinetic energies of the 
 
 $ E_(K_e) = 1/2 M V^2 = 1/2 M ((m/M) v)^2 = m/M (1/2 m v^2). $
 
-Because $(1/2 m v^2)$ is the kinetic energy $E_(K_m)$ of the mass $m$, we see that the ratio between the kinetic/* p.431 */ energy of the earth and the kinetic energy of the small falling mass is always
+Because $(1/2 m v^2)$ is the kinetic energy $E_(K_m)$ of the mass $m$, we see that the ratio between the kinetic energy of the earth and the kinetic energy of the small falling mass is always
 
 $ frac(E_(K_e), E_(K_m)) = m/M. $
 
@@ -225,7 +225,7 @@ If we choose $U_0 = 0$, we can write the total energy as
 $ E &= U + E_K \
   &= m g h + 1/2 m v^2. $
 
-This equation is often valuable because it gives us information about the speed of $m$ at different places without reference to the details of the motion from one place to the other. For example, when a projectile moving upward passes the height $h$, it has the same speed $v$ that it will later have at the same height on its way down. This must be true because $m g h$ is the same on the way up as on the way down, and $E$ is always the same. Therefore, $1/2 m v^2$ must have the same value even though the direction of the motion has changed.
+This equation is often valuable because it gives us information about the speed of $m$ at different places without reference to the details of the motion from one place to the other. For example, when a projectile moving upward passes the height $h$, it has the same speed $v$ that it will later have at the same height on its way down. This must be true because $m g h$ is the same on the way up as on the way down, and $E$ is always the same. Therefore, $1/2 m v^2$ must have the same value even though the direction of motion has changed.
 
 As a specific application of
 
@@ -268,7 +268,7 @@ In this section, just as in the example of the mass colliding with a spring bump
 
 Two examples may serve to illustrate the great importance of gravitational potential energy for us. In a pile driver, for example, we increase the gravitational potential energy by raising a large mass. Then by releasing the mass and allowing it to fall freely, we let the gravitational potential energy turn into kinetic energy. This energy drives piles into the earth.
 
-By building dams we can hold water at a greater distance from the center of the earth than that at which it would otherwise stay. By allowing the water to drop from the top of a dam to a lower level, we convert potential energy into other forms—for running mills or producing electrical energy to drive motors or light lamps. Each kilogram of water we allow to fall through 10 meters can do work equal to $(9.8)(10) = 98$ joules. By dropping a kilogram through 10 meters every second, we can keep an ordinary light bulb going.
+By building dams we can hold water at a greater distance from the center of the earth than that at which it would otherwise stay. By allowing the water to drop from the top of a dam to a lower level, we convert potential energy into other forms—for running mills or producing electrical energy to drive motors or light lamps. Each kilogram of water we allow to fall through 10 meters can do work equal to $1(9.8)10 = 98$ joules. By dropping a kilogram through 10 meters every second, we can keep an ordinary light bulb going.
 
 A standard workhorse#footnote[The output of workhorses was determined by James Watt in order to make a comparison with the output of his steam engines. More accurately. his standard is 746 joules/sec and is called a horsepower in honor of the horse. A joule/sec is called a watt in honor of Watt.] can do 750 joules of work per second. If three of them take shifts, they can light a few light bulbs all year for only a few hundred dollars. The power company will do it for about one tenth that cost by using the potential energy from stored water or coal.
 
@@ -312,7 +312,7 @@ Just as we found for masses moved by springs and for objects moving near the ear
 
 == Escape Energy and Binding Energy
 
-With what energy must we launch a rocket in order to escape entirely from the earth? We found in the last section that the gravitational potential energy for a mass $m$ at a separation $r$ from the center of the earth is just
+With what energy must we launch a rocket in order for it to escape entirely from the earth? We found in the last section that the gravitational potential energy for a mass $m$ at a separation $r$ from the center of the earth is just
 
 $ U_r = - frac(G M m, r). $
 
@@ -371,13 +371,13 @@ Since the mass of the rocket appears in both expressions for $E_K$, we can elimi
 
 $ 1/2 v_e^2 = frac(G M, r_e) = 6.24 times 10^(7) frac("joules", "kg") $
 
-which is now independent of the rocket mass. [If you work out the units, you will find that $1 ("m/sec")^2$ = 1 joule/kg.] Thus,
+which is now independent of the rocket mass. [If you work out the units, you will find that 1 joule/kg = $1 ("m/sec")^2$.] Thus,
 
 $ v_e = sqrt(12.48 times 10^(7)) = 1.12 times 10^(4) "m/sec" $
 
 or 11.2 km/sec. The quantity $v_e$, usually called the "escape velocity," does not depend on the mass which is being launched. It is the initial speed that must be given to _any_ body in order for it to escape from the earth and never return.
 
-Many of our most interesting rockets are designed not to escape the earth's gravitational pull, but to place a satellite into a fairly stationary orbit around the earth just a few hundred kilometers above its surface. It is interesting to compare the energy needed to place a satellite in orbit with the energy that would be required to cause it to escape. To simplify the calculation, let us make two fairly good assumptions. First, we shall assume that the orbit is circular—this requires very delicate control of the launching conditions, but it can be done; second, we shall approximate the radius of the orbit by the radius of the earth: if the satellite is just above the earth's atmosphere, as in manned satellites, for example, these radii differ by only two or three percent.
+Many of our most interesting rockets are designed not to escape the earth's gravitational pull, but to place a satellite into a fairly stationary orbit around the earth just a few hundred kilometers above its surface. It is interesting to compare the energy needed to place a satellite in orbit with the energy that would be required to cause it to escape. To simplify the calculation, let us make two fairly good assumptions. First, we shall assume that the orbit is circular—this requires very delicate control of the launching conditions, but it can be done; second, we shall approximate the radius of the orbit by the radius of the earth; if the satellite is just above the earth's atmosphere, as in manned satellites, for example, these radii differ by only two or three percent.
 
 In order to move in a circular orbit of radius $r_e$ at constant speed $v$, a satellite of mass $m$ requires a centripetal force $frac(m v^2, r_e)$, which will be supplied by the gravitational force of the earth $frac(G M m, r_e^2)$. Therefore,
 
@@ -433,7 +433,7 @@ But sometimes we get into trouble; frictional interactions frequently cannot be 
 #sidebar[
   #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
 
-  + #short-problem("24-1")[In Fig. 24-1, where is the acceleration of the block greatest? (Section 1.)]
+  + #short-problem("24-1")[In Fig. 24-1, where is the acceleration of the block the greatest? (Section 1.)]
 
   + #short-problem("24-1")[How could you determine the $k$ for the spring in Fig. 24-5? (Section 1.)]
 
@@ -526,7 +526,7 @@ But sometimes we get into trouble; frictional interactions frequently cannot be 
     #h(1em)\(b) What will be its maximum velocity? \
     #h(1em)\(c) How would the answers to (a) and (b) differ if the experiment were done on the moon?
 
-  + A 0.200-kg stone is thrown upward from a point/* p.442 */ 20.60 meters above the earth's surface at an angle of 60 degrees with the horizontal and with a speed of 20.0 m/sec. \
+  + A 0.200-kg stone is thrown upward from a point/* p.442 */ 20.0 meters above the earth's surface at an angle of 60 degrees with the horizontal and with a speed of 20.0 m/sec. \
     #h(1em)\(a) What is its total energy? \
     #h(1em)\(b) What will be its total energy when it is 15.0 m above the earth's surface? \
     #h(1em)\(c) What will be its speed 15.0 m above the earth?
@@ -573,6 +573,7 @@ But sometimes we get into trouble; frictional interactions frequently cannot be 
     // FIG 24-23: 线条图（地球轨道大圆，中心小圆标 sun，圆上左侧点标 earth、右侧点标 satellite），印刷页 p.442 右栏下部（题 30 下）；原书图题全文：24-23 For Problem 30.
     #fig("24-23", fig-24-23())[For Problem 30.]
 
+  // p.443
   + #short-problem("24-6")[You are given a very complicated mechanism with levers and wheels in it. It is known that there is no motor inside and that there is very little friction. A string comes out of each side of the apparatus. In order to lift a body 0.10 m on the right-hand string, you must pull 6.0 m on the left-hand string. With what force do you have to pull the left-hand string in order to lift a 12-newton weight on the right-hand string? (Section 6.)]
 
   + A drainpipe pointing slightly downhill sticks out from a retaining wall at the side of a road. A ball thrown up the pipe comes back with a speed greater than that with which it was thrown. If you observed this, would you be surprised? What would you suspect?

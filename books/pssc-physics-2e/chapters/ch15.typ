@@ -34,7 +34,7 @@ What is alike in all of these examples? In each case the disturbance travels thr
 
 Do waves really behave like light? To find out, we must know more about them. When we know how they act, we can compare their behavior with what we know about light and with other things that we can find out about it. The variety of examples we have mentioned also suggests that waves are worth studying for their own sake.
 
-It is convenient to start our study of waves with a coil spring.#footnote[If you find it hard to get a coil spring, a flexible clothesline or a rubber tube will also do pretty well. Tie one end to a doorknob and shake the other. If the clothesline or tube is sufficiently heavy, you will get good pulses that travel slowly enough for easy observation.] Figure 15-1 shows pictures of a pulse traveling along such a spring. These pictures were taken by a movie camera at intervals of $1/4$ of a second.
+It is convenient to start our study of waves with a coil spring.#footnote[If you find it hard to get a coil spring, a flexible clothesline or a rubber tube will also do pretty well. Tie one end to a doorknob and shake the other. If the clothesline or tube is sufficiently heavy, you will get good pulses that travel slowly enough for easy observation.] Figure 15-1 shows pictures of a pulse traveling along such a spring. These pictures were taken by a movie camera at intervals of $1/24$ of a second.
 
 We see that the shape of the pulse does not change as it moves along. Except for the fact that the pulse moves, its picture at one moment is just like a later picture. Also we see that the pulse moves the same distance in each interval between pictures—it moves along the spring at constant speed.
 
@@ -166,7 +166,7 @@ These two wave properties which appear in light lead us to go on exploring a wav
 
   + #short-problem("15-2")[In Fig. 15-2, the ribbon first moves up and then down as the wave moves past it from right to left. Would the ribbon move up first or down first if the same pulse traveled from left to right? (Section 2.)]
 
-  + Figure 15-2 shows the displacement of a point on a spring as a pulse goes by. Make a graph showing the displacement of this point as a function of time. Plot displacement vertically and time horizontally with $1/4$-sec intervals (the interval between pictures of Fig. 15-2).
+  + Figure 15-2 shows the displacement of a point on a spring as a pulse goes by. Make a graph showing the displacement of this point as a function of time. Plot displacement vertically and time horizontally with $1/24$-sec intervals (the interval between pictures of Fig. 15-2).
 
   + Sketch the motion of the spring for the pulse in Fig. 15-14.
 

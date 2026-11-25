@@ -71,35 +71,76 @@
   dot(p)
 }
 
-// 30-2：条形磁铁断成两半、四段，每段仍有 S/N 极（p.547）。
-#let fig-30-2() = fig-canvas(120, 100, {
+// HELPERS（G7 订正新增）
+#let dbl(a, b) = cetz.draw.line(a, b, stroke: fig-stroke, mark: (start: ">", end: ">"))
+#let labw(p, body) = cetz.draw.content(p, frame: "rect", fill: white, stroke: none, padding: 0.15, text(size: fig-font-size)[#body])
+#let closed-smooth(pts, samples: 8) = {
+  let n = pts.len()
+  let ext = (pts.at(n - 1),) + pts + (pts.at(0), pts.at(1))
+  let out = smooth-path(ext, samples: samples)
+  out.slice(samples, samples * (n + 1) + 1)
+}
+// 在折线 pts 上离 tgt 最近处画一个沿折线方向的短箭头
+#let arrow-at(pts, tgt, len: 1.4) = {
+  let best = 0
+  let bd = 1e12
+  for (i, q) in pts.enumerate() {
+    let d = calc.pow(q.at(0) - tgt.at(0), 2) + calc.pow(q.at(1) - tgt.at(1), 2)
+    if d < bd { bd = d; best = i }
+  }
+  let a = pts.at(calc.max(best - 1, 0))
+  let b = pts.at(calc.min(best + 1, pts.len() - 1))
+  let dx = b.at(0) - a.at(0)
+  let dy = b.at(1) - a.at(1)
+  let nn = calc.sqrt(dx * dx + dy * dy)
+  let c = pts.at(best)
+  arw((c.at(0) - len * dx / nn, c.at(1) - len * dy / nn), (c.at(0) + len * dx / nn, c.at(1) + len * dy / nn))
+}
+#let arc-pts(cx, cy, rx, ry, a0, a1, n: 60) = {
+  let out = ()
+  for i in range(n + 1) {
+    let a = a0 + (a1 - a0) * i / n
+    out.push((cx + rx * calc.cos(a * 1deg), cy + ry * calc.sin(a * 1deg)))
+  }
+  out
+}
+#let pline(pts, st: fig-stroke) = cetz.draw.line(..pts, stroke: st)
+
+// 30-2：条形磁铁断成两半、三段，每段仍有 S/N 极；(b) 悬挂的磁铁段在磁场中取向（p.547）。
+#let fig-30-2() = fig-canvas(100, 120, width: 68%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  lab((28, 96), [(a)])
-  cetz.draw.rect((28, 78), (92, 86), stroke: fig-stroke, fill: none)
-  lab((32, 88), [S]); lab((84, 88), [N])
-  ell(60, 82, 37, 11, st: fig-thin-stroke)
-  ell(60, 82, 49, 21, st: fig-thin-stroke)
-  arw((98, 82), (106, 82))
-  lab((28, 70), [(b)])
-  cetz.draw.rect((26, 53), (94, 61), stroke: fig-stroke, fill: none)
-  lab((29, 63), [S]); lab((87, 63), [N])
-  cetz.draw.rect((26, 40), (56, 48), stroke: fig-stroke, fill: none)
-  lab((29, 50), [S]); lab((50, 50), [N])
-  cetz.draw.rect((64, 40), (94, 48), stroke: fig-stroke, fill: none)
-  lab((67, 50), [S]); lab((88, 50), [N])
-  for x in (26, 43, 60, 77) {
-    cetz.draw.rect((x, 27), (x + 15, 35), stroke: fig-stroke, fill: none)
-    lab((x + 1, 37), [S]); lab((x + 11, 37), [N])
+  let p(x, y) = ((x - 40) / 6, (720 - y) / 6)
+  let bar(x0, y0, x1, y1) = cetz.draw.rect(p(x0, y0), p(x1, y1), stroke: fig-stroke, fill: none)
+  lab(p(62, 45), [(a)])
+  bar(105, 108, 585, 135)
+  lab(p(118, 92), [S]); lab(p(572, 92), [N])
+  bar(105, 185, 340, 208)
+  bar(352, 185, 585, 208)
+  lab(p(118, 165), [S]); lab(p(320, 165), [N]); lab(p(360, 165), [S]); lab(p(572, 165), [N])
+  bar(105, 260, 175, 285)
+  bar(190, 260, 335, 285)
+  bar(348, 260, 585, 285)
+  lab(p(118, 243), [S]); lab(p(167, 243), [N]); lab(p(197, 243), [S]); lab(p(322, 243), [N]); lab(p(360, 243), [S]); lab(p(572, 243), [N])
+  lab(p(62, 330), [(b)])
+  for i in range(8) {
+    let y0 = 340 + i * 36
+    cetz.draw.line(p(60 + (if i > 1 { 0 } else { 45 }), y0 + (if i > 1 { 0 } else { 10 })), p(590, y0 + 106), stroke: fig-thin-stroke)
   }
-  for x in (26, 43, 60, 77) {
-    cetz.draw.rect((x, 13), (x + 15, 21), stroke: fig-stroke, fill: none)
-    lab((x + 1, 23), [S]); lab((x + 11, 23), [N])
-  }
+  pline((p(228, 340), p(228, 440)))
+  pline((p(148, 428), p(295, 460), p(293, 483), p(150, 450), p(148, 428)))
+  pline((p(222, 445), p(220, 468)), st: fig-thin-stroke)
+  cetz.draw.circle(p(228, 441), radius: 0.35, fill: fig-ink, stroke: none)
+  lab(p(165, 412), [S]); lab(p(290, 436), [N])
+  pline((p(460, 425), p(460, 595)))
+  pline((p(418, 596), p(492, 612), p(490, 630), p(420, 612), p(418, 596)))
+  pline((p(458, 600), p(456, 620)), st: fig-thin-stroke)
+  cetz.draw.circle(p(460, 597), radius: 0.35, fill: fig-ink, stroke: none)
+  lab(p(425, 572), [S]); lab(p(488, 590), [N])
 })
 
-// 30-6：永久磁铁的磁感线，条形与马蹄形（p.550）。
-#let fig-30-6() = fig-canvas(120, 66, {
+// 30-6：永久磁铁的磁感线，条形与开口环形（p.550）。
+#let fig-30-6() = fig-canvas(120, 70, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   lab((26, 62), [(a)])
@@ -108,476 +149,811 @@
   ell(30, 41, 30, 12, st: fig-thin-stroke)
   ell(30, 41, 40, 19, st: fig-thin-stroke)
   arw((60, 41), (67, 41))
-  lab((76, 62), [(b)])
-  cetz.draw.line((82, 50), (82, 30), (100, 30), (100, 50), stroke: fig-stroke)
-  cetz.draw.rect((78, 50), (86, 56), stroke: fig-stroke, fill: none)
-  cetz.draw.rect((96, 50), (104, 56), stroke: fig-stroke, fill: none)
-  lab((77, 59), [N]); lab((97, 59), [S])
-  cetz.draw.line(..smooth-path(((84, 52), (91, 46), (98, 52))), stroke: fig-thin-stroke)
-  cetz.draw.line(..smooth-path(((80, 54), (70, 38), (84, 28), (100, 27), (108, 42), (102, 54))), stroke: fig-thin-stroke)
-  arw((86, 45), (96, 45))
+  lab((77, 64), [(b)])
+  // 开口环形磁铁：N 在上、S 在下，磁感线在缺口内由 N 指向 S
+  let oc = (100, 34.2)
+  let ic = (103.7, 34.2)
+  let outer = arc-pts(oc.at(0), oc.at(1), 13.7, 23.3, 200, 520, n: 70)
+  let inner = arc-pts(ic.at(0), ic.at(1), 7, 14.2, 200, 520, n: 50)
+  pline(outer)
+  pline(inner)
+  // 缺口两侧的极面
+  let o1 = outer.first()
+  let o2 = outer.last()
+  let i1 = inner.first()
+  let i2 = inner.last()
+  pline((o1, i1))
+  pline((o2, i2))
+  for x in (92, 95.5, 99) { arw((x, 36.6), (x, 31.6)) }
+  lab((89, 40.5), [N]); lab((90.5, 27), [S])
 })
 
 // 30-7：载流导线周围的磁感线：直导线、线圈、螺线管（p.550）。
-#let fig-30-7() = fig-canvas(130, 102, {
+#let fig-30-7() = fig-canvas(120, 214, width: 47%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  lab((28, 98), [(a)])
-  arw((30, 18), (30, 88))
-  lab((33, 84), [$I$])
-  ell(30, 60, 20, 8, st: fig-thin-stroke)
-  ell(30, 60, 27, 13, st: fig-thin-stroke)
-  arw((50, 60), (58, 60))
-  lab((90, 98), [(b)])
-  ell(92, 77, 24, 11, st: fig-stroke)
-  arw((110, 82), (116, 85))
-  lab((108, 72), [$I$])
-  ell(92, 77, 35, 20, st: fig-thin-stroke)
-  ell(92, 77, 14, 6, st: fig-thin-stroke)
-  lab((28, 36), [(c)])
-  for x in range(35, 121, step: 7) { ell(x, 22, 2.2, 9, st: fig-stroke) }
-  arw((30, 14), (30, 30))
-  lab((33, 15), [$I$])
-  arw((115, 30), (115, 14))
-  ell(77, 22, 52, 16, st: fig-thin-stroke)
-  ell(77, 22, 58, 21, st: fig-thin-stroke)
+  let p(x, y) = (x / 5, (1070 - y) / 5)
+  let q(x, y) = p(x, y + 700)
+  let e(x, y, rx, ry, st: fig-thin-stroke) = {
+    let c = p(x, y)
+    ell(c.at(0), c.at(1), rx / 5, ry / 5, st: st)
+  }
+  // (a) 长直导线穿过平面
+  lab(p(18, 297), [(a)])
+  pline((p(108, 196), p(215, 128), p(433, 150), p(310, 215), p(108, 196)))
+  pline((p(277, 40), p(277, 170)))
+  pline((p(277, 212), p(277, 305)))
+  arw(p(288, 95), p(288, 62))
+  lab(p(308, 78), [$I$])
+  e(277, 172, 28, 12)
+  e(277, 172, 62, 26)
+  arw(p(318, 158), p(327, 153))
+  // (b) 线圈：两根导线穿过平面
+  lab(p(18, 610), [(b)])
+  pline((p(105, 572), p(222, 502), p(432, 527), p(322, 600), p(105, 572)))
+  pline(smooth-path((p(305, 372), p(290, 386), p(272, 398), p(262, 425), p(266, 455), p(254, 495), p(243, 540), p(238, 572), p(242, 602), p(256, 624), p(278, 630)), samples: 6))
+  pline(smooth-path((p(335, 378), p(322, 388), p(308, 402), p(296, 430), p(298, 470), p(300, 520), p(306, 590), p(294, 620), p(278, 630)), samples: 6))
+  arw(p(250, 438), p(250, 404))
+  lab(p(234, 420), [$I$])
+  arw(p(308, 418), p(308, 458))
+  lab(p(324, 440), [$I$])
+  e(238, 570, 28, 11)
+  e(238, 570, 12, 5)
+  e(300, 526, 28, 11)
+  e(300, 526, 12, 5)
+  arw(p(330, 553), p(195, 540))
+  // (c) 螺线管
+  lab(p(18, 965), [(c)])
+  pline((q(180, 32), q(592, 86), q(385, 228), q(-20, 150), q(180, 32)))
+  let xs = (185, 219, 251, 284, 317, 350)
+  for i in range(5) {
+    let x0 = xs.at(i)
+    let x1 = xs.at(i + 1)
+    pline(smooth-path((q(x0, 108), q(x0 + 3, 84), q((x0 + x1) / 2, 72), q(x1 - 3, 84), q(x1, 108)), samples: 6))
+  }
+  cetz.draw.line(q(185, 108), q(185, 205), stroke: (paint: fig-ink, dash: "dotted"))
+  cetz.draw.line(q(352, 108), q(352, 215), stroke: (paint: fig-ink, dash: "dotted"))
+  arw(q(188, 250), q(188, 205))
+  lab(q(168, 222), [$I$])
+  arw(q(352, 218), q(352, 292))
+  let ec(x, y, rx, ry) = { let c = q(x, y); ell(c.at(0), c.at(1), rx / 5, ry / 5, st: fig-thin-stroke) }
+  ec(268, 102, 60, 18)
+  ec(268, 102, 100, 36)
+  ec(268, 102, 140, 58)
 })
 
 // 30-9：正交磁场叠加，罗盘针平分夹角（p.551）。
-#let fig-30-9() = fig-canvas(140, 72, {
+#let fig-30-9() = fig-canvas(122, 46, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  lab((30, 68), [(a)])
-  ell(38, 40, 13, 25, st: fig-stroke)
-  cetz.draw.line((30, 40), (46, 40), stroke: fig-stroke)
-  lab((46, 43), [N]); lab((26, 43), [S])
-  arw((38, 63), (38, 52))
-  lab((40, 58), [$I$])
-  arw((52, 47), (70, 61))
-  lab((70, 62), [earth's field])
-  arw((52, 40), (22, 40))
-  lab((2, 43), [current loop field])
-  lab((100, 68), [(b)])
-  cetz.draw.circle((108, 40), radius: 8, stroke: fig-thin-stroke)
-  cetz.draw.line((108, 32), (108, 48), stroke: fig-stroke)
-  lab((110, 49), [N])
-  arw((108, 40), (108, 62))
-  lab((110, 60), [earth's field])
-  arw((108, 40), (78, 40))
-  lab((62, 44), [field of current loop])
-  arw((108, 40), (89, 59))
+  let p(x, y) = ((x - 90) / 10, (510 - y) / 10)
+  let e(x, y, rx, ry, st: fig-stroke) = {
+    let c = p(x, y)
+    ell(c.at(0), c.at(1), rx / 10, ry / 10, st: st)
+  }
+  // (a)
+  lab(p(115, 492), [(a)])
+  e(445, 281, 37, 133)
+  e(445, 281, 31, 127, st: fig-thin-stroke)
+  pline((p(440, 237), p(562, 237), p(490, 327), p(352, 327), p(440, 237)), st: fig-thin-stroke)
+  arw(p(612, 282), p(335, 282))
+  arw(p(330, 418), p(553, 190))
+  e(460, 271, 17, 9)
+  arw(p(460, 276), p(457, 263))
+  lab(p(215, 280), [current loop field])
+  lab(p(628, 198), [earth's field])
+  lab(p(572, 163), [_N_])
+  lab(p(322, 426), [_S_])
+  lab(p(388, 197), [$I$])
+  lab(p(537, 378), [$I$])
+  // (b)
+  lab(p(802, 492), [(b)])
+  pline((p(1145, 160), p(1145, 400)))
+  pline((p(1159, 160), p(1159, 400)))
+  cetz.draw.circle(p(1152, 157), radius: 0.6, stroke: fig-stroke)
+  cetz.draw.circle(p(1152, 405), radius: 0.6, stroke: fig-stroke)
+  arw(p(1152, 148), p(1152, 72))
+  lab(p(1240, 88), [earth's field])
+  cetz.draw.circle(p(1152, 282), radius: 2.2, stroke: fig-stroke, fill: white)
+  arw(p(1160, 293), p(1143, 268))
+  arw(p(1120, 282), p(945, 282))
+  lab(p(825, 262), [field of])
+  lab(p(850, 292), [current loop])
 })
 
 // 30-10：两垂直矢量按 2:1 合成，夹角 63½°（p.551）。
-#let fig-30-10() = fig-canvas(100, 64, {
+#let fig-30-10() = fig-canvas(100, 44, width: 80%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let o = (86, 12)
-  arw(o, (86, 48))
-  lab((89, 47), [1])
-  arw(o, (58, 12))
-  lab((68, 8), [2])
-  arw(o, (58, 48))
-  cetz.draw.line(..smooth-path(((70, 12), (72, 17), (77, 21))), stroke: fig-thin-stroke)
-  lab((68, 22), [$63 1/2 degree$])
+  let o = (90, 6)
+  arw(o, (90, 30))
+  lab((93, 29), [1])
+  arw(o, (42, 6))
+  lab((66, 2), [2])
+  arw(o, (42, 30))
+  let ang = arc-pts(90, 6, 12, 12, 90, 153.4, n: 20)
+  pline(ang, st: fig-thin-stroke)
+  lab((80, 22), [$63 1/2 degree$])
 })
 
 // 30-11：磁场中的柔性导线：开关断开下垂、接通拉直（p.552）。
-#let fig-30-11() = fig-canvas(140, 78, {
+#let fig-30-11() = fig-canvas(182, 70, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  lab((30, 74), [(a)])
-  battery(14, 56, w: 8, h: 6)
-  switch((40, 56), (52, 56))
-  cetz.draw.line((22, 59), (14, 59), stroke: fig-stroke)
-  cetz.draw.line((40, 56), (52, 56), stroke: fig-stroke)
-  cetz.draw.line(..smooth-path(((52, 56), (60, 40), (72, 18), (90, 18), (104, 40), (112, 56))), stroke: fig-stroke)
-  cetz.draw.rect((66, 26), (74, 46), stroke: fig-stroke, fill: none)
-  cetz.draw.rect((92, 26), (100, 46), stroke: fig-stroke, fill: none)
-  lab((95, 74), [(b)])
-  battery(80, 56, w: 8, h: 6)
-  switch((106, 56), (118, 56))
-  cetz.draw.line((88, 59), (80, 59), stroke: fig-stroke)
-  cetz.draw.line((106, 56), (118, 56), stroke: fig-stroke)
-  cetz.draw.line((118, 56), (124, 24), stroke: fig-stroke)
-  cetz.draw.line((124, 24), (133, 24), stroke: fig-stroke)
+  let panel(ox, cur) = {
+    let p(x, y) = ((x + ox) / 8, (540 - y) / 8)
+    let pl(pts, st: fig-stroke) = pline(pts.map(t => p(t.at(0), t.at(1))), st: st)
+    let sm(pts) = pline(smooth-path(pts.map(t => p(t.at(0), t.at(1))), samples: 6))
+    // 电池
+    pl(((128, 82), (158, 70), (235, 50), (235, 130), (158, 162), (128, 168), (128, 82)))
+    pl(((158, 70), (158, 162)))
+    for x in range(168, 232, step: 9) { pl(((x, 66 - (x - 168) * 0.28), (x, 150 - (x - 168) * 0.28)), st: fig-thin-stroke) }
+    cetz.draw.circle(p(155, 66), radius: 0.7, stroke: fig-stroke)
+    cetz.draw.circle(p(213, 40), radius: 0.7, stroke: fig-stroke)
+    lab(p(143, 46), [+]); lab(p(228, 22), [−])
+    // 开关
+    pl(((510, 66), (550, 66), (550, 82), (510, 82), (510, 66)))
+    pl(((520, 66), (538, 42)))
+    sm(((213, 40), (300, 36), (420, 46), (515, 64)))
+    sm(((155, 68), (150, 160), (152, 250), (165, 320), (188, 354)))
+    // 导线（棒状）
+    pl(((553, 76), (612, 86)))
+    pl(((612, 86), (190, 356)))
+    pl(((609, 93), (187, 363)))
+    // 环形磁铁
+    let ell-px(cx, cy, rx, ry, a0, a1) = arc-pts(cx, cy, rx, ry, a0, a1, n: 60).map(t => p(t.at(0), t.at(1)))
+    // 以下 y 为像素行号（向下增大），角度 90° 即图下方
+    pline(ell-px(385, 335, 132, 135, 290, 610))
+    pline(ell-px(385, 335, 84, 90, 290, 610))
+    pline(ell-px(445, 300, 132, 135, 250, 450))
+    pl(((340, 208), (400, 173)))
+    pl(((430, 208), (490, 173)))
+    pl(((517, 335), (577, 300)))
+    pl(((385, 470), (445, 435)))
+    pl(((330, 188), (430, 150), (480, 175)))
+    pl(((355, 200), (355, 250)))
+    pl(((432, 222), (432, 266)))
+    for yy in (205, 220, 235) { arw(p(430, yy), p(368, yy - 6)) }
+    if cur {
+      arw(p(548, 138), p(582, 116))
+      lab(p(598, 110), [$I$])
+      arw(p(205, 348), p(252, 322))
+      lab(p(272, 330), [$I$])
+    }
+  }
+  lab((12, 8), [(a)])
+  lab((111, 8), [(b)])
+  panel(0, false)
+  panel(780, true)
 })
 
 // 30-14：B 的垂直分量、导线电流与磁力方向（p.554）。
-#let fig-30-14() = fig-canvas(104, 84, {
+#let fig-30-14() = fig-canvas(130, 104, width: 80%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  cetz.draw.line((18, 22), (52, 32), (88, 22), (52, 12), (18, 22), close: true, fill: rgb("#EEEEEE"), stroke: fig-stroke)
-  cetz.draw.line((52, 32), (52, 72), (86, 82), (86, 42), (52, 32), close: true, fill: none, stroke: fig-stroke)
-  arw((52, 32), (52, 68))
-  lab((54, 66), [$B_perp$])
-  arw((64, 53), (78, 66))
-  lab((72, 68), [$arrow(bold(B))$])
-  cetz.draw.line((28, 22), (78, 34), stroke: fig-stroke)
-  arw((50, 27), (60, 29))
-  lab((58, 24), [$I$])
-  lab((24, 17), [$l$])
-  arw((70, 24), (84, 19))
-  lab((84, 16), [$F$])
+  let p(x, y) = (x / 5, (520 - y) / 5)
+  // 两块互相垂直的板
+  pline((p(65, 215), p(460, 45), p(462, 135)))
+  pline((p(65, 215), p(75, 515), p(285, 412)))
+  pline((p(282, 125), p(575, 172), p(582, 485), p(285, 412), p(282, 125)))
+  arw(p(282, 325), p(282, 185))
+  lab(p(262, 245), [$arrow(bold(B))_perp$])
+  arw(p(282, 325), p(358, 205))
+  lab(p(378, 222), [$arrow(bold(B))$])
+  dsh(p(282, 185), p(358, 205))
+  arw(p(282, 325), p(122, 400))
+  lab(p(150, 410), [$arrow(bold(F))$])
+  pline((p(282, 325), p(497, 372)), st: 1.6pt)
+  arw(p(405, 338), p(465, 344))
+  lab(p(425, 322), [$I$])
+  dbl(p(292, 362), p(494, 396))
+  dsh(p(497, 372), p(497, 418))
+  labw(p(392, 380), [$l$])
 })
 
-// 30-15：动圈式电流表示意，线圈受 BIl 力偶（p.555）。
-#let fig-30-15() = fig-canvas(112, 84, {
+// 30-15：动圈式电流表示意，线圈受力偶（p.555）。
+#let fig-30-15() = fig-canvas(105, 100, width: 70%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  for y in (18, 32, 46, 60, 74) { arw((14, y), (36, y)) }
-  lab((80, 80), [$arrow(bold(B))$])
-  cetz.draw.line((48, 20), (82, 26), (82, 68), (48, 62), (48, 20), close: true, stroke: fig-stroke, fill: none)
-  arw((48, 62), (48, 74))
-  lab((42, 72), [$I$])
-  arw((82, 26), (82, 14))
-  arw((48, 40), (40, 40))
-  lab((22, 43), [$B I l$])
-  arw((82, 48), (90, 48))
-  lab((92, 51), [$-B I l$])
-  dsh((48, 20), (82, 26))
-  dsh((48, 62), (82, 68))
-  lab((60, 12), [$w$]); lab((42, 42), [$l$])
+  let p(x, y) = ((x - 180) / 5, (530 - y) / 5)
+  for (a, b) in (((197, 200), (628, 155)), ((197, 290), (628, 242)), ((197, 400), (628, 345))) { arw(p(..a), p(..b)) }
+  lab(p(668, 240), [$arrow(bold(B))$])
+  // 线圈（透视）与引线
+  pline((p(380, 48), p(380, 172), p(330, 190), p(326, 410), p(425, 372), p(437, 362), p(437, 158), p(395, 158), p(395, 48)))
+  arw(p(365, 45), p(365, 110))
+  lab(p(347, 40), [$I$])
+  arw(p(352, 165), p(352, 130))
+  arw(p(417, 150), p(417, 120))
+  for y in (225, 298, 375) { arw(p(335, y), p(350, y + 16)) }
+  for y in (255, 335) { arw(p(432, y), p(417, y - 16)) }
+  arw(p(366, 405), p(366, 448))
+  arw(p(408, 410), p(408, 428))
+  // 尺寸：l 与 w
+  dbl(p(282, 200), p(282, 435))
+  dsh(p(285, 200), p(330, 190))
+  dsh(p(280, 435), p(325, 415))
+  labw(p(277, 322), [$l$])
+  dbl(p(325, 495), p(435, 442))
+  dsh(p(325, 415), p(325, 500))
+  dsh(p(435, 365), p(435, 448))
+  labw(p(378, 476), [$w$])
 })
 
 // 30-19：观察者数经过的元电荷（p.557）。
-#let fig-30-19() = fig-canvas(124, 96, {
+#let fig-30-19() = fig-canvas(132, 94, width: 85%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  lab((62, 92), [Before])
-  for x in range(16, 106, step: 10) { dot((x, 62)) }
-  cetz.draw.line((16, 54), (96, 54), stroke: fig-thin-stroke)
-  lab((46, 48), [$l$])
-  arw((102, 62), (118, 62))
-  lab((108, 66), [$v$])
-  cetz.draw.line((70, 78), (70, 56), stroke: fig-stroke)
-  cetz.draw.line((70, 78), (76, 70), stroke: fig-stroke)
-  cetz.draw.circle((70, 84), radius: 2.5, stroke: fig-stroke)
-  lab((40, 76), [last particle])
-  lab((62, 34), [$N$ elementary charges in this length])
-  lab((62, 26), [After $t = l\/v$: all $N$ charges have passed the observer.])
-  for x in range(100, 121, step: 7) { dot((x, 14)) }
-  cetz.draw.line((70, 20), (70, 6), stroke: fig-stroke)
-  lab((72, 10), [$t = l\/v$])
+  let p(x, y) = (x / 5, (470 - y) / 5)
+  let person(x, y0) = {
+    cetz.draw.circle(p(x + 15, y0 + 14), radius: 1.8, stroke: fig-stroke)
+    pline((p(x + 20, y0 + 28), p(x + 32, y0 + 72)))
+    pline((p(x + 32, y0 + 72), p(x + 22, y0 + 112)))
+    pline((p(x + 32, y0 + 72), p(x + 44, y0 + 112)))
+    pline((p(x + 27, y0 + 40), p(x + 16, y0 + 72)))
+  }
+  // 上：t = 0
+  person(285, -10)
+  for x in range(15, 395, step: 17) { cetz.draw.circle(p(x, 115), radius: 0.5, stroke: fig-thin-stroke) }
+  for x in (52, 278) { cetz.draw.circle(p(x, 115), radius: 0.9, fill: fig-ink, stroke: none) }
+  arw(p(395, 115), p(442, 115))
+  lab(p(440, 99), [$v$])
+  dsh(p(285, 0), p(285, 168))
+  dsh(p(45, 118), p(45, 168))
+  dbl(p(45, 157), p(285, 157))
+  labw(p(165, 157), [$l$])
+  // 花括号
+  pline(smooth-path((p(42, 178), p(48, 190), p(100, 192), p(160, 195), p(165, 200), p(170, 195), p(235, 192), p(284, 190), p(288, 178)), samples: 6))
+  lab(p(176, 212), [N elementary charges])
+  lab(p(165, 234), [in this length])
+  lab(p(100, 32), [last])
+  lab(p(112, 55), [particle])
+  lab(p(100, 78), [in $l$])
+  arw(p(96, 88), p(57, 111))
+  // 下：t = l/v 之后
+  person(288, 285)
+  lab(p(170, 348), [$t = frac(l, v)$ later])
+  dsh(p(288, 285), p(288, 450))
+  for x in range(225, 585, step: 17) { cetz.draw.circle(p(x, 410), radius: 0.5, stroke: fig-thin-stroke) }
+  for x in (295, 522) { cetz.draw.circle(p(x, 410), radius: 0.9, fill: fig-ink, stroke: none) }
+  arw(p(585, 410), p(632, 410))
+  lab(p(626, 388), [$v$])
+  dsh(p(525, 415), p(525, 456))
+  dbl(p(290, 445), p(525, 445))
+  labw(p(408, 445), [$v t = l$])
 })
 
 // 30-20：匀强磁场中带电粒子作圆周运动（p.557）。
-#let fig-30-20() = fig-canvas(112, 80, {
+#let fig-30-20() = fig-canvas(132, 100, width: 85%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  ell(56, 40, 31, 26, st: fig-stroke)
+  let p(x, y) = (x / 5, (500 - y) / 5)
+  let c = p(318, 212)
+  let th = 7.5deg
   let pts = ()
-  for i in range(121) {
-    let t = i / 120
-    let a = t * 720deg
-    let r = 28 - 22 * t
-    pts.push((56 + r * calc.cos(a), 40 + r * calc.sin(a)))
+  for i in range(73) {
+    let t = i * 5deg
+    let ex = 72 / 5 * calc.cos(t)
+    let ey = 168 / 5 * calc.sin(t)
+    pts.push((c.at(0) + ex * calc.cos(th) - ey * calc.sin(th), c.at(1) + ex * calc.sin(th) + ey * calc.cos(th)))
   }
-  cetz.draw.line(..pts, stroke: fig-stroke)
-  arw((86, 54), (108, 64))
-  lab((96, 68), [$arrow(bold(B))$])
-  arw((70, 50), (56, 62))
-  lab((76, 62), [$F = q v B$])
-  arw((56, 40), (40, 18))
-  lab((20, 14), [$r = m v \/ q B$])
+  pline(pts)
+  arw(p(88, 252), p(555, 175))
+  lab(p(575, 165), [$arrow(bold(B))$])
+  arw(p(297, 52), p(302, 140))
+  lab(p(190, 128), [$F = q v B$])
+  pline((p(235, 126), p(293, 100)), st: fig-thin-stroke)
+  pline((p(318, 212), p(372, 352)))
+  lab(p(192, 328), [$r = frac(m v, q B)$])
+  pline((p(250, 345), p(342, 296)), st: fig-thin-stroke)
+  cetz.draw.circle(p(392, 272), radius: 0.7, stroke: fig-stroke)
 })
 
 // 30-21：简单质谱仪（p.558）。
-#let fig-30-21() = fig-canvas(145, 76, {
+#let fig-30-21() = fig-canvas(142, 75, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  cetz.draw.rect((8, 30), (24, 52), stroke: fig-stroke, fill: none)
-  lab((10, 56), [+]); lab((20, 56), [−])
-  lab((4, 24), [potential difference])
-  arw((24, 41), (42, 41))
-  lab((28, 45), [ions])
-  cetz.draw.line((40, 30), (40, 52), stroke: fig-stroke)
-  cetz.draw.line((56, 30), (56, 52), stroke: fig-stroke)
-  lab((42, 56), [+]); lab((52, 56), [−])
-  cetz.draw.arc((76, 40), radius: 20, start: 170deg, stop: 350deg, stroke: fig-stroke)
-  lab((74, 56), [S])
-  cetz.draw.line(..smooth-path(((56, 41), (76, 41), (96, 40), (116, 32), (128, 24))), stroke: fig-stroke)
-  dsh((56, 41), (130, 41))
-  lab((104, 45), [beam with no field])
-  cetz.draw.line((132, 12), (136, 60), (140, 60), (136, 12), (132, 12), close: true, stroke: fig-stroke, fill: none)
-  lab((124, 8), [screen])
+  let p(x, y) = ((x - 125) / 5, (955 - y) / 5)
+  // 离子源与两块极板
+  pline((p(210, 655), p(262, 655), p(262, 745), p(210, 745), p(210, 655)))
+  pline((p(210, 655), p(235, 638), p(285, 638), p(262, 655)), st: fig-thin-stroke)
+  pline((p(290, 640), p(318, 652), p(318, 748), p(290, 735), p(290, 640)))
+  pline((p(322, 660), p(340, 668), p(340, 745), p(322, 740), p(322, 660)))
+  // 环形磁铁
+  for (cx, cy, rx, ry) in ((400, 805, 100, 108), (365, 805, 55, 66)) {
+    let c = p(cx, cy)
+    ell(c.at(0), c.at(1), rx / 5, ry / 5)
+  }
+  pline((p(300, 730), p(362, 698)), st: fig-thin-stroke)
+  pline((p(500, 760), p(450, 790)), st: fig-thin-stroke)
+  lab(p(423, 737), [S])
+  // 束与屏
+  cetz.draw.line(p(285, 705), p(690, 705), stroke: (paint: fig-ink, dash: "dashed"), mark: (end: ">"))
+  lab(p(545, 692), [beam with no field])
+  cetz.draw.line(..smooth-path((p(455, 728), p(560, 766), p(693, 822)), samples: 8), stroke: (paint: fig-ink, dash: "dash-dotted"), mark: (end: ">"))
+  pline((p(645, 612), p(765, 690), p(765, 918), p(645, 782), p(645, 612)))
+  // 电位差
+  pline((p(232, 832), p(236, 790)), st: fig-thin-stroke)
+  pline((p(262, 832), p(258, 790)), st: fig-thin-stroke)
+  lab(p(230, 838), [+]); lab(p(266, 838), [−])
+  lab(p(250, 855), [potential])
+  lab(p(250, 872), [difference])
 })
 
 // 30-22：用正交电磁场测 α 粒子速度（p.561）。
-#let fig-30-22() = fig-canvas(145, 84, {
+#let fig-30-22() = fig-canvas(142, 74, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  cetz.draw.rect((8, 42), (30, 62), stroke: fig-stroke, fill: none)
-  lab((9, 66), [source of alpha particles])
-  cetz.draw.line(..smooth-path(((30, 52), (42, 52), (44, 30), (58, 24), (70, 42), (74, 52))), stroke: fig-stroke)
-  lab((46, 70), [S])
-  cetz.draw.arc((64, 50), radius: 17, start: 190deg, stop: 350deg, stroke: fig-stroke)
-  cetz.draw.line((80, 44), (114, 44), stroke: fig-stroke)
-  cetz.draw.line((80, 38), (114, 38), stroke: fig-stroke)
-  lab((82, 48), [+]); lab((82, 32), [−])
-  dsh((30, 52), (130, 52))
-  lab((104, 56), [beam])
-  dsh((30, 52), (130, 26))
-  lab((98, 22), [beam if $B$ is only field])
-  cetz.draw.line((130, 16), (134, 74), (139, 74), (135, 16), (130, 16), close: true, stroke: fig-stroke, fill: none)
+  let p(x, y) = ((x - 125) / 5, (470 - y) / 5)
+  // 铅盒（纵向剖开，内为源）
+  pline((p(203, 190), p(285, 190), p(285, 285), p(203, 285), p(203, 190)))
+  pline((p(203, 190), p(222, 178), p(300, 178), p(285, 190)), st: fig-thin-stroke)
+  pline((p(285, 285), p(300, 272), p(300, 178)), st: fig-thin-stroke)
+  pline((p(232, 222), p(270, 222), p(270, 250), p(232, 250), p(232, 222)), st: fig-thin-stroke)
+  cetz.draw.circle(p(252, 236), radius: 0.5, stroke: fig-stroke)
+  lab(p(270, 130), [lead box cut vertically in two])
+  lab(p(270, 146), [to show source inside])
+  pline((p(283, 160), p(278, 196)), st: fig-thin-stroke)
+  lab(p(375, 172), [hole to let out])
+  lab(p(375, 188), [alpha particle beam])
+  pline((p(318, 180), p(296, 232)), st: fig-thin-stroke)
+  lab(p(218, 308), [source of])
+  lab(p(222, 325), [alpha particles])
+  pline((p(246, 298), p(256, 252)), st: fig-thin-stroke)
+  // 环形磁铁与极板
+  for (cx, cy, rx, ry) in ((360, 330, 62, 108), (400, 340, 62, 108)) {
+    let c = p(cx, cy)
+    ell(c.at(0), c.at(1), rx / 5, ry / 5)
+  }
+  pline((p(360, 222), p(400, 232)), st: fig-thin-stroke)
+  pline((p(360, 438), p(400, 448)), st: fig-thin-stroke)
+  pline((p(330, 212), p(350, 205), p(432, 218), p(412, 228), p(330, 212)))
+  pline((p(335, 262), p(350, 258), p(432, 262)), st: fig-thin-stroke)
+  lab(p(415, 268), [S])
+  pline((p(395, 300), p(405, 400), p(440, 430)), st: fig-thin-stroke)
+  pline((p(430, 270), p(455, 428), p(470, 440)), st: fig-thin-stroke)
+  lab(p(458, 432), [−]); lab(p(440, 452), [+])
+  // 束
+  cetz.draw.line(p(285, 237), p(682, 237), stroke: (paint: fig-ink, dash: "dash-dotted"), mark: (end: ">"))
+  lab(p(540, 224), [beam])
+  cetz.draw.line(..smooth-path((p(445, 256), p(560, 292), p(684, 326)), samples: 8), stroke: (paint: fig-ink, dash: "dotted"), mark: (end: ">"))
+  cetz.draw.content(p(535, 303), angle: -22deg, text(size: fig-font-size)[beam if \ B is only field])
+  pline((p(630, 150), p(760, 222), p(760, 445), p(632, 362), p(630, 150)))
 })
 
 // 30-23：远离导线的电路部分对中部磁场无影响（p.561）。
-#let fig-30-23() = fig-canvas(110, 80, {
+#let fig-30-23() = fig-canvas(100, 100, width: 70%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  cetz.draw.rect((14, 52), (30, 64), stroke: fig-stroke, fill: none)
-  lab((16, 67), [+]); lab((26, 67), [−])
-  cetz.draw.line(..smooth-path(((30, 58), (44, 62), (58, 50), (72, 40), (86, 36), (100, 28), (90, 14), (60, 18), (34, 30), (14, 52))), stroke: fig-stroke)
-  arw((62, 44), (76, 39))
-  lab((72, 48), [$I$])
-  arw((54, 32), (60, 26))
-  lab((50, 24), [$arrow(bold(B))$])
+  let p(x, y) = (x / 7, (710 - y) / 7)
+  // 电池
+  pline((p(108, 262), p(250, 262), p(250, 350), p(108, 350), p(108, 262)))
+  pline((p(250, 262), p(268, 250), p(268, 335), p(250, 350)), st: fig-stroke)
+  pline((p(108, 262), p(128, 250), p(268, 250)), st: fig-thin-stroke)
+  cetz.draw.circle(p(145, 248), radius: 0.8, stroke: fig-stroke)
+  cetz.draw.circle(p(240, 248), radius: 0.8, stroke: fig-stroke)
+  pline((p(158, 244), p(228, 244)), st: fig-thin-stroke)
+  lab(p(133, 215), [+]); lab(p(258, 215), [−])
+  // 导线：从 + 极出发越过大弧到右侧，再斜下到左下端；从 − 极出发绕过内弧后并入
+  pline(smooth-path((p(150, 245), p(185, 175), p(250, 140), p(330, 150), p(420, 190), p(480, 260), p(530, 320), p(590, 352), p(610, 362), p(590, 372), p(540, 395), p(430, 440), p(320, 495), p(200, 548), p(100, 595), p(72, 598), p(80, 575)), samples: 6))
+  pline(smooth-path((p(240, 245), p(250, 215), p(300, 200), p(345, 215), p(350, 260), p(300, 340), p(240, 410), p(160, 480), p(110, 540), p(90, 585)), samples: 6))
+  pline((p(90, 600), p(605, 365)), st: 2.2pt)
+  ell(p(372, 465).at(0), p(372, 465).at(1), 3.2, 4.5, st: fig-thin-stroke)
+  lab(p(372, 405), [$arrow(bold(B))$])
+  arw(p(520, 325), p(562, 342))
+  lab(p(545, 295), [$I$])
+  arw(p(140, 520), p(172, 485))
+  lab(p(168, 520), [$I$])
 })
 
 // 30-24：不规则回路的环流为各段 $Delta l B_parallel$ 之和（p.562）。
-#let fig-30-24() = fig-canvas(130, 90, {
+#let fig-30-24() = fig-canvas(140, 69, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  out-page((65, 46))
-  lab((68, 49), [$I$])
-  ell(65, 46, 12, 12, st: fig-thin-stroke)
-  ell(65, 46, 23, 23, st: fig-thin-stroke)
-  ell(65, 46, 34, 34, st: fig-thin-stroke)
-  let loop = ((24, 72), (46, 80), (72, 70), (98, 78), (114, 58), (104, 34), (82, 20), (54, 16), (28, 28), (18, 50), (24, 72))
-  cetz.draw.line(..smooth-path(loop, samples: 7), stroke: fig-stroke)
-  arw((46, 80), (58, 77))
-  arw((82, 20), (68, 18))
-  cetz.draw.line((98, 39), (108, 43), stroke: fig-stroke)
-  lab((106, 34), [$Delta l$])
-  arw((98, 44), (108, 48))
-  lab((110, 50), [$B_parallel$])
+  let p(x, y) = (x / 10, (690 - y) / 10)
+  let cen = (343, 278)
+  // 三个圆（最大的被图框裁切）
+  let circ(r, a0: 200, a1: 560) = {
+    let out = ()
+    for i in range(a0, a1 + 1, step: 3) {
+      let a = i * 1deg
+      let x = cen.at(0) + r * calc.cos(a)
+      let y = cen.at(1) - r * calc.sin(a)
+      if x >= 0 and y >= 10 and y <= 690 { out.push(p(x, y)) }
+    }
+    out
+  }
+  let c1 = circ(95, a0: 0, a1: 360)
+  let c2 = circ(190, a0: 0, a1: 360)
+  let c3a = circ(375, a0: 204, a1: 405)
+  let c3b = circ(375, a0: 494, a1: 556)
+  pline(c1); pline(c2); pline(c3a); pline(c3b)
+  // 圆上沿逆时针方向的箭头
+  arrow-at(c1, p(315, 368), len: 0.8)
+  arrow-at(c2, p(400, 465), len: 0.8)
+  arrow-at(c3a, p(550, 597), len: 0.8)
+  out-page(p(343, 278), r: 1.3)
+  lab(p(372, 266), [$I$])
+  lab(p(343, 405), [$arrow(bold(B))$])
+  // 不规则回路
+  let loop = ((330, 40), (450, 70), (520, 115), (600, 130), (690, 180), (760, 260), (775, 330), (740, 430), (670, 495), (560, 520), (460, 520), (400, 530), (350, 550), (290, 590), (230, 630), (160, 650), (105, 615), (90, 570), (125, 510), (190, 460), (215, 380), (210, 310), (195, 240), (195, 170), (235, 95)).map(t => p(..t))
+  let sp = closed-smooth(loop, samples: 6)
+  pline(sp, st: 1.4pt)
+  for i in range(0, sp.len(), step: 4) {
+    let a = sp.at(calc.max(i - 1, 0))
+    let b = sp.at(calc.min(i + 1, sp.len() - 1))
+    let dx = b.at(0) - a.at(0)
+    let dy = b.at(1) - a.at(1)
+    let nn = calc.sqrt(dx * dx + dy * dy)
+    let c = sp.at(i)
+    pline(((c.at(0) - 0.7 * dy / nn, c.at(1) + 0.7 * dx / nn), (c.at(0) + 0.7 * dy / nn, c.at(1) - 0.7 * dx / nn)), st: fig-thin-stroke)
+  }
+  dsh(p(180, 585), p(275, 585)); dsh(p(275, 585), p(275, 692))
+  dsh(p(180, 585), p(180, 692))
+  // 放大的一小段
+  dsh(p(910, 172), p(1297, 172)); dsh(p(1297, 172), p(1297, 553))
+  dsh(p(1297, 553), p(910, 553)); dsh(p(910, 553), p(910, 172))
+  pline(smooth-path((p(915, 425), p(1015, 392), p(1100, 360), p(1190, 300), p(1297, 235)), samples: 6), st: 1.4pt)
+  pline((p(1010, 378), p(1020, 404)), st: fig-thin-stroke)
+  pline((p(1180, 292), p(1198, 312)), st: fig-thin-stroke)
+  cetz.draw.line(..smooth-path((p(910, 275), p(1000, 320), p(1100, 360), p(1232, 395), p(1297, 410)), samples: 6), stroke: (paint: fig-ink, dash: "dashed"))
+  arw(p(1100, 360), p(1187, 315))
+  arw(p(1100, 360), p(1232, 395))
+  dsh(p(1187, 315), p(1232, 395))
+  pline((p(1176, 322), p(1186, 332), p(1196, 326)), st: fig-thin-stroke)
+  lab(p(1118, 304), [$arrow(bold(B))_parallel$])
+  lab(p(1150, 410), [$arrow(bold(B))$])
+  dbl(p(1085, 522), p(1260, 432))
+  pline((p(1078, 512), p(1093, 535)), st: fig-thin-stroke)
+  pline((p(1253, 422), p(1268, 445)), st: fig-thin-stroke)
+  labw(p(1170, 483), [$Delta l$])
 })
 
 // 30-25：三个回路，只有 (1)(2) 穿过电流（p.563）。
-#let fig-30-25() = fig-canvas(112, 74, {
+#let fig-30-25() = fig-canvas(127, 83, width: 80%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  out-page((56, 38))
-  lab((59, 41), [$I$])
-  cetz.draw.line(..smooth-path(((28, 52), (46, 62), (58, 50), (44, 26), (24, 30), (28, 52))), stroke: fig-stroke)
-  arw((46, 62), (52, 58))
-  lab((22, 66), [(2)])
-  cetz.draw.line(..smooth-path(((44, 26), (62, 18), (88, 24), (94, 44), (78, 56), (58, 50), (44, 26))), stroke: fig-stroke)
-  arw((62, 18), (72, 20))
-  lab((92, 60), [(1)])
-  cetz.draw.line(..smooth-path(((62, 44), (82, 38), (96, 48), (92, 62), (70, 64), (62, 44))), stroke: fig-stroke)
-  lab((92, 68), [(3)])
+  let p(x, y) = (x / 6, (500 - y) / 6)
+  // 回路 (2)：圆
+  let c2 = ()
+  for i in range(0, 361, step: 5) {
+    let a = i * 1deg
+    c2.push(p(198 + 138 * calc.cos(a), 195 - 148 * calc.sin(a)))
+  }
+  pline(c2)
+  arrow-at(c2, p(160, 57), len: 0.9)
+  arrow-at(c2, p(240, 335), len: 0.9)
+  // 回路 (1)、(3)（点序为逆时针）
+  let l1 = closed-smooth(((315, 105), (380, 92), (450, 82), (520, 90), (535, 110), (525, 150), (490, 190), (430, 225), (370, 255), (320, 262), (265, 255), (230, 230), (222, 190), (240, 145), (285, 115)).map(t => p(..t)).rev(), samples: 6)
+  pline(l1)
+  arrow-at(l1, p(425, 87), len: 0.9)
+  arrow-at(l1, p(420, 232), len: 0.9)
+  let l3 = closed-smooth(((340, 275), (400, 255), (475, 250), (520, 255), (532, 280), (510, 330), (470, 380), (430, 415), (380, 438), (320, 445), (275, 435), (255, 410), (260, 380), (290, 335)).map(t => p(..t)).rev(), samples: 6)
+  pline(l3)
+  arrow-at(l3, p(365, 293), len: 0.9)
+  arrow-at(l3, p(440, 415), len: 0.9)
+  out-page(p(280, 183), r: 1.4)
+  lab(p(304, 183), [$I$])
+  lab(p(85, 35), [(2)]); lab(p(562, 160), [(1)]); lab(p(505, 428), [(3)])
 })
 
 // 30-26：环绕电流的两种闭合路径（p.563）。
-#let fig-30-26() = fig-canvas(112, 90, {
+#let fig-30-26() = fig-canvas(120, 98, width: 85%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  out-page((56, 46))
-  lab((59, 49), [$I$])
-  ell(56, 46, 12, 12, st: fig-thin-stroke)
-  ell(56, 46, 23, 23, st: fig-thin-stroke)
-  ell(56, 46, 36, 36, st: fig-thin-stroke)
-  cetz.draw.line((56, 46), (56, 82), stroke: fig-stroke)
-  cetz.draw.line((56, 82), (92, 82), stroke: fig-stroke)
-  arw((70, 82), (84, 82))
-  lab((60, 78), [$a$]); lab((76, 78), [$b$])
-  cetz.draw.line((92, 82), (92, 46), stroke: fig-stroke)
-  lab((94, 78), [$c$])
-  cetz.draw.line((92, 46), (56, 46), stroke: fig-stroke)
-  lab((74, 42), [$d$])
-  cetz.draw.line((56, 46), (56, 66), stroke: fig-thin-stroke)
-  cetz.draw.line((56, 66), (34, 66), stroke: fig-thin-stroke)
-  lab((40, 70), [$a$]); lab((28, 70), [$b'$])
-  cetz.draw.line((34, 66), (34, 46), stroke: fig-thin-stroke)
-  lab((30, 42), [$c'$])
-  cetz.draw.line((34, 46), (56, 46), stroke: fig-thin-stroke)
-  lab((44, 42), [$d'$])
+  let p(x, y) = (x / 6, (590 - y) / 6)
+  let cx = 332
+  let cy = 308
+  let gray = (paint: rgb("#B5B5B5"), thickness: 2.4pt)
+  let gdash = (paint: rgb("#B5B5B5"), thickness: 2.4pt, dash: "dashed")
+  let arcp(r, a0, a1) = arc-pts(0, 0, r, r, a0, a1, n: 90).map(t => p(cx + t.at(0), cy - t.at(1)))
+  // 路径 abcd（实）与 abcd'（虚），灰色
+  pline((p(cx, 53), p(cx, 143)), st: gray)
+  pline(arcp(165, 90, 270), st: gray)
+  pline((p(cx, 473), p(cx, 563)), st: gray)
+  pline(arcp(255, -90, 90), st: gray)
+  cetz.draw.line(..arcp(255, 90, 270), stroke: gdash)
+  // 圆形磁感线与径向段
+  pline(arcp(283, 0, 360))
+  pline(arcp(140, 90, 270))
+  pline((p(cx, 150), p(cx, 190)))
+  pline((p(cx, 426), p(cx, 468)))
+  pline((p(cx, 5), p(cx, 45)))
+  pline((p(cx, 573), p(cx, 590)))
+  arw(p(305, 176), p(328, 171))
+  arw(p(305, 440), p(328, 445))
+  arw(p(300, 28), p(328, 28))
+  arw(p(364, 28), p(336, 28))
+  dbl(p(297, 60), p(297, 138))
+  dbl(p(297, 480), p(297, 560))
+  labw(p(297, 98), [$a$]); labw(p(297, 520), [$c$])
+  lab(p(195, 306), [$b$]); lab(p(62, 306), [$d'$]); lab(p(612, 308), [$d$])
+  out-page(p(310, 308), r: 1.1)
+  lab(p(337, 300), [$I$])
 })
 
 // 30-27：回路环流正比于 I + I'（p.563）。
-#let fig-30-27() = fig-canvas(112, 78, {
+#let fig-30-27() = fig-canvas(110, 84, width: 75%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let loop = ((18, 44), (26, 68), (52, 74), (78, 66), (96, 44), (88, 20), (58, 12), (30, 20), (18, 44))
-  cetz.draw.line(..smooth-path(loop, samples: 7), stroke: fig-stroke)
-  out-page((44, 46)); lab((46, 51), [$I$])
-  out-page((70, 42)); lab((72, 47), [$I'$])
-  arw((18, 44), (22, 60))
+  let p(x, y) = (x / 6, (505 - y) / 6)
+  let pts = ((190, 2), (270, 15), (330, 50), (355, 110), (365, 160), (400, 185), (445, 185), (480, 155), (530, 140), (590, 150), (635, 190), (645, 245), (620, 330), (575, 420), (510, 480), (445, 498), (330, 470), (235, 430), (150, 395), (80, 330), (35, 255), (18, 190), (35, 110), (70, 50), (130, 10)).map(t => p(..t)).rev()
+  let sp = closed-smooth(pts, samples: 6)
+  pline(sp)
+  arrow-at(sp, p(95, 28), len: 0.9)
+  arrow-at(sp, p(553, 458), len: 0.9)
+  out-page(p(172, 285), r: 1.1)
+  lab(p(194, 270), [$I$])
+  out-page(p(308, 242), r: 1.1)
+  lab(p(332, 232), [$I'$])
 })
 
 // 30-29：长螺线管内的安培环路（p.564）。
-#let fig-30-29() = fig-canvas(145, 66, {
+#let fig-30-29() = fig-canvas(142, 42, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  for x in range(24, 137, step: 6) {
-    cetz.draw.circle((x, 50), radius: 1.8, stroke: fig-stroke)
-    cetz.draw.circle((x, 20), radius: 1.8, stroke: fig-stroke)
-    cetz.draw.line((x, 48.2), (x, 21.8), stroke: fig-thin-stroke)
+  let p(x, y) = (x / 10, (420 - y) / 10)
+  for k in range(0, 41) {
+    cetz.draw.circle(p(422 + k * 14.3, 180), radius: 0.55, stroke: fig-stroke)
+    cetz.draw.circle(p(415 + k * 14.5, 298), radius: 0.55, stroke: fig-stroke)
   }
-  ell(80, 35, 60, 20, st: fig-thin-stroke)
-  ell(80, 35, 68, 25, st: fig-thin-stroke)
-  cetz.draw.rect((54, 24), (104, 46), stroke: (paint: fig-ink, dash: "dashed"), fill: none)
-  lab((76, 21), [$l$])
-  arw((60, 35), (96, 35))
-  lab((98, 39), [$B$])
+  cetz.draw.rect(p(620, 278), p(738, 325), stroke: fig-stroke, fill: none)
+  dbl(p(622, 345), p(736, 345))
+  pline((p(620, 330), p(620, 352)), st: fig-thin-stroke)
+  pline((p(738, 330), p(738, 352)), st: fig-thin-stroke)
+  labw(p(678, 345), [$l$])
+  // 磁感线（自左向右）
+  arw(p(900, 242), p(1295, 242))
+  pline((p(130, 242), p(900, 242)), st: fig-thin-stroke)
+  let ups = (
+    ((195, 112), (255, 165), (340, 200), (440, 216), (600, 223), (800, 223), (950, 216), (1050, 198), (1120, 150), (1175, 92)),
+    ((165, 178), (255, 205), (370, 222), (520, 229), (800, 229), (1000, 222), (1130, 205), (1210, 170), (1265, 168)),
+    ((290, 35), (315, 100), (360, 160), (430, 200), (520, 226), (850, 235), (1000, 228), (1070, 170), (1075, 100)),
+  )
+  for sgn in (1, -1) {
+    for l in ups {
+      let pts = l.map(t => p(t.at(0), 242 - sgn * (242 - t.at(1))))
+      let sp = smooth-path(pts, samples: 6)
+      pline(sp, st: fig-thin-stroke)
+      arrow-at(sp, sp.at(int(sp.len() * 0.16)), len: 0.8)
+      arrow-at(sp, sp.at(int(sp.len() * 0.88)), len: 0.8)
+    }
+  }
 })
 
 // 30-30b：电流天平电路（p.565）。
-#let fig-30-30b() = fig-canvas(145, 84, {
+#let fig-30-30b() = fig-canvas(144, 58, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  lab((16, 46), [coil])
-  for y in range(28, 50, step: 4) { ell(24, y, 3.5, 1.6, st: fig-stroke) }
-  cetz.draw.line((28, 48), (46, 48), stroke: fig-stroke)
-  zigzag(46, 66, 48)
-  lab((50, 54), [variable resistor])
-  cetz.draw.line((66, 48), (80, 48), stroke: fig-stroke)
-  meter((88, 48))
-  lab((88, 54), [ammeter])
-  cetz.draw.line((96, 48), (132, 48), stroke: fig-stroke)
-  dot((132, 48)); lab((134, 51), [+])
-  dot((132, 40)); lab((134, 36), [−])
-  lab((112, 54), [current supply])
-  cetz.draw.line((28, 28), (28, 14), stroke: fig-stroke)
-  lab((12, 24), [loop])
-  cetz.draw.line((28, 14), (46, 14), stroke: fig-stroke)
-  cetz.draw.line((46, 14), (46, 26), stroke: fig-stroke)
-  arw((42, 20), (32, 20))
-  lab((36, 8), [$I'$])
-  lab((48, 20), [$l'$])
-  cetz.draw.line((46, 26), (56, 26), stroke: fig-stroke)
-  meter((68, 26))
-  cetz.draw.line((76, 26), (96, 26), stroke: fig-stroke)
-  cetz.draw.line((96, 26), (96, 40), stroke: fig-stroke)
-  zigzag(104, 126, 14)
-  cetz.draw.line((96, 14), (104, 14), stroke: fig-stroke)
-  cetz.draw.line((126, 14), (132, 14), stroke: fig-stroke)
-  cetz.draw.line((132, 14), (132, 40), stroke: fig-stroke)
-  lab((106, 6), [variable resistor])
+  let p(x, y) = (x / 10, (580 - y) / 10)
+  let zz(x1, x2, y) = zigzag(x1 / 10, x2 / 10, (580 - y) / 10, amp: 1.1, teeth: 4)
+  let circ(x, y, r) = cetz.draw.circle(p(x, y), radius: r / 10, stroke: fig-stroke)
+  // 线圈
+  for y in (120, 150, 180) { ell(p(224, y).at(0), p(224, y).at(1), 1.3, 1.0, st: fig-stroke) }
+  pline((p(210, 90), p(210, 102)))
+  pline((p(210, 90), p(645, 90)))
+  pline((p(210, 198), p(210, 225), p(420, 225), p(420, 190)))
+  arw(p(420, 205), p(420, 182))
+  zz(360, 455, 178)
+  pline((p(455, 178), p(895, 178), p(900, 170), p(905, 178), p(1295, 178)))
+  // 上方电流表
+  circ(707, 88, 38)
+  lab(p(707, 90), [A])
+  lab(p(650, 70), [−]); lab(p(765, 70), [+])
+  lab(p(710, 35), [ammeter])
+  pline((p(745, 88), p(1275, 88)))
+  circ(1297, 88, 11); circ(1297, 172, 11)
+  lab(p(1270, 68), [+]); lab(p(1272, 195), [−])
+  cetz.draw.circle(p(897, 88), radius: 0.5, fill: fig-ink, stroke: none)
+  pline((p(897, 88), p(897, 170)))
+  pline((p(897, 185), p(897, 257)))
+  // 下方电流表
+  circ(900, 295, 38)
+  lab(p(900, 297), [A])
+  lab(p(878, 208), [+]); lab(p(880, 352), [−])
+  lab(p(805, 283), [ammeter])
+  pline((p(897, 333), p(897, 357), p(240, 357), p(240, 282)))
+  // 回路与第二个变阻器
+  pline((p(210, 282), p(210, 412), p(413, 412)))
+  pline((p(210, 282), p(240, 282)))
+  arw(p(413, 412), p(413, 458))
+  zz(360, 455, 468)
+  pline((p(455, 468), p(1015, 468), p(1015, 172)))
+  cetz.draw.circle(p(1015, 172), radius: 0.5, fill: fig-ink, stroke: none)
+  // 标注
+  arw(p(330, 70), p(282, 70))
+  lab(p(346, 70), [$I$])
+  arw(p(330, 335), p(286, 335))
+  lab(p(350, 335), [$I'$])
+  lab(p(150, 155), [coil])
+  lab(p(150, 350), [loop])
+  lab(p(410, 140), [variable resistor])
+  lab(p(410, 500), [variable resistor])
+  lab(p(1190, 155), [current supply])
+  lab(p(225, 258), [$l'$])
+  pline((p(210, 245), p(210, 272)), st: fig-thin-stroke)
+  pline((p(240, 245), p(240, 272)), st: fig-thin-stroke)
+  arw(p(165, 258), p(208, 258))
+  arw(p(290, 258), p(242, 258))
 })
 
 // 30-31：两个互相垂直的等半径圆线圈（p.567）。
-#let fig-30-31() = fig-canvas(100, 76, {
+#let fig-30-31() = fig-canvas(100, 96, width: 70%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  ell(50, 40, 18, 30, st: fig-stroke)
-  ell(50, 40, 32, 15, st: fig-stroke)
-  dot((50, 40))
-  lab((53, 43), [O])
-  arw((62, 66), (56, 70))
-  lab((64, 68), [$I_1$])
-  arw((34, 34), (48, 34))
-  lab((26, 30), [$I_2$])
+  let p(x, y) = (x / 5, (480 - y) / 5)
+  let c = p(152, 238)
+  ell(c.at(0), c.at(1), 177 / 5, 196 / 5, st: fig-stroke)
+  let c2 = p(152, 258)
+  ell(c2.at(0), c2.at(1), 177 / 5, 61 / 5, st: fig-stroke)
+  lab(p(143, 258), [O])
+  cetz.draw.circle(p(160, 262), radius: 0.15, fill: fig-ink, stroke: none)
+  arw(p(328, 172), p(283, 113))
+  lab(p(330, 128), [$I_1$])
+  arw(p(100, 336), p(200, 336))
+  lab(p(150, 364), [$I_2$])
+  pline(smooth-path((p(322, 210), p(360, 205), p(405, 192)), samples: 5))
+  pline(smooth-path((p(322, 200), p(365, 190), p(405, 185)), samples: 5))
+  pline(smooth-path((p(310, 290), p(335, 320), p(360, 335), p(405, 330)), samples: 5))
+  pline(smooth-path((p(318, 280), p(345, 305), p(370, 325), p(405, 322)), samples: 5))
 })
 
 // 30-32：螺线管中的电流元与电流天平（p.567）。
-#let fig-30-32() = fig-canvas(145, 72, {
+#let fig-30-32() = fig-canvas(138, 50, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  for x in range(60, 138, step: 5) {
-    cetz.draw.circle((x, 44), radius: 1.6, stroke: fig-stroke)
-    cetz.draw.circle((x, 30), radius: 1.6, stroke: fig-stroke)
+  let p(x, y) = (x / 10, (500 - y) / 10)
+  // 螺线管：一串窄椭圆，轴线略向上倾斜
+  for k in range(0, 44) {
+    let x = 595 + k * 14
+    let yc = 268 - k * 0.7
+    let ry = 62 - k * 0.12
+    let c = p(x, yc)
+    ell(c.at(0), c.at(1), 0.9, ry / 10, st: fig-thin-stroke)
   }
-  cetz.draw.line((20, 40), (90, 42), stroke: fig-stroke)
-  cetz.draw.line((90, 42), (104, 38), stroke: fig-stroke)
-  lab((96, 22), [C])
-  lab((110, 22), [D])
-  cetz.draw.line((20, 40), (20, 22), stroke: fig-stroke)
-  cetz.draw.rect((16, 14), (24, 22), stroke: fig-stroke, fill: none)
-  lab((6, 12), [$m$])
-  arw((44, 37), (44, 54))
-  lab((46, 52), [$I$])
-  lab((46, 32), [$I = 1$ amp])
-  arw((82, 36), (126, 36))
-  lab((110, 42), [$B$])
+  pline((p(590, 206), p(1205, 185)), st: fig-thin-stroke)
+  pline((p(590, 330), p(1190, 285)), st: fig-thin-stroke)
+  // 导入的粗导线
+  pline(smooth-path((p(555, 40), p(553, 100), p(557, 205)), samples: 5))
+  pline(smooth-path((p(1225, 75), p(1230, 150), p(1195, 230)), samples: 5))
+  // 天平臂与电流元 CD
+  pline((p(205, 124), p(560, 112), p(895, 120), p(895, 148), p(560, 138), p(205, 140), p(205, 124)))
+  pline((p(210, 140), p(210, 370)), st: fig-thin-stroke)
+  pline((p(200, 370), p(222, 370), p(222, 396), p(200, 396), p(200, 370)))
+  lab(p(250, 385), [$m$])
+  pline(smooth-path((p(545, 150), p(540, 180), p(480, 192), p(430, 260), p(395, 335), p(345, 410)), samples: 5), st: fig-thin-stroke)
+  pline(smooth-path((p(558, 165), p(550, 190), p(470, 320), p(420, 385), p(375, 440)), samples: 5), st: fig-thin-stroke)
+  arw(p(420, 372), p(436, 335))
+  lab(p(502, 382), [$I = 1$ amp])
+  arw(p(540, 160), p(540, 118))
+  lab(p(522, 152), [$I$])
+  lab(p(868, 112), [$C$])
+  lab(p(880, 184), [$D$])
+  arw(p(895, 141), p(1045, 141))
+  lab(p(968, 118), [$arrow(bold(B))$])
 })
 
 // 30-33：弹簧秤悬挂线圈置于马蹄形磁铁极间（p.568）。
-#let fig-30-33() = fig-canvas(112, 108, {
+#let fig-30-33() = fig-canvas(100, 160, width: 52%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  cetz.draw.line((24, 12), (96, 12), stroke: fig-stroke)
-  cetz.draw.line((32, 12), (32, 96), stroke: fig-stroke)
-  cetz.draw.line((20, 96), (44, 96), stroke: fig-stroke)
-  cetz.draw.rect((52, 66), (68, 86), stroke: fig-stroke, fill: none)
-  lab((54, 82), [scale])
-  cetz.draw.line((60, 66), (60, 54), stroke: fig-stroke)
-  cetz.draw.rect((52, 32), (68, 54), stroke: fig-stroke, fill: none)
-  cetz.draw.rect((36, 20), (52, 42), stroke: fig-stroke, fill: none)
-  lab((38, 34), [N]); lab((54, 34), [S])
-  cetz.draw.line(..smooth-path(((68, 50), (84, 58), (92, 44))), stroke: fig-stroke)
-  cetz.draw.line((52, 32), (52, 26), stroke: fig-stroke)
-  cetz.draw.line((52, 26), (84, 26), stroke: fig-stroke)
-  cetz.draw.line((84, 26), (84, 38), stroke: fig-stroke)
-  zigzag(84, 98, 38)
-  meter((92, 18))
-  cetz.draw.line((84, 26), (92, 26), stroke: fig-stroke)
-  cetz.draw.line((92, 26), (92, 22), stroke: fig-stroke)
-  cetz.draw.rect((70, 8), (84, 14), stroke: fig-stroke, fill: none)
-  lab((72, 4), [battery])
+  let p(x, y) = (x / 6.6, (1060 - y) / 6.6)
+  // 底板与立杆
+  pline((p(50, 960), p(160, 880), p(590, 880), p(520, 960), p(50, 960)))
+  pline((p(50, 960), p(50, 980), p(520, 980), p(520, 960)), st: fig-thin-stroke)
+  pline((p(520, 960), p(590, 880), p(590, 905), p(520, 980)), st: fig-thin-stroke)
+  pline((p(185, 70), p(185, 900)))
+  pline((p(212, 70), p(212, 900)))
+  pline((p(185, 70), p(198, 62), p(212, 70)), st: fig-thin-stroke)
+  // 横杆
+  pline((p(68, 242), p(470, 242)))
+  pline((p(68, 262), p(470, 262)))
+  pline((p(68, 242), p(60, 252), p(68, 262)), st: fig-thin-stroke)
+  // 弹簧秤与环
+  pline((p(300, 270), p(342, 270), p(350, 400), p(318, 440), p(290, 430), p(300, 270)))
+  for y in range(305, 390, step: 12) { pline((p(312, y), p(335, y)), st: fig-thin-stroke) }
+  cetz.draw.circle(p(322, 252), radius: 0.9, stroke: fig-stroke)
+  cetz.draw.circle(p(335, 478), radius: 1.2, stroke: fig-stroke)
+  pline((p(335, 440), p(335, 465)))
+  // 线圈
+  pline((p(300, 495), p(300, 770), p(372, 770), p(368, 495)), st: 3pt)
+  pline((p(310, 495), p(310, 770)), st: fig-thin-stroke)
+  pline((p(358, 495), p(358, 770)), st: fig-thin-stroke)
+  // 磁铁块
+  pline((p(215, 710), p(285, 700), p(465, 700), p(465, 870), p(355, 930), p(215, 930), p(215, 710)))
+  pline((p(215, 710), p(285, 720), p(465, 720)), st: fig-thin-stroke)
+  pline((p(465, 700), p(465, 870)))
+  pline((p(335, 710), p(335, 790), p(355, 790), p(355, 830), p(260, 830), p(260, 790), p(285, 790), p(285, 720)))
+  pline((p(335, 720), p(355, 720), p(355, 830)), st: fig-thin-stroke)
+  lab(p(248, 768), [N])
+  lab(p(402, 768), [S])
+  // 电路
+  pline(smooth-path((p(355, 468), p(420, 450), p(500, 440), p(545, 540), p(515, 640), p(510, 790)), samples: 5), st: fig-thin-stroke)
+  pline(smooth-path((p(345, 495), p(430, 500), p(480, 540), p(495, 700), p(510, 790)), samples: 5), st: fig-thin-stroke)
+  pline((p(480, 800), p(620, 800), p(620, 840), p(480, 850), p(480, 800)))
+  pline((p(520, 790), p(540, 790)), st: fig-thin-stroke)
+  pline((p(582, 790), p(582, 740)))
+  cetz.draw.circle(p(582, 705), radius: 2.3, stroke: fig-stroke)
+  lab(p(582, 707), [A])
+  pline((p(582, 668), p(582, 600)))
+  arw(p(582, 640), p(582, 590))
+  zigzag(530 / 6.6, 628 / 6.6, (1060 - 580) / 6.6, amp: 1.1, teeth: 4)
 })
 
 // 30-34：导线两次穿过方框（p.569）。
-#let fig-30-34() = fig-canvas(110, 56, {
+#let fig-30-34() = fig-canvas(100, 44, width: 70%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  cetz.draw.rect((12, 8), (100, 48), stroke: fig-stroke, fill: none)
-  cetz.draw.line((12, 34), (100, 34), stroke: fig-stroke)
-  arw((40, 34), (28, 34))
-  lab((14, 50), [$I = 10$ amps])
-  ell(58, 34, 10, 16, st: fig-stroke)
-  ell(80, 34, 18, 8, st: fig-stroke)
+  let p(x, y) = ((x - 80) / 6, (270 - y) / 6)
+  pline((p(90, 125), p(410, 125)))
+  arw(p(90, 125), p(160, 125))
+  pline((p(90, 175), p(410, 175)))
+  arw(p(250, 175), p(160, 175))
+  pline(smooth-path((p(410, 125), p(500, 128), p(548, 150), p(500, 172), p(410, 175)), samples: 6))
+  pline(smooth-path((p(310, 118), p(330, 85), p(365, 75), p(400, 100), p(415, 150), p(395, 200), p(360, 232), p(325, 215), p(300, 175), p(298, 145), p(318, 118)), samples: 6))
+  lab(p(230, 70), [$I = 10$ amps])
 })
 
 // 30-35：两条平行长直导线的磁场（p.569）。
-#let fig-30-35() = fig-canvas(110, 88, {
+#let fig-30-35() = fig-canvas(128, 80, width: 80%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  arw((12, 64), (100, 64))
-  lab((74, 68), [$I_1 = 10$ amps])
-  arw((12, 24), (100, 24))
-  lab((74, 16), [$I_2 = 20$ amps])
-  dsh((54, 78), (54, 8))
-  dot((54, 70)); lab((58, 72), [P])
-  dot((54, 44)); lab((58, 46), [Q])
-  dot((54, 12)); lab((58, 14), [R])
-  for y in (64, 44, 24) {
-    cetz.draw.line((52, y), (56, y), stroke: fig-thin-stroke)
-    lab((44, y + 2), [5 cm])
+  let p(x, y) = (x / 5, (400 - y) / 5)
+  pline((p(15, 120), p(560, 120)), st: 1.2pt)
+  pline((p(15, 263), p(560, 263)), st: 1.2pt)
+  arw(p(410, 90), p(560, 90))
+  lab(p(480, 66), [$I_1 = 10$ amps])
+  arw(p(410, 290), p(560, 290))
+  lab(p(490, 318), [$I_2 = 20$ amps])
+  for (y, t) in ((48, [P]), (190, [Q]), (337, [R])) {
+    cetz.draw.circle(p(222, y), radius: 0.35, fill: fig-ink, stroke: none)
   }
+  lab(p(200, 45), [P]); lab(p(198, 190), [Q]); lab(p(203, 337), [R])
+  dbl(p(222, 52), p(222, 118))
+  dbl(p(222, 122), p(222, 186))
+  dbl(p(222, 194), p(222, 261))
+  dbl(p(222, 266), p(222, 332))
+  lab(p(262, 83), [5 cm]); lab(p(262, 155), [5 cm]); lab(p(262, 228), [5 cm]); lab(p(262, 297), [5 cm])
 })
 
 // 30-36：直导线电流与匀强磁场的合成（p.569）。
-#let fig-30-36() = fig-canvas(110, 88, {
+#let fig-30-36() = fig-canvas(128, 112, width: 80%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  for x in (14, 30, 46, 70, 86, 102) { arw((x, 12), (x, 74)) }
-  lab((10, 80), [$B = 10^(-3)$ newton/amp-meter])
-  into-page((56, 44))
-  lab((62, 52), [$I = 100$ amps])
-  ell(56, 44, 12, 12, st: fig-stroke)
-  dot((56, 58)); lab((60, 62), [P])
-  dot((70, 44)); lab((73, 46), [Q])
-  dot((56, 30)); lab((60, 26), [R])
-  dot((42, 44)); lab((36, 46), [S])
-  arw((56, 44), (68, 44))
-  lab((62, 38), [1 cm])
+  let p(x, y) = (x / 5, (600 - y) / 5)
+  for (x, y) in ((82, 155), (150, 155), (220, 155), (295, 150), (367, 155), (437, 160), (510, 152)) { arw(p(x, 530), p(x, y)) }
+  lab(p(290, 98), [$arrow(bold(B)) = 10^(-3) thin frac("newtons", "amp. meter")$])
+  pline((p(38, 318), p(548, 318)), st: 1.2pt)
+  pline(smooth-path((p(38, 318), p(18, 400), p(15, 440), p(30, 490)), samples: 5), st: fig-thin-stroke)
+  pline(smooth-path((p(548, 318), p(556, 380), p(545, 425), p(500, 470), p(450, 497)), samples: 5), st: fig-thin-stroke)
+  arw(p(480, 488), p(525, 455))
+  lab(p(500, 520), [$I = 100$ amps])
+  let c = p(262, 320)
+  ell(c.at(0), c.at(1), 28 / 5, 75 / 5, st: fig-stroke)
+  arw(p(236, 285), p(240, 262))
+  for (x, y) in ((262, 245), (290, 320), (262, 392), (232, 300)) { cetz.draw.circle(p(x, y), radius: 0.35, fill: fig-ink, stroke: none) }
+  lab(p(265, 222), [P]); lab(p(310, 342), [Q]); lab(p(260, 415), [R]); lab(p(218, 285), [S])
+  arw(p(290, 318), p(268, 276))
+  lab(p(338, 282), [1 cm])
 })
 
 // 30-37：三条垂直纸面的电流与中心点 A（p.570）。
-#let fig-30-37() = fig-canvas(100, 70, {
+#let fig-30-37() = fig-canvas(100, 46, width: 70%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  dot((50, 34))
-  lab((53, 37), [A])
-  out-page((50, 58)); lab((54, 62), [$I_1$])
-  out-page((18, 34)); lab((8, 38), [$I_2$])
-  out-page((82, 34)); lab((76, 38), [$I_3$])
-  cetz.draw.line((18, 28), (50, 28), stroke: fig-thin-stroke)
-  cetz.draw.line((50, 28), (82, 28), stroke: fig-thin-stroke)
-  lab((28, 22), [2 cm]); lab((60, 22), [2 cm])
-  cetz.draw.line((56, 34), (56, 58), stroke: fig-thin-stroke)
-  lab((60, 46), [2 cm])
+  let p(x, y) = (x / 6, (280 - y) / 6)
+  for (x, y) in ((330, 92), (90, 332), (572, 332)) { cetz.draw.circle(p(x, y), radius: 0.9, fill: fig-ink, stroke: none) }
+  lab(p(322, 65), [$I_1$]); lab(p(88, 308), [$I_2$]); lab(p(572, 308), [$I_3$])
+  cetz.draw.circle(p(330, 332), radius: 0.15, fill: fig-ink, stroke: none)
+  lab(p(310, 322), [A])
+  pline((p(350, 92), p(385, 92)), st: fig-thin-stroke)
+  pline((p(350, 332), p(385, 332)), st: fig-thin-stroke)
+  dbl(p(367, 94), p(367, 330))
+  labw(p(367, 212), [2 cm])
+  pline((p(92, 352), p(92, 380)), st: fig-thin-stroke)
+  pline((p(330, 352), p(330, 380)), st: fig-thin-stroke)
+  pline((p(574, 352), p(574, 380)), st: fig-thin-stroke)
+  dbl(p(95, 367), p(328, 367))
+  dbl(p(333, 367), p(572, 367))
+  labw(p(215, 367), [2 cm]); labw(p(450, 367), [2 cm])
 })
+

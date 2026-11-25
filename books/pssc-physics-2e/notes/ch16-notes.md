@@ -99,3 +99,30 @@
 ### ⑥ 本段之外未录入的页
 
 - 无。ch16「Waves and Light」全章 **p.268–281** 已录完（第一批 p.268–278 + 本批 p.279–281）。下一章（ch17）不在本任务范围。
+
+## ⑦ 内容终校（2026-11-24，ProofCh15Ch16）
+
+### 核对范围与证据
+
+- 逐页看扫描整页 **p.268–281（14/14）**，200 dpi 证据在 `build/agents/ProofCh15Ch16/scans/p0268.png` … `p0281.png`；核对正文、公式／指数／单位、脚注、节号、图题出处、FOR HOME, DESK, AND LAB 题 1–31、FURTHER READING。
+- 章节源为 `books/pssc-physics-2e/chapters/ch16.typ`；CeTZ 源核对 `books/pssc-physics-2e/figures/ch16-figures.typ`，位图及裁剪说明核对 `books/pssc-physics-2e/notes/ch16-figures-notes.md`。数字版定位证据使用 `build/agents/ProofCh15Ch16/built/b393.png` … `b414.png`（数字版页码不等于原书印刷页码），不以成书文字层替代扫描。
+- 书末 Answers p.681–682 的对应区块均看扫描（`build/agents/ProofCh15Ch16/scans/p0681.png`、`p0682.png`），Chapter 16 现有答案源 `back-matter/answers.typ:310–330` 的题 1、2、3、10、11、12、17、18、20 与扫描一致；普通题没有答案，不擅补。
+
+### 确定的扫描—源／重绘差异（未改源码）
+
+- **p.268 Fig. 16-1（`ch16.typ` `#fig("16-1", fig-16-1())`，`figures/ch16-figures.typ:45–64`）**：扫描 `scans/p0268.png` 的图为一条水面波形及其下方连续灰色水体填充，只有同一界面波；数字版 `built/b393.png` 的 Fig. 16-1 另画出一条独立的下方波线（并将上方波线填灰），增加了原图没有的第二波形，改变图示语义。需重绘为单一波形＋水体填充；本轮仅登记。
+- **p.258 Fig. 15-6 同型问题在本章题图中对应存在**：本章核对图形时确认 CeTZ 的 `figures/ch15-figures.typ:101–147`（数字版证据 `built/b375.png`）使用 `mirror: true` 的脉冲函数会从非零高度突然接入，多个面板出现尖锐／近竖直边；原书扫描 p.258 `scans/p0258.png` 的 Fig. 15-6 六幅分量脉冲均从基线平滑起落。该项归 Chapter 15，已在 ch15 notes 登记。
+- **p.273 Fig. 16-12（`ch16.typ` `#fig("16-12", fig-16-12())`，`figures/ch16-figures.typ:248–275`）**：扫描 `scans/p0273.png` 中各虚线从上方竖直波峰向右下方延伸，后一时刻的波峰排在右侧；当前 CeTZ `built/b401.png` 将虚线／后一波峰排向左下方，改变传播相位方向。上、下两组 A/B（下组 B′）数量和 λ 标识虽保留，但几何方向需按扫描修正；本轮仅登记。
+- **p.265 Fig. 15-14、p.258 Fig. 15-6 以及 p.265 Fig. 15-15／p.266 Fig. 15-18** 的 CeTZ 脉冲边界／波形差异归 ch15 notes；本 ch16 不重复改源。
+
+### 逐图／位图核对结论
+
+- p.269–275 的现有 Fig. 16-2/3/4/5/6/7/8/10/11/13/14/15/16/17、p.277 Fig. 16-18/19/20、p.278 Fig. 16-21、p.279 Fig. 16-23、p.280 Fig. 16-24/25、p.281 Fig. 16-27：图题、主体语义、方向、A/B/P/λ/角度及照片裁剪主体与扫描一致，未发现除 Fig. 16-1、16-12 外的确定内容差异。CeTZ 对复杂几何的线条位置为重绘近似，不将版式比例差异误报为内容差异。
+- **Fig. 16-9 遗漏仍存在**：原书 p.271 `scans/p0271.png` 有完整照片及图题 “Reflection of circular pulse from a straight barrier …”；`ch16.typ` 没有该图的 `// FIG`、`#fig` 或位图调用，既有 `ch16-figures-notes.md:88–91` 已记为未补占位。本轮确认未解决，不伪称全图已入源。
+- **p.278–279 跨页断词**：扫描 `scans/p0278.png` 页底为 `…tiny segments of the circular pulse originat-`，高倍证据 `clips/p278-originat.png`；p.279 开头 `ing from A …`，证据 `clips/p279-ing.png`。源 `ch16.typ` 的题 7(a) 在行内 `/* p.279 */` 拼接为 `originating`，未补字、未断开语义，符合既有 TERMINOLOGY 还原规则。
+- **p.279 Fig. 16-22 缺首位**：高倍 `clips/p279-number.png` 明确图题印作 `6-22 Reflection from an elliptical barrier`，无可辨首位 1；源 `ch16.typ` 的 `// FIG 16-22` 注释记录原样并以 `#fig("16-22", …)` 保持章节图号，属于既有登记，不是本轮擅补。
+- **p.281 Fig. 16-26 缺首位／残笔**：高倍 `clips/p281-number.png` 图题左缘仅见细竖残迹后接 `6-26`，与同页完整 `16-27` 对照；源注释记录原书 `6-26` 并保持 `#fig("16-26", …)`，属于既有登记。
+
+### 未完成／限制
+
+- 本轮只改本 notes 文件；未改 `.typ`、位图、公共表，也未编译、测试或格式化。确定差异 Fig. 16-1、Fig. 16-12 及 Fig. 15-4／15-6 的图形修订留主会话处理；Fig. 16-9 仍是录入遗漏。除所列差异外，文字／公式／题目／答案和已存在位图未发现确定扫描—源差异。

@@ -221,3 +221,11 @@
 ## ⑦ 本段之外未录入的页
 
 **无——本章 p.160–177 已全部录入完毕。** 书末 `ANSWERS TO SHORT PROBLEMS` 中 §9-2…9-6 的答案属 back matter，不在章文件范围。
+
+## 终校记录（2026-11-24）
+
+- 核对范围：原书印刷页 p.160–177，扫描路径 `build/agents/ch09-proof/scan/` 的 18 页；与当前 `chapters/ch09.typ` 逐页对照。
+- 正文、公式/数字/单位、图号图题/出处/正文引用、FOR HOME, DESK, AND LAB 题 1–29、FURTHER READING 及跨页衔接均与扫描一致，未发现新的正文录入错误。
+- 当前扫描和源码实际仅覆盖 Fig. 9-1–9-17，未发现 Fig. 9-18–9-22 的遗漏。
+- Answers 已按 p.680 扫描补入题 22，题 23 的多录 `poured` 已删除，题 27、28 已从错误的 Chapter 6 区块移回 Chapter 9；正文星号题与 Answers 现已完成对应。相关修订已经 `just check` 验证。
+- 本轮只核对内容，版面后置。

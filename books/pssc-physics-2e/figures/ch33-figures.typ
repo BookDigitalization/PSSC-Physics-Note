@@ -8,7 +8,7 @@
 #let rot = rotate
 
 #let lab(p, body, size: fig-font-size) = cetz.draw.content(p, text(size: size)[#body])
-#let arw(a, b) = cetz.draw.line(a, b, stroke: fig-stroke, mark: (end: ">"))
+#let arw(a, b) = cetz.draw.line(a, b, stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
 #let dsh(a, b) = cetz.draw.line(a, b, stroke: (paint: fig-ink, dash: "dashed"))
 #let dot(p) = cetz.draw.circle(p, radius: 0.9, fill: fig-ink, stroke: none)
 // 椭圆：49 点参数折线（不要用 bezier 手凑控制点）。
@@ -75,432 +75,684 @@
 )
 
 // ---------------- Fig. 33-1 弧灯照射带电平行板间的金属微粒 ----------------
-#let fig-33-1() = fig-canvas(170, 72, {
-  import cetz.draw: *
-  // 弧灯
-  rect((14, 20), (30, 62), stroke: fig-stroke, fill: none)
-  line((18, 24), (18, 58), stroke: fig-stroke)
-  line((26, 24), (26, 58), stroke: fig-stroke)
-  line((16, 22), (28, 22), stroke: fig-stroke)
-  line((16, 60), (28, 60), stroke: fig-stroke)
-  for yy in (30, 38, 46, 54) { arw((31, yy), (43, yy - 1)) }
-  lab((22, 67), [arc lamp])
-  // 平行板（透视四边形）
-  line((70, 56), (150, 62), (150, 55), (70, 49), close: true, stroke: fig-stroke, fill: none)
-  line((70, 18), (150, 24), (150, 17), (70, 11), close: true, stroke: fig-stroke, fill: none)
-  for p in ((84, 30), (96, 40), (110, 28), (124, 44), (138, 32), (90, 50), (132, 20)) { dot(p) }
-  arw((110, 28), (110, 45))
-  arw((138, 32), (138, 49))
-  lab((66, 60), [$−$])
-  lab((66, 9), [$+$])
+// 坐标取自扫描裁图 620x550 px（y 向下），经 P() 换算。
+#let fig-33-1() = fig-canvas(62, 55, width: 62%, {
+  let P(x, y) = (x / 10, 55 - y / 10)
+  let L(..pts) = cetz.draw.line(..pts.pos().map(p => P(..p)), stroke: fig-stroke)
+  let thin(..pts) = cetz.draw.line(..pts.pos().map(p => P(..p)), stroke: fig-thin-stroke)
+  lab(P(92, 22), [*arc lamp*])
+  // 弧灯：立杆、上下夹具、两根灯管与中间的光芒
+  cetz.draw.rect(P(62, 450), P(85, 70), stroke: fig-stroke)
+  cetz.draw.rect(P(62, 100), P(85, 65), stroke: fig-stroke)
+  cetz.draw.rect(P(52, 125), P(160, 100), stroke: fig-stroke)
+  cetz.draw.rect(P(52, 308), P(165, 285), stroke: fig-stroke)
+  cetz.draw.rect(P(130, 100), P(165, 82), stroke: fig-stroke)
+  cetz.draw.rect(P(130, 325), P(165, 308), stroke: fig-stroke)
+  cetz.draw.rect(P(115, 190), P(155, 125), stroke: fig-stroke)
+  cetz.draw.rect(P(115, 285), P(155, 205), stroke: fig-stroke)
+  for k in range(6) {
+    let a = k * 60deg + 30deg
+    thin((135 + 8 * calc.cos(a), 197 - 8 * calc.sin(a)), (135 + 28 * calc.cos(a), 197 - 22 * calc.sin(a)))
+  }
+  cetz.draw.line(..smooth-path(((55, 110), (30, 140), (15, 175), (22, 190)).map(p => P(..p))), stroke: fig-thin-stroke)
+  cetz.draw.line(..smooth-path(((55, 295), (30, 270), (28, 230), (14, 220)).map(p => P(..p))), stroke: fig-thin-stroke)
+  // 两块平行板（透视平行四边形）
+  cetz.draw.line(P(258, 122), P(330, 88), P(600, 88), P(535, 122), close: true, stroke: fig-stroke)
+  cetz.draw.line(P(258, 278), P(330, 228), P(600, 228), P(535, 278), close: true, stroke: fig-stroke)
+  // 金属微粒（小圆点）与向上漂移箭头
+  for c in ((300, 160), (330, 195), (440, 140), (470, 175), (515, 120), (560, 165), (580, 200), (420, 235), (350, 245), (400, 250), (480, 255), (560, 250), (305, 215)) {
+    cetz.draw.circle(P(..c), radius: 0.35, fill: none, stroke: fig-thin-stroke)
+  }
+  cetz.draw.line(P(383, 205), P(383, 158), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
+  cetz.draw.line(P(516, 245), P(516, 190), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
   // 电池与接线
-  line((150, 55), (150, 8), stroke: fig-stroke)
-  line((150, 8), (126, 8), stroke: fig-stroke)
-  rect((98, 2), (126, 10), stroke: fig-stroke, fill: none)
-  lab((103, 12), [$+$])
-  lab((120, 12), [$−$])
-  line((70, 11), (70, 4), stroke: fig-stroke)
-  line((70, 4), (98, 4), stroke: fig-stroke)
+  cetz.draw.line(P(300, 395), P(445, 395), P(445, 500), P(300, 500), close: true, stroke: fig-stroke)
+  cetz.draw.line(P(445, 395), P(467, 382), P(467, 488), P(445, 500), stroke: fig-stroke)
+  cetz.draw.line(P(300, 395), P(322, 382), P(467, 382), stroke: fig-stroke)
+  cetz.draw.line(..smooth-path(((468, 100), (430, 125), (428, 200), (445, 300), (438, 378)).map(p => P(..p))), stroke: fig-stroke, mark: (start: ">"))
+  cetz.draw.line(..smooth-path(((378, 290), (375, 315), (345, 350), (340, 378)).map(p => P(..p))), stroke: fig-stroke)
+  cetz.draw.circle(P(340, 385), radius: 0.7, fill: fig-ink, stroke: none)
+  cetz.draw.circle(P(438, 385), radius: 0.7, fill: fig-ink, stroke: none)
+  lab(P(318, 365), [$+$])
+  lab(P(458, 360), [$−$])
 })
 
 // ---------------- Fig. 33-2 首跳时间的阶梯直方图 (a)(b) ----------------
-#let fig-33-2() = fig-canvas(190, 70, {
-  import cetz.draw: *
-  // (a) weak light
-  arw((12, 10), (90, 10)); arw((12, 10), (12, 60))
-  steps(14, 10, 8.5, (26, 21, 17, 14, 11, 9, 7, 5))
-  lab((50, 64), [(a) weak light])
-  lab((30, 5), [Time interval during which first spark jumped], size: 7pt)
-  // (b) strong light
-  arw((108, 10), (186, 10)); arw((108, 10), (108, 60))
-  steps(110, 10, 8.5, (44, 13, 9, 6, 4, 3, 2))
-  lab((146, 64), [(b) strong light])
-  lab((146, 5), [Time interval during which first spark jumped], size: 7pt)
-  // 纵轴标题（旋转文字，用文件顶部捕获的标准库 rot）
-  cetz.draw.content((6, 35), rot(-90deg)[
-    #text(size: 7pt)[Number of trials in which a first jump occurred within each time interval]
-  ], anchor: "center")
+// 坐标取自扫描裁图 1420x490 px（y 向下），经 P() 换算；原图坐标轴为无箭头的细线。
+#let fig-33-2() = fig-canvas(142, 49, {
+  let P(x, y) = (x / 10, 49 - y / 10)
+  let thick = (paint: fig-ink, thickness: 1.4pt)
+  // (a)
+  cetz.draw.line(P(303, 75), P(303, 370), P(865, 370), stroke: fig-thin-stroke)
+  cetz.draw.line(..((303, 265), (375, 265), (375, 300), (448, 300), (448, 318), (523, 318), (523, 330), (600, 330), (600, 342), (675, 342), (675, 350), (750, 350), (750, 357), (828, 357)).map(p => P(..p)), stroke: thick)
+  // (b)
+  cetz.draw.line(P(935, 75), P(935, 370), P(1270, 370), stroke: fig-thin-stroke)
+  cetz.draw.line(..((935, 102), (1007, 102), (1007, 295), (1082, 295), (1082, 352), (1157, 352), (1157, 361), (1233, 361)).map(p => P(..p)), stroke: thick)
+  lab(P(560, 62), [(a)])
+  lab(P(1085, 62), [(b)])
+  lab(P(620, 115), [weak light])
+  lab(P(1150, 112), [strong light])
+  lab(P(775, 430), [Time interval during which first spark jumped])
+  // 纵轴说明（四行，逆时针旋转 90°）；原书作 occured（拼写错误），已订正为 occurred，见 REVISIONS
+  cetz.draw.content(P(200, 190), angle: 90deg, text(size: fig-font-size)[Number of trials in \ which a first jump \ occurred within each \ time interval])
 })
 
 // ---------------- Fig. 33-4 由偶然中生长出图样 ----------------
-#let fig-33-4() = fig-canvas(150, 120, {
-  import cetz.draw: *
-  rect((4, 4), (146, 116), stroke: fig-stroke, fill: none)
-  lab((8, 112), [(a)], size: 7pt)
-  lab((38, 112), [with photons], size: 7pt)
-  // (a) 明暗条纹（用竖线表示，不混入位图）
-  rect((12, 84), (70, 105), stroke: fig-thin-stroke, fill: none)
-  for i in range(13) {
-    let x = 13 + i * 4.3
-    if calc.even(i) { line((x, 85), (x, 104), stroke: 2.2pt) }
+// 坐标取自扫描裁图 670x860 px（y 向下），经 P() 换算。(a) 为照片式明暗带，用灰度色块重现。
+#let fig-33-4() = fig-canvas(67, 86, width: 60%, {
+  let P(x, y) = (x / 10, 86 - y / 10)
+  let thick = (paint: fig-ink, thickness: 1.4pt)
+  let path(..pts) = cetz.draw.line(..pts.pos().map(p => P(..p)), stroke: thick)
+  let base(a, b, y) = cetz.draw.line(P(a, y), P(b, y), stroke: fig-thin-stroke)
+  cetz.draw.rect(P(10, 835), P(655, 10), stroke: fig-stroke)
+  lab(P(185, 50), [with photons])
+  lab(P(510, 50), [with cards])
+  lab(P(65, 118), [(a)])
+  lab(P(385, 118), [(c)])
+  lab(P(65, 435), [(b)])
+  lab(P(468, 108), [_L_])
+  lab(P(510, 108), [_C_])
+  lab(P(550, 108), [_R_])
+  // (a) 明暗带
+  cetz.draw.rect(P(80, 205), P(135, 335), fill: rgb("#D8D8D8"), stroke: none)
+  cetz.draw.rect(P(200, 205), P(262, 335), fill: rgb("#6A6A6A"), stroke: none)
+  cetz.draw.line(P(80, 205), P(278, 205), stroke: fig-stroke)
+  cetz.draw.line(P(80, 335), P(278, 335), stroke: fig-stroke)
+  cetz.draw.line(..smooth-path(((78, 205), (52, 238), (52, 300), (78, 335)).map(p => P(..p))), stroke: fig-stroke)
+  cetz.draw.line(..smooth-path(((278, 205), (292, 238), (292, 300), (278, 335)).map(p => P(..p))), stroke: fig-stroke)
+  // (b) 强度曲线与 L C R 区间
+  path((75, 688), (80, 688), (80, 607), (137, 607), (137, 662), (197, 662), (197, 533), (258, 533), (258, 688), (300, 688))
+  base(85, 250, 690)
+  for (x, y) in ((78, 607), (137, 607), (197, 533), (258, 533)) {
+    cetz.draw.line(P(x, 495), P(x, y), stroke: (paint: fig-ink, dash: "dashed"))
   }
-  // (b) 强度曲线 + L C R 虚线
-  lab((8, 76), [(b)], size: 7pt)
-  line((12, 16), (70, 16), stroke: fig-thin-stroke)
-  for xx in (24, 38, 54) { dsh((xx, 18), (xx, 70)) }
-  lab((22, 72), [L], size: 7pt); lab((36, 72), [C], size: 7pt); lab((52, 72), [R], size: 7pt)
-  let cp = ((14, 20), (24, 20), (24, 34), (38, 34), (38, 25), (54, 25), (54, 62), (68, 62), (68, 20))
-  cetz.draw.line(..smooth-path(cp, samples: 5), stroke: fig-stroke)
+  for (a, b, t) in ((78, 137, [L]), (137, 197, [C]), (197, 258, [R])) {
+    cetz.draw.line(P(a, 493), P(b, 493), stroke: fig-stroke, mark: (start: ">", end: ">"))
+    cetz.draw.rect(P((a + b) / 2 - 10, 503), P((a + b) / 2 + 10, 483), fill: rgb("#FFFFFF"), stroke: none)
+    lab(P((a + b) / 2, 493), t)
+  }
   // (c) 三幅直方图
-  lab((112, 112), [with cards], size: 7pt)
-  lab((78, 106), [(c)], size: 7pt)
-  lab((84, 103), [L  C  R], size: 7pt)
-  steps(84, 92, 15, (5, 8, 12))
-  lab((94, 90), [after 10 draws], size: 7pt)
-  lab((86, 88), [0], size: 6pt); lab((101, 88), [2], size: 6pt); lab((116, 88), [8], size: 6pt)
-  steps(84, 70, 15, (22, 8, 26))
-  lab((94, 68), [after 100 draws], size: 7pt)
-  lab((86, 66), [43], size: 6pt); lab((101, 66), [6], size: 6pt); lab((116, 66), [51], size: 6pt)
-  steps(84, 40, 15, (16, 7, 32))
-  lab((94, 38), [after 1000 draws], size: 7pt)
-  lab((86, 36), [275], size: 6pt); lab((101, 36), [107], size: 6pt); lab((116, 36), [618], size: 6pt)
+  path((403, 217), (485, 217), (485, 205), (545, 205), (545, 163), (605, 163), (605, 217), (625, 217))
+  base(495, 600, 220)
+  lab(P(450, 205), [0]); lab(P(515, 188), [2]); lab(P(575, 148), [8])
+  lab(P(510, 245), [after 10 draws])
+  path((395, 430), (428, 430), (428, 325), (485, 325), (485, 417), (545, 417), (545, 303), (605, 303), (605, 430), (625, 430))
+  base(430, 605, 432)
+  lab(P(455, 307), [43]); lab(P(515, 400), [6]); lab(P(575, 287), [51])
+  lab(P(510, 452), [after 100 draws])
+  path((398, 775), (430, 775), (430, 657), (485, 657), (485, 725), (545, 725), (545, 503), (605, 503), (605, 775), (630, 775))
+  base(430, 605, 777)
+  lab(P(455, 640), [275]); lab(P(515, 707), [107]); lab(P(575, 487), [618])
+  lab(P(510, 797), [after 1000 draws])
 })
 
 // ---------------- Fig. 33-5 G. I. Taylor 实验装置 ----------------
-#let fig-33-5() = fig-canvas(180, 54, {
-  import cetz.draw: *
-  // 箱体透视
-  line((12, 10), (164, 10), (164, 30), (12, 30), close: true, stroke: fig-stroke, fill: none)
-  line((12, 30), (24, 42), (176, 42), (164, 30), stroke: fig-stroke)
-  line((164, 10), (176, 22), (176, 42), stroke: fig-stroke)
-  line((12, 10), (24, 22), (176, 22), stroke: fig-thin-stroke)
-  for xx in (42, 74, 108, 142) { line((xx, 10), (xx, 30), stroke: fig-thin-stroke) }
-  // 灯
-  ell(24, 34, 4, 5)
-  line((24, 29), (24, 22), stroke: fig-stroke)
-  // 标注
-  lab((24, 51), [small lamp], size: 7pt); line((24, 48), (24, 40), stroke: fig-thin-stroke)
-  lab((56, 51), [smoked glass], size: 7pt); line((56, 48), (56, 40), stroke: fig-thin-stroke)
-  lab((88, 51), [slit], size: 7pt); line((88, 48), (88, 40), stroke: fig-thin-stroke)
-  lab((122, 51), [needle], size: 7pt); line((122, 48), (122, 40), stroke: fig-thin-stroke)
-  lab((156, 51), [photographic plate], size: 7pt); line((156, 48), (156, 40), stroke: fig-thin-stroke)
+// 坐标取自扫描裁图 1200x360 px（y 向下），经 P() 换算：长条箱体切开透视，内有 small lamp、smoked glass、slit、needle、photographic plate。
+#let fig-33-5() = fig-canvas(120, 36, {
+  let P(x, y) = (x / 10, 36 - y / 10)
+  let L(..pts) = cetz.draw.line(..pts.pos().map(p => P(..p)), stroke: fig-stroke)
+  let T(..pts) = cetz.draw.line(..pts.pos().map(p => P(..p)), stroke: fig-thin-stroke)
+  let W(pts, st: fig-stroke) = cetz.draw.line(..smooth-path(pts.map(p => P(..p))), stroke: st)
+  // 前壁（切开的波浪上沿）与底
+  W(((25, 225), (160, 243), (280, 250), (450, 262), (600, 268), (750, 277), (900, 284), (1085, 277)))
+  W(((25, 235), (160, 253), (280, 260), (450, 272), (600, 278), (750, 287), (900, 294), (1085, 287)), st: fig-thin-stroke)
+  L((25, 225), (25, 298), (1085, 330), (1085, 277))
+  // 后壁波浪上沿及其厚度
+  W(((85, 122), (250, 137), (450, 140), (600, 153), (800, 140), (1000, 148), (1115, 150)))
+  W(((85, 136), (250, 150), (450, 153), (600, 166), (800, 153), (1000, 161), (1115, 163)), st: fig-thin-stroke)
+  // 顶面与右端面
+  L((85, 122), (170, 102), (1150, 102), (1150, 165), (1085, 277))
+  L((1115, 150), (1150, 102))
+  // 隔板：左端板、smoked glass、slit 屏、photographic plate、右端板
+  for (x0, y0, y1) in ((30, 175, 228), (270, 175, 255), (528, 178, 262), (918, 185, 275), (1085, 160, 280)) {
+    cetz.draw.line(P(x0, y0), P(x0 + 14, y0), P(x0 + 14, y1), P(x0, y1 - 2), close: true, stroke: fig-stroke)
+  }
+  // 内壁与底棱线
+  T((120, 148), (120, 215))
+  T((365, 148), (365, 258))
+  T((620, 150), (620, 262))
+  T((1025, 150), (1025, 268))
+  T((300, 250), (365, 238), (528, 238))
+  T((650, 262), (918, 250))
+  // 灯泡、狭缝、针
+  cetz.draw.circle(P(140, 185), radius: 1.0, stroke: fig-stroke)
+  L((135, 195), (135, 220))
+  L((145, 195), (145, 220))
+  cetz.draw.line(P(590, 185), P(590, 230), P(595, 230), P(595, 185), close: true, stroke: fig-stroke)
+  L((638, 198), (633, 262), (643, 262), (638, 198))
+  cetz.draw.circle(P(638, 265), radius: 1.3, stroke: fig-thin-stroke)
+  // 标注与指引
+  lab(P(150, 55), [small \ lamp])
+  W(((152, 85), (160, 120), (148, 172)), st: fig-thin-stroke)
+  lab(P(385, 52), [smoked \ glass])
+  W(((375, 90), (378, 130), (330, 168)), st: fig-thin-stroke)
+  lab(P(583, 50), [slit])
+  T((598, 70), (592, 195))
+  lab(P(722, 50), [needle])
+  T((715, 75), (642, 200))
+  lab(P(1010, 55), [photographic \ plate])
+  W(((1000, 85), (1003, 120), (975, 175)), st: fig-thin-stroke)
 })
 
 // ---------------- Fig. 33-7 光电管与电路 ----------------
-#let fig-33-7() = fig-canvas(150, 110, {
-  import cetz.draw: *
-  ell(44, 70, 26, 33)
-  // 两块铜极板
-  line((36, 52), (36, 86), stroke: fig-stroke)
-  line((52, 52), (52, 86), stroke: fig-stroke)
-  lab((34, 90), [$+$], size: 8pt); lab((50, 90), [$−$], size: 8pt)
-  // 紫外光
-  for yy in (58, 66, 74) { arw((6, yy - 8), (18, yy)) }
-  lab((9, 40), [UV light], size: 7pt)
-  // 接线
-  line((36, 52), (36, 38), stroke: fig-stroke)
-  line((36, 38), (86, 38), stroke: fig-stroke)
-  line((52, 86), (86, 86), stroke: fig-stroke)
+// 坐标取自扫描裁图 650x610 px（y 向下），经 P() 换算。注意电阻下端 + 在左、− 在右（旧图画反）；光电管板上无 +/− 标注。
+#let fig-33-7() = fig-canvas(65, 61, width: 65%, {
+  let P(x, y) = (x / 10, 61 - y / 10)
+  let L(..pts) = cetz.draw.line(..pts.pos().map(p => P(..p)), stroke: fig-stroke)
+  let T(..pts) = cetz.draw.line(..pts.pos().map(p => P(..p)), stroke: fig-thin-stroke)
+  let W(pts, st: fig-stroke) = cetz.draw.line(..smooth-path(pts.map(p => P(..p))), stroke: st)
+  // 玻璃罩与底座
+  W(((140, 295), (138, 190), (160, 125), (205, 100), (250, 125), (272, 190), (270, 295)))
+  W(((148, 298), (148, 335), (208, 352), (268, 335), (268, 298)))
+  W(((148, 298), (208, 312), (268, 298)), st: fig-thin-stroke)
+  // 两块极板与引线
+  cetz.draw.line(P(168, 150), P(205, 138), P(208, 200), P(172, 225), close: true, stroke: fig-stroke)
+  cetz.draw.line(P(213, 175), P(245, 165), P(247, 230), P(217, 242), close: true, stroke: fig-stroke)
+  L((185, 225), (190, 310))
+  L((237, 238), (238, 315))
+  T((228, 238), (232, 315))
+  T((195, 262), (205, 275), (215, 258))
+  // 接头、旋塞与手柄
+  L((262, 322), (300, 318), (300, 335), (262, 338))
+  cetz.draw.line(P(300, 335), P(350, 345), P(352, 360), P(300, 345), close: true, fill: rgb("#D8D8D8"), stroke: fig-stroke)
   // 微安计
-  cetz.draw.circle((116, 86), radius: 8, stroke: fig-stroke)
-  line((116, 86), (120, 91), stroke: fig-stroke)
-  line((86, 86), (108, 86), stroke: fig-stroke)
-  lab((116, 100), [micro-], size: 7pt); lab((116, 96), [ammeter], size: 7pt)
-  // 可调电阻与滑动触点
-  zigzag(86, 128, 38)
-  line((128, 38), (140, 38), stroke: fig-stroke)
-  line((140, 38), (140, 86), stroke: fig-stroke)
-  line((140, 86), (124, 86), stroke: fig-stroke)
-  arw((104, 48), (104, 40))
-  lab((128, 27), [$+$], size: 8pt); lab((86, 27), [$−$], size: 8pt)
-  line((86, 38), (86, 30), stroke: fig-stroke)
-  line((128, 38), (128, 30), stroke: fig-stroke)
+  cetz.draw.rect(P(470, 295), P(540, 222), stroke: fig-stroke)
+  cetz.draw.circle(P(505, 255), radius: 1.8, stroke: fig-stroke)
+  L((505, 255), (513, 247))
+  lab(P(515, 150), text(weight: "bold")[micro- \ ammeter], size: fig-font-size)
+  L((515, 190), (505, 215))
+  // 导线
+  W(((275, 265), (330, 255), (390, 238), (470, 235)))
+  W(((540, 235), (580, 238), (595, 270), (595, 475)))
+  L((300, 325), (415, 305), (415, 410))
+  // 电阻（锯齿）与滑动触点
+  let zz = ((368, 420),)
+  for i in range(14) { zz.push((368 + (i + 0.5) * (192 / 14), if calc.even(i) { 408 } else { 432 })) }
+  zz.push((560, 420))
+  cetz.draw.line(..zz.map(p => P(..p)), stroke: fig-stroke)
+  L((368, 420), (368, 535))
+  L((560, 420), (560, 535))
+  cetz.draw.line(P(415, 405), P(415, 420), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
+  cetz.draw.circle(P(463, 422), radius: 0.5, fill: fig-ink, stroke: none)
+  L((463, 422), (463, 478), (548, 478), (548, 425))
+  lab(P(352, 525), [$+$])
+  lab(P(578, 525), [$−$])
+  // 紫外光源（碟形灯）与光线
+  W(((12, 395), (60, 380), (105, 420), (108, 480)))
+  W(((12, 405), (55, 395), (95, 430), (98, 490)), st: fig-thin-stroke)
+  L((12, 395), (12, 560))
+  for (a, b) in (((30, 360), (150, 270)), ((55, 345), (170, 250)), ((80, 340), (180, 270)), ((100, 330), (190, 285))) {
+    cetz.draw.line(P(..a), P(..b), stroke: (paint: fig-ink, dash: "dashed", thickness: 0.4pt))
+  }
+  lab(P(145, 478), text(weight: "bold")[UV \ light])
+  T((118, 468), (100, 470))
 })
 
 // ---------------- Fig. 33-8 光电子电流—电压曲线 ----------------
-#let fig-33-8() = fig-canvas(130, 88, {
-  import cetz.draw: *
-  arw((18, 14), (122, 14)); arw((18, 14), (18, 80))
-  for (xx, s) in ((32, [−3]), (48, [−V]), (64, [−2]), (94, [−1]), (114, [0])) {
-    if xx == 48 {
-      line((xx, 14), (xx, 15.5), stroke: fig-thin-stroke)
-      lab((xx, 18), [$−V_c$], size: 7pt)
-    } else {
-      line((xx, 14), (xx, 12.5), stroke: fig-thin-stroke)
-      lab((xx, 9), s, size: 7pt)
-    }
-  }
-  lab((8, 47), [Current I], size: 7pt)
-  lab((64, 3), [Voltage of receiving plate measured from emitting plate], size: 7pt)
-  curve(((32, 16), (46, 16), (58, 17), (68, 24), (78, 39), (88, 56), (100, 69), (112, 73), (122, 73)))
+// 坐标取自扫描裁图 650x590 px（y 向下），经 P() 换算；原图无坐标轴线，仅浅色方格背景。
+#let fig-33-8() = fig-canvas(65, 59, width: 60%, {
+  let P(x, y) = (x / 10, 59 - y / 10)
+  let grid = (paint: rgb("#E2E2E2"), thickness: 0.6pt)
+  for x in (87, 157, 232, 302, 375, 445, 520, 590) { cetz.draw.line(P(x, 70), P(x, 430), stroke: grid) }
+  for y in (70, 142, 214, 286, 358, 430) { cetz.draw.line(P(87, y), P(590, y), stroke: grid) }
+  cetz.draw.line(..smooth-path(((90, 430), (170, 430), (195, 425), (230, 395), (300, 320), (370, 215), (430, 130), (470, 85), (495, 72), (590, 72)).map(p => P(..p))), stroke: (paint: fig-ink, thickness: 1.5pt))
+  lab(P(75, 450), [$−3$])
+  lab(P(172, 450), [$−V_c$])
+  lab(P(228, 450), [$−2$])
+  lab(P(375, 450), [$−1$])
+  lab(P(518, 450), [$0$])
+  lab(P(305, 492), [Voltage of receiving plate])
+  lab(P(305, 520), [measured from emitting plate])
+  cetz.draw.content(P(58, 260), angle: 90deg, text(size: fig-font-size)[Current $I$])
 })
 
 // ---------------- Fig. 33-9 最大动能—频率图 ----------------
-#let fig-33-9() = fig-canvas(185, 110, {
-  import cetz.draw: *
-  arw((30, 28), (182, 28)); arw((30, 6), (30, 102))
-  // y 刻度与数字
-  for (yy, s) in ((98, [4]), (82, [3]), (66, [2]), (50, [1]), (28, [0]), (17, [−1]), (7, [−2])) {
-    line((30, yy), (32, yy), stroke: fig-thin-stroke)
-    lab((25, yy), s, size: 7pt)
+// 坐标取自扫描裁图 1450x830 px（y 向下），经 P() 换算；原图无坐标轴线，仅浅色方格背景。
+#let fig-33-9() = fig-canvas(145, 83, {
+  let P(x, y) = (x / 10, 83 - y / 10)
+  let grid = (paint: rgb("#E2E2E2"), thickness: 0.6pt)
+  for i in range(19) { cetz.draw.line(P(298 + i * 58.7, 58), P(298 + i * 58.7, 525), stroke: grid) }
+  for i in range(9) { cetz.draw.line(P(298, 58 + i * 58.4), P(1355, 58 + i * 58.4), stroke: grid) }
+  let thick = (paint: fig-ink, thickness: 1.5pt)
+  cetz.draw.line(P(688, 525), P(1355, 78), stroke: thick)
+  cetz.draw.line(P(655, 547), P(298, 785), stroke: (paint: fig-ink, dash: "dashed", thickness: 1.5pt))
+  for c in ((910, 373), (937, 355), (1108, 241), (1167, 203)) {
+    cetz.draw.circle(P(..c), radius: 0.7, fill: rgb("#FFFFFF"), stroke: fig-stroke)
   }
-  // x 刻度（最右刻度上移到轴线上方，避免与横轴标签重叠）
-  for i in range(1, 10) {
-    let xx = 48 + (i - 1) * 15
-    if i == 9 {
-      line((xx, 28), (xx, 29.5), stroke: fig-thin-stroke)
-      lab((xx, 32), [#i], size: 7pt)
-    } else {
-      line((xx, 28), (xx, 26.5), stroke: fig-thin-stroke)
-      lab((xx, 23), [#i], size: 7pt)
-    }
-  }
-  lab((96, 106), [Maximum kinetic energy $E_"el"$ in $10^(-19)$ joule], size: 7pt)
-  lab((150, 17), [Frequency $nu$ in $10^14$ cycles/sec], size: 7pt)
-  // 实线与数据点
-  line((78, 28), (176, 100), stroke: fig-stroke)
-  for p in ((120, 56), (124, 60), (156, 84)) { cetz.draw.circle(p, radius: 1.4, stroke: fig-stroke, fill: none) }
-  // 虚线外推至 −2
-  dsh((78, 28), (30, 7))
-  // B 竖线段
-  line((22, 28), (22, 7), stroke: fig-stroke, mark: (start: ">", end: ">"))
-  lab((16, 17), [B], size: 7pt)
+  // B：纵向线段
+  cetz.draw.line(P(222, 527), P(222, 785), stroke: fig-stroke, mark: (start: ">", end: ">"))
+  cetz.draw.line(P(208, 527), P(255, 527), stroke: (paint: fig-ink, dash: "dashed"))
+  cetz.draw.line(P(208, 785), P(255, 785), stroke: (paint: fig-ink, dash: "dashed"))
+  cetz.draw.rect(P(210, 680), P(234, 650), fill: rgb("#FFFFFF"), stroke: none)
+  lab(P(222, 665), [B])
+  for (y, t) in ((58, [4]), (172, [3]), (290, [2]), (407, [1]), (525, [0]), (645, [$−1$]), (762, [$−2$])) { lab(P(278, y), t) }
+  for i in range(1, 10) { lab(P(413 + (i - 1) * 117.3, 545), [#i]) }
+  lab(P(965, 580), [Frequency $nu$ in $10^14$ cycles/sec])
+  cetz.draw.content(P(170, 400), angle: 90deg, text(size: fig-font-size)[Maximum kinetic energy $E_"el"$ \ in $10^(-19)$ joule])
 })
 
 // ---------------- Fig. 33-10 康普顿效应（两条：照片 + 径迹图 + 动量矢量图）----------------
-#let fig-33-10() = fig-canvas(200, 125, width: 460pt, {
-  import cetz.draw: *
-  let sc = 460.0 / 200.0
-  lab((6, 120), [(a)], size: 8pt)
-  lab((6, 60), [(b)], size: 8pt)
-  // (a)
-  pic(28, 94, 25, "/books/pssc-physics-2e/figures/fig33-10a.png", sc)
-  line((84, 66), (84, 120), stroke: fig-stroke)
-  arw((84, 72), (84, 96))
-  lab((80, 104), [$gamma$ (ray)], size: 6pt)
-  curve(((84, 112), (96, 116), (106, 112)), st: fig-thin-stroke)
-  lab((104, 118), [$e_1$], size: 6pt)
-  curve(((84, 88), (72, 84), (62, 80)), st: fig-thin-stroke)
-  lab((58, 80), [$e_2$], size: 6pt)
-  arw((84, 78), (100, 92))
-  lab((98, 94), [$gamma_1$], size: 6pt)
-  // 动量矢量 (a)
-  line((146, 70), (146, 118), stroke: fig-thin-stroke)
-  arw((146, 70), (172, 116))
-  arw((146, 70), (162, 116))
-  arw((146, 70), (156, 108))
-  lab((170, 118), [$p_(gamma 2)$], size: 6pt)
-  lab((154, 116), [$p_(gamma 1)$], size: 6pt)
-  lab((162, 104), [$p_(e 1)$], size: 6pt)
-  // (b)
-  pic(28, 34, 25, "/books/pssc-physics-2e/figures/fig33-10b.png", sc)
-  line((84, 8), (84, 60), stroke: fig-stroke)
-  arw((84, 12), (84, 42))
-  curve(((84, 56), (96, 60), (106, 56)), st: fig-thin-stroke)
-  lab((104, 60), [$e_1$], size: 6pt)
-  curve(((84, 34), (72, 30), (62, 26)), st: fig-thin-stroke)
-  lab((58, 26), [$e_2$], size: 6pt)
-  arw((84, 26), (100, 40))
-  lab((96, 42), [$gamma_1$], size: 6pt)
-  line((146, 10), (146, 58), stroke: fig-thin-stroke)
-  arw((146, 10), (172, 56))
-  arw((146, 10), (160, 56))
-  arw((146, 10), (154, 46))
-  lab((170, 58), [$p_(gamma 2)$], size: 6pt)
-  lab((156, 56), [$p_(gamma 1)$], size: 6pt)
-  lab((158, 46), [$p_(e 1)$], size: 6pt)
+// 径迹图与矢量图的坐标取自扫描裁图（850x640 px @200 dpi，y 向下），经 C() 换算；左侧云室照片为位图。
+#let fig-33-10() = fig-canvas(61, 32, width: 460pt, {
+  let sc = 460.0 / 61
+  let C(x, y) = ((x + 500) / 20, 32 - y / 20)
+  let L(..pts) = cetz.draw.line(..pts.pos().map(p => C(..p)), stroke: fig-stroke)
+  let D(..pts) = cetz.draw.line(..pts.pos().map(p => C(..p)), stroke: (paint: fig-ink, dash: "dashed"))
+  let DA(a, b) = cetz.draw.line(C(..a), C(..b), stroke: (paint: fig-ink, dash: "dashed"), mark: (end: ">", fill: fig-ink))
+  let A(a, b) = cetz.draw.line(C(..a), C(..b), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
+  let W(pts, mk: false) = cetz.draw.line(..smooth-path(pts.map(p => C(..p))), stroke: fig-stroke, mark: if mk { (end: ">", fill: fig-ink) } else { none })
+  let tx(p, body) = cetz.draw.content(C(..p), text(size: 6pt, weight: "bold")[#body])
+  let pv(sub) = $arrow(p)_(#sub)$
+  lab((1.6, 29.2), [(a)], size: 8pt)
+  lab((1.6, 13), [(b)], size: 8pt)
+  pic(13, 23.5, 13, "/books/pssc-physics-2e/figures/fig33-10a.png", sc)
+  pic(13, 7.8, 13, "/books/pssc-physics-2e/figures/fig33-10b.png", sc)
+  // (a) 径迹图
+  L((105, 65), (105, 225)); L((111, 65), (111, 225))
+  DA((185, 300), (185, 262)); D((185, 262), (185, 130))
+  L((165, 128), (205, 128))
+  W(((187, 125), (192, 85), (205, 62), (222, 45)), mk: true)
+  DA((185, 130), (112, 225))
+  W(((110, 226), (95, 215), (78, 195), (92, 187)), mk: true)
+  tx((226, 95), [e#sub[1]]); tx((140, 152), [$gamma_2$]); tx((68, 242), [e#sub[2]])
+  tx((250, 212), [gamma]); tx((250, 237), [ray]); tx((250, 262), [($gamma_1$)])
+  // (a) 动量矢量
+  D((441, 298), (441, 125)); L((441, 125), (441, 118))
+  cetz.draw.line(C(441, 150), C(441, 118), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
+  A((441, 298), (510, 15))
+  DA((508, 25), (447, 122))
+  tx((405, 205), pv($gamma_1$)); tx((517, 180), pv($e_1$)); tx((440, 52), pv($gamma_2$))
+  cetz.draw.line(C(0, 325), C(800, 325), stroke: fig-stroke)
+  // (b) 径迹图
+  L((105, 385), (105, 545)); L((111, 385), (111, 545))
+  DA((185, 610), (185, 570)); D((185, 570), (185, 412))
+  L((165, 410), (205, 410))
+  W(((187, 405), (192, 380), (205, 358), (222, 343)), mk: true)
+  DA((185, 410), (112, 423))
+  W(((110, 424), (95, 418), (78, 395), (66, 392)), mk: true)
+  tx((226, 390), [e#sub[1]]); tx((138, 462), [$gamma_2$]); tx((68, 452), [e#sub[2]]); tx((205, 552), [$gamma_1$])
+  // (b) 动量矢量
+  D((441, 610), (441, 440))
+  cetz.draw.line(C(441, 470), C(441, 427), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
+  A((441, 610), (512, 420))
+  DA((512, 420), (443, 428))
+  tx((415, 540), pv($gamma_1$)); tx((522, 525), pv($e_1$)); tx((480, 395), pv($gamma_2$))
 })
 
 // ---------------- Fig. 33-11 电子衍射与可见光边缘衍射（装置、曲线、两幅照片）----------------
-#let fig-33-11() = fig-canvas(200, 150, width: 460pt, {
-  import cetz.draw: *
-  let sc = 460.0 / 200.0
-  // (a) 可见光装置
-  lab((8, 146), [(a)], size: 8pt)
-  lab((24, 116), [light source], size: 6pt)
-  line((24, 88), (24, 110), stroke: fig-stroke)
-  ell(24, 87, 4, 6)
-  line((34, 129), (78, 110), (78, 88), (34, 107), close: true, stroke: fig-stroke, fill: none)
-  lab((52, 134), [obstacle], size: 6pt)
-  line((52, 132), (58, 120), stroke: fig-thin-stroke)
-  line((140, 132), (192, 116), (192, 86), (140, 102), close: true, stroke: fig-stroke, fill: none)
-  // 影区与亮区
-  for i in range(14) {
-    let yy = 105 + i * 1.9
-    line((142, yy), (160, yy - 2.4), stroke: fig-thin-stroke)
+// 线图坐标取自扫描：(a) 为 p.627 裁图 1220x660 px（200 dpi，y 向下）；(b) 为裁图 600x400 px；
+// 经 A()/B() 换算到画布（1 单位 = 页面 3.75 px @100 dpi）。(c)(d) 为照片位图。
+#let fig-33-11() = fig-canvas(200, 247, width: 400pt, {
+  let sc = 400.0 / 200
+  let A(x, y) = ((x + 180) / 7.5, 247 - (y + 10) / 7.5)
+  let B(x, y) = ((x + 840) / 7.5, 247 - (y + 830) / 7.5)
+  let Q(x, y) = ((x - 80) / 3.75, 247 - (y - 95) / 3.75)
+  let ink-thin = fig-thin-stroke
+  let ptA(pts) = pts.map(p => A(..p))
+  let dd = (paint: fig-ink, dash: "dash-dotted", thickness: 0.5pt)
+  let tx(p, body) = cetz.draw.content(p, text(size: 7pt, weight: "bold")[#body])
+  lab(A(160, 72), [(a)], size: 8pt)
+  // 障碍物（薄板）
+  cetz.draw.line(..ptA(((228, 225), (462, 315), (458, 428), (228, 328))), close: true, stroke: fig-stroke)
+  cetz.draw.line(..ptA(((228, 225), (232, 222), (466, 312), (462, 315))), close: true, fill: fig-ink, stroke: fig-stroke)
+  // 光源：灯筒与底座
+  cetz.draw.line(..ptA(((102, 435), (102, 525), (140, 525), (140, 435))), stroke: fig-stroke)
+  cetz.draw.circle(A(120, 437), radius: (2.6, 1.0), stroke: fig-stroke)
+  cetz.draw.line(..ptA(((95, 548), (95, 580), (145, 580), (145, 548), (120, 538))), close: true, stroke: fig-stroke)
+  // 光线（虚线）
+  cetz.draw.line(A(140, 435), A(462, 305), A(612, 255), stroke: dd)
+  cetz.draw.line(A(140, 505), A(458, 410), A(840, 330), stroke: dd)
+  // 障碍物后的阴影线
+  for k in range(7) { cetz.draw.line(A(462, 372 + k * 8), A(500 + k * 12, 365 + k * 9), stroke: ink-thin) }
+  // 屏：暗区 + 亮区（竖直明暗条纹）
+  cetz.draw.line(..ptA(((598, 95), (1180, 258), (1180, 445), (598, 245))), close: true, stroke: fig-stroke)
+  cetz.draw.line(..ptA(((598, 95), (845, 170), (845, 335), (598, 245))), close: true, fill: rgb("#444444"), stroke: none)
+  cetz.draw.line(A(628, 247), A(840, 172), stroke: (paint: rgb("#FFFFFF"), dash: "dash-dotted", thickness: 0.5pt))
+  let xs = (858, 870, 888, 903, 918, 930, 945, 956, 967, 976, 985, 993, 1000, 1006, 1013, 1019, 1025, 1031, 1038)
+  for x in xs {
+    let yt = 170 + (x - 845) * 88 / 335
+    let yb = 335 + (x - 845) * 110 / 335
+    cetz.draw.line(A(x, yt), A(x, yb), stroke: (paint: fig-ink, thickness: 0.5pt))
   }
-  for i in range(12) {
-    let xx = 164 + i * 2.3
-    line((xx, 103), (xx + 1.2, 90), stroke: fig-thin-stroke)
-  }
-  lab((142, 140), [region of shadows], size: 6pt)
-  lab((172, 130), [region of light], size: 6pt)
-  lab((168, 136), [screen], size: 6pt)
-  for yy in (96, 100, 104) { dsh((80, yy), (138, yy + 2)) }
+  // 标注
+  tx(A(485, 77), [screen]); cetz.draw.line(A(515, 90), A(560, 112), A(597, 125), stroke: ink-thin, mark: (end: ">", fill: fig-ink))
+  tx(A(836, 80), [region of shadows]); cetz.draw.line(A(805, 102), A(765, 142), stroke: ink-thin)
+  tx(A(250, 175), [obstacle]); cetz.draw.line(A(278, 190), A(295, 243), stroke: ink-thin, mark: (end: ">", fill: fig-ink))
+  tx(A(1052, 157), [region of light]); cetz.draw.line(A(1022, 175), A(1015, 235), stroke: ink-thin, mark: (end: ">", fill: fig-ink))
+  tx(A(118, 378), [light source]); cetz.draw.line(A(100, 392), A(103, 430), stroke: ink-thin, mark: (end: ">", fill: fig-ink))
   // (b) 强度曲线
-  lab((152, 82), [(b)], size: 7pt)
-  lab((150, 78), [light-intensity pattern], size: 6pt)
-  lab((152, 74), [expected on the screen], size: 6pt)
-  line((142, 42), (196, 42), stroke: fig-thin-stroke)
-  let wp = ((142, 44), (156, 45), (164, 52), (170, 62), (174, 52), (178, 60), (182, 53), (186, 59), (190, 54), (194, 58))
-  cetz.draw.line(..smooth-path(wp, samples: 6), stroke: fig-stroke)
-  // (c) (d) 条纹照片
-  lab((42, 38), [(c)], size: 8pt)
-  lab((164, 38), [(d)], size: 8pt)
-  pic(56, 20, 55, "/books/pssc-physics-2e/figures/fig33-11c.png", sc)
-  pic(152, 20, 55, "/books/pssc-physics-2e/figures/fig33-11d.png", sc)
+  tx(Q(665, 510), [light-intensity pattern]); tx(Q(665, 523), [expected on the screen])
+  lab(Q(552, 568), [(b)], size: 7pt)
+  cetz.draw.line(B(228, 75), B(228, 355), stroke: fig-stroke)
+  cetz.draw.line(B(45, 355), B(565, 355), stroke: fig-stroke)
+  let bp = ((68, 350), (150, 342), (200, 332), (228, 315), (250, 260), (280, 170), (300, 130), (320, 135), (335, 165), (352, 213), (372, 200), (395, 165), (410, 162), (425, 190), (445, 205), (465, 185), (480, 175), (495, 195), (508, 195), (530, 182))
+  cetz.draw.line(..smooth-path(bp.map(p => B(..p)), samples: 6), stroke: (paint: fig-ink, thickness: 1.4pt))
+  // (c)(d) 照片
+  lab(Q(333, 755), [(c)], size: 8pt)
+  lab(Q(665, 755), [(d)], size: 8pt)
+  pic(67.5, 247 - (895 - 95) / 3.75, 80, "/books/pssc-physics-2e/figures/fig33-11c.png", sc)
+  pic(156, 247 - (895 - 95) / 3.75, 80, "/books/pssc-physics-2e/figures/fig33-11d.png", sc)
 })
 
 // ---------------- Fig. 33-12 双棱镜干涉（光与电子，各含照片）----------------
-#let fig-33-12() = fig-canvas(200, 175, width: 460pt, {
-  import cetz.draw: *
-  let sc = 460.0 / 200.0
-  // (a) 可见光玻璃双棱镜
-  lab((6, 171), [(a)], size: 8pt)
-  lab((12, 164), [$S_1^*$], size: 6pt); lab((12, 156), [$S_2^*$], size: 6pt)
-  lab((12, 144), [$S_1$], size: 6pt); lab((12, 134), [$S_2$], size: 6pt)
-  for yy in (164, 156, 144, 134) { dot((20, yy)) }
-  // 玻璃双棱镜：两块顶角相对的楔形
-  line((54, 160), (62, 150), (54, 140), close: true, stroke: fig-stroke, fill: none)
-  line((66, 140), (74, 150), (66, 160), close: true, stroke: fig-stroke, fill: none)
-  for yy in (150, 128) {
-    arw((30, 148), (60, yy))
-    arw((30, 142), (70, yy))
-  }
-  line((108, 110), (108, 160), stroke: fig-stroke)
-  lab((92, 122), [region of overlap], size: 6pt)
-  lab((64, 166), [glass biprism], size: 6pt)
-  pic(160, 132, 24, "/books/pssc-physics-2e/figures/fig33-12a.png", sc)
-  // (b) 电子双棱镜
-  lab((6, 84), [(b)], size: 8pt)
-  ell(24, 66, 9, 5)
-  lab((14, 78), [electron gun], size: 6pt)
-  lab((8, 56), [filament —20,000 V], size: 6pt)
-  line((34, 66), (62, 56), stroke: fig-stroke)
-  line((70, 30), (70, 76), stroke: fig-thin-stroke)
-  dot((70, 52))
-  lab((58, 80), [silvered quartz thread], size: 6pt)
-  arw((36, 64), (68, 60)); arw((36, 62), (68, 44))
-  line((108, 26), (108, 76), stroke: fig-stroke)
-  lab((92, 34), [region of overlap], size: 6pt)
-  pic(160, 50, 24, "/books/pssc-physics-2e/figures/fig33-12b.png", sc)
+// 线图坐标取自扫描 p.628 的 200 dpi 裁图：(a) 上部 640x710（Aa），(a) 下部/屏 460x360（Cc），(b) 640x510（Bb）；
+// 画布 1 单位 = 页面 3.35 px @100 dpi。干涉条纹照片为位图。
+#let fig-33-12() = fig-canvas(200, 236, width: 420pt, {
+  let sc = 420.0 / 200
+  let Q(x, y) = ((x - 130) / 3.35, 236 - (y - 90) / 3.35)
+  let Aa(x, y) = (x / 6.7, 236 - y / 6.7)
+  let Cc(x, y) = ((x + 180) / 6.7, 236 - (y + 560) / 6.7)
+  let Bb(x, y) = (x / 6.7, 236 - (y + 900) / 6.7)
+  let tx(p, body) = cetz.draw.content(p, text(size: 6.5pt, weight: "bold")[#body])
+  let ray = (paint: fig-ink, dash: "dashed", thickness: 0.4pt)
+  let polyl(f, pts, st: fig-stroke, fill: none) = cetz.draw.line(..pts.map(p => f(..p)), close: true, stroke: st, fill: fill)
+  let polyo(f, pts, st: fig-stroke) = cetz.draw.line(..pts.map(p => f(..p)), stroke: st)
+  let thick = (paint: fig-ink, thickness: 1.4pt)
+  // ---------- (a)
+  tx(Aa(318, 35), [(a)])
+  tx(Aa(95, 95), [$S_1$°]); tx(Aa(95, 143), [S°])
+  polyl(Aa, ((326, 102), (331, 118), (331, 172), (328, 183), (322, 143)))
+  polyl(Aa, ((542, 67), (549, 67), (549, 212), (542, 212)))
+  polyo(Aa, ((110, 93), (325, 105), (540, 115)), st: ray)
+  polyo(Aa, ((110, 93), (325, 140), (540, 188)), st: ray)
+  polyo(Aa, ((110, 143), (325, 112), (540, 112)), st: ray)
+  polyo(Aa, ((110, 143), (325, 145), (540, 185)), st: ray)
+  tx(Aa(95, 297), [$S_1$°]); tx(Aa(95, 347), [S°]); tx(Aa(95, 402), [$S_2$°])
+  polyl(Aa, ((326, 312), (331, 328), (331, 372), (328, 385), (322, 347)))
+  polyl(Aa, ((542, 275), (549, 275), (549, 415), (542, 415)))
+  polyo(Aa, ((110, 297), (325, 320), (540, 305)), st: ray)
+  polyo(Aa, ((110, 297), (325, 345), (540, 380)), st: ray)
+  polyo(Aa, ((110, 402), (325, 385), (540, 308)), st: ray)
+  polyo(Aa, ((110, 402), (325, 355), (540, 378)), st: ray)
+  tx(Aa(440, 418), [region of]); tx(Aa(440, 445), [overlap])
+  cetz.draw.line(Aa(497, 425), Aa(542, 352), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink))
+  // 灯、玻璃双棱镜（片状）、屏
+  polyl(Aa, ((70, 528), (190, 508), (203, 520), (196, 535), (105, 552), (68, 562)))
+  polyo(Aa, ((95, 545), (170, 530)), st: fig-thin-stroke)
+  polyo(Aa, ((70, 560), (210, 650)), st: ray)
+  polyo(Aa, ((120, 550), (300, 640)), st: ray)
+  polyl(Cc, ((30, 38), (155, 13), (155, 100), (32, 125)))
+  for k in range(4) { polyo(Cc, ((55 + k * 25, 100 - k * 5), (70 + k * 25, 55 - k * 5)), st: fig-thin-stroke) }
+  polyl(Cc, ((165, 95), (385, 48), (383, 238), (172, 318)))
+  polyl(Cc, ((190, 138), (358, 108), (358, 185), (192, 215)), st: (paint: fig-ink, dash: "dashed", thickness: 0.5pt))
+  polyl(Cc, ((192, 172), (358, 135), (360, 210), (195, 258)), st: (paint: fig-ink, dash: "dash-dotted", thickness: 0.6pt))
+  cetz.draw.line(Cc(165, 193), Cc(262, 187), stroke: (paint: fig-ink, dash: "dotted"), mark: (end: ">", fill: fig-ink))
+  tx(Cc(70, 238), [region of]); tx(Cc(70, 262), [overlap])
+  cetz.draw.line(Cc(118, 232), Cc(165, 195), stroke: fig-thin-stroke)
+  // ---------- (b)
+  tx(Bb(315, 40), [(b)])
+  tx(Bb(100, 57), [electron]); tx(Bb(100, 82), [gun])
+  cetz.draw.line(Bb(135, 90), Bb(148, 105), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink))
+  polyl(Bb, ((65, 125), (190, 115), (195, 150), (75, 160)), st: fig-stroke)
+  cetz.draw.line(..smooth-path(((65, 130), (28, 150), (22, 250), (35, 360), (70, 420)).map(p => Bb(..p))), stroke: fig-stroke)
+  tx(Bb(85, 208), [filament]); tx(Bb(105, 235), [$−$20,000 V])
+  // 狭缝屏、静电双棱镜的丝线与电场线
+  polyo(Bb, ((212, 90), (212, 380)), st: thick)
+  polyo(Bb, ((218, 90), (218, 380)))
+  polyo(Bb, ((340, 70), (340, 270)))
+  polyo(Bb, ((345, 70), (345, 270)))
+  polyo(Bb, ((218, 182), (335, 160)), st: thick)
+  polyo(Bb, ((218, 245), (360, 200)), st: thick)
+  polyl(Bb, ((215, 285), (345, 255), (345, 265), (215, 297)))
+  for x in (232, 262, 300, 330) { polyo(Bb, ((x, 150), (x - 4, 220), (x, 290)), st: (paint: fig-ink, dash: "dashed", thickness: 0.5pt)) }
+  // 电池与接线
+  polyl(Bb, ((115, 345), (140, 328), (205, 336), (188, 348)))
+  polyl(Bb, ((115, 345), (188, 348), (188, 435), (118, 395)))
+  cetz.draw.line(..smooth-path(((215, 178), (195, 240), (160, 300), (135, 322)).map(p => Bb(..p))), stroke: fig-stroke)
+  cetz.draw.line(..smooth-path(((212, 290), (190, 305), (170, 335), (160, 352)).map(p => Bb(..p))), stroke: fig-stroke)
+  tx(Bb(122, 316), [$−$]); tx(Bb(182, 350), [$+$])
+  // 屏与重叠区
+  polyl(Bb, ((360, 232), (578, 182), (572, 445), (362, 465)))
+  polyl(Bb, ((388, 285), (555, 248), (555, 325), (390, 360)), st: (paint: fig-ink, dash: "dashed", thickness: 0.5pt))
+  polyl(Bb, ((390, 318), (555, 275), (556, 352), (392, 395)), st: (paint: fig-ink, dash: "dash-dotted", thickness: 0.6pt))
+  cetz.draw.line(Bb(372, 352), Bb(460, 335), stroke: (paint: fig-ink, dash: "dotted"), mark: (end: ">", fill: fig-ink))
+  tx(Bb(270, 395), [region of]); tx(Bb(270, 420), [overlap])
+  cetz.draw.line(Bb(335, 400), Bb(358, 380), stroke: fig-thin-stroke)
+  // 照片
+  pic((735 - 130) / 3.35, 236 - (294 - 90) / 3.35, 36, "/books/pssc-physics-2e/figures/fig33-12a.png", sc)
+  pic((737 - 130) / 3.35, 236 - (737 - 90) / 3.35, 37.5, "/books/pssc-physics-2e/figures/fig33-12b.png", sc)
 })
 
 // ---------------- Fig. 33-13a 氦原子束光栅干涉实验构想 ----------------
-#let fig-33-13a() = fig-canvas(165, 72, {
-  import cetz.draw: *
-  line((5, 5), (160, 5), (160, 68), (5, 68), close: true, stroke: fig-thin-stroke, fill: none)
+// 坐标取自扫描 p.629 裁图 1120x570 px（200 dpi，y 向下），经 P() 换算。
+#let fig-33-13a() = fig-canvas(112, 57, {
+  let P(x, y) = (x / 10, 57 - y / 10)
+  let L(..pts) = cetz.draw.line(..pts.pos().map(p => P(..p)), stroke: fig-stroke)
+  let T(..pts) = cetz.draw.line(..pts.pos().map(p => P(..p)), stroke: fig-thin-stroke)
+  let DD = (paint: fig-ink, dash: "dash-dotted", thickness: 0.5pt)
+  cetz.draw.rect(P(8, 562), P(1112, 8), radius: 3, fill: rgb("#F2F2F2"), stroke: none)
   // 源盒
-  rect((16, 34), (34, 46), stroke: fig-stroke, fill: none)
-  line((34, 40), (52, 40), stroke: fig-stroke)
-  // 晶体光栅（竖直平板）
-  line((56, 22), (68, 30), (68, 60), (56, 52), close: true, stroke: fig-stroke, fill: none)
-  for yy in (30, 37, 44, 51) { line((57, yy), (67, yy + 5), stroke: fig-thin-stroke) }
-  // 反射束到探测器
-  for yy in (28, 36, 44) { arw((66, 44), (134, yy)) }
-  cetz.draw.circle((138, 36), radius: 5, stroke: fig-stroke)
-  lab((92, 56), [$sin theta = lambda / d$], size: 7pt)
-  lab((20, 50), [source], size: 6pt)
-  lab((132, 44), [detector], size: 6pt)
+  cetz.draw.line(P(212, 283), P(238, 279), P(238, 358), P(212, 358), close: true, stroke: fig-stroke)
+  L((140, 300), (212, 283)); L((140, 358), (212, 358)); L((140, 300), (140, 358))
+  cetz.draw.circle(P(226, 320), radius: 0.35, fill: fig-ink, stroke: none)
+  // 带孔屏
+  cetz.draw.line(P(297, 180), P(385, 127), P(335, 425), P(297, 470), close: true, fill: rgb("#FFFFFF"), stroke: fig-stroke)
+  cetz.draw.rect(P(347, 350), P(358, 337), stroke: fig-stroke)
+  // 光束与到晶体的三条衍射束
+  cetz.draw.line(P(238, 345), P(350, 345), P(782, 318), stroke: DD)
+  for (a, b) in (((377, 185), (782, 315)), ((355, 207), (782, 316)), ((320, 235), (782, 317))) {
+    cetz.draw.line(P(..a), P(..b), stroke: DD)
+    cetz.draw.line(P(a.at(0) + 4, a.at(1) + 6), P(..b), stroke: DD)
+  }
+  for c in ((377, 185), (355, 207), (320, 235)) { cetz.draw.circle(P(..c), radius: 0.4, fill: fig-ink, stroke: none) }
+  // 晶体（光栅）与支杆
+  cetz.draw.line(P(783, 262), P(810, 255), P(818, 335), P(790, 360), close: true, stroke: fig-stroke)
+  for k in range(5) { cetz.draw.line(P(789 + k * 5, 266 - k), P(795 + k * 5, 352 - k * 3), stroke: fig-thin-stroke) }
+  cetz.draw.line(P(795, 350), P(830, 366), P(832, 382), P(796, 364), close: true, stroke: fig-stroke)
+  // 标注与量测线
+  lab(P(545, 200), text(weight: "bold")[$sin theta = lambda / d$])
+  cetz.draw.line(P(500, 192), P(478, 205), P(458, 225), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink))
+  cetz.draw.line(P(430, 250), P(458, 215), stroke: (paint: fig-ink, dash: "dashed"), mark: (start: ">", end: ">"))
 })
 
 // ---------------- Fig. 33-13b 实际高真空腔中的氦束实验 ----------------
-#let fig-33-13b() = fig-canvas(165, 76, {
-  import cetz.draw: *
-  line((5, 5), (160, 5), (160, 72), (5, 72), close: true, stroke: fig-thin-stroke, fill: none)
-  // 源与狭缝
-  line((16, 34), (28, 40), stroke: fig-stroke)
-  line((16, 30), (28, 36), stroke: fig-stroke)
-  // 晶体（低掠角）
-  line((66, 16), (82, 20), (82, 28), (66, 24), close: true, stroke: fig-stroke, fill: none)
-  arw((28, 36), (66, 22))
-  // 探测器屏
-  line((140, 34), (150, 40), (150, 62), (140, 56), close: true, stroke: fig-stroke, fill: none)
-  for yy in (40, 47, 54) { arw((82, 22), (140, yy)) }
-  lab((128, 48), [A], size: 7pt); lab((152, 50), [B], size: 7pt)
-  lab((94, 18), [$sin theta = lambda / d$], size: 7pt)
-  lab((96, 62), [intensity along AB], size: 6pt)
+// 坐标取自扫描 p.629 裁图 1170x590 px（200 dpi，y 向下），经 P() 换算。
+#let fig-33-13b() = fig-canvas(117, 59, {
+  let P(x, y) = (x / 10, 59 - y / 10)
+  let L(..pts) = cetz.draw.line(..pts.pos().map(p => P(..p)), stroke: fig-stroke)
+  let DD = (paint: fig-ink, dash: "dash-dotted", thickness: 0.5pt)
+  cetz.draw.rect(P(8, 580), P(1162, 8), radius: 3, fill: rgb("#F2F2F2"), stroke: none)
+  // 源盒与狭缝板
+  cetz.draw.line(P(75, 290), P(155, 285), P(155, 335), P(75, 345), close: true, stroke: fig-stroke)
+  cetz.draw.line(P(170, 283), P(200, 270), P(198, 350), P(155, 385), close: true, fill: rgb("#FFFFFF"), stroke: fig-stroke)
+  // 入射束与晶体
+  cetz.draw.line(P(180, 332), P(430, 372), stroke: DD)
+  cetz.draw.line(P(388, 383), P(435, 370), P(480, 375), P(468, 390), close: true, fill: rgb("#FFFFFF"), stroke: fig-stroke)
+  cetz.draw.line(P(388, 383), P(468, 390), P(468, 418), P(388, 410), close: true, fill: rgb("#FFFFFF"), stroke: fig-stroke)
+  L((435, 355), (435, 370)); L((412, 412), (425, 425))
+  // 反射束：各方向衍射束到屏
+  for (a, b) in (((470, 376), (1008, 187)), ((470, 376), (985, 245)), ((470, 376), (1012, 258)), ((470, 376), (1040, 268)), ((470, 378), (1035, 278)), ((470, 380), (1030, 290))) {
+    cetz.draw.line(P(..a), P(..b), stroke: DD)
+  }
+  // 屏（右侧竖板）与点
+  cetz.draw.line(P(968, 120), P(1062, 128), P(1065, 320), P(970, 285), close: true, fill: rgb("#FFFFFF"), stroke: fig-stroke)
+  cetz.draw.line(P(1062, 128), P(1068, 126), P(1068, 322), P(1065, 320), stroke: fig-stroke)
+  for c in ((1008, 187), (985, 245), (1012, 258)) { cetz.draw.circle(P(..c), radius: 0.4, fill: fig-ink, stroke: none) }
+  lab(P(948, 233), text(weight: "bold")[A])
+  lab(P(1085, 282), text(weight: "bold")[B])
+  lab(P(990, 345), text(weight: "bold")[$sin theta = lambda / d$])
+  cetz.draw.line(..smooth-path(((935, 330), (920, 305), (938, 285)).map(p => P(..p))), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink))
+  cetz.draw.line(P(905, 265), P(940, 285), stroke: (paint: fig-ink, dash: "dashed"), mark: (start: ">", end: ">"))
 })
 
 // ---------------- Fig. 33-13c 氦束反射强度曲线 ----------------
-#let fig-33-13c() = fig-canvas(115, 95, {
-  import cetz.draw: *
-  lab((28, 92), [Beugung von Atomen am LiF, 290° K], size: 6pt)
-  arw((16, 12), (108, 12)); arw((16, 12), (16, 86))
-  for (xx, s) in ((20, [20°]), (42, [15°]), (64, [10°]), (86, [5°]), (104, [0°])) {
-    line((xx, 12), (xx, 10), stroke: fig-thin-stroke)
-    lab((xx, 6), s, size: 6pt)
+// 坐标取自扫描 p.630 裁图 620x940 px（200 dpi，y 向下），经 P() 换算。原图为 Estermann–Stern 德文记录图：
+// 左侧框线、右侧 cm 刻度轴、中央峰曲线与两侧圆点、底部 −20°…20° 刻度，及 Angle θ／Intensity／Ausschlag 文字。
+#let fig-33-13c() = fig-canvas(62, 94, width: 55%, {
+  let P(x, y) = (x / 10, 94 - y / 10)
+  let it(body) = text(size: fig-font-size, style: "italic")[#body]
+  cetz.draw.line(P(22, 10), P(22, 880), P(497, 880), P(497, 10), stroke: fig-thin-stroke)
+  // 右侧刻度
+  for (y, t) in ((38, [35]), (158, [30]), (275, [25]), (392, [20]), (508, [15]), (625, [10]), (740, [5])) {
+    cetz.draw.line(P(497, y), P(480, y), stroke: fig-thin-stroke)
+    cetz.draw.content(P(515, y), it(t))
   }
-  for i in range(1, 8) {
-    let yy = 18 + i * 8.5
-    line((16, yy), (18, yy), stroke: fig-thin-stroke)
-    lab((96, yy), [#(i * 5)], size: 6pt)
+  for k in range(0, 35) {
+    let y = 38 + k * 24.1
+    if y < 878 { cetz.draw.line(P(497, y), P(488, y), stroke: fig-thin-stroke) }
   }
-  lab((58, 2), [Angle in units of $lambda / d$], size: 6pt)
-  // 两侧小峰
-  cetz.draw.line(..smooth-path(((22, 18), (30, 26), (36, 20), (42, 24), (48, 18))), stroke: (paint: fig-ink, dash: "dotted"))
-  cetz.draw.line(..smooth-path(((74, 18), (80, 30), (86, 22), (92, 26), (98, 18))), stroke: (paint: fig-ink, dash: "dotted"))
-  // 中央高耸峰
-  cetz.draw.line(..smooth-path(((52, 17), (56, 20), (58, 34), (59, 70), (60, 80), (61, 68), (62, 34), (64, 20), (68, 17))), stroke: fig-stroke)
-  lab((8, 50), [Intensity], size: 6pt)
+  cetz.draw.content(P(520, 14), it([cm]))
+  // 底部刻度
+  for (x, t) in ((22, [$−20°$]), (140, [$−10°$]), (262, [$0°$]), (380, [$10°$]), (487, [$20°$])) {
+    cetz.draw.line(P(x, 880), P(x, 868), stroke: fig-thin-stroke)
+    cetz.draw.content(P(x, 893), it(t))
+  }
+  for k in range(0, 40) {
+    let x = 22 + k * 12.0
+    if x < 497 { cetz.draw.line(P(x, 880), P(x, 874), stroke: fig-thin-stroke) }
+  }
+  // 中央峰与实验点
+  let peak = ((222, 806), (230, 700), (240, 560), (248, 340), (254, 150), (258, 62), (262, 50), (266, 62), (270, 150), (278, 340), (285, 560), (293, 700), (300, 790), (313, 807))
+  cetz.draw.line(..smooth-path(peak.map(p => P(..p)), samples: 8), stroke: (paint: fig-ink, thickness: 1.2pt))
+  let dots = ((45, 808), (58, 790), (70, 770), (82, 750), (95, 722), (103, 712), (115, 707), (128, 710), (140, 714), (153, 733), (165, 765), (177, 797), (187, 818), (200, 823), (210, 825), (222, 806), (235, 692), (247, 340), (262, 52), (270, 235), (283, 570), (293, 810), (310, 825), (322, 822), (333, 818), (343, 800), (353, 775), (365, 745), (378, 718), (390, 708), (402, 705), (414, 710), (425, 726), (437, 745), (448, 765), (460, 790), (472, 807))
+  for d in dots { cetz.draw.circle(P(..d), radius: 0.25, fill: fig-ink, stroke: none) }
+  // 箭头（指向 ±12° 处）
+  cetz.draw.line(P(118, 848), P(118, 820), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
+  cetz.draw.line(P(397, 848), P(397, 820), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
+  // 文字
+  cetz.draw.content(P(52, 40), text(size: fig-font-size, style: "italic")[#underline[XVI]])
+  cetz.draw.content(P(135, 63), it([Direkter Strahl 370 cm.]))
+  cetz.draw.content(P(535, 420), angle: 90deg, it([Ausschlag]))
+  cetz.draw.content(P(572, 420), angle: 90deg, text(size: fig-font-size, weight: "bold")[Intensity])
+  cetz.draw.content(P(240, 915), text(size: fig-font-size, weight: "bold")[Angle $theta$])
+  cetz.draw.content(P(270, 940), text(size: fig-font-size)[Beugung von He an LiF, 295° K,])
 })
 
 // ---------------- Fig. 33-14a 中子束在可转动晶体上的干涉（三幅）----------------
-#let fig-33-14a() = fig-canvas(185, 48, {
+#let fig-33-14a() = fig-canvas(1500, 330, {
   import cetz.draw: *
-  for cx in (32, 94, 156) {
-    // 晶体板
-    line((cx - 18, 14), (cx + 18, 14), (cx + 18, 20), (cx - 18, 20), close: true, stroke: fig-stroke, fill: none)
-    line((cx, 20), (cx, 26), stroke: fig-stroke)
-    cetz.draw.circle((cx, 12), radius: 2.5, stroke: fig-stroke)
-    // 入射束与透射束
-    dsh((cx - 28, 40), (cx - 4, 20))
-    dsh((cx + 4, 20), (cx + 28, 6))
-    if cx == 94 {
-      arw((cx + 4, 20), (cx + 28, 38))
-      lab((cx + 14, 42), [$theta$], size: 6pt)
-    }
+  let P(x, y) = (x, 330 - y)
+  let slab(ox, oy) = {
+    let Q(x, y) = P(x + ox, y + oy)
+    // 上转轴杆
+    line(Q(310, 168), Q(316, 144), stroke: fig-stroke * 1.6)
+    // 薄片：顶面、前面、右侧面
+    line(Q(215, 190), Q(240, 165), Q(380, 165), Q(335, 190), close: true, stroke: fig-stroke, fill: white)
+    line(Q(215, 190), Q(335, 190), Q(335, 210), Q(215, 210), close: true, stroke: fig-stroke, fill: white)
+    line(Q(335, 190), Q(380, 165), Q(380, 185), Q(335, 210), close: true, stroke: fig-stroke, fill: white)
+    // 下转轴杆
+    line(Q(290, 225), Q(296, 258), stroke: fig-stroke * 1.6)
+    line(Q(302, 222), Q(308, 255), stroke: fig-stroke * 1.6)
+    circle(Q(299, 258), radius: 7, stroke: fig-stroke)
   }
+  let beam(a, b) = line(P(..a), P(..b), stroke: (paint: fig-ink, dash: "dash-dotted"), mark: (end: ">", fill: fig-ink))
+  // 左：束穿过
+  beam((135, 35), (460, 310))
+  slab(0, 0)
+  // 中：束被反射
+  beam((575, 15), (752, 188))
+  beam((752, 188), (915, 45))
+  slab(440, 5)
+  // 右：束穿过
+  beam((1030, 15), (1370, 305))
+  slab(900, 10)
 })
 
 // ---------------- Fig. 33-14b 两层原子面反射与额外路程差 ----------------
-#let fig-33-14b() = fig-canvas(185, 62, {
+#let fig-33-14b() = fig-canvas(1320, 340, {
   import cetz.draw: *
-  for cx in (48, 138) {
-    line((cx - 38, 16), (cx + 38, 16), stroke: fig-stroke)
-    line((cx - 38, 6), (cx + 38, 6), stroke: fig-stroke)
-    for i in range(5) { dot((cx - 30 + i * 15, 16)) }
-    arw((cx - 38, 42), (cx - 8, 16))
-    arw((cx - 8, 16), (cx + 22, 42))
-    arw((cx - 30, 42), (cx + 2, 6))
-    dsh((cx + 2, 6), (cx + 38, 26))
-    lab((cx - 22, 30), [$theta$], size: 7pt)
-    lab((cx + 42, 10), [$d$], size: 7pt)
-  }
-  lab((112, 4), [$d sin theta$], size: 7pt)
+  let P(x, y) = (x, 340 - y)
+  let hv = (paint: fig-ink, dash: "dash-dotted", thickness: 0.4pt)
+  let bm(a, b) = line(P(..a), P(..b), stroke: fig-stroke * 1.5, mark: (end: ">", fill: fig-ink))
+  let wf(a, b) = line(P(..a), P(..b), stroke: hv)
+  // 左幅
+  rect(P(30, 178), P(555, 300), stroke: none, fill: rgb("#E8E8E8"))
+  line(P(15, 178), P(550, 178), stroke: fig-stroke)
+  line(P(20, 268), P(550, 268), stroke: fig-stroke)
+  bm((20, 92), (253, 177)); bm((253, 177), (530, 78))
+  bm((15, 180), (255, 266)); bm((260, 266), (560, 155))
+  wf((70, 95), (40, 192)); wf((165, 130), (132, 228))
+  wf((345, 145), (379, 239)); wf((440, 110), (474, 204)); wf((530, 78), (564, 172))
+  wf((255, 178), (228, 268)); wf((255, 178), (292, 262))
+  content(P(100, 155), text(size: fig-font-size)[$theta$])
+  line(P(553, 178), P(553, 268), stroke: fig-thin-stroke, mark: (start: ">", end: ">", fill: fig-ink))
+  content(P(545, 228), text(size: fig-font-size)[*d*])
+  // 右幅
+  rect(P(625, 172), P(1115, 300), stroke: none, fill: rgb("#E8E8E8"))
+  line(P(605, 172), P(1115, 172), stroke: fig-stroke)
+  line(P(625, 268), P(1115, 268), stroke: fig-stroke)
+  bm((655, 48), (853, 169)); bm((855, 170), (1105, 10))
+  bm((610, 120), (856, 266)); bm((860, 266), (1150, 78))
+  wf((690, 62), (640, 150)); wf((770, 112), (725, 205))
+  wf((935, 120), (990, 205)); wf((1020, 65), (1075, 150)); wf((1100, 15), (1150, 80))
+  wf((855, 172), (822, 268)); wf((855, 172), (895, 252))
+  content(P(780, 158), text(size: fig-font-size)[$theta$])
+  line(P(1130, 172), P(1130, 268), stroke: fig-thin-stroke, mark: (start: ">", end: ">", fill: fig-ink))
+  content(P(1122, 225), text(size: fig-font-size)[*d*])
+  line(P(876, 258), P(886, 300), P(900, 312), stroke: fig-thin-stroke)
+  content(P(935, 318), text(size: fig-font-size)[*d* sin $theta$])
 })
 
 // ---------------- Fig. 33-14c 中子衍射装置与计数曲线 ----------------
-#let fig-33-14c() = fig-canvas(200, 95, {
+#let fig-33-14c() = fig-canvas(1360, 620, {
   import cetz.draw: *
-  // 左：装置
-  line((14, 48), (30, 52), stroke: fig-stroke)
-  line((14, 44), (30, 48), stroke: fig-stroke)
-  line((38, 20), (52, 24), (52, 30), (38, 26), close: true, stroke: fig-stroke, fill: none)
-  dsh((30, 50), (38, 26))
-  cetz.draw.circle((44, 16), radius: 3, stroke: fig-stroke)
-  arw((44, 16), (52, 8))
-  lab((24, 56), [neutron source], size: 6pt)
-  lab((26, 12), [$theta$], size: 6pt)
-  lab((38, 34), [crystal], size: 6pt)
+  let P(x, y) = (x, 620 - y)
+  let t(x, y, s, ..a) = content(P(x, y), text(size: fig-font-size, ..a)[#s])
+  let gray = rgb("#D4D4D4")
+  // 灰色弯箭头
+  bezier(P(805, 312), P(920, 262), P(850, 312), P(890, 290), stroke: (paint: gray, thickness: 5pt), mark: (end: ">", fill: gray, stroke: gray))
+  bezier(P(285, 475), P(1055, 510), P(420, 600), P(800, 590), stroke: (paint: gray, thickness: 6pt), mark: (end: ">", fill: gray, stroke: gray))
+  // 源
+  line(P(14, 322), P(70, 340), stroke: fig-stroke * 2)
+  line(P(70, 288), P(105, 273), P(125, 285), P(122, 322), P(98, 338), P(70, 322), close: true, stroke: fig-stroke, fill: white)
+  line(P(70, 288), P(98, 303), P(122, 285), stroke: fig-stroke)
+  line(P(98, 303), P(98, 338), stroke: fig-stroke)
+  line(P(40, 268), P(124, 283), stroke: fig-thin-stroke)
+  // 束
+  for d in (-3, 3) {
+    line(P(125, 305 + d), P(265, 362 + d), stroke: (paint: fig-ink, dash: "dashed", thickness: 0.5pt))
+    line(P(268, 362 + d), P(625, 190 + d), stroke: (paint: fig-ink, dash: "dashed", thickness: 0.5pt))
+  }
+  // 晶体
+  line(P(200, 383), P(270, 357), P(335, 350), P(265, 378), close: true, stroke: fig-stroke, fill: white)
+  line(P(200, 383), P(265, 378), P(335, 350), P(335, 372), P(265, 405), P(200, 410), close: true, stroke: fig-stroke, fill: white)
+  line(P(265, 378), P(265, 405), stroke: fig-stroke)
+  line(P(228, 412), P(255, 395), stroke: fig-stroke * 1.8)
+  circle(P(228, 412), radius: 7, stroke: fig-stroke)
+  line(P(255, 400), P(262, 462), stroke: fig-stroke)
+  line(P(270, 400), P(272, 462), stroke: fig-stroke)
+  // 刻度弧
+  let arcpts(r, n) = range(n + 1).map(i => {
+    let a = (55 + 70 * i / n) * 1deg
+    P(270 + r * calc.cos(a), 360 + r * calc.sin(a))
+  })
+  line(..arcpts(112, 14), stroke: fig-stroke)
+  line(..arcpts(88, 14), stroke: fig-stroke)
+  line(P(214, 453), P(231, 465), stroke: fig-stroke)
+  line(P(326, 453), P(309, 465), stroke: fig-stroke)
+  for i in range(1, 6) {
+    let a = (60 + 10 * i) * 1deg
+    line(P(270 + 88 * calc.cos(a), 360 + 88 * calc.sin(a)), P(270 + 96 * calc.cos(a), 360 + 96 * calc.sin(a)), stroke: fig-thin-stroke)
+  }
+  t(200, 360, [$theta$])
+  line(P(222, 352), P(222, 372), stroke: fig-thin-stroke, mark: (start: ">", end: ">", fill: fig-ink))
+  t(425, 382, [crystal])
+  line(P(335, 374), P(385, 382), stroke: fig-thin-stroke, mark: (start: ">", fill: fig-ink))
   // 探测器
-  line((102, 58), (112, 84), (120, 80), (110, 54), close: true, stroke: fig-stroke, fill: none)
-  dsh((52, 28), (104, 62))
-  lab((94, 90), [neutron detector], size: 6pt)
-  rect((122, 34), (152, 48), stroke: fig-stroke, fill: none)
-  for i in range(4) { cetz.draw.circle((127 + i * 7, 41), radius: 1.8, stroke: fig-thin-stroke) }
-  lab((128, 30), [counter], size: 6pt)
-  // 右：计数曲线
-  arw((164, 14), (196, 14)); arw((164, 14), (164, 88))
-  for (yy, s) in ((76, [5000]), (60, [4000]), (44, [3000]), (30, [2000]), (18, [1000])) {
-    line((164, yy), (166, yy), stroke: fig-thin-stroke)
-    lab((180, yy), s, size: 5pt)
+  line(P(590, 112), P(645, 88), P(710, 190), P(660, 232), P(625, 220), close: true, stroke: fig-stroke, fill: white)
+  line(P(600, 118), P(640, 100), P(695, 190), P(662, 218), stroke: fig-thin-stroke)
+  t(515, 48, [neutron])
+  t(515, 102, [detector])
+  line(P(568, 102), P(592, 105), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink))
+  // 计数器
+  rect(P(668, 285), P(795, 337), stroke: fig-stroke, fill: white)
+  for x in (700, 727, 753, 779) { circle(P(x, 311), radius: 8, stroke: fig-thin-stroke) }
+  line(P(668, 232), P(700, 252), P(715, 275), stroke: fig-thin-stroke)
+  t(675, 372, [counter])
+  line(P(715, 360), P(745, 340), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink))
+  // 曲线图
+  let gx = 1010
+  for (yy, s) in ((20, [5000]), (105, [4000]), (190, [3000]), (275, [2000]), (360, [1000])) {
+    line(P(gx, yy), P(1185, yy), stroke: fig-thin-stroke)
+    t(gx - 25, yy, s)
   }
-  for (xx, s) in ((170, [9°]), (180, [10°]), (192, [11°])) {
-    line((xx, 14), (xx, 12), stroke: fig-thin-stroke)
-    lab((xx, 9), s, size: 5pt)
-  }
-  lab((180, 3), [Glancing Angle $theta$], size: 5pt)
-  cetz.draw.line(..smooth-path(((168, 16), (174, 17), (177, 20), (179, 40), (180, 76), (181, 40), (183, 20), (188, 16))), stroke: fig-stroke)
-  lab((181, 84), [$10.01°$], size: 5pt)
+  line(P(gx, 440), P(gx, 20), stroke: fig-stroke)
+  line(P(985, 440), P(1200, 440), stroke: fig-stroke)
+  line(P(1100, 440), P(1100, 20), stroke: fig-thin-stroke)
+  line(P(1170, 440), P(1170, 20), stroke: fig-thin-stroke)
+  line(P(1032, 440), P(1032, 446), stroke: fig-thin-stroke)
+  t(1032, 452, [9°]); t(1100, 452, [10°]); t(1170, 452, [11°])
+  t(1090, 478, [Glancing Angle $theta$])
+  content(P(942, 230), angle: 90deg, text(size: fig-font-size)[Neutrons / 20 Seconds])
+  line(..((1010, 438), (1060, 436), (1085, 428), (1092, 385), (1096, 250), (1099, 40), (1100, 25), (1102, 40), (1105, 250), (1110, 385), (1118, 428), (1140, 436), (1195, 438)).map(p => P(..p)), stroke: fig-stroke * 1.4)
 })

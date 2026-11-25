@@ -56,9 +56,9 @@ Of course, the individual displacements need not be at right angles; they can ha
 // 图来源：CeTZ 重绘 p.84
 #fig("6-3", fig-6-3())[The displacement $arrow(bold(r))$ from point $A$ to point $B$ can be added to the displacement $arrow(bold(s))$ from point $B$ to point $C$ by the use of scale drawings. The resulting displacement is the same as a single displacement $arrow(bold(t))$ from $A$ to $C$: $arrow(bold(r)) + arrow(bold(s)) = arrow(bold(t))$.]
 
-// FIG 6-4: 线条图（矢量三角形）、印刷页 p.84、图题全文：6-4 Displacements need not be at right angles to be added vectorially. Here $arrow(bold(p)) + arrow(bold(q)) = arrow(bold(r))$ also. 图中标注 x、y、0、A、B、C、$arrow(bold(d))_1$、$arrow(bold(d))_2$、$arrow(bold(p))$、$arrow(bold(q))$、$arrow(bold(r))$。
+// FIG 6-4: 线条图（矢量三角形）、印刷页 p.84、图题全文：6-4 Displacements need not be at right angles to be added vectorially. Here $arrow(bold(p)) + arrow(bold(q)) = arrow(bold(t))$ also. 图中标注 x、y、0、A、B、C、$arrow(bold(d))_1$、$arrow(bold(d))_2$、$arrow(bold(p))$、$arrow(bold(q))$、$arrow(bold(t))$。
 // 图来源：CeTZ 重绘 p.84
-#fig("6-4", fig-6-4())[Displacements need not be at right angles to be added vectorially. Here $arrow(bold(p)) + arrow(bold(q)) = arrow(bold(r))$ also.]
+#fig("6-4", fig-6-4())[Displacements need not be at right angles to be added vectorially. Here $arrow(bold(p)) + arrow(bold(q)) = arrow(bold(t))$ also.]
 
 The usefulness of the displacement vector is not limited to straight-line trips. Since it gives only a description of the change in position between a starting point and an ending point, the displacement vector connecting two points does not depend on the actual path traversed in going from one point to the other. We saw that this was the case in Fig. 6-3 and 6-4, and it is shown more generally in Fig. 6-5.
 

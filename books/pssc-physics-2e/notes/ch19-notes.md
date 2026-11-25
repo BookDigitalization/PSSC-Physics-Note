@@ -167,3 +167,75 @@
 
 - **未发现明显截断或遗漏**：p.328 断点句完整续完（ViewImage 抽查 `p0328.png`）、章末 FOR HOME 34 题 + FURTHER READING 5 条书目齐全、单章编译无错误无警告、19 页。
 - 需留意（非错误，照录）：short-problem 的节号引用只到 19-9，而本批新增节到 19-11（19-10 / 19-11 无 short problem）；题文节号与原书一致，未改。若后续核对发现正文缺漏，只在报告中列为疑点，不自行补写正文。
+
+## 终校记录（Part III，2026-11-24，待主会话登记）
+
+> 只核对、不修订源码。扫描图用 `build/agents/ProofIII-ch19/scan/p0318.png … p0334.png`（200 dpi 全页，17 页全部逐页 ViewImage 看图）；疑点用既有局部放大图或本次新增的 `zoom6.py` / `zoom7.py` 渲染图（400–600 dpi）。页码取自源码 `/* p.N */` 标记，未估算。
+
+### 1. 实际逐页看图清单（17/17 页）
+
+| 印刷页 | 图片 | 结论 |
+|---|---|---|
+| p.318 | scan/p0318.png + z318-para1.png | **发现差异 D1**（首段漏句）；其余（装饰大字、第 2/3 段、Fig. 19-1 图题）一致 |
+| p.319 | scan/p0319.png + z319-cause.png | 一致；图号 `9-2`、节标题 `-1` 为已登记照录 |
+| p.320 | scan/p0320.png + z320-fig3-mid.png | 正文一致；**插图差异 D4**（Fig. 19-3 中幅球位） |
+| p.321 | scan/p0321.png + z321-no/no2.png + z321-fig4cap/fig4-full.png | 正文一致；图号经 500 dpi 确认实印 `19-4`（前有细竖痕，非 `9-4`）；**插图差异 D5**（Fig. 19-4 箭头与虚线球） |
+| p.322 | scan/p0322.png | 一致（19-5a/b/c 图题、½ mile、断点 `and/* p.322 */`） |
+| p.323 | scan/p0323.png + z323-fig6cap.png | **发现差异 D2**（Fig. 19-6 图题首词）；其余一致 |
+| p.324 | scan/p0324.png + z324-table1.png | 一致；TABLE 1 末列 6 值、第 7 行空白经 500 dpi 确认，源码正确（低分辨率下曾疑第 7 行有 2.4，系行对齐错觉，排除） |
+| p.325 | scan/p0325.png | 一致（TABLE 2 第 5 行 change 列确为空白） |
+| p.326 | scan/p0326.png | 一致（`m as FΔt/Δv`、`same inertial mass` 等已登记照录项复核无误） |
+| p.327 | scan/p0327.png | 正文一致；节标题 `9-6` 已登记照录；**插图差异 D6**（Fig. 19-10 烧瓶形状） |
+| p.328 | scan/p0328.png + z328-footnote.png | 一致（断点续句、`m/m_s = a_s/a`、脚注 `*` 全文、19-7 节标题） |
+| p.329 | scan/p0329.png | 正文一致；节标题印作 `9-8`（新实例，同型照录，见 §3）；Fig. 19-11 照片标注 F₁ 向左、F₂ 向右与源码注释一致 |
+| p.330 | scan/p0330.png | 一致（Fig. 19-12/13/14 图题与矢量布局、右栏正文） |
+| p.331 | scan/p0331.png | 一致（矢量式两行、Fig. 19-15 标注）；节标题印作 `9-10` / `9-11`（新实例，同型照录） |
+| p.332 | scan/p0332.png | 一致（FOR HOME 栏、题 1–13 内容与星标、Fig. 19-16 轴刻度与图题） |
+| p.333 | scan/p0333.png | 一致（题 14–29 题序与星标、Fig. 19-17 图注无编号前缀已登记、Fig. 19-18） |
+| p.334 | scan/p0334.png | 一致（题 29 续–34、Fig. 19-19 图题、FURTHER READING 5 条）；**插图差异 D7**（Fig. 19-19 船头方向） |
+| p.680–682 | answers/p0680…p0682.png + z682-ans27-31.png | Answers ch19 区块在 p.682：题号与星标完全对应；**发现差异 D3**（答案 27/31 的 F 矢量记号） |
+
+### 2. 差异清单
+
+#### 确定录入订正（文字）
+
+| # | 印刷页 | 源码位置 | 当前内容 → 扫描正确内容 | 分类 | 证据文件 |
+|---|---|---|---|---|---|
+| D1 | p.318 | `chapters/ch19.typ:20`（首段 `...regular progression.` 之后） | 漏录整句 `What makes each of them go?`（位于 `What makes anything move?` 之前） | 录入订正 | `ProofIII-ch19/z318-para1.png`（400 dpi，字迹清晰） |
+| D2 | p.323 | `chapters/ch19.typ:97`（Fig. 19-6 图题） | `(a) Unstretched spring loop...` → `(a) Unextended spring loop...` | 录入订正 | `ProofIII-ch19/z323-fig6cap.png`（既有放大图复核） |
+| D3 | p.682 | `back-matter/answers.typ:410,412`（ch19 答案 27、31） | `$F = 3.7$ newtons...` / `$F = 200$ newtons...` → F 原书带矢量箭头（`F⃗ = 3.7 newtons, to the right along the dotted line.` / `F⃗ = 200 newtons, in the direction opposite to that of your push.`）；答案 26 的 `a` 为普通斜体、不带箭头 | 录入订正（记号写法按全书矢量口径统一，见 TERMINOLOGY 待定表） | `ProofIII-ch19/z682-ans27-31.png`（600 dpi） |
+
+#### 确定录入订正（插图内容，按扫描恢复）
+
+| # | 印刷页 | 源码位置 | 当前内容 → 扫描正确内容 | 分类 | 证据文件 |
+|---|---|---|---|---|---|
+| D4 | p.320 | `figures/ch19-figures.typ` `fig-19-3()` 中幅 | 小球画在斜面顶端 `(69,29)` → 原书小球在斜面底端（左下），箭头自球沿斜面向上 | 录入订正 | `ProofIII-ch19/z320-fig3-mid.png`（400 dpi） |
+| D5 | p.321 | `figures/ch19-figures.typ` `fig-19-4()` 三幅 | 仅水平段有虚线箭头、小球全实线 → 原书三幅的斜面段均有虚线运动箭头（下坡段向下、上坡段向上，带头端），且 top/middle 幅的 final position 小球为虚线圆；另有初始高度虚线参考线 | 录入订正 | `ProofIII-ch19/z321-fig4-full.png`（400 dpi） |
+| D6 | p.327 | `figures/ch19-figures.typ` `fig-19-10()` | 烧瓶画成锥形瓶（Erlenmeyer）→ 原书为圆底（球形）烧瓶 + 圆柱颈；瓶内斜置试管与 `disc on Dry Ice bearing` 标注两者一致 | 录入订正 | `ProofIII-ch19/scan/p0327.png`（200 dpi 已可辨） |
+| D7 | p.334 | `figures/ch19-figures.typ` `fig-19-19()` | 船尖头朝右、两绳系于船尖 → 原书船尖端/阴影端在左侧，两绳系于船右端；`F₁ = 400 Newtons`、`F₂ = 320 Newtons`、60°/30° 夹角与 canal 标注一致 | 录入订正 | `ProofIII-ch19/scan/p0334.png`（200 dpi 已可辨） |
+
+#### 存疑照录（原书如此，源码不动）
+
+| # | 印刷页 | 现象 | 处理 |
+|---|---|---|---|
+| S1 | p.329 / p.331 | 节标题栏内印作 `9-8` / `9-10` / `9-11`（首位 `1` 缺失，页眉均作 19-N） | 与已登记的 p.319 `9-2`/`-1`、p.327 `9-6` 同型；数字版节号自动生成 19-N，建议主会话把 REVISIONS 该行扩为「p.319 / p.327 / p.329 / p.331」 |
+| S2 | p.321 | Fig. 19-4 图注编号 `19-4` 前有细竖痕（500 dpi 下 `1` 完整在） | 非编号缺字，与 p.279/p.281 细竖线型一致；源码取 19-4 不变，无需登记新差异 |
+
+### 3. 逐项核对结论（无差异项）
+
+- **正文逐字**：p.318–334 全部段落与扫描一致（含 Galileo 两段引文及 `. . .` 省略号写法、`under influence of`、`m as FΔt/Δv` 等已登记照录项复核无误）。
+- **公式**：`Δv = (14 cm/sec²)Δt, to the right,`、`Δv = (28 cm/sec²)Δt`、`FΔt = mΔv.`、`m = F/a`、`m/m_s = a_s/a`、`F = mΔv/Δt or F = ma`、矢量式 `F⃗Δt = mΔv⃗ / F⃗ = mΔv⃗/Δt = m⃗a⃗` 均一致。
+- **数据表**：TABLE 1（7 行，含表头、斜体表注全文）与 TABLE 2（5 行）逐格一致；TABLE 1 末列 6 值、第 7 行空白，TABLE 2 末列 4 值、第 5 行空白。
+- **节标题**：19-1 … 19-11 名称与层级一致；章标题按目录 Title Case 口径不变。
+- **页界标记**：13 处 `/* p.N */`（p.318→334 全部跨页点）位置逐一核对正确；跨页断词仅 `one/* p.334 */ rope` 一处，处理正确；`/* p.333 */` 落在题 14 前正确。
+- **图号/图题/正文引用**：19-1…19-19（含 19-5a/b/c）图题逐字一致；正文引用形如 `(Fig. 19-6 a)`、`[Fig. 19-6(b)]` 混用为已登记照录；Fig. 19-17 图注无编号前缀为已登记照录；无 todofig 占位（插图阶段已完成，与旧笔记的「21 处 todofig」过时状态不同）。
+- **FOR HOME, DESK, AND LAB**：34 题题号连续、题文逐字一致；星标（\*）题号为 1,2,4,6,7,8,12,13,16,17,18,19,25,26,27,31 共 16 处，与源码 `#short-problem` 完全对应；普通题无答案，未编造。
+- **Answers 对应**（p.682 `part III, chapter 19`）：16 条答案题号与正文星标一一对应；答案文字除 D3 矢量记号外逐条一致（`v = 20.9 cm/flash`、`(a) 3.0. (b) 3.0.`、`a = 1.5 m/sec²` 等）。
+- **FURTHER READING**：导语 + COHEN / GALILEO GALILEI / GAMOW / KOESTLER / MURCHIE 5 条逐字一致（书名斜体、出版信息、`(Chapter 10)` 等）。
+- **脚注**：p.328 `*` 脚注全文一致。
+
+### 4. 未决项
+
+- D1–D7 待主会话登记 REVISIONS 并合入（本批只核对，未改任何源码）。
+- D3 的矢量记号具体写法（`arrow(bold(F))` 或 `arrow(F)`）依赖 TERMINOLOGY 待定的全书矢量口径，登记时一并定。
+- S1 建议并入 REVISIONS 已有 p.319/p.327 同型条目，不新增处理方式。

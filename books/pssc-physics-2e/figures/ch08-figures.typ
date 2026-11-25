@@ -1,6 +1,11 @@
 // Ch.8 插图（Fig. 8-4/8-5/8-7/8-8/8-15/8-16/8-18/8-21b）——线条图／坐标图／示意图，CeTZ 矢量重绘。
 // 抽象坐标 x∈[0,w]、y∈[0,h]，y 向上；图中数字与字母一律为真文字。
 // 出处扫描页：p.131、p.135、p.140、p.148、p.149、p.152、p.156（200 dpi 整页图逐项核对）。
+// 2026-11-24 重裁来源（200 dpi 全页像素；网格见 build/agents/ch08-fix-grid）：
+// fig8-1b.png p.126 (245,800,885,1235); fig8-3.png p.129 (1010,180,1650,1330).
+// fig8-11.png p.145 (250,1500,895,2185); fig8-6.png p.133 (240,180,1595,2090).
+// fig8-17.png p.150 (240,195,1620,1030); fig8-19.png p.154 (350,110,1680,710).
+// 8-6/17/19 仅清除图组内部的原图题／图外页眉，保留照片和原图内文字。
 #import "/common/series.typ": fig-canvas, fig-ink, fig-stroke, fig-thin-stroke, fig-font-size
 #let rot = rotate
 #let shade = rgb("#E8E8E8")
@@ -57,7 +62,7 @@
   line((16, 8), (96, 8), stroke: fig-stroke, mark: (end: ">"))
 
   // 网格（原图为浅灰方格纸）
-  for v in (20, 40, 60, 80, 100) {
+  for v in (0, 20, 40, 60, 80, 100) {
     let yy = 8 + v * 0.46
     line((16, yy), (94, yy), stroke: fig-thin-stroke)
     content((13, yy), text(size: fig-font-size)[#v])
@@ -67,74 +72,92 @@
     line((xx, 8), (xx, 53), stroke: fig-thin-stroke)
     content((xx, 4.5), text(size: fig-font-size)[#t])
   }
+  content((16, 4.5), text(size: fig-font-size)[0])
   content((3.5, 31), rot(90deg, text(size: fig-font-size)[Activity (per cent)]))
   content((56, 1), text(size: fig-font-size)[Time (days)])
 
   // 指数衰减曲线（每 138 天减半）
-  line(
-    (16, 54), (23, 46), (30, 39), (37, 33), (44, 27), (51, 22),
-    (58, 18), (65, 14.5), (72, 11.5), (79, 9.2), (86, 7.4),
-    (93, 6),
-    stroke: fig-stroke,
-  )
+  line(..range(0, 701, step: 5).map(t => (
+    16 + t * 0.111,
+    8 + 46 * calc.pow(2, -t / 138),
+  )), stroke: fig-stroke)
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 8-7 (p.135) Dalton 元素符号表：圆形刻纹符号编号 1–37，按组排列。
 // 组名 Sample / Binary / Ternary / Quaternary / Quinquenary & Senary / Septenary。
-// 说明：原图为雕版刻纹符号，逐笔描摹不可行；以可区分的简化图案代替刻纹，
-//       编号与组名为真文字，符号本体与分组位置按扫描核对。
+// 每个元素与化合物的符号和组合均逐项依 p.135 扫描，不循环替代。
 // ---------------------------------------------------------------------------
-#let fig-8-7() = fig-canvas(100, 118, {
+#let fig-8-7() = fig-canvas(100, 180, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-
-  // 单个符号：圆环 + 刻纹（kind 决定内部图案）
-  let sym = (cx, cy, kind) => {
-    circle((cx, cy), radius: 2.3, stroke: fig-stroke, fill: none)
-    if kind == 2 {
-      circle((cx, cy), radius: 2.2, stroke: none, fill: fig-ink)
-    } else if kind == 1 {
-      circle((cx, cy), radius: 0.55, stroke: none, fill: fig-ink)
-    } else if kind == 3 {
-      line((cx - 2.1, cy), (cx + 2.1, cy), stroke: fig-stroke)
-    } else if kind == 4 {
-      line((cx, cy - 2.1), (cx, cy + 2.1), stroke: fig-stroke)
-    } else if kind == 5 {
-      line((cx - 1.6, cy - 1.6), (cx + 1.6, cy + 1.6), stroke: fig-stroke)
-      line((cx - 1.6, cy + 1.6), (cx + 1.6, cy - 1.6), stroke: fig-stroke)
-    } else if kind == 6 {
-      circle((cx - 0.9, cy), radius: 0.5, stroke: none, fill: fig-ink)
-      circle((cx + 0.9, cy), radius: 0.5, stroke: none, fill: fig-ink)
-    } else if kind == 7 {
-      circle((cx, cy), radius: 1.1, stroke: fig-thin-stroke, fill: none)
+  let sym = (x, y, k) => {
+    circle((x,y), radius: 2.4, stroke: fig-stroke, fill: if k == 3 { fig-ink } else { white })
+    if k == 1 { circle((x,y), radius: .55, fill: fig-ink, stroke: none) }
+    if k == 8 { circle((x,y), radius: .8, stroke: fig-thin-stroke) }
+    if k == 2 or k == 9 or k == 10 {
+      let offsets = if k == 2 { (0,) } else if k == 9 { (-.8,.8) } else { (-1.2,0,1.2) }
+      for dx in offsets { line((x+dx, y - 2), (x+dx, y + 2), stroke: fig-stroke) }
+    }
+    if k == 5 {
+      for a in (90deg,210deg,330deg) { line((x,y),(x+2.2*calc.cos(a),y+2.2*calc.sin(a)),stroke:fig-stroke) }
+    }
+    if k == 6 {
+      line((x - 2.2, y), (x + 2.2, y), stroke: fig-stroke)
+      line((x, y - 2.2), (x, y + 2.2), stroke: fig-stroke)
+    }
+    if k in (7,11,12,20) {
+      let n = if k == 11 { 4 } else if k == 20 { 10 } else { 8 }
+      if k != 7 { circle((x,y),radius:2.3,fill:fig-ink,stroke:none) }
+      line(..range(n*4).map(i => {
+        let a = i*360deg/(n*4)
+        let r = if calc.rem(i,4) < 2 { if k == 7 { 1.2 } else { 1.9 } } else { if k == 7 { .9 } else { 1.4 } }
+        (x+r*calc.cos(a),y+r*calc.sin(a))
+      }),close:true,fill:if k == 7 { fig-ink } else { white },stroke:none)
+    }
+    if k >= 13 and k <= 19 {
+      content((x,y),text(size:6pt)[#(("I","Z","C","L","S","P","G").at(k - 13))])
     }
   }
-
-  let rows = (
-    (label: [Sample], nums: (1, 2, 3, 4, 5, 6, 7, 8, 9, 10)),
-    (label: [], nums: (11, 12, 13, 14, 15, 16, 17, 18, 19, 20)),
-    (label: [Binary], nums: (21, 22, 23, 24, 25)),
-    (label: [Ternary], nums: (26, 27, 28, 29)),
-    (label: [Quaternary], nums: (30, 31, 32, 33)),
-    (label: [Quinquenary & Senary], nums: (34, 35)),
-    (label: [Septenary], nums: (36, 37)),
+  content((50,176),text(size:fig-font-size,style:"italic")[Sample])
+  for (row, nums) in ((1,2,3,4,5,6,7,8),(9,10,11,12,13,14,15,16),(17,18,19,20)).enumerate() {
+    for (i,n) in nums.enumerate() {
+      let x = 50 + (i - (nums.len()-1)/2)*12
+      let y = 165-row*14
+      sym(x,y,n)
+      content((x,y+5),text(size:6pt)[#n])
+    }
+  }
+  let groups = (
+    (label:[Binary], y:116, items:(
+      (21,((0,0,1),(4.8,0,4))), (22,((0,0,1),(4.8,0,2))),
+      (23,((0,0,2),(4.8,0,4))), (24,((0,0,1),(4.8,0,3))),
+      (25,((0,0,4),(4.8,0,3))))),
+    (label:[Ternary], y:94, items:(
+      (26,((-4.8,0,2),(0,0,4),(4.8,0,2))),
+      (27,((-4.8,0,4),(0,0,2),(4.8,0,4))),
+      (28,((-4.8,0,4),(0,0,3),(4.8,0,4))),
+      (29,((-4.8,0,1),(0,0,3),(4.8,0,1))))),
+    (label:[Quaternary], y:70, items:(
+      (30,((0,0,2),(0,4.8,4),(-4.2,-2.4,4),(4.2,-2.4,4))),
+      (31,((0,0,6),(0,4.8,4),(-4.2,-2.4,4),(4.2,-2.4,4))),
+      (32,((0,0,6),(0,4.8,1),(-4.2,-2.4,1),(4.2,-2.4,1))),
+      (33,((0,0,1),(0,4.8,3),(-4.2,-2.4,3),(4.2,-2.4,3))))),
+    (label:[Quinquenary & Senary], y:43, items:(
+      (34,((-4.8,0,2),(0,4.8,4),(0,-4.8,4),(4.8,0,2),(9.6,0,4))),
+      (35,((-4.8,2.4,1),(0,2.4,3),(4.8,2.4,1),(-4.8,-2.4,4),(0,-2.4,3),(4.8,-2.4,4))))),
+    (label:[Septenary], y:13, items:(
+      (36,((0,0,4),(0,5.5,2),(-4.8,2.7,1),(4.8,2.7,1),(-4.8,-2.7,4),(4.8,-2.7,4),(0,-5.5,2))),
+      (37,((0,0,3),(0,5.5,1),(-4.8,2.7,3),(4.8,2.7,3),(-4.8,-2.7,4),(4.8,-2.7,4),(0,-5.5,3))))),
   )
-
-  let y = 104
-  for row in rows {
-    if row.label != [] {
-      content((50, y + 5), text(size: fig-font-size, style: "italic")[#row.label])
+  for g in groups {
+    content((50,g.y+13),text(size:fig-font-size,style:"italic")[#g.label])
+    for (i,item) in g.items.enumerate() {
+      let x = (i+.5)*100/g.items.len()
+      let (n,atoms) = item
+      content((x,g.y+8),text(size:6pt)[#n])
+      for (dx,dy,k) in atoms { sym(x+dx,g.y+dy,k) }
     }
-    let n = row.nums.len()
-    let step = if n >= 8 { 9.5 } else { 13 }
-    let x0 = 50 - (n - 1) * step / 2
-    for (i, num) in row.nums.enumerate() {
-      let cx = x0 + i * step
-      sym(cx, y, calc.rem(num, 8))
-      content((cx, y + 3.6), text(size: 7pt)[#num])
-    }
-    y = y - 15
   }
 })
 
@@ -191,94 +214,89 @@
 })
 
 // ---------------------------------------------------------------------------
-// Fig. 8-15 (p.148) Haüy 晶体结构阶梯图：同种小菱块堆叠成阶梯状晶体，
-// 左端标 E，顶部虚线外推标 c'、b'、d'、c''。简化为等轴测小平行四边形的堆垛。
-// ---------------------------------------------------------------------------
-#let fig-8-15() = fig-canvas(100, 96, {
+// Fig. 8-15 (p.148): two blocks across for every one-block rise.
+#let fig-8-15() = fig-canvas(100, 140, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-
-  let block = (cx, cy) => {
-    line(
-      (cx, cy + 2.6), (cx + 4.4, cy + 1.3), (cx + 4.4, cy - 1.3),
-      (cx, cy - 2.6), (cx - 4.4, cy - 1.3), (cx - 4.4, cy + 1.3),
-      close: true, stroke: fig-thin-stroke, fill: none,
-    )
-    line((cx - 4.4, cy + 1.3), (cx, cy + 4), (cx + 4.4, cy + 1.3), stroke: fig-thin-stroke)
-    line((cx, cy + 4), (cx, cy + 2.6), stroke: fig-thin-stroke)
-  }
-  // 阶梯堆垛（每行递减，形成斜晶面）
-  for row in range(9) {
-    let y = 12 + row * 7
-    let cols = 9 - row
-    for col in range(cols) {
-      let x = 16 + col * 8.6 + (9 - cols) * 4.3
-      block(x, y)
+  let p = (x,y,z) => (50 + 2.5*x - 2.5*y, 5 + 1.2*x + 1.2*y + 8*z)
+  for z in range(8) {
+    let n = 16-2*z
+    for i in range(n) {
+      line(p(i,n,z),p(i+1,n,z),p(i+1,n,z+1),p(i,n,z+1),close:true,stroke:fig-thin-stroke)
+      line(p(n,i,z),p(n,i+1,z),p(n,i+1,z+1),p(n,i,z+1),close:true,stroke:fig-thin-stroke)
+      for j in range(2) {
+        line(p(i, n - j, z+1),p(i+1, n - j, z+1),p(i+1, n - j - 1, z+1),p(i, n - j - 1, z+1),close:true,stroke:fig-thin-stroke)
+        line(p(n - j, i, z+1),p(n - j, i+1, z+1),p(n - j - 1, i+1, z+1),p(n - j - 1, i, z+1),close:true,stroke:fig-thin-stroke)
+      }
     }
   }
-  // 顶部虚线外推与字母
-  line((74, 78), (86, 88), stroke: dashy)
-  line((65, 71), (78, 82), stroke: dashy)
-  content((87, 90), text(size: fig-font-size)[$c''$])
-  content((79, 84), text(size: fig-font-size)[$b'$])
-  content((70, 79), text(size: fig-font-size)[$d'$])
-  content((62, 74), text(size: fig-font-size)[$c'$])
-  content((8, 34), text(size: fig-font-size)[E])
+  line(p(0,16,1),(50,136),stroke:dashy)
+  line(p(0,2,8),(50,136),stroke:dashy)
+  for (pos,lbl) in ((p(0,16,1),[E]),(p(0,6,6),[$f$]),(p(0,4,7),[$d'$]),(p(0,2,8),[$h$])) {
+    content((pos.at(0)-3,pos.at(1)+2),text(size:fig-font-size)[#lbl])
+  }
+  content((50,138),text(size:fig-font-size)[$s$])
+  content((50,76),text(size:fig-font-size)[$s'$])
 })
 
-// ---------------------------------------------------------------------------
-// Fig. 8-16 (p.149) 二维六角"晶体"：(a) 六角砖拼成有大晶面的整块，标向量 A、B
-// 与边界 1–5；(b) 不同形状单元但位移向量相同则边界夹角相同。
-// ---------------------------------------------------------------------------
-#let fig-8-16() = fig-canvas(100, 62, {
+// Fig. 8-16 (p.149): A=(8,-4), B=(0,8); all five edges follow
+// the scanned integer combinations, in both panels.
+#let fig-8-16() = fig-canvas(190, 100, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-
-  let hex = (cx, cy, r) => {
-    line(
-      ..range(6).map(i => {
-        let a = i * 60 * 1deg
-        (cx + r * calc.cos(a), cy + r * calc.sin(a))
-      }),
-      close: true, stroke: fig-thin-stroke, fill: none,
-    )
+  let draw-vector = (a,b,lbl,pos) => {
+    line(a,b,stroke:fig-stroke,mark:(end:">"))
+    content(pos,text(size:fig-font-size)[#lbl])
   }
-
-  // (a) 左：六角砖整块（3-4-5-4-3 排列）
-  let rows = ((3, 0), (4, 1), (5, 0), (4, 1), (3, 0))
-  let ry = 0
-  for (cnt, off) in rows {
-    for i in range(cnt) {
-      let cx = 8 + i * 7.8 + off * 3.9 + (5 - cnt) * 3.9
-      hex(cx, 12 + ry * 6.7, 4.2)
+  for (off,fish) in ((25,false),(120,true)) {
+    let p = (x,y) => (off+x,y+10)
+    for i in range(8) {
+      for j in range(12) {
+        let x = i*8
+        let y = j*8-i*4
+        if y >= 16-x/2 and y >= x/2 and y <= 64 and x <= 56 and x >= (y - 16)/1.5 {
+          if not fish {
+            line(..((5.333,0),(2.667,4),(-2.667,4),(-5.333,0),(-2.667,-4),(2.667,-4)).map(v=>p(x+v.at(0),y+v.at(1))),close:true,stroke:fig-thin-stroke)
+            for dy in (-2,0,2) {
+              line(p(x - 3,y+dy),p(x+3,y+dy+1),stroke:fig-thin-stroke)
+            }
+          } else {
+            // Fish-shaped repeated unit: head right, tail left, dorsal fin above.
+            line(..((-5.3,0),(-3.6,1),(-2.7,4),(-1.5,3),(0,4),(1,2.8),
+              (2.7,4),(3.2,2),(5.3,1),(4.2,0),(5.3,-1),(3.4,-2),
+              (2.7,-4),(1,-2.8),(-.5,-4),(-2.7,-4),(-3,-1.5),(-5.3,-2),(-4.3,0)).map(v=>p(x+v.at(0),y+v.at(1))),close:true,stroke:fig-thin-stroke)
+            circle(p(x+2,y+1),radius:.35,fill:fig-ink,stroke:none)
+          }
+        }
+      }
     }
-    ry = ry + 1
+    line(p(0,16),p(16,8),p(56,28),p(56,64),p(32,64),close:true,stroke:dashy)
+    draw-vector(p(32,36),p(40,32),[$arrow(A)$],p(40,29))
+    draw-vector(p(32,36),p(32,44),[$arrow(B)$],p(35,43))
+    content(p(0,78),text(size:fig-font-size)[#if fish { [(b)] } else { [(a)] }])
+    if not fish {
+      for (x,y,lbl) in ((44,67,[edge 1]),(61,46,[edge 2]),(37,15,[edge 3]),(6,8,[edge 4]),(10,46,[edge 5])) {
+        content(p(x,y),text(size:fig-font-size)[#lbl])
+      }
+      // Top: 2A+B is horizontal.
+      draw-vector(p(28,76),p(44,76),[$2 arrow(A)+arrow(B)$],p(37,72))
+      draw-vector(p(28,76),p(28,84),[$arrow(B)$],p(24,80))
+      line(p(28,84),p(44,76),stroke:dashy,mark:(end:">"))
+      content(p(39,83),text(size:fig-font-size)[$2 arrow(A)$])
+      // Left edge: A+2B.
+      draw-vector(p(-10,42),p(-2,54),[$arrow(A)+2 arrow(B)$],p(-8,57))
+      line(p(-10,42),p(-2,38),p(-2,54),stroke:dashy)
+      content(p(-5,36),text(size:fig-font-size)[$arrow(A)$])
+      content(p(1,48),text(size:fig-font-size)[$2 arrow(B)$])
+      // Lower-right edge: A+B.
+      draw-vector(p(40,5),p(48,9),[$arrow(A)+arrow(B)$],p(42,12))
+      line(p(40,5),p(48,1),p(48,9),stroke:dashy)
+      content(p(44,-2),text(size:fig-font-size)[$arrow(A)$])
+      content(p(51,5),text(size:fig-font-size)[$arrow(B)$])
+      draw-vector(p(0,3),p(8,-1),[$arrow(A)$],p(3,6))
+      draw-vector(p(62,56),p(62,64),[$arrow(B)$],p(66,60))
+    }
   }
-  // 位移向量 A、B
-  line((9, 6), (17, 2), stroke: fig-stroke, mark: (end: ">"))
-  content((6, 2), text(size: fig-font-size)[$A$])
-  line((9, 6), (13, 13), stroke: fig-stroke, mark: (end: ">"))
-  content((6, 13), text(size: fig-font-size)[$B$])
-  // 边界编号
-  content((28, 44), text(size: fig-font-size)[edge 1])
-  content((48, 40), text(size: fig-font-size)[edge 2])
-  content((45, 7), text(size: fig-font-size)[edge 3])
-  content((8, 27), text(size: fig-font-size)[edge 4])
-  content((6, 38), text(size: fig-font-size)[edge 5])
-  content((8, 56), text(size: fig-font-size)[(a)])
-  content((30, 52), text(size: fig-font-size)[$2 A + B$])
-
-  // (b) 右：不同形状单元（示意用圆角方块簇 + 黑点）
-  for (cx, cy) in ((66, 16), (78, 16), (90, 16), (72, 27), (84, 27),
-                   (66, 38), (78, 38), (90, 38), (72, 49), (84, 49)) {
-    rect((cx - 5, cy - 5), (cx + 5, cy + 5), stroke: fig-thin-stroke, fill: none)
-    circle((cx, cy), radius: 0.7, stroke: none, fill: fig-ink)
-  }
-  line((60, 8), (68, 4), stroke: fig-stroke, mark: (end: ">"))
-  content((57, 3), text(size: fig-font-size)[$A$])
-  line((60, 8), (64, 15), stroke: fig-stroke, mark: (end: ">"))
-  content((57, 15), text(size: fig-font-size)[$B$])
-  content((62, 58), text(size: fig-font-size)[(b)])
 })
 
 // ---------------------------------------------------------------------------
@@ -318,46 +336,75 @@
 })
 
 // ---------------------------------------------------------------------------
-// Fig. 8-21b (p.156) 蛋白质分子"骨架"螺旋：C、N、O、R 标注原子，
-// 小空心圆为 H，虚线为螺旋内氢键。简化为重复的 C–N–C=O 单元与侧链 R。
-// ---------------------------------------------------------------------------
-#let fig-8-21b() = fig-canvas(100, 116, {
+// Fig. 8-21b (p.156): explicit, continuous backbone in the scanned projection.
+#let fig-8-21b() = fig-canvas(120, 320, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-
-  let atom = (p, lbl, dark) => {
-    circle(p, radius: 2.6, stroke: fig-stroke, fill: if dark { fig-ink } else { white })
-    content(p, text(size: 6pt, fill: if dark { white } else { fig-ink })[#lbl])
+  let nodes = (
+    (140,70,"N"),(118,130,"C"),(225,230,"C"),(325,184,"N"),
+    (420,255,"C"),(405,340,"C"),(366,312,"N"),(344,397,"C"),
+    (267,480,"C"),(170,447,"N"),(95,528,"C"),(154,615,"C"),
+    (215,560,"N"),(276,650,"C"),(345,730,"C"),(420,675,"N"),
+    (480,756,"C"),(407,846,"C"),(330,810,"N"),(265,893,"C"),
+    (221,986,"C"),(170,947,"N"),(148,1039,"C"),(230,1110,"C"),
+    (333,1050,"N"),(433,1130,"C"),(440,1220,"C"),(454,1175,"N"),
+    (485,1265,"C"),(396,1349,"C"),(289,1318,"N"),(210,1404,"C"),
+  )
+  let p = (x,y) => (x/5,315-y/5)
+  let bond = (a,b) => line(p(a.at(0),a.at(1)),p(b.at(0),b.at(1)),stroke:fig-stroke)
+  for i in range(nodes.len()-1) { bond(nodes.at(i),nodes.at(i+1)) }
+  let branches = (
+    (1,135,217,"O"),(2,215,335,"O"),(4,485,225,"R"),(5,417,447,"O"),
+    (7,317,350,"R"),(8,292,585,"O"),(10,35,505,"R"),(11,157,727,"O"),
+    (13,324,610,"R"),(14,340,845,"O"),(16,540,697,"R"),(17,441,952,"O"),
+    (19,192,872,"R"),(20,242,1090,"O"),(22,103,999,"R"),(23,224,1216,"O"),
+    (25,485,1110,"R"),(26,456,1328,"O"),(28,499,1215,"R"),(29,425,1455,"O"),
+    (31,125,1384,"R"),
+    (1,70,197,""),(3,337,85,"O"),(4,437,294,""),(6,356,234,""),
+    (7,394,418,""),(9,157,370,""),(10,70,575,""),(12,211,486,""),
+    (13,232,680,""),(15,418,596,""),(16,513,775,""),(18,318,738,""),
+    (19,294,929,""),(21,167,874,""),(22,91,1070,""),(24,335,975,""),
+    (25,420,1160,""),(27,449,1097,""),(28,553,1273,""),(30,277,1245,""),
+    (31,197,1446,""),
+  )
+  for (i,x,y,lbl) in branches { bond(nodes.at(i),(x,y)) }
+  for (a,b) in (((135,217),(157,370)),((215,335),(211,486)),((417,447),(418,596)),
+    ((292,585),(318,738)),((157,727),(167,874)),((340,845),(335,975)),
+    ((441,952),(449,1097)),((242,1090),(277,1245))) {
+    line(p(..a),p(..b),stroke:dashy)
   }
-  let small = (p) => circle(p, radius: 1, stroke: fig-stroke, fill: white)
+  let atom = (x,y,lbl) => {
+    let r = if lbl == "" { 1.4 } else { 2.8 }
+    circle(p(x,y),radius:r,stroke:fig-stroke,fill:white)
+    if lbl != "" { content(p(x,y),text(size:6pt)[#lbl]) }
+  }
+  for (x,y,lbl) in nodes { atom(x,y,lbl) }
+  for (i,x,y,lbl) in branches { atom(x,y,lbl) }
+})
 
-  for i in range(5) {
-    let y = 100 - i * 20
-    let sway = if calc.rem(i, 2) == 0 { 0 } else { 6 }
-    let next-sway = if calc.rem(i + 1, 2) == 0 { 0 } else { 6 }
-    let c1 = (34 + sway, y)
-    let n1 = (48 + sway, y - 5)
-    let c2 = (42 + sway, y - 13)
-    let o1 = (56 + sway, y - 12)
-    let r = (24 + sway, y + 2)
-
-    atom(c1, [C], false)
-    atom(n1, [N], true)
-    atom(c2, [C], false)
-    atom(o1, [O], false)
-    atom(r, [R], false)
-
-    line(c1, n1, stroke: fig-stroke)
-    line(n1, c2, stroke: fig-stroke)
-    line(c2, o1, stroke: fig-stroke, mark: (end: ">"))
-    line(c1, r, stroke: fig-stroke)
-    small((c1.at(0) - 3, c1.at(1) + 3))
-    small((n1.at(0) + 3, n1.at(1) - 3))
-
-    // 螺旋内氢键（虚线连到下一单元）
-    if i < 4 {
-      line((o1.at(0), o1.at(1)), (34 + next-sway, y - 16), stroke: dashy)
+// p.153, unnumbered: all 18 carbon atoms, 36 hydrogens, and both oxygens.
+#let stretched-formula-8() = fig-canvas(210, 34, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+  let label = (x,y,s) => content((x,y),text(size:fig-font-size)[#s])
+  for i in range(18) {
+    let x = 12+i*10
+    label(x,17,[C])
+    if i < 17 {
+      line((x+2,17),(x+8,17),stroke:fig-thin-stroke)
+      for y in (5,29) {
+        label(x,y,[H])
+        line((x,if y < 17 { 8 } else { 20 }),(x,if y < 17 { 14 } else { 26 }),stroke:fig-thin-stroke)
+      }
     }
   }
-  content((50, 4), text(size: fig-font-size)[H-bonded helix])
+  label(2,17,[H])
+  line((4,17),(10,17),stroke:fig-thin-stroke)
+  label(194,29,[O])
+  line((184,19),(191,26),stroke:fig-thin-stroke)
+  line((185,18),(192,25),stroke:fig-thin-stroke)
+  label(194,8,[O])
+  line((184,15),(191,10),stroke:fig-thin-stroke)
+  label(207,1,[H])
+  line((197,6),(204,2),stroke:fig-thin-stroke)
 })

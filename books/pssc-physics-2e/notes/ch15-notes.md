@@ -110,3 +110,22 @@ instant later）已记在 // FIG 注释里。
 
 - p.254–267 全章录完，含章末栏目与 FURTHER READING，章内无遗留正文。
 - 剩余工作仅为插图批次替换 18 处 `#todofig`（章 15 目前无 figures/ch15-figures.typ）。
+
+## 9. 内容终校（2026-11-24，ProofCh15Ch16）
+
+### 核对范围与证据
+
+- 逐页看扫描整页 **p.254–267（14/14）**，200 dpi 证据在 `build/agents/ProofCh15Ch16/scans/p0254.png` … `p0267.png`；正文、公式、脚注、节号、图题出处、FOR HOME, DESK, AND LAB 题 1–25、FURTHER READING 均逐项对照。
+- 章节源位置核对为 `books/pssc-physics-2e/chapters/ch15.typ`；已替换插图及源说明核对 `books/pssc-physics-2e/figures/ch15-figures.typ`、`books/pssc-physics-2e/notes/ch15-figures-notes.md`。当前成书定位页（数字版）与原书印刷页不相同，证据页按上述扫描路径记录。
+- 书末 Answers p.681（扫描证据 `build/agents/ProofCh15Ch16/scans/p0681.png`）逐条对照 Chapter 15 源 `books/pssc-physics-2e/back-matter/answers.typ:285–308`：1、3、4、7、8、12 图、16、17、22 的题号／答案及 AN-3 图语义一致；其余普通题无答案，未擅补。
+
+### 确定的扫描—源差异（未改源码）
+
+- **p.257，Fig. 15-4（源 `ch15.typ` 的 `#fig("15-4", fig-15-4())`，`figures/ch15-figures.typ:72–96`）**：原图是单个向右传播的脉冲，正向隆起后接一个平滑的向下 trough，再回到基线；扫描证据 `scans/p0257.png`（图题上方／下方线图）。当前 CeTZ 数字版证据 `build/agents/ProofCh15Ch16/built/b372.png` 的负向 trough 在接入处出现近竖直突跳，且形状不如原图连续平滑，改变波形细节；本轮只登记，未改。
+
+### 插图与题图核对结论
+
+- p.255–266 的照片位图 Fig. 15-1/2/3/5/7/10/11/12/13/17：主体画面序列、传播方向、反射倒置／正立、轻重弹簧关系、图题出处与扫描一致。线图 Fig. 15-8/9 的相位／箭头／A/B/P 语义一致；但 **Fig. 15-6（p.258）、Fig. 15-15（p.265）和 Fig. 15-18（p.266）** 的 CeTZ 脉冲边界出现近竖直接入／脱离（数字版 `built/b375.png`、`b388.png`、`b390.png`），而扫描中的对应脉冲均为平滑曲线；需修正波形函数，非版面问题。本轮未改。
+- 原书图题左缘缺字（p.257 `5-4`、p.259 `-7`、p.263 `-13`、p.265 `i-14`／`5-15`）已在既有 notes/REVISIONS 登记，本轮未重复登记为新问题；数字版采用章节图号体系属已知处理。
+- p.254 章首页装饰小写 `Introduction / to waves` 与正文目录式标题处理为既有口径；p.256 脚注 `*`、p.265 `$1/4$`、题 1 括注重复、题 22 `(Section 5.)` 及题 5 引 Fig. 15-2 的原书疑点均核实为扫描原样，照录。
+- **未完成／限制**：本轮没有修改 `.typ`、位图或公共登记表；Fig. 15-4／15-6／15-15／15-18 的波形差异仅登记待主会话修订。未重新编译或跑测试；数字版页面只用于定位，不作为原书内容依据。

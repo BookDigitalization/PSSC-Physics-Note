@@ -206,3 +206,80 @@
 
 - **未发现明显截断或遗漏**：p.368 断点句完整续完（ViewImage 抽查 `p0368.png`）、p.368 跨栏续句已按源码注释合并、章末 FOR HOME 27 题 + FURTHER READING 7 条书目齐全、单章编译无错误无警告、21 页。
 - 唯一可核实的遗留是 build 产物缺口（`out.pdf` 缺失、无 `c-*.png` 导出核对图），属第七批中断遗留的记录／产物问题，非正文内容问题；已如实列出，不自行补写正文。若后续核对发现正文缺漏，只在报告中列为疑点。
+
+## 终校记录（Part III，2026-11-24，待主会话登记）
+
+> 只核对、不修订源码。本节由终校 agent 追加；所有差异均为「扫描 — 源码」对照结果，先登记、待主会话合入。页码一律取自源码 `/* p.N */` / `// p.N` 标记。
+
+### 1. 实际逐页看过的页
+
+**印刷页 p.358–377 共 20 页，全部用 ViewImage 逐页看过**（200 dpi 整页图 `build/agents/ProofIII-ch21/scan/p0358.png … p0377.png`），另对疑点做了 300–900 dpi 放大（脚本与放大图在 `build/agents/ProofIII-ch21/zoom/`，脚本 `zoom_clip*.py`、`find_answers.py`）：
+
+| 印刷页 | 整页核对 | 追加放大（`ProofIII-ch21/zoom/`） |
+|---|---|---|
+| p.358 | ✔ 正文两段 + Fig. 21-1 图注 | — |
+| p.359 | ✔ 正文 + Fig. 21-2/3a/3b 图注 | p359-fig21-3a、p359-3a-top-900、p359-3a-bottom-900 |
+| p.360 | ✔ 正文 + 节标题 21-1/21-2 + Fig. 21-4/5 图注 | p360-fig21-4（600 dpi） |
+| p.361 | ✔ 正文（两段哥白尼引文）+ 脚注 + Fig. 21-6 图注 | p361-fig21-6-900（铭文） |
+| p.362 | ✔ 正文 + 节 21-4 + Fig. 21-7a/7b 图注 | p362-fig21-7a（600 dpi） |
+| p.363 | ✔ 正文 + 节 21-5 + 脚注 + Fig. 21-8 图注 | — |
+| p.364 | ✔ 正文 + Fig. 21-9 图注 | — |
+| p.365 | ✔ Table 1、Table 2 逐格 + 正文 + 脚注 | — |
+| p.366 | ✔ 定律 I/II/III + 公式 + 节 21-6 + Fig. 21-10/11 图注 | — |
+| p.367 | ✔ 正文 + Fig. 21-12 图注 + Table 3 逐格 | — |
+| p.368 | ✔ 跨页续句 + 正文 + 节 21-7 | — |
+| p.369 | ✔ 正文 + 牛顿引文 + 两处行间公式 + Fig. 21-13 图注 | — |
+| p.370 | ✔ 正文 + 节 21-8 + 五处行间公式 + 脚注 | p370-fig21-14-formulas（600 dpi） |
+| p.371 | ✔ 正文 + 1665–1666 引文 + 两处公式 + Fig. 21-15 | — |
+| p.372 | ✔ 正文 + 节 21-9 + Fig. 21-16 图注 | — |
+| p.373 | ✔ 正文 + 节 21-10 + 两处公式 | — |
+| p.374 | ✔ 正文（G、10⁻⁸ newtons、5½）+ 长脚注 + Fig. 21-17 图注 | — |
+| p.375 | ✔ Fig. 21-18 图注 + 节 21-11 + 两段正文 | p375-fig18-topleft/center/right（600 dpi） |
+| p.376 | ✔ FOR HOME 题 1–16（含 *） | — |
+| p.377 | ✔ 题 16(c) 续–27 + FURTHER READING 7 条 | p377-further-reading-500（500 dpi） |
+
+书末答案：ch21 答案位于**印刷页 p.683**（OCR 文字层定位，`find_answers.py`；仅用于定位），300 dpi 整页看图（`zoom/p683-answers-300.png`）。
+
+### 2. 逐项结论
+
+- **正文逐字**：p.358–377 全部正文（含三处脚注、四段长引文、牛顿 1665–1666 引文的古拼写 `ye orb` / `Mathematicks`）与扫描逐字一致，未发现漏词、错词、断词还原错误。
+- **公式/数字/单位**：`a = (4 pi^2 R)/T^2`、`F = m a = (m 4 pi^2 R)/T^2`、`F = 4 pi^2 K m/R^2`、`F = (4 pi^2 K_s) m/R^2`、`g = F/m = (4 pi^2 K_e)/R_e^2`、`a_m = (4 pi^2 K_e)/R_m^2`、`a_m/g = R_e^2/R_m^2`、`F_"1-2"`/`F_"2-1"` 两式、`G = 0.667 times 10^(-10) ("m"^3)/("kg-sec"^2)`、`2.7 times 10^(-3)` m/sec²、`4/60`、`8/60`、`10^(-8)` newtons、`5 1/2`、`1.34 times 10^(-3)`、`4.4 times 10^9`、`17 degree`、`R^3/T^2 = K` —— 全部与扫描一致（含正负号、指数、小数点）。
+- **节标题**：21-1 … 21-11 九个 `==` 节名与扫描逐字一致；p.363 印作 `I-5`、p.375 印作 `·11` 为已登记的左缘裁切，非新发现。
+- **页界注释 `/* p.N */`**：12 处跨页标记逐处核对**全部落在真跨页点**——(Fig.→21-2)、(The form of this→question)、(there seemed→to be)、(777 stars so→accurately)、(hypothesis→would agree，对应原书断字 hypoth-esis)、(searching; for→all the planets)、(What is the→essential)、(suspect that the→dynamical)、(there must→be an acceleration)、(They→were both)、(Of these, the→original six)、(It is→G = 0.667…)、(16(c) field→strength)。同页跨栏续接（p.360 `consulted at`→`the creation`、p.361 `por-`→`tion`、p.365 `at`→`last`、p.368 `a simple`→`law of force`）源码未加标记，正确。
+- **跨页断词**：p.363→364 `hypoth-`/`esis` 还原为 `hypothesis` 后再标页界，处理正确。
+- **FOR HOME, DESK, AND LAB**：27 题号连续无缺重；带 `*`（short problems）恰为题 **2、6、8、9、10、13、14、15** 共 8 处，与源码 8 处 `#short-problem`（21-4、21-5×4、21-7、21-8×2）一一对应。
+- **书末 Answers（p.683）**：`chapter 21` 区块 8 条答案（2、6、8、9、10、13、14、15）题号与正文带星题一一对应，答案文字逐字一致（含 `4.75 times 10^23 thin "m"^2`、`(8^3)^(1/2) = 23`、`K_e = 9.9 times 10^12`、`(sqrt(2) - 1) = 0.41` 等）；无多答、无缺答、无误挂。普通 Problems 无答案，源码也未编造。
+- **图号/图题/出处**：Fig. 21-1 … 21-18 共 18 幅的图注逐字一致（含 `(Yerkes Observatory Photograph.)`、`(From: R. H. Baker, "Astronomy," D. Van Nostrand Co., Inc.)`）；正文引用（Fig. 21-2、21-3、21-4、21-5、21-6、21-6 and 21-7、21-7(a)、21-7(b)、21-8、21-9、21-10、21-14、21-15、21-17、21-18、Figure 21-10）与扫描一致。已登记的图号裁切（-3a、1-12、-13、1-14、1-16、1-17）为旧项。
+- **位图 4 张**（`fig21-1.png`、`fig21-7b.png`、`fig21-13.png`、`fig21-16.png`）：逐张与扫描比对，内容、裁切范围与原书一致；fig21-16 右缘文字截断与原书图版自身的裁切一致，非裁剪错误。
+- **表格**：Table 1（6 行）、Table 2（11 行，含 Venus `2.6 × 10⁶(?)`、Pluto 三格 `?`、Moon 行横线分隔）、Table 3（11 行，含 Sun 空距离格、`8 × 10³ km`）逐格核对全部一致；Table 1 仅 Mercury 行带指数为已登记原书排印。
+
+### 3. 差异明细（每条：印刷页｜源码位置｜当前 → 扫描正确｜分类｜证据）
+
+| # | 印刷页 | 源码位置 | 当前内容 → 扫描正确内容 | 分类 | 证据文件 |
+|---|---|---|---|---|---|
+| D1 | p.377 | `chapters/ch21.typ` GAMOW 条 | `Doubleday Anchor, 1962; Science Study Series.` → 原书作 `1962:`（冒号，非分号） | 录入订正 | `build/agents/ProofIII-ch21/zoom/p377-further-reading-500.png` |
+| D2 | p.377 | `chapters/ch21.typ` HOLTON 条 | `HOLTON, G. and ROLLER, D. H. D.,` → 原书 `HOLTON, G., and ROLLER, D. H. D.,`（G. 后有逗号） | 录入订正 | 同上 |
+| D3 | p.377 | `chapters/ch21.typ` KOESTLER 条 | `Doubleday Anchor, 1963: Science Study Series.` → 原书作 `1962:` | 录入订正 | 同上 |
+| D4 | p.375 | `figures/ch21-figures.typ` fig-21-18 | 缺左上滑轮旁 `m` 标签；且缺滑轮垂绳末端的小重锤球（原书垂绳下端画一小球） | 录入订正（插图标注） | `zoom/p375-fig18-topleft-600.png` |
+| D5 | p.370 | `figures/ch21-figures.typ` fig-21-14 | 图内上下两处公式标注作 `$arrow(F)_e = …$`、`$arrow(F)_M = …$` → 原书公式标签 F **无矢量箭头**（图中两个力矢量 F_e/F_M 本身带箭头，正确保留） | 录入订正（插图标注） | `zoom/p370-fig21-14-formulas.png` |
+| D6 | p.359 | `figures/ch21-figures.typ` fig-21-3a | CeTZ 画三个圆（r=44/40.5/30.5）→ 原书仅**两个靠近的同心粗圆**；CeTZ 第二旋转箭头画在自添 30.5 内圆底部（253°→287°、端点切向指 ENE）→ 原书两个轮缘箭头均紧贴外圆对（约 135° 处尖端指 WSW、约 305–310° 处尖端指 SW）。两箭头是否分属双圆的两条线在 900 dpi 下仍不能分辨，如实登记 | 录入订正（插图内容，按扫描重绘） | `zoom/p359-fig21-3a.png`、`zoom/p359-3a-top-900.png`、`zoom/p359-3a-bottom-900.png` |
+| D7 | p.361 | `figures/ch21-figures.typ` fig-21-6 | 中心太阳符号 CeTZ 画了 8 根放射短线 → 原书为 ☉（圆中点）**无放射线**；Terra 小圆内原书为新月 ☽ 符号，CeTZ 以「实点+白点」近似 | 录入订正（插图标注；☽ 可列次要） | `zoom/p361-fig21-6-900.png` |
+| D8 | p.360 | `figures/ch21-figures.typ` fig-21-4 | 布局与扫描差异较大：原书 Earth 在左上并带月球轨道大圆（Moon 在圆上）、轨道为以 Earth 为心的**弧线**且多条弧上有方向小箭头、行星符号为「中心点＋小本轮圆＋辐状短线」；CeTZ 将 Earth 画于画面中部、轨道画成完整同心圆、行星用「点＋单外环」，无方向箭头与轮辐线。语义要素（标签全集、本轮结构、Saturn 轨道越出画面）在，构图需按扫描重排 | 录入订正（插图内容，按扫描重绘） | `zoom/p360-fig21-4.png` |
+
+### 4. 存疑复核与次要差异（不改源码）
+
+- **Fig. 21-6 三处黄底存疑铭文复核**（图源既有 TODO/`yb[]` 项）：900 dpi 下 IV 圈 `biennis` **可确认**；VI 圈字形与 `nono mense reducitur`、VII 圈与 `diebus reducitur` 相符，且与哥白尼《De revolutionibus》原文一致（`lxxx` 上划线可见）。建议按流程解除存疑，由负责人确认后改源码（本批不动）。证据：`zoom/p361-fig21-6-900.png`。
+- **Fig. 21-7a**：结构一致（圆心在 S、Earth 在下带月球大小圆、行星点在各圆顶部、沿弧标注齐全）；原书太阳符号为纯星芒（无水平横线），CeTZ 多画一根横线——次要风格差异，不强制改。
+- **Fig. 21-18 `q`/`m` 标签竖向位置**：原书 `q` 在锥尖正下、`m` 在横梁中线高度，CeTZ `m` 略低于梁——次要，随 D4 一并微调即可。
+- 原书自身疑点：本批**未发现新的**原书排印问题；已登记项（图号裁切 6 处、节号裁切 2 处、Table 1 仅首行带指数等）维持照录。
+
+### 5. 未决项
+
+- D1–D3（书目 3 处标点/年份）与 D4–D8（插图 5 项）待主会话登记后合入；合入前不改源码。
+- Fig. 21-6 VI/VII 铭文读法与 `☽` 新月符号的呈现方式，待负责人裁定。
+- Fig. 21-3a 双圆两箭头的归属（外圈一条还是两圈各一条）900 dpi 仍不能分辨，重绘时按「双圆＋箭头位置/指向与扫描一致」处理即可，无需强行裁定归属。
+
+### 6. 验收口径
+
+- 本批为**内容终校**：正文、公式、表格、页界、栏目题号、答案对应、图号图题全部核对；插图只核内容与标注，版面呈现不在本批范围。
+- 未修改任何源码；`REVISIONS.md`、`CHECKLIST.md`、`TERMINOLOGY.md`、`chapters/`、`figures/`、`back-matter/` 均未动；未执行 git 操作。

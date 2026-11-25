@@ -15,95 +15,146 @@
 // ---------------------------------------------------------------------------
 // Fig. 19-3 (p.320) 三幅斜面运动示意：下坡加速 / 上坡减速 / 水平面是否变速。
 // ---------------------------------------------------------------------------
-#let fig-19-3() = fig-canvas(108, 48, {
+#let fig-19-3() = fig-canvas(150, 42, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 坐标取自扫描 200 dpi 裁图（1500×420 px，1 单位 = 10 px，y 向上）。
+  let P(x, y) = (x / 10, (420 - y) / 10)
+  let ball19(x, y) = {
+    circle(P(x, y), radius: 2.8, stroke: fig-stroke, fill: white)
+    for dy in (-12, 0, 12) {
+      line(P(x - 55, y + dy), P(x - 32, y + dy * 0.6 - 2), stroke: fig-thin-stroke)
+    }
+  }
+  let aframe(top, base-l, base-r, bar) = {
+    line(P(..top), P(..base-l), stroke: fig-stroke)
+    line(P(..top), P(..base-r), stroke: fig-stroke)
+    let f(y) = {
+      let t = (y - top.at(1)) / (base-l.at(1) - top.at(1))
+      (top.at(0) + (base-l.at(0) - top.at(0)) * t, top.at(0) + (base-r.at(0) - top.at(0)) * t)
+    }
+    for y in (bar, bar + 14) {
+      let (a, b) = f(y)
+      line(P(a, y), P(b, y), stroke: fig-stroke)
+    }
+  }
+  let ramp(a, b) = {
+    line(P(..a), P(..b), stroke: fig-stroke)
+    line(P(a.at(0), a.at(1) + 7), P(b.at(0), b.at(1) + 7), stroke: fig-stroke)
+  }
 
-  // 左：下坡，球在高端，虚线箭头沿斜面向下
-  line((4, 9), (35, 9), stroke: fig-stroke)
-  line((7, 27), (33, 11), stroke: fig-stroke)
-  line((9, 25), (12, 10), (18, 10), close: true, stroke: fig-thin-stroke)
-  ball((8, 29))
-  line((13, 26), (29, 14), stroke: dashy, mark: (end: ">"))
-  lab((16, 44), [slope downward \ motion downward \ speed increases])
+  // 左：下坡
+  line(P(90, 380), P(580, 380), stroke: fig-stroke)
+  line(P(170, 372), P(355, 372), stroke: fig-thin-stroke)
+  aframe((125, 240), (108, 375), (165, 375), 318)
+  ramp((110, 232), (450, 345))
+  ball19(155, 207)
+  line(P(150, 198), P(320, 275), stroke: fig-stroke, mark: (end: ">"))
+  content(P(150, 90), anchor: "west", text(size: fig-font-size)[slope downward \ motion downward \ speed increases])
 
-  // 中：上坡，球在高端，虚线箭头沿斜面向上
-  line((38, 9), (71, 9), stroke: fig-stroke)
-  line((40, 11), (68, 27), stroke: fig-stroke)
-  line((62, 25), (65, 10), (59, 10), close: true, stroke: fig-thin-stroke)
-  ball((69, 29))
-  line((45, 14), (63, 25), stroke: dashy, mark: (end: ">"))
-  lab((53, 4), [slope upward \ motion upward \ speed decreases])
+  // 中：上坡
+  line(P(540, 240), P(1000, 240), stroke: fig-stroke)
+  line(P(905, 235), P(995, 235), stroke: fig-thin-stroke)
+  aframe((942, 135), (912, 238), (985, 238), 190)
+  ramp((622, 238), (985, 108))
+  ball19(630, 215)
+  line(P(665, 200), P(800, 150), stroke: fig-stroke, mark: (end: ">"))
+  content(P(600, 320), anchor: "west", text(size: fig-font-size)[slope upward \ motion upward \ speed decreases])
 
-  // 右：水平面，虚线箭头水平向右
-  line((74, 9), (106, 9), stroke: fig-stroke)
-  ball((79, 12))
-  line((83, 10), (102, 10), stroke: dashy, mark: (end: ">"))
-  lab((92, 4), [no slope \ does speed change ?])
+  // 右：水平面
+  line(P(1045, 241), P(1400, 241), stroke: 1.6pt)
+  ball19(1065, 215)
+  line(P(1090, 218), P(1255, 218), stroke: fig-stroke, mark: (end: ">"))
+  content(P(1040, 300), anchor: "west", text(size: fig-font-size)[no slope \ does speed change ?])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 19-4 (p.321) 三幅 U 形轨道：有限斜面 / 较缓斜面 / 零斜面。
 // ---------------------------------------------------------------------------
-#let fig-19-4() = fig-canvas(100, 68, {
+#let fig-19-4() = fig-canvas(140, 72, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 坐标取自扫描 200 dpi 裁图（1400×720 px，1 单位 = 10 px，y 向上）。
+  let P(x, y) = (x / 10, (720 - y) / 10)
+  let ball19(x, y, dashed: false) = circle(P(x, y), radius: 2.0,
+    stroke: if dashed { dashy } else { fig-stroke }, fill: if dashed { none } else { white })
+  let arr(x, y, dx, dy) = line(P(x - dx, y - dy), P(x + dx, y + dy), stroke: fig-stroke, mark: (end: ">"))
 
-  // 上：两斜面等高，球回到 final position
-  line((12, 47), (86, 47), stroke: fig-thin-stroke)
-  line((16, 63), (34, 49), (62, 49), (80, 63), stroke: fig-stroke)
-  ball((16, 63))
-  ball((80, 63))
-  line((36, 52), (60, 52), stroke: dashy, mark: (end: ">"))
-  lab((16, 66), [initial position])
-  lab((81, 66), [final position])
+  // 上：两斜面等高
+  line(P(185, 85), P(292, 192), P(658, 192), P(768, 87), stroke: fig-stroke)
+  line(P(222, 200), P(825, 200), stroke: fig-thin-stroke)
+  line(P(235, 85), P(890, 85), stroke: (paint: fig-ink, thickness: fig-thin-stroke, dash: "dashed"))
+  ball19(214, 83)
+  ball19(738, 85, dashed: true)
+  line(P(222, 98), P(300, 170), P(650, 170), P(722, 102), stroke: dashy)
+  arr(262, 138, 3, 4)
+  arr(470, 170, 8, 0)
+  arr(688, 138, 3, -4)
+  content(P(220, 40), text(size: fig-font-size)[initial position])
+  content(P(750, 42), text(size: fig-font-size)[final position])
 
-  // 中：上升斜面较缓，球走更远
-  line((12, 28), (88, 28), stroke: fig-thin-stroke)
-  line((16, 43), (34, 30), (58, 30), (86, 40), stroke: fig-stroke)
-  ball((16, 43))
-  ball((86, 41))
-  line((36, 33), (56, 33), stroke: dashy, mark: (end: ">"))
-  lab((86, 44), [final position])
+  // 中：上升斜面较缓
+  line(P(185, 322), P(292, 430), P(670, 430), P(957, 318), stroke: fig-stroke)
+  line(P(222, 436), P(865, 438), stroke: fig-thin-stroke)
+  line(P(235, 322), P(1050, 322), stroke: (paint: fig-ink, thickness: fig-thin-stroke, dash: "dashed"))
+  ball19(214, 322)
+  ball19(886, 323, dashed: true)
+  line(P(222, 336), P(300, 410), P(665, 410), P(868, 335), stroke: dashy)
+  arr(260, 368, 3, 4)
+  arr(460, 410, 8, 0)
+  arr(780, 369, 8, -3)
+  content(P(897, 277), text(size: fig-font-size)[final position])
 
-  // 下：斜面为零，水平面永远达不到原高度
-  line((12, 6), (90, 6), stroke: fig-thin-stroke)
-  line((16, 21), (34, 8), (88, 8), stroke: fig-stroke)
-  ball((16, 21))
-  line((36, 11), (62, 11), stroke: dashy, mark: (end: ">"))
-  line((64, 11), (87, 11), stroke: dashy, mark: (end: ">"))
-  lab((73, 17), [where is final position?])
+  // 下：斜面为零
+  line(P(185, 558), P(292, 665), P(1225, 667), stroke: fig-stroke)
+  line(P(230, 672), P(660, 672), stroke: fig-thin-stroke)
+  ball19(214, 553)
+  line(P(222, 568), P(300, 643), P(1195, 643), stroke: dashy)
+  arr(262, 606, 3, 4)
+  arr(470, 643, 8, 0)
+  arr(725, 643, 8, 0)
+  arr(1015, 643, 8, 0)
+  content(P(1080, 601), text(size: fig-font-size)[where is final position?])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 19-10 (p.327) 装置示意：烧瓶 + 盛化学品的斜置小试管，置于 Dry Ice bearing 的 disc 上。
 // ---------------------------------------------------------------------------
-#let fig-19-10() = fig-canvas(100, 56, {
+#let fig-19-10() = fig-canvas(98, 80, width: 80%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-
-  // 玻璃面
-  line((6, 9), (96, 9), stroke: fig-stroke)
-
-  // Dry Ice bearing 上的圆盘（椭圆）与弹簧环
-  circle((48, 13), radius: (23, 5), stroke: fig-stroke, fill: white)
-  circle((48, 13), radius: (18, 3.2), stroke: fig-thin-stroke, fill: none)
-  circle((78, 11), radius: (6.5, 2.6), stroke: fig-stroke, fill: white)
-  line((70, 16), (75, 12), stroke: fig-thin-stroke)
-  line((84, 11), (95, 9), stroke: fig-thin-stroke)
-
-  // 锥形烧瓶
-  line((42, 43), (54, 43), (70, 19), (26, 19), close: true, stroke: fig-stroke, fill: white)
-  line((44, 43), (44, 50), stroke: fig-stroke)
-  line((52, 43), (52, 50), stroke: fig-stroke)
-  line((43, 50), (53, 50), (53, 53), (43, 53), close: true, stroke: fig-stroke)
-
-  // 瓶内斜置小试管
-  line((34, 20), (49, 34), (53, 30), (38, 16), close: true, stroke: fig-thin-stroke)
-
-  // 标注与引线
-  lab((11, 16), [disc on \ Dry Ice \ bearing])
-  line((24, 15), (30, 13), stroke: fig-thin-stroke, mark: (end: ">"))
+  // 按扫描 p.327 的 200 dpi 裁图坐标换算（0.15 单位/px，y 向下）
+  let px(x) = x * 0.15
+  let py(y) = (530 - y) * 0.15
+  let q(x, y) = (px(x), py(y))
+  // 灰色墙面与桌沿
+  line(q(15, 8), q(640, 8), q(640, 350), q(15, 298), close: true, fill: rgb("#E8E8E8"), stroke: none)
+  line(q(15, 298), q(640, 350), stroke: 1.6pt + fig-ink)
+  // 圆盘（Dry Ice bearing）：叠层圆柱
+  circle(q(292, 438), radius: (px(95), py(0) - py(14)), stroke: fig-stroke, fill: white)
+  for y in (430, 438, 446) {
+    line(q(200, y), q(385, y), stroke: fig-thin-stroke)
+  }
+  // 锥形瓶：瓶口、瓶身、瓶底弧
+  line(q(268, 112), q(182, 376), stroke: fig-stroke)
+  line(q(313, 112), q(398, 376), stroke: fig-stroke)
+  catmull(q(182, 376), q(215, 402), q(290, 415), q(365, 402), q(398, 376), tension: 0.5, stroke: fig-stroke)
+  // 瓶塞与瓶颈金属丝圈
+  rect(q(263, 92), q(313, 57), fill: white, stroke: fig-stroke)
+  line(q(258, 84), q(318, 84), q(320, 118), q(258, 118), close: true, stroke: fig-stroke)
+  catmull(q(318, 100), q(335, 120), q(348, 140), q(352, 158), tension: 0.5, stroke: fig-thin-stroke)
+  // 水面（椭圆示意）
+  circle(q(290, 372), radius: (px(100), py(0) - py(18)), stroke: fig-thin-stroke, fill: none)
+  // 瓶内斜置试管与悬线
+  line(q(318, 238), q(350, 252), q(262, 408), q(225, 396), close: true, stroke: fig-stroke, fill: white)
+  line(q(300, 240), q(315, 130), stroke: fig-thin-stroke)
+  // 桌面右侧弹簧环与引线
+  circle(q(425, 432), radius: (px(52), py(0) - py(14)), stroke: fig-stroke, fill: none)
+  circle(q(425, 432), radius: (px(44), py(0) - py(10)), stroke: fig-thin-stroke, fill: none)
+  line(q(475, 440), q(610, 452), stroke: fig-thin-stroke)
+  // 标注
+  content(q(95, 408), text(size: fig-font-size)[disc on \ Dry Ice \ bearing])
+  catmull(q(150, 438), q(168, 428), q(182, 420), q(195, 424), tension: 0.5, stroke: fig-thin-stroke, mark: (end: ">"))
 })
 
 // ---------------------------------------------------------------------------
@@ -153,73 +204,87 @@
 // ---------------------------------------------------------------------------
 // Fig. 19-15 (p.331) 线条画：两人隔门框对拉，示所施力未必是唯一的力。
 // ---------------------------------------------------------------------------
-#let fig-19-15() = fig-canvas(100, 54, {
+#let fig-19-15() = fig-canvas(70, 46, width: 70%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 坐标取自扫描 200 dpi 裁图（700×460 px，1 单位 = 10 px，y 向上）。
+  let P(x, y) = (x / 10, (460 - y) / 10)
+  let pl(..pts, st: fig-stroke) = line(..pts.pos().map(q => P(..q)), stroke: st)
 
-  // 门框（含少量透视）
-  rect((40, 6), (64, 46), stroke: fig-stroke, fill: none)
-  rect((44, 10), (60, 42), stroke: fig-thin-stroke, fill: none)
-  line((40, 46), (46, 50), (70, 50), (64, 46), stroke: fig-thin-stroke)
-  line((40, 6), (46, 3), (70, 3), (64, 6), stroke: fig-thin-stroke)
-  line((64, 46), (70, 50), stroke: fig-thin-stroke)
-  line((64, 6), (70, 3), stroke: fig-thin-stroke)
+  // 竖立的平板门框（透视）：外框、内框、四角三角撑、中横档、底座
+  pl((258, 30), (405, 10), (412, 335), (262, 392), (258, 30))
+  pl((285, 48), (388, 30), (394, 322), (285, 372), (285, 48))
+  pl((285, 205), (392, 172))
+  pl((285, 218), (392, 188), st: fig-thin-stroke)
+  pl((290, 48), (330, 42), (290, 80), (290, 48), st: fig-thin-stroke)
+  pl((388, 30), (375, 30), (388, 52), st: fig-thin-stroke)
+  pl((290, 372), (290, 340), (320, 358), st: fig-thin-stroke)
+  pl((390, 322), (390, 290), (365, 318), st: fig-thin-stroke)
+  pl((240, 388), (412, 332))
+  pl((240, 388), (245, 405), (270, 398), (262, 392))
 
-  // 左人：头、身、腿、伸出的手臂
-  circle((19, 38), radius: 3, stroke: fig-stroke, fill: white)
-  line((19, 35), (19, 21), stroke: fig-stroke)
-  line((19, 21), (14, 8), stroke: fig-stroke)
-  line((19, 21), (25, 8), stroke: fig-stroke)
-  line((19, 33), (30, 29), (40, 27), stroke: fig-stroke)
-  line((18, 31), (28, 26), (38, 24), stroke: fig-thin-stroke)
+  // 左人
+  circle(P(132, 115), radius: 1.6, stroke: fig-stroke, fill: white)
+  pl((135, 132), (140, 200))
+  pl((125, 138), (110, 190), (118, 205), (125, 310))
+  pl((148, 200), (150, 250), (185, 310))
+  pl((130, 140), (160, 160), (192, 168))
+  pl((138, 142), (170, 170), (195, 168), st: fig-thin-stroke)
+  // 左人的两根绳（到门框）
+  pl((192, 166), (258, 197), st: fig-thin-stroke)
+  pl((192, 166), (258, 172), st: fig-thin-stroke)
 
-  // 右人：头、身、腿、伸出的手臂
-  circle((84, 37), radius: 3, stroke: fig-stroke, fill: white)
-  line((84, 34), (84, 20), stroke: fig-stroke)
-  line((84, 20), (78, 8), stroke: fig-stroke)
-  line((84, 20), (90, 8), stroke: fig-stroke)
-  line((84, 32), (74, 28), (64, 26), stroke: fig-stroke)
-  line((85, 30), (76, 25), (66, 23), stroke: fig-thin-stroke)
+  // 右人
+  circle(P(527, 222), radius: 1.6, stroke: fig-stroke, fill: white)
+  pl((520, 240), (505, 300))
+  pl((470, 270), (498, 262), (515, 285))
+  pl((505, 300), (470, 360), (465, 415))
+  pl((505, 300), (505, 380), (520, 440))
+  pl((470, 270), (485, 250), (502, 227))
+  // 右人的两根绳
+  pl((500, 228), (378, 188), st: fig-thin-stroke)
+  pl((500, 228), (298, 210), st: fig-thin-stroke)
 
-  // 两人力矢量（真文字）
-  line((16, 35), (7, 43), stroke: fig-stroke, mark: (end: ">"))
-  lab((6, 47), [$arrow(bold(F))_2$])
-  line((88, 31), (97, 31), stroke: fig-stroke, mark: (end: ">"))
-  lab((91, 35), [$arrow(bold(F))_1$])
+  // 力矢量
+  line(P(95, 142), P(40, 130), stroke: fig-stroke, mark: (end: ">"))
+  content(P(72, 108), text(size: fig-font-size)[$arrow(bold(F))_2$])
+  line(P(565, 243), P(640, 260), stroke: fig-stroke, mark: (end: ">"))
+  content(P(603, 222), text(size: fig-font-size)[$arrow(bold(F))_1$])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 19-16 (p.332, For Problem 11) 加速度—橡皮筋条数坐标图（直线不通过原点）。
 // ---------------------------------------------------------------------------
-#let fig-19-16() = fig-canvas(100, 60, {
+#let fig-19-16() = fig-canvas(66, 78, width: 55%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 坐标取自扫描 200 dpi 裁图（660×800 px，1 单位 = 10 px，y 向上）。
+  let P(x, y) = (x / 10, (780 - y) / 10)
 
-  line((14, 7), (14, 55), stroke: fig-stroke)
-  line((14, 8), (92, 8), stroke: fig-stroke)
+  rect(P(5, 8), P(655, 772), stroke: fig-stroke, fill: none)
+  line(P(135, 80), P(135, 660), stroke: fig-stroke)
+  line(P(135, 660), P(565, 660), stroke: fig-stroke)
 
   // 纵轴刻度 0 / 25 / 50 / 75
-  for (v, y) in ((25, 23), (50, 39), (75, 55)) {
-    line((14, y), (16.5, y), stroke: fig-stroke)
-    lab((10.5, y), [#v])
+  for (v, py) in ((0, 660), (25, 468), (50, 275), (75, 80)) {
+    line(P(125, py), P(150, py), stroke: fig-stroke)
+    content(P(105, py), text(size: fig-font-size)[#v])
   }
-  lab((8.5, 4), [0])
-  lab((14, 4), [0])
-
   // 横轴刻度 0 / 2 / 4 / 6 / 8
-  for (n, x) in ((2, 33), (4, 52), (6, 71), (8, 90)) {
-    line((x, 8), (x, 10.5), stroke: fig-stroke)
-    lab((x, 4), [#n])
+  for (n, px) in ((2, 230), (4, 327), (6, 424), (8, 521)) {
+    line(P(px, 660), P(px, 640), stroke: fig-stroke)
+    content(P(px, 687), text(size: fig-font-size)[#n])
+  }
+  content(P(135, 687), text(size: fig-font-size)[0])
+
+  // 直线与数据点
+  line(P(190, 660), P(535, 60), stroke: 1.4pt)
+  for (px, py) in ((230, 598), (327, 426), (424, 254), (521, 80 + 2)) {
+    circle(P(px, py), radius: 0.7, stroke: none, fill: fig-ink)
   }
 
-  // 直线与数据点：x=1 处截距，随后近似线性上升
-  line((23.5, 8), (90, 55), stroke: fig-stroke)
-  for (p) in ((33, 15.5), (52, 28.5), (71, 41.5), (90, 55)) {
-    circle(p, radius: 1.3, stroke: none, fill: fig-ink)
-  }
-
-  lab((7, 31), [Acceleration (cm/sec²)], angle: 90deg)
-  lab((53, 0.5), [Number of Bands])
+  content(P(70, 370), angle: 90deg, text(size: fig-font-size, weight: "bold")[Acceleration (cm/sec²)])
+  content(P(330, 722), text(size: fig-font-size, weight: "bold")[Number of Bands])
 })
 
 // ---------------------------------------------------------------------------
@@ -262,48 +327,64 @@
 // ---------------------------------------------------------------------------
 // Fig. 19-18 (p.333, For Problem 23) 上下两方块 m1、m2，v0 指向 m2。
 // ---------------------------------------------------------------------------
-#let fig-19-18() = fig-canvas(72, 42, {
+#let fig-19-18() = fig-canvas(67, 43, width: 60%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-
-  rect((4, 4), (68, 38), stroke: fig-stroke, fill: none)
-  rect((26, 23), (52, 33), stroke: fig-stroke, fill: none)
-  rect((26, 9), (52, 19), stroke: fig-stroke, fill: none)
-  lab((39, 28), [$m_1$])
-  lab((39, 14), [$m_2$])
-  line((7, 12), (24, 12), stroke: fig-stroke, mark: (end: ">"))
-  lab((12, 17), [$arrow(bold(v))_0$])
+  // 坐标取自扫描 200 dpi 裁图（670×430 px，1 单位 = 10 px，y 向上）。
+  let P(x, y) = (x / 10, (430 - y) / 10)
+  rect(P(25, 15), P(655, 418), stroke: fig-stroke, fill: none)
+  rect(P(305, 95), P(498, 190), stroke: fig-stroke, fill: none)
+  rect(P(305, 238), P(498, 338), stroke: fig-stroke, fill: none)
+  content(P(400, 142), text(size: fig-font-size)[$m_1$])
+  content(P(400, 288), text(size: fig-font-size)[$m_2$])
+  line(P(150, 290), P(288, 290), stroke: fig-stroke, mark: (end: ">"))
+  content(P(162, 262), text(size: fig-font-size)[$arrow(bold(v))_0$])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 19-19 (p.334, For Problem 30) 运河与船：两绳拉力 F1/F2 与 60°/30° 夹角。
 // ---------------------------------------------------------------------------
-#let fig-19-19() = fig-canvas(100, 52, {
+#let fig-19-19() = fig-canvas(96, 70, width: 85%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-
-  rect((3, 3), (97, 49), stroke: fig-stroke, fill: none)
-  line((8, 30), (96, 30), stroke: fig-stroke)
-  line((8, 18), (96, 18), stroke: fig-stroke)
-  lab((74, 24), [canal])
-
-  // 船（尖头向右）
-  line((14, 25), (28, 25), (34, 24), (34, 22), (28, 21), (14, 21), close: true,
-    stroke: fig-stroke, fill: white)
-  for x in (17, 20, 23, 26, 29) {
-    line((x, 21.5), (x, 24.5), stroke: fig-thin-stroke)
-  }
-
+  // 按扫描 p.334 的 200 dpi 裁图坐标换算（0.15 单位/px，y 向下）
+  let px(x) = x * 0.15
+  let py(y) = (470 - y) * 0.15
+  let q(x, y) = (px(x), py(y))
+  let tip = (202, 282)
+  rect(q(5, 455), q(640, 5), stroke: fig-stroke, fill: none)
+  // 运河两岸
+  line(q(20, 235), q(605, 235), stroke: 1.4pt + fig-ink)
+  line(q(20, 328), q(605, 328), stroke: 1.4pt + fig-ink)
+  lab(q(470, 280), [canal])
+  // 船：尖头在右（竖线阴影的方头在左），两绳都系船尖
+  catmull(q(165, 262), q(185, 266), q(202, 282), tension: 0.5, stroke: fig-stroke)
+  catmull(q(165, 300), q(185, 296), q(202, 282), tension: 0.5, stroke: fig-stroke)
+  line(q(100, 262), q(165, 262), stroke: fig-stroke)
+  line(q(100, 300), q(165, 300), stroke: fig-stroke)
+  line(q(100, 262), q(100, 300), stroke: fig-stroke)
+  for x in range(104, 165, step: 5) { line(q(x, 263), q(x, 299), stroke: fig-thin-stroke) }
   // 两条绳与拉力
-  line((34, 24), (58, 44), stroke: fig-stroke, mark: (end: ">"))
-  line((34, 22), (64, 6), stroke: fig-stroke, mark: (end: ">"))
-  lab((73, 46), [$F_1 = 400 "Newtons"$])
-  lab((73, 6), [$F_2 = 320 "Newtons"$])
-
-  // 夹角弧与参考水平线
-  arc((34, 24), radius: 9, start: 0deg, stop: 60deg, stroke: fig-thin-stroke)
-  lab((44, 29), [$60 degree$])
-  line((38, 17), (54, 17), stroke: fig-thin-stroke)
-  arc((34, 22), radius: 10, start: 0deg, stop: -30deg, stroke: fig-thin-stroke)
-  lab((46, 15), [$30 degree$])
+  line(q(tip.at(0), tip.at(1)), q(318, 82), stroke: 1.2pt + fig-ink, mark: (end: ">"))
+  line(q(tip.at(0), tip.at(1)), q(360, 375), stroke: 1.2pt + fig-ink, mark: (end: ">"))
+  lab(q(450, 70), [$F_1 = 400 "Newtons"$])
+  lab(q(490, 388), [$F_2 = 320 "Newtons"$])
+  // 60° 弧：F1 与运河上沿线之间（弧心在 F1 与上沿线交点），两端带箭头
+  let c60 = (230, 235)
+  let pts = ()
+  for i in range(0, 13) {
+    let a = (59.5 * i / 12) * 1deg
+    pts = pts + ((px(c60.at(0)) + 14.2 * calc.cos(a), py(c60.at(1)) + 14.2 * calc.sin(a)),)
+  }
+  line(..pts, stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  lab(q(310, 190), [$60 degree$])
+  // 30° 弧：过船尖的水平参考线与 F2 之间
+  line(q(240, 282), q(370, 282), stroke: fig-thin-stroke)
+  let pts2 = ()
+  for i in range(0, 13) {
+    let a = (-28 * i / 12) * 1deg
+    pts2 = pts2 + ((px(tip.at(0)) + 10.2 * calc.cos(a), py(tip.at(1)) + 10.2 * calc.sin(a)),)
+  }
+  line(..pts2, stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  lab(q(300, 303), [$30 degree$])
 })

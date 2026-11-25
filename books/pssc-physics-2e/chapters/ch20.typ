@@ -57,11 +57,11 @@ where $arrow(bold(g))$ is the proportionality factor between the gravitational f
   [New Zealand], [$37 degree$ South], [3], [9.800],
 )
 
-The factor $arrow(bold(g))$ is the gravitational force per unit mass. It is a vector with the dimensions of newtons per kilogram. We can measure and tabulate it for a large number of locations on the surface of the earth. Such a collection of physical quantities depending on position is called a field, and in particular the gravitational force per unit gravitational mass at different locations relative to the earth is called the gravitational field of the earth. Figure 20-1 represents part of the gravitational field around the earth, and Table 1 gives its magnitude at a number of different places.
+The factor $arrow(bold(g))$ is the gravitational force per unit mass. It is a vector with the dimensions of newtons per kilogram. We can measure and tabulate it for a large number of locations on the surface of the earth. Such a collection of physical quantities depending on position is called a field; and in particular the gravitational force per unit gravitational mass at different locations relative to the earth is called the gravitational field of the earth. Figure 20-1 represents part of the gravitational field around the earth, and Table 1 gives its magnitude at a number of different places.
 
-// FIG 20-1: 线条示意图（地球引力场：地表内圈向心箭头、高空两组箭头，圆内标注 "the earth"），印刷页 p.336 右栏；图题全文：20-1 The gravitational field of the earth. The inner vectors represent the magnitude and direction of the field on the earth's surface. The middle set gives values for a height of 3 × 10^6 meters. The outer vectors are for a height of 6 × 10^6 meters. (The radius of the earth is 6 × 10^6 meters.)
+// FIG 20-1: 线条示意图（地球引力场：地表内圈向心箭头、高空两组箭头，圆内标注 "the earth"），印刷页 p.336 右栏；图题全文：20-1 The gravitational field of the earth. The inner vectors represent the magnitude and direction of the field at the earth's surface. The middle set gives values for a height of 3 × 10^6 meters. The outer vectors are for a height of 6 × 10^6 meters. (The radius of the earth is 6 × 10^6 meters.)
 // 图来源：CeTZ 矢量重绘（扫描 p.336）
-#fig("20-1", fig-20-1())[The gravitational field of the earth. The inner vectors represent the magnitude and direction of the field on the earth's surface. The middle set gives values for a height of $3 times 10^6$ meters. The outer vectors are for a height of $6 times 10^6$ meters. (The radius of the earth is $6 times 10^6$ meters.)]
+#fig("20-1", fig-20-1())[The gravitational field of the earth. The inner vectors represent the magnitude and direction of the field at the earth's surface. The middle set gives values for a height of $3 times 10^6$ meters. The outer vectors are for a height of $6 times 10^6$ meters. (The radius of the earth is $6 times 10^6$ meters.)]
 
 == Free Fall
 
@@ -85,7 +85,7 @@ In other words, we predict that all objects moving under the influence of gravit
 
 What do we find in fact? All bodies of sufficiently high density (large mass per unit volume) do fall with the same acceleration at the same place. The magnitude of the acceleration with which they fall is very nearly 9.8 m/sec² anywhere near the surface of the earth. It makes no difference whether we measure it in a laboratory on the first floor of a building or on the top floor, whether the body starts from rest or has been projected with any reasonable vertical velocity.
 
-Careful measurements of the multiple-exposure photograph of a falling object (Fig. 20-2) lead to the results shown in Table 2. The exposures are at $1/30$-sec intervals. These results illustrate our statement that the gravitational field near the earth's surface results in an acceleration of falling objects of about 9.8 m/sec² directed downward.
+Careful measurements of the multiple-exposure photograph of a falling object (Fig. 20-2) lead to the results shown in Table 2. The exposures are at $1/30$-sec intervals. These results illustrate our statement that the gravitational field near the earth's surface results in an acceleration of falling objects of about 9.8 m/sec² directed down.
 
 #align(center)[TABLE 2]
 
@@ -113,7 +113,7 @@ Careful measurements of the multiple-exposure photograph of a falling object (Fi
   [8], [15.22], [457], [32], [9.6],
   [9], [16.31], [489], [35], [10.5],
   [10], [17.45], [524], [32], [9.6],
-  [11], [18.52], [556], [32], [9.6],
+  [11], [18.52], [556], [], [],
   [], [], [], [Average acceleration], [9.8],
 )
 
@@ -191,7 +191,7 @@ While a projectile is moving on its parabolic path, the force of gravity acting 
 
 In this section we shall concentrate on change in direction alone. Therefore we shall look for examples of motion in which the speed is constant. Only direction changes.
 
-The direction of motion is the direction of its velocity vector. The simplest example of motion with changing direction occurs when the velocity vector rotates uniformly. Uniform rotation is familiar to all of us. The sweep second hand of a watch or clock, the turntable on your record player, the earth itself, all rotate uniformly. In Part I, Fig. 6-28, we have already met a sequence of vectors corresponding to uniform rotation.
+The direction of a motion is the direction of its velocity vector. The simplest example of motion with changing direction occurs when the velocity vector rotates uniformly. Uniform rotation is familiar to all of us. The sweep second hand of a watch or clock, the turntable on your record player, the earth itself, all rotate uniformly. In Part I, Fig. 6-28, we have already met a sequence of vectors corresponding to uniform rotation.
 
 How is such uniform rotation produced? Suppose we push steadily on a body, always pushing at right angles to its motion. Because there is never a component of force in the direction of motion, there is no acceleration along the path; the speed of the body stays constant while the direction of motion changes. Now if we keep the magnitude of the force constant, the direction of the path will change the same amount in every equal time interval, and the path must be a circle. Each time the body moves at constant speed around the circle, the velocity vector rotates uniformly through 360 degrees.
 
@@ -283,9 +283,9 @@ Let us compute the period of revolution of a satellite moving around the earth. 
 
 $ v^2/R = g quad "or" quad v^2 = g R, $
 
-// FIG 20-12: 版画（牛顿 "System of the World" 图：地球与同心圆轨道，山顶 V，轨迹终点 D、E、F、G，字母 A、B、C），印刷页 p.346 左栏下部；图题全文：20-12 A drawing from Newton's "System of the World" (attached to later editions of the "Principia"), showing the paths a body would follow if projected with various speeds from a high mountain. As you can see, Newton was aware that a body would go into an orbit around the earth if its speed was great enough. The orbits from V ending at D, E, F, and G are for projectiles thrown with higher and higher horizontal velocities. Newton recognized that air resistance would prevent the motion of satellites close to the earth from following his ideal paths or from continuing for a long time. He pointed out that satellites could move permanently in the outer orbits.
+// FIG 20-12: 版画（牛顿 "System of the World" 图：地球与同心圆轨道，山顶 V，轨迹终点 D、E、F、G，字母 A、B、C），印刷页 p.346 左栏下部；图题全文：20-12 A drawing from Newton's "System of the World" (attached to later editions of the "Principia"), showing the paths that a body would follow if projected with various speeds from a high mountain. As you can see, Newton was aware that a body would go into an orbit around the earth if its speed was great enough. The orbits from V ending at D, E, F, and G are for projectiles thrown with higher and higher horizontal velocities. Newton recognized that air resistance would prevent the motion of satellites close to the earth from following his ideal paths or from continuing for a long time. He pointed out that satellites could move permanently in the outer orbits.
 // 图来源：扫描裁剪 p.346（灰度 PNG）
-#fig("20-12", image("/books/pssc-physics-2e/figures/fig20-12.png", width: 100%))[A drawing from Newton's "System of the World" (attached to later editions of the "Principia"), showing the paths a body would follow if projected with various speeds from a high mountain. As you can see, Newton was aware that a body would go into an orbit around the earth if its speed was great enough. The orbits from V ending at D, E, F, and G are for projectiles thrown with higher and higher horizontal velocities. Newton recognized that air resistance would prevent the motion of satellites close to the earth from following his ideal paths or from continuing for a long time. He pointed out that satellites could move permanently in the outer orbits.]
+#fig("20-12", image("/books/pssc-physics-2e/figures/fig20-12.png", width: 100%))[A drawing from Newton's "System of the World" (attached to later editions of the "Principia"), showing the paths that a body would follow if projected with various speeds from a high mountain. As you can see, Newton was aware that a body would go into an orbit around the earth if its speed was great enough. The orbits from V ending at D, E, F, and G are for projectiles thrown with higher and higher horizontal velocities. Newton recognized that air resistance would prevent the motion of satellites close to the earth from following his ideal paths or from continuing for a long time. He pointed out that satellites could move permanently in the outer orbits.]
 
 where R is the radius of the circle and g is the value of the acceleration of gravity where the satellite is. Suppose the satellite is 400 km above the earth. Then R = radius of earth + 400 km = $6.8 times 10^6$ meters; and g is about 8.6 m/sec² out there. Therefore
 

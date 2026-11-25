@@ -128,3 +128,49 @@
 ## 8. 停点
 
 - **全章完结**（p.528–545，p.545 右栏空白，下一页 p.546 起为第 30 章）。本章无遗留录入停点；遗留事项仅 13 张 todofig（插图批次）与本报告第 4 节的照录疑点。
+
+---
+
+## 终校记录（Part IV，2026-11-24，待主会话登记）
+
+核对员：ProofIV-ch29。范围：印刷页 p.528–545（18 页）。对照 `chapters/ch29.typ`、`figures/ch29-figures.typ`、`fig29-*.png`、`back-matter/answers.typ`（p.685）。**本轮只核对，未修改任何源码或登记文件。**
+
+### 1. 实际逐页看过的页
+
+p.528、529、530、531、532、533、534、535、536、537、538、539、540、541、542、543、544、545 —— 共 **18 页全部**用 ViewImage 逐页看 200 dpi 整页图（`build/agents/ProofIV-ch29/scan/p0528.png` … `p0545.png`）。疑点另用 PyMuPDF 局部放大 500–600 dpi，脚本 `build/agents/ProofIV-ch29/zoom.py`，图片在 `build/agents/ProofIV-ch29/zoom/`：`figref529-1.png`、`figref531-1.png`、`fig29-7b-1.png`、`fig29-7c-1.png`、`fig29-16-1.png`、`fig29-16-mid-1.png`（600 dpi）、`fig29-17-1.png`。另单独查看位图 `fig29-1.png`、`fig29-2a.png`、`fig29-5a.png`、`fig29-9.png` 四张。
+
+### 2. 逐项结论
+
+- **正文逐字**：除下列新发现与已登记照录项外，p.528–545 正文与扫描逐字一致，未发现新的漏字、增字、错字或断字还原错误。OCR 文字层全程仅用于定位，未作录入依据。
+- **公式／分数／指数／正负号／小数点／单位**：全部一致。核对过 `cal(E)=El`、`cal(E)=E₁l₁+E₂l₂`、`V=RI`、`IV=I₁V+I₂V`、`IV=IV₁+IV₂`、`1000×1.6×10⁻¹⁹`、`3×10⁻¹⁵`、`10⁵`、`6.4×10⁻⁹`、`4.0×10¹⁰`、`3.0×10¹⁰`、`0.91×10⁻³⁰`、`2.5×10³×1.6×10⁻¹⁹`、`6.25×10¹⁸`、`5×10⁻³`、`1.2×10⁻³`、单字符 `½qV`、`⅓`，以及 °K/°C、gm/cm³、mm² 等写法。
+- **节标题与小标题**：§29-1…§29-5、小标题 `_A. Ionized Gases._` / `_B. Thermionic Emission._` / `_C. Electrons in Metals._`、`FOR HOME, DESK, AND LAB`、`FURTHER READING` 均与扫描一致；章首页装饰大小写按目录 Title Case 处理（既有约定）。
+- **页界注释 `/* p.N */` 与跨页断词**：13 处行内拼接 `view/the`、`pre/vented`、`conductors/by`、`receives/the`、`higher/potential`、`retarding/force`、`and/sometimes`、`ther/mal`、`shall/study`、`differ/ences`、`is/made`、`poten/tial`、`process/continues`，以及 `// p.543`、`// p.544`、`// p.545` 行间标记，断词点与扫描一致，未补字、未断行。
+- **习题／栏目题号连续性**：题 1–27 连续，无跳号、无重号；p.545 右栏空白，与录入报告一致。普通 Problems 无答案，未为其编造答案。
+- **图号／图题／出处／正文引用**：全章 27 个 `#fig` 占位（含 29-2a/b、29-5a/b、29-10a/b、29-22a/b/c 等子图号），图号与图题逐字与扫描一致；已登记的 p.541 图题无编号 "For Problem 6."、p.543 图号残缺 "·20" 两项复核仍一致，维持照录，不重复列为新发现。新发现 p.529 图号引用空格差异（见第 3 节）。
+- **图中标签／刻度／箭头／子图**：刻度（29-4 的 E₁/E₂/l₁/l₂、29-10a 的 100/200/300、29-10b 的 10,000、29-11 的 .4/.8/1.2/1.6 与 20/60/100/140、29-22a/b 的 5/10/15 与 200/400/600）、箭头方向与极性 ±、A/B/C/α/β/T₁/T₂/M/R₁/R₂ 标注均与扫描一致；新发现 3 项插图差异（见第 3 节）。抽查的 4 张位图与扫描对应图内容一致。
+- **带星 short problems 与书末 Answers**：ch29 带星题共 **10 条**（1、2、3、4、9、10、14、15、16、22；见 `chapters/ch29.typ` 的 `#short-problem`）。`back-matter/answers.typ:637-657`（印刷 p.685，`chapter 29` 区块）答案恰为 1、2、3、4、9、10、14、15、16、22，**一一对应，无多无少，内容未见差异**；普通题 5–8、11–13、17–21、23–27 无答案，正确。
+
+### 3. 差异清单（每条：印刷页｜源码位置｜当前内容→扫描正确内容｜分类｜证据文件）
+
+1. p.529｜`chapters/ch29.typ:22`｜当前 `Fig. 29-2 (a)` / `Fig. 29-2 (b)`（连字符与括号间有空格）→ 扫描 `Fig. 29-2(a)` / `Fig. 29-2(b)`（**无空格**）｜**录入订正**｜`build/agents/ProofIV-ch29/zoom/figref529-1.png`（500 dpi）。说明：p.531 扫描同类写法作 `Fig. 29-5 (a)` / `Fig. 29-5 (b)`（有空格，证据 `zoom/figref531-1.png`），原书自身混用，建议照录各处原样，即仅把 p.529 两处空格去掉。两处方括号后的逗号扫描与源码均有，无误。
+2. p.533｜`figures/ch29-figures.typ:156`（`fig-29-7()` 中 `meter((76, 58), 12)` 采用默认 `needle: true`）｜当前重绘电流计圆圈内画有一条斜指针 → 扫描圆圈**为空、无指针**｜**录入订正（插图）**｜`build/agents/ProofIV-ch29/zoom/fig29-7c-1.png`（500 dpi；另 `fig29-7b-1.png`）。同图 high resistance、current meter、potential difference 标注与两个向下箭头与扫描一致。
+3. p.541｜`figures/ch29-figures.typ:279-301`（`fig-29-17()`）｜当前重绘三幅回路下方**未画子图编号** → 扫描每个回路下方均印有 `(1)`、`(2)`、`(3)`｜**录入订正（插图内容遗漏）**｜`build/agents/ProofIV-ch29/zoom/fig29-17-1.png`（500 dpi）。三幅图的 A/B/C 标注、电池极性（左 + 右 −）、(2) 的 A–C 双线与 (3) 的 C 处平行板均与扫描一致。
+4. p.540｜`figures/ch29-figures.typ:273-275`（`fig-29-16()` 两条非实线曲线均用 `dash: "dashed"`）｜当前两条均为同种长划虚线 → 扫描最陡一条为长划虚线（dashed）、中间一条为短划虚线／点线；原书图题文字分别称 `dotted curve`（元件 1）与 `dashed curve`（元件 2）｜**存疑待裁定（插图线型，低优先级）**｜`build/agents/ProofIV-ch29/zoom/fig29-16-1.png`（500 dpi）、`zoom/fig29-16-mid-1.png`（600 dpi）。图题文字本身与扫描一致，仅图中线型区分待插图批次确认；不影响文字与数值内容。
+
+### 4. 版式还原／扫描左缘裁切（非录入错误，分类：原书如此）
+
+- p.533｜节标题处｜扫描首字符被左缘裁切，形作 `?9-2 Measurement of Potential Difference`；源码用 `==` 自动编号 29-2，自然正确｜**原书如此**｜`build/agents/ProofIV-ch29/scan/p0533.png`
+- p.535｜节标题处｜同类裁切，形作 `?9-4 Current versus Potential Difference`；源码自动编号 29-4｜**原书如此**｜`build/agents/ProofIV-ch29/scan/p0535.png`
+- p.539｜Fig. 29-13 图题｜扫描首字符裁切，形作 `?9-13 I-V curves for two circuit elements.`；源码按图序取 29-13（同 p.141／p.319／p.521 等已登记同型）｜**原书如此**｜`build/agents/ProofIV-ch29/scan/p0539.png`
+
+### 5. 未决项与边界说明
+
+- 第 3 节第 4 条 Fig. 29-16 中间曲线线型：扫描为短划虚线（图题称 dotted），源码两条均作 dashed；需插图批次确认是否改用 dotted。此为图中线型呈现问题，不影响文字与数值内容。
+- REVISIONS 第三节与本报告前半已登记的存疑照录项（p.530 `l_2` 后无逗号、p.532 "the plates discharging"、p.536 脚注 measurements 后无逗号、p.541 图题无编号、p.543 "·20" 与 T₁ 后无逗号、p.539 for/of、p.540 difference 单数、p.544 括号空格与 passing 后无 the、p.545 Fink 双句号）本次逐页复核仍与扫描一致，维持照录，未重复列为新发现。
+- 本轮严格遵守"只核对、不修订"：未改动 `chapters/`、`figures/`、`back-matter/`、`REVISIONS.md`、`CHECKLIST.md`、`TERMINOLOGY.md`、`common/`、`main.typ`；未 git add/commit/push；未编译整书；Python 调用一律经 `uv run`。
+
+### 主会话复核合入（2026-11-24）
+
+- 已按 `REVISIONS.md` 第十节合入 3 条订正：p.529 两处 `Fig. 29-2(a)/(b)` 去空格（p.531 的同类空格原书存在，不改）；Fig. 29-7 电流计去斜指针；Fig. 29-17 三幅回路补 `(1)(2)(3)`。主会话已看图确认指针与子图号。
+- 成书复核：`build/agents/ProofIV-review/book-29-17.png` 显示三个子图号位置正确、无重叠。
+- 未决：Fig. 29-16 中间曲线线型（dotted/dashed）维持现状，待裁定。

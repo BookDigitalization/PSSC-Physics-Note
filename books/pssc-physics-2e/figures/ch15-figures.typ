@@ -10,7 +10,7 @@
 #let lab(p, body) = cetz.draw.content(p, text(size: fig-font-size)[#body])
 
 // 空心大箭头（原书脉冲传播方向记号）。
-#let openarrow(a, b, sz: 2.6) = {
+#let openarrow(a, b, sz: 2.6, st: fig-stroke) = {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: line
   let dx = b.at(0) - a.at(0)
@@ -23,8 +23,8 @@
   let ny = ux
   let p1 = (b.at(0) - sz * ux + sz * 0.62 * nx, b.at(1) - sz * uy + sz * 0.62 * ny)
   let p2 = (b.at(0) - sz * ux - sz * 0.62 * nx, b.at(1) - sz * uy - sz * 0.62 * ny)
-  line(a, b, stroke: fig-stroke)
-  line(p1, b, p2, stroke: fig-stroke)
+  line(a, b, stroke: st)
+  line(p1, b, p2, stroke: st)
 }
 
 // 不对称脉冲高度函数：x0→xp 缓升，xp→x1 陡降；amp 为有符号高度。
@@ -43,12 +43,13 @@
         amp * (0.5 + 0.5 * calc.cos(calc.pi * t))
       }
     } else {
+      // 与上一分支同一连续公式（旧公式在 x0 处跳到 amp，已订正）
       if x <= xp {
         let t = (x - x0) / l
-        amp * (0.5 + 0.5 * calc.cos(calc.pi * t))
+        amp * (0.5 - 0.5 * calc.cos(calc.pi * t))
       } else {
         let t = (x - xp) / r
-        amp * (0.5 - 0.5 * calc.cos(calc.pi * t))
+        amp * (0.5 + 0.5 * calc.cos(calc.pi * t))
       }
     }
   }
@@ -105,8 +106,8 @@
   // 画一幅：xa/xb 为两脉冲峰位；ha/hb 为高度；mode 决定箭头。
   let panel = (yb, xa, xb, mode) => {
     let yb0 = yb + 8.5
-    let ha = 8.5
-    let hb = 6.5
+    let ha = 7.8
+    let hb = 5.0
     let fa = x => pv(x, xa - 17, xa, xa + 9, ha, mirror: false)
     let fb = x => pv(x, xb - 9, xb, xb + 17, hb, mirror: true)
     line((6, yb0), (94, yb0), stroke: dashy)
@@ -130,163 +131,185 @@
       }
     }
     if mode == 1 {
-      openarrow((8, yb + 18), (20, yb + 18), sz: 1.8)
-      openarrow((92, yb + 18), (80, yb + 18), sz: 1.8)
+      openarrow((14, yb + 18), (23, yb + 18), sz: 1.8)
+      openarrow((68, yb + 18), (59, yb + 18), sz: 1.8)
     }
     if mode == 2 {
-      openarrow((10, yb + 18), (22, yb + 18), sz: 1.8)
-      openarrow((90, yb + 18), (78, yb + 18), sz: 1.8)
+      openarrow((31, yb + 18), (23, yb + 18), sz: 1.8)
+      openarrow((50, yb + 18), (59, yb + 18), sz: 1.8)
     }
   }
-  panel(106, 30, 70, 1)
-  panel(85, 42, 60, 0)
-  panel(64, 50, 50, 0)
-  panel(43, 58, 42, 0)
-  panel(22, 70, 30, 2)
-  panel(1, 78, 22, 2)
+  panel(106, 30, 54, 1)
+  panel(85, 37, 44, 0)
+  panel(64, 45, 45, 0)
+  panel(43, 51, 36, 0)
+  panel(22, 57, 31, 0)
+  panel(1, 63, 25, 2)
 })
 
 // ===========================================================================
 // Fig. 15-8 (p.259) 两等大反向脉冲：(A) 未完全抵消、(B) 完全抵消。
 // ===========================================================================
-#let fig-15-8() = fig-canvas(100, 88, {
+#let fig-15-8() = fig-canvas(100, 96, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  // ---- A：部分抵消 ----
-  let ya = 64
-  line((8, ya), (92, ya), stroke: dashy)
-  for x in (20, 38, 62, 78) { line((x, ya - 22), (x, ya + 9), stroke: fig-thin-stroke) }
-  // 正脉冲分量（虚线拱）
-  curve(20, 62, ya, x => pv(x, 20, 38, 62, 20), n: 40, stroke: dashy)
-  // 负脉冲分量（虚线谷）
-  curve(38, 78, ya, x => pv(x, 38, 58, 78, -18), n: 40, stroke: dashy)
-  // 合成实线
-  curve(20, 78, ya, x => pv(x, 20, 38, 62, 20) + pv(x, 38, 58, 78, -18), n: 60, stroke: fig-stroke)
-  openarrow((8, 84), (19, 84), sz: 2.0)
-  openarrow((92, 44), (81, 44), sz: 2.0)
-  lab((3, ya), [A])
-  // ---- B：完全抵消，基线水平，两虚线半圆 ----
-  let yb = 24
-  line((8, yb), (92, yb), stroke: fig-stroke)
-  curve(28, 72, yb, x => 22 * calc.sqrt(calc.max(0, 1 - ((x - 50) / 22) * ((x - 50) / 22))), n: 48, stroke: dashy)
-  curve(28, 72, yb, x => -22 * calc.sqrt(calc.max(0, 1 - ((x - 50) / 22) * ((x - 50) / 22))), n: 48, stroke: dashy)
-  line((50, 2), (50, 46), stroke: dashy)
-  openarrow((8, 40), (19, 40), sz: 2.0)
-  openarrow((92, 8), (81, 8), sz: 2.0)
-  lab((3, yb), [B])
+
+  // 按扫描 p.259 的 200 dpi 裁图坐标换算（px -> 画布）
+  let px(x) = (x - 15) * 0.16
+  let py(y) = (615 - y) * 0.16
+  // ---- A：未完全抵消 ----
+  let ya = py(165)
+  line((px(15), ya), (px(97), ya), stroke: (paint: fig-ink, thickness: 1.6pt))
+  line((px(535), ya), (px(640), ya), stroke: (paint: fig-ink, thickness: 1.6pt))
+  line((px(97), ya), (px(535), ya), stroke: (paint: fig-ink, dash: "dashed", thickness: 0.5pt))
+  for x in (97, 245, 387, 535) { line((px(x), py(20)), (px(x), py(245)), stroke: fig-thin-stroke) }
+  let h = 135 * 0.16
+  curve(px(97), px(387), ya, x => pv(x, px(97), px(245), px(387), h), n: 48, stroke: dashy)
+  curve(px(245), px(535), ya, x => pv(x, px(245), px(387), px(535), -h), n: 48, stroke: dashy)
+  curve(px(97), px(535), ya, x => pv(x, px(97), px(245), px(387), h) + pv(x, px(245), px(387), px(535), -h), n: 80, stroke: (paint: fig-ink, thickness: 1.4pt))
+  openarrow((px(45), py(48)), (px(132), py(48)), sz: 2.0)
+  openarrow((px(590), py(285)), (px(505), py(285)), sz: 2.0)
+  lab((px(30), py(150)), [A])
+  // ---- B：完全抵消，两条虚线弧围成梭形，尖端落在基线 ----
+  let yb = py(470)
+  line((px(15), yb), (px(640), yb), stroke: (paint: fig-ink, thickness: 1.6pt))
+  let lens(sign) = x => sign * 128 * 0.16 * (1 - calc.pow((x - px(325)) / (145 * 0.16), 2))
+  curve(px(180), px(470), yb, lens(1), n: 48, stroke: dashy)
+  curve(px(180), px(470), yb, lens(-1), n: 48, stroke: dashy)
+  line((px(325), py(330)), (px(325), py(610)), stroke: fig-thin-stroke)
+  openarrow((px(20), py(385)), (px(135), py(385)), sz: 2.0, st: dashy)
+  openarrow((px(590), py(550)), (px(505), py(550)), sz: 2.0, st: dashy)
+  lab((px(30), py(458)), [B])
 })
 
 // ===========================================================================
 // Fig. 15-9 (p.260) 两不对称相似脉冲叠加五幅，中点 P 始终静止。
 // ===========================================================================
-#let fig-15-9() = fig-canvas(100, 132, {
+#let fig-15-9() = fig-canvas(100, 155, width: 60%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let panel = (yb, xu, xd, arrows) => {
-    let yb0 = yb + 11
-    let fa = x => pv(x, xu - 17, xu, xu + 9, 9)
-    let fb = x => pv(x, xd - 9, xd, xd + 17, -9, mirror: true)
-    line((6, yb0), (94, yb0), stroke: dashy)
-    curve(6, 94, yb0, fa, n: 60, stroke: dashy)
-    curve(6, 94, yb0, fb, n: 60, stroke: dashy)
-    let pts = ()
-    for i in range(0, 61) {
-      let x = 6 + 88 * i / 60
-      pts = pts + ((x, yb0 + fa(x) + fb(x)),)
-    }
-    line(..pts, stroke: fig-stroke)
-    let lo = calc.max(xu - 17, xd - 9)
-    let hi = calc.min(xu + 9, xd + 17)
-    if hi > lo {
-      for x in range(int(lo) + 1, int(hi), step: 3) {
-        let h = calc.abs(fa(x) + fb(x))
-        if h > 0.4 { line((x, yb0 - h + 0.3), (x, yb0 + h - 0.3), stroke: fig-thin-stroke) }
+  // 右侧负脉冲 = 左侧正脉冲关于中线 P（x=50）的点对称像
+  let wl = 24
+  let wr = 9.5
+  let amp = 14
+  // arrows: (kind, 左箭头 x0,x1,y 偏移) 见下
+  let panel = (yb0, xu, hatch) => {
+    let fa = x => pv(x, xu - wl, xu, xu + wr, amp)
+    let fb = x => -pv(100 - x, xu - wl, xu, xu + wr, amp)
+    line((4, yb0), (96, yb0), stroke: dashy)
+    curve(4, 96, yb0, fa, n: 80, stroke: dashy)
+    curve(4, 96, yb0, fb, n: 80, stroke: dashy)
+    if hatch {
+      // 两个分量同时非零的区间，竖线画在正、负分量之间
+      let lo = calc.max(xu - wl, 100 - xu - wr)
+      let hi = calc.min(xu + wr, 100 - xu + wl)
+      let n = int(calc.round((hi - lo) / 5.5))
+      for i in range(0, n + 1) {
+        let x = lo + (hi - lo) * i / calc.max(n, 1)
+        line((x, yb0 + fa(x)), (x, yb0 + fb(x)), stroke: fig-thin-stroke)
       }
     }
-    if arrows == 1 {
-      openarrow((8, yb + 21), (20, yb + 21), sz: 1.8)
-      openarrow((92, yb + 1), (80, yb + 1), sz: 1.8)
+    let pts = ()
+    for i in range(0, 121) {
+      let x = 4 + 92 * i / 120
+      pts = pts + ((x, yb0 + fa(x) + fb(x)),)
     }
-    if arrows == 2 {
-      openarrow((10, yb + 21), (22, yb + 21), sz: 1.8)
-      openarrow((90, yb + 1), (78, yb + 1), sz: 1.8)
-    }
+    line(..pts, stroke: (paint: fig-ink, thickness: 1.4pt))
   }
-  panel(107, 30, 70, 1)
-  panel(86, 42, 59, 0)
-  panel(65, 50, 50, 0)
-  panel(44, 58, 41, 0)
-  panel(23, 70, 30, 2)
-  line((50, 2), (50, 130), stroke: dashy)
-  lab((51, 128), [P])
+  let b1 = 138
+  let b2 = 107.5
+  let b3 = 77
+  let b4 = 46.5
+  let b5 = 16
+  panel(b1, 36, false)
+  panel(b2, 50, true)
+  panel(b3, 54, true)
+  panel(b4, 62, true)
+  panel(b5, 80, false)
+  line((50, 0), (50, 155), stroke: dashy)
+  lab((53, b1 + 9), [P])
+  openarrow((10, b1 + 11), (19, b1 + 11), sz: 1.8)
+  openarrow((64, b1 - 10.6), (55, b1 - 10.6), sz: 1.8)
+  openarrow((51.4, b5 + 13.8), (62, b5 + 13.8), sz: 1.8)
+  openarrow((55, b5 - 9.9), (44, b5 - 9.9), sz: 1.8)
 })
 
 // ===========================================================================
 // Fig. 15-14 (p.265, For Problem 6) 一段先上后下的脉冲向右传播。
 // ===========================================================================
-#let fig-15-14() = fig-canvas(100, 34, {
+#let fig-15-14() = fig-canvas(100, 28, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let base = 10
+  // 按扫描 p.265 网格坐标换算：x 方向 0.286 单位/px
+  let px(x) = 5 + (x - 135) * 0.286
+  let base = 12
   line((5, base), (95, base), stroke: fig-stroke)
-  curve(18, 96, base, x => pv(x, 20, 44, 66, 11) + pv(x, 66, 80, 96, -7, mirror: true), n: 60, stroke: fig-stroke)
-  openarrow((8, 27), (21, 27))
+  // 连续的先上凸、再下凹的正弦形曲线
+  let f(x) = {
+    if x >= 12 and x <= 48 { 10.6 * calc.sin(calc.pi * (x - 12) / 36) }
+    else if x > 48 and x <= 90 { -9.2 * calc.sin(calc.pi * (x - 48) / 42) }
+    else { 0 }
+  }
+  curve(5, 95, base, f, n: 90, stroke: fig-stroke)
+  openarrow((px(145), base + 13.4), (px(195), base + 13.4), sz: 2.4)
 })
 
 // ===========================================================================
 // Fig. 15-15 (p.265, For Problem 9) 两相等脉冲在相反方向上行进（上下并列）。
 // ===========================================================================
-#let fig-15-15() = fig-canvas(100, 42, {
+#let fig-15-15() = fig-canvas(100, 56, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  line((5, 28), (95, 28), stroke: fig-stroke)
-  curve(16, 84, 28, x => pv(x, 18, 46, 82, 12), n: 56, stroke: fig-stroke)
-  openarrow((7, 38), (20, 38), sz: 2.2)
-  line((5, 6), (95, 6), stroke: fig-stroke)
-  curve(16, 84, 6, x => pv(x, 18, 54, 82, 12, mirror: true), n: 56, stroke: fig-stroke)
-  openarrow((93, 16), (80, 16), sz: 2.2)
+  // 按扫描 p.265 网格坐标换算：0.286 单位/px；上、下基线相距 ≈27
+  let bt = 31.2
+  let bb = 4
+  line((5, bt), (95, bt), stroke: fig-stroke)
+  curve(16, 60, bt, x => pv(x, 19.3, 38.6, 58, 20), n: 60, stroke: fig-stroke)
+  openarrow((9.3, bt + 18), (23.6, bt + 18), sz: 2.4)
+  line((5, bb), (95, bb), stroke: fig-stroke)
+  curve(36, 80, bb, x => pv(x, 39, 58, 77.9, 20), n: 60, stroke: fig-stroke)
+  openarrow((89.4, bb + 17.2), (75, bb + 17.2), sz: 2.4)
 })
 
 // ===========================================================================
 // Fig. 15-16 (p.265, For Problem 12) 向右传播的不对称脉冲。
 // ===========================================================================
-#let fig-15-16() = fig-canvas(100, 28, {
+#let fig-15-16() = fig-canvas(100, 26, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let base = 7
+  let base = 6
   line((5, base), (95, base), stroke: fig-stroke)
-  curve(20, 72, base, x => pv(x, 22, 56, 70, 9), n: 56, stroke: fig-stroke)
-  openarrow((78, 21), (91, 21))
+  // 缓升、陡降（扫描 p.265：基线 5–95，峰在 x≈67，高≈15）
+  curve(28, 78, base, x => pv(x, 30, 66, 75, 15), n: 60, stroke: fig-stroke)
+  openarrow((77, base + 8), (92, base + 8), sz: 2.4)
 })
 
 // ===========================================================================
 // Fig. 15-18 (p.266, For Problem 19) 绳上脉冲经过不同密度绳段，三幅 (a)(b)(c)。
 // ===========================================================================
-#let fig-15-18() = fig-canvas(100, 62, {
+#let fig-15-18() = fig-canvas(100, 42, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 按扫描 p.266 的 200 dpi 裁图坐标换算（0.1587 单位/px）
+  let px(x) = (x - 35) * 0.1587
+  let hh(h) = h * 0.1587
+  let ya = (290 - 80) * 0.1587
+  let yb = (290 - 160) * 0.1587
+  let yc = (290 - 245) * 0.1587
+  let xs = (px(35), px(665))
   // (a)
-  let ya = 48
-  line((8, ya), (96, ya), stroke: fig-stroke)
-  curve(34, 66, ya, x => pv(x, 36, 50, 64, 10), n: 40, stroke: fig-stroke)
-  openarrow((38, 59), (51, 59), sz: 2.0)
-  lab((2, ya), [(a)])
+  curve(xs.at(0), xs.at(1), ya, x => pv(x, px(195), px(255), px(292), hh(35)), n: 100, stroke: fig-stroke)
+  openarrow((px(200), ya + hh(50)), (px(255), ya + hh(50)), sz: 1.6)
+  lab((px(40), ya + hh(35)), [(a)])
   // (b)
-  let yb = 29
-  line((8, yb), (96, yb), stroke: fig-stroke)
-  curve(16, 48, yb, x => pv(x, 18, 30, 46, 5.5), n: 40, stroke: fig-stroke)
-  curve(50, 88, yb, x => pv(x, 52, 70, 86, 9), n: 40, stroke: fig-stroke)
-  openarrow((28, 39), (16, 39), sz: 2.0)
-  openarrow((62, 39), (74, 39), sz: 2.0)
-  lab((2, yb), [(b)])
+  curve(xs.at(0), xs.at(1), yb, x => pv(x, px(195), px(225), px(290), hh(42)) + pv(x, px(290), px(430), px(470), hh(30)), n: 120, stroke: fig-stroke)
+  openarrow((px(248), yb + hh(32)), (px(195), yb + hh(32)), sz: 1.6)
+  openarrow((px(385), yb + hh(50)), (px(437), yb + hh(50)), sz: 1.6)
+  lab((px(45), yb + hh(30)), [(b)])
   // (c)
-  let yc = 10
-  line((8, yc), (96, yc), stroke: fig-stroke)
-  curve(10, 30, yc, x => pv(x, 12, 19, 28, 4), n: 30, stroke: fig-stroke)
-  curve(38, 72, yc, x => pv(x, 40, 55, 70, -6, mirror: true), n: 40, stroke: fig-stroke)
-  curve(76, 96, yc, x => pv(x, 78, 86, 94, 4), n: 30, stroke: fig-stroke)
-  openarrow((24, 20), (12, 20), sz: 2.0)
-  openarrow((66, 1), (54, 1), sz: 2.0)
-  openarrow((80, 20), (92, 20), sz: 2.0)
-  lab((2, yc), [(c)])
+  curve(xs.at(0), xs.at(1), yc, x => pv(x, px(75), px(115), px(210), hh(18)) + pv(x, px(290), px(370), px(470), -hh(17)) + pv(x, px(470), px(590), px(630), hh(10)), n: 140, stroke: fig-stroke)
+  openarrow((px(170), yc + hh(32)), (px(110), yc + hh(32)), sz: 1.6)
+  openarrow((px(405), yc - hh(35)), (px(350), yc - hh(35)), sz: 1.6)
+  openarrow((px(535), yc + hh(30)), (px(590), yc + hh(30)), sz: 1.6)
+  lab((px(45), yc + hh(30)), [(c)])
 })

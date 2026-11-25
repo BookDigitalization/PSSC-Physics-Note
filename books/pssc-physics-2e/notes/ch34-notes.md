@@ -145,3 +145,58 @@
 ### 8. 本段之外未录入的页
 
 - **p.660 空白、p.661 Appendix/Index/Answers 分隔页、p.662 空白**：本章正文无内容，未录。p.663–668 Appendix 已另批录入并接入 main.typ；Index（p.669 起）、Answers（p.679 起）由其他录入员负责。全章 p.638–659 至此录完。
+
+---
+
+## 终校记录（Part IV，2026-11-24，待主会话登记）
+
+> 只核对，未修订任何源码。逐页用 ViewImage 看整页扫描图（200 dpi），数字/符号/图中标注疑点用 PyMuPDF 局部放大到 400–600 dpi；OCR 文字层仅用于定位，未作录入依据。临时脚本与证据图在 `build/agents/ProofIV-ch34/`，一律 `uv run --with pymupdf python ...` 执行。插图阶段已完成，全章 18 处 `#fig`、`todofig` 计数为 0，本记录按现状核对，未照抄旧笔记过时状态。
+
+### 1. 实际逐页看过的页
+
+- 正文 22 页：**p.638、639、640、641、642、643、644、645、646、647、648、649、650、651、652、653、654、655、656、657、658、659**（`build/agents/ProofIV-ch34/scan/p0638.png` … `p0659.png`），全部 ViewImage 整页看过。
+- 另看 **p.660（完全空白）、p.661（"Appendix / Index / Answers to short problems" 装饰分隔页）、p.662（完全空白）**（`scan/p0660.png`、`p0661.png`、`p0662.png`）。三页均无正文，与既有取舍一致：本章正文止于 p.659，分隔页按 `#part`/书末分隔口径不录入，不算新发现、不作为正文内容。
+- 另看答案页 **p.686**（`answers/p0686.png`）核对 chapter 34 星号题答案。
+- 高清局部放大证据：`p656-nine-confirm.png`、`p656-threetimes.png`、`p656-lithium.png`、`p655-eq4.png`、`p654-formulas.png`、`p646-cesium.png`、`p642-2530.png`、`p641-first.png`、`fig34-11-caption.png`、`fig34-12-caption.png`（均在 `build/agents/ProofIV-ch34/`）。
+
+### 2. 逐项结论
+
+- **正文逐字**：p.638–659 正文、节标题、小标题、页边注释大体与源码一致；发现 1 处确定录入订正（见下表 D1）。节号 34-1…34-7 由模板自动生成，与扫描页眉 `34-1 … 34-7` 对应；小标题无编号。
+- **公式/分数/指数/正负号/小数点/单位**：逐条放大核对，全部与扫描一致。包括 p.642 `λ = 12,400 ev-A / E = 12,400 ev-A / 4.9 ev = 2530 A`；p.646 `4.14×10⁻⁵ ev`、`ν = 9.19263177×10⁹ cycles per second`；p.648 `E₂ = 13.6 ev − 13.6 ev/2² = 10.2 ev`；p.649 `Eₙ = −13.6 ev/n²`、`E₂ = −3.4 ev`；p.650 `E = ½mv² = p²/2m`、`E = h²/8md²`；p.652 `λ = 2d`；p.653 `mv²/r = kq₁q₂/r²`、`λ = h/mv`；p.654 `nλ = 2πr`、`h = 6.62×10⁻³⁴`、`k = 2.3×10⁻²⁸`、`m = 0.911×10⁻³⁰`、`E = −2.17×10⁻¹⁸/n²`、`Eₙ = −13.6/n² ev`；p.655 推导框公式 (1)–(5)，其中 (4) 分母放大确认为 `(2π)²mkq₁q₂`；p.656 `1/(1+1/M)`。无指数/负号/小数点差异。
+- **页界注释 `/* p.N */`**：逐页核对 p.640/641/642/643/645/646/648/649/650/651/652/653/654/655/656/657/658/659 各页界位置，断点词均落在正确页（如 `enter/* p.640 */ this`、`in/* p.643 */ternal`、`mag/* p.652 */nitude`、`dis/* p.653 */tance`、`stand/* p.654 */ing`、`flame/* p.659 */ is`），无错位、无多余标记。
+- **跨页断词**：`internal`(p.642→643)、`otherwise`(p.644→645)、`order`(p.645→646)、`matter wave`(p.649→650)、`standing wave`(p.650→651)、`magnitude`(p.651→652)、`distance`(p.652→653)、`standing`(p.653→654)、`agrees`(p.654→655)、`The observed`(p.655→656)、`13.6 electron volts`(p.656→657)、`in what region`(p.657→658)、`flame is`(p.658→659) 均正确还原，未见残留连字符或漏词。
+- **习题/栏目题号连续性**：章末 `FOR HOME, DESK, AND LAB` 题 1–24 连续无断号、无重启；题 4(a)–(d)、题 13(a)–(b) 等子问编号与扫描一致。章末无独立 Problems 标题，与扫描一致。
+- **Fig. 34-N 图号/图题/出处/正文引用**：全章 18 处 `#fig`（34-1…34-14，含 34-7a/b/c、34-9a/b/c）图号、图题文字、出处逐字与扫描一致；正文对 Fig. 34-1…34-12 的引用均能在对应页找到图。图 34-13/34-14 为习题配图并入所属列表项，图题 `For Problem 4.` / `For Problem 7.` 与扫描一致。放大复核两处长德文出处 p.655 `Physical Review, Vol. 36, Series 2, July–December, 1930.`、p.656 `Physical Review, Vol. 40, Series 2, April–June, 1932.`，与源码完全一致。
+- **图中标签/刻度/箭头/子图**：
+  - Fig. 34-2 CeTZ 能级图刻度（汞 10.4/8.84/6.67/4.86、铯 3.87/2.3/1.38、ionization、ground state）与扫描一致。
+  - Fig. 34-3 (a)(b)(c) before/after、energy of atom、load 示意与扫描一致。
+  - Fig. 34-6 (a)–(d) 四幅、photon absorbed、same as 标注与扫描一致。
+  - Fig. 34-7a 氢原子能级图：左右两条能量轴（0→13.6 / 0→−13.6）、Lyman 系 α/β/γ、Balmer 系 Hα/Hβ/Hγ/Hδ、ionization 区，与扫描一致。
+  - Fig. 34-4 位图：`(a) 7.0 ev / (b) 8.4 ev / (c) 8.9 ev / (d) 9.9+10.4 ev`、右侧能级 6.67/4.86/7.8±0.1/8.8/2537Å 标注完整清晰，与扫描一致。
+  - Fig. 34-8 位图：四幅竖直橡胶管驻波、波腹 1/2/3/4、下端固定，与扫描一致。
+  - Fig. 34-9a/b/c、34-11、34-12 照片位图与扫描对应页一致。
+  - Fig. 34-13 真空管电路（S、G₁、G₂、V₁/V₂/V₃、P、I）、Fig. 34-14 四级台阶机械模型（A/B/C/D/G、油灰球）与扫描一致。
+  - 未见需订正的图中标签/刻度/箭头/子图差异。
+- **带星 short problems ↔ p.679–686 Answers**：正文星号题 11 道（题 1/5/6/9/10/11/12/13/18/19/23），`#short-problem` 节号标签 34-1×1、34-2×2、34-3×1、34-4×4、34-5×2、34-6×1 与扫描 `(Section N.)` 一致；p.686 答案恰为这 11 题，题号与数值逐条一致（1→4.2 ev；5→6.67/4.86/1.81 ev；6→1.81 ev；9→4.86 ev 光子/0；10→−10.4 ev；11→Lyman γ；12→13.5 ev/−0.136 ev；13→10.2–12.1 ev、12.1/10.2 ev；18→No…；19→10⁻¹⁷ joule；23→No…）。普通题无答案，未编造。
+- **notes 所列 8 处习题疑点**（续录小节第 4 节）：逐条按扫描复核，均为原书如此、源码照录正确——p.652 `fall indefinitely lower energies`（拗口）、p.656 `deuteron…double that of the proton`、p.655/656 两处 `Physical Review` 卷期题注、p.657 题 4(b) `In what region 6.7 ev?`（省略）、p.658 题 7 `Figure 34-14 shows`（单数 Figure）、p.654 三个常数（cgs/mks 混用）、p.658 题 20 `Assuming the nucleus is a box of length R will be good enough.`、p.655 推导框公式 (4) 分母 `(2π)²mkq₁q₂`。无一处属录入错误。
+- **已登记存疑照录项复核**：REVISIONS 第三节 p.646 `physicist and chemist` 单数，扫描确为单数，照录正确，非新发现。
+
+### 3. 差异清单
+
+| # | 印刷页 | 源码位置 | 当前内容 → 扫描正确内容 | 分类 | 证据文件 |
+|---|---|---|---|---|---|
+| D1 | p.656 | `chapters/ch34.typ:320`（`The/* p.656 */ observed spectrum of doubly ionized lithium…` 段末） | `Consequently, the energies are all three times those for hydrogen.` → `Consequently, the energies are all nine times those for hydrogen.` | **录入订正**（待主会话登记后改） | `build/agents/ProofIV-ch34/p656-nine-confirm.png`（600 dpi）、`p656-threetimes.png`（550 dpi） |
+
+D1 说明：扫描在 550 dpi 与 600 dpi 两次局部放大均清晰印作 `nine times`；且同段前句 "a factor of 4 for the square of the nuclear charge"（氦 Z=2，4=2²）已给出按核电荷平方缩放的口径，锂 Z=3 应为 3²=9 倍，`nine` 与原书物理一致、`three` 为录入误写。不属于原书排印问题。
+
+### 4. 未决项
+
+- 除 D1 外未发现其它扫描—源码差异；D1 按约定只登记、不改源码，待主会话确认后按"先登记 REVISIONS、再改 ch34.typ"处理。
+- p.660/661/662 的空白页与分隔页取舍维持现状（无正文，不录入）；如需在数字版显式呈现书末分隔页，属版面决策，不在本次内容终校范围。
+- 8 处习题疑点与 REVISIONS 已登记照录项保持"原书如此"，不提请改数或改结论。
+
+### 主会话复核合入（2026-11-24）
+
+- 已按 `REVISIONS.md` 第十节合入唯一差异：p.656 `three times` → `nine times those for hydrogen`。主会话已看图确认 600 dpi 证据，且与原书核电荷平方缩放口径一致。
+- `just check` 967 页 / 361 书签、无警告；本章无其它扫描—源码差异。
+- p.660/661/662 的空白页与分隔页取舍维持现状，属后续版面决策。

@@ -135,3 +135,56 @@
 ### 7. 全章状态
 
 - ch33 p.612–637 已全部录入：前批 p.612–623 + 本批 p.624–637，含全部章末栏目。本段之外本章无未录入页。
+
+---
+
+## 终校记录（Part IV，2026-11-24，待主会话登记）
+
+### 0. 范围与方法
+
+- 范围：印刷页 p.612–637（26 页）。只核对，未修订任何源码。
+- 渲染：`uv run python scripts/render-pages.py "original/Physics, 2nd Edition.pdf" 612-637 --dpi 200 --out build/agents/ProofIV-ch33/scan`；26 页 PNG（p0612.png…p0637.png）齐备。
+- **实际逐页 ViewImage 看过**：p.612、p.613、p.614、p.615、p.616、p.617、p.618、p.619、p.620、p.621、p.622、p.623、p.624、p.625、p.626、p.627、p.628、p.629、p.630、p.631、p.632、p.633、p.634、p.635、p.636、p.637（**26/26 页全看过**）。另看答案页 p.685、p.686（build/agents/ProofIV-ch33/answers/）。
+- 对照：`chapters/ch33.typ`、`figures/ch33-figures.typ`、`figures/fig33-*.png`（11 张位图全部存在：3a/3b/6/10a/10b/11c/11d/12a/12b/15a/15b）、`back-matter/answers.typ`、书末扫描。
+- 放大：疑点用 PyMuPDF 400–900 dpi 局部渲染，脚本与图均在 `build/agents/ProofIV-ch33/`（zoom_check*.py、zoom2-*.png…zoom15-*.png）；全部 `uv run --with pymupdf python`。
+
+### 1. 逐项结论
+
+- **正文逐字**：26 页正文逐段对照，除下表所列图题文字外，未发现新的文字录入差异；notes 所列 8 处疑似原书习题疑点在源码中均照录无误。
+- **公式／分数／指数／正负号／小数点／单位**：`E_el=(1 elem. charge)×V_c`、`E_el=−B+hν`、`E=hν`、`h=6.62×10⁻³⁴ joule-sec`、`ν=c/λ≈6×10¹⁴ cycles/sec`、`4×10⁻¹⁹ joule`、`λE=12,397 electron volt-angstroms`、`p=hν/c=h/λ`、`E_K=mv²/2=pv/2`、`6.62×10⁻²⁸ joule`、`4×10⁻⁹ electron volt`、`λ=h/p`、`6×10⁻¹³ m=6×10⁻³ Å`、`10³ joules/m²-sec`、`θ=10.01°`、`2d sinθ=λ` 等逐项与扫描一致，未发现新的录入错误。p.625 " energies as great as $10^4$ electron volts"、p.632 "one-millionth" 等疑点数字均经放大/整页确认与源码一致（原书表述照录）。
+- **节标题与小标题**：33-1…33-11 共 11 个节标题全部与扫描一致（`==` 自动编号为 33-N）；章末 FOR HOME, DESK, AND LAB 与 FURTHER READING 标题一致。
+- **页界注释**：`/* p.N */` 与 `// p.N` 共 32 处，位置逐一与扫描页界对照；**缺 `// p.634`**（见差异表）。`// p.635` 重复出现两次（line 360、369），仅为冗余注释、不影响内容。
+- **跨页断词**：`state-ments`、`Even if`、`1 marked C`、`needed`、`As the beam`、`no cur-rent`、`retarding`、`in/* p.622 */1900`、`From the photon`、`relativity mechanics`、`hard school`、`helium atoms`、`been/* p.632 */somewhat`、`wavelength is/* p.633 */large` 等均行内拼接，未断行、未补字、无重复空格，与扫描一致。
+- **题号连续性**：FOR HOME 栏目题 1–25 连续无缺号；题 12 子项 (a)(b)→(i)(ii)(iii)→(d) 跳过 (c) 与扫描一致（原书如此，notes 已登记）。
+- **带星 short problems 与答案**：正文 7 道星号题（题 1、3、5、6、17、18、19；源码分别标 `33-1`、`33-4`、`33-5`、`33-5`、`33-8`、`33-8`、`33-8`）；书末 p.686 实际只有 6 条（1、3、5、6、18、19），**缺题 17 的答案**。此条数不符已在 REVISIONS.md 第三节与 `notes/answers-notes.md` 登记（"ch33 正文多 1 条"）；本次按答案文字与题目一一对应，可判定缺答者为**第 17 题**（X 射线晶体衍射光子能量估算），非答案笔记所说的"无法仅凭题号确定"。答案 1/3/5/6/18/19 的文字与 `answers.typ:754–766` 逐字一致；未给普通题编造答案。
+- **图号／图题出处／正文引用**：Fig. 33-1…33-15 图号、图题出处与正文引用全部对应一致；新发现 3 处图题文字差异（见差异表）。p.629/p.630/p.631 图题首位印作 `3-13a`/`3-13b`/`3-13c`/`3-14a`/`3-14b`/`3-14c`（600–700 dpi 见左缘有残缺墨迹），属扫描左缘缺首字符／原书印痕，按既有口径由 `#fig` 取正确图号 33-N，照录并注释登记，非新增录入错误。
+- **图中标签／刻度／箭头／子图**：11 张位图与 14 幅 CeTZ 重绘图的子图、标签、文字均可对应；发现 4 处柱状图重绘数据/柱数与扫描不一致（见差异表）。Fig. 33-5/7/10/11/12/13/14 的标注（small lamp、smoked glass、slit、needle、photographic plate、UV light、micro-ammeter、S₁/S₂、region of overlap、sinθ=λ/d、A/B、2d sinθ、10.01° 等）与扫描一致。
+- **notes 所列 8 处习题疑点复核**：8 处均"源码照录、无录入差异"。但笔记中两处页码标注偏移：`carry matter to extremes` 实际在 **p.635**（非笔记所记 p.632）；`Subsequently we expect` 实际在 **p.633**（非 p.632），其余 6 处页码正确。
+- **p.620 剑号残迹**：900 dpi 放大（`zoom7-620-another.png`）见 "another" 的 r 上方有一短横状残迹，与 `REVISIONS.md` 第三节已登记项一致；p.620–622 页底无对应 † 脚注正文。源码录入为 "another." 无脚注，**符合已登记照录决定，不算新发现**。
+
+### 2. 差异明细
+
+| 印刷页 | 源码位置 | 当前内容 → 扫描正确内容 | 分类 | 证据文件 |
+|---|---|---|---|---|
+| p.627 | `chapters/ch33.typ:277`（图题；同处 `// FIG` 注释 line 275 亦需同步） | `(d) The pattern painted by electrons through the use of an electron microscope.` → `(d) The pattern painted by electrons. For the electrons, the straightedge is a small cubical crystal of MgO, much smaller than a micron, and the fringes have been photographed with the aid of an electron microscope.`（漏录一整句，约 22 词，含 MgO 光路关键说明） | 录入订正（文字遗漏） | `build/agents/ProofIV-ch33/zoom2-627-fig33-11-caption.png` |
+| p.628 | `chapters/ch33.typ:282`（图题；`// FIG` 注释 line 280 同） | `It has been hugely magnified.` → `It has been hugely magnified by an electron microscope.`（漏录 4 词） | 录入订正（文字遗漏） | `build/agents/ProofIV-ch33/zoom3-628-german-title.png`（同图亦见下条） |
+| p.628 | `chapters/ch33.typ:282` 及注释 line 280 | `Lichtstarke Interferenzen mit einem Biprismo für Elektronenwellen` → `Lichtstarke Interferenzen mit einem Biprismus für Elektronenwellen`（德文出处词尾 `o`→`s`） | 录入订正（照录失真） | `build/agents/ProofIV-ch33/zoom3-628-german-title.png`、`zoom2-628-fig33-12-caption-end.png` |
+| p.634 | `chapters/ch33.typ:346`（`== Light and Matter` 之前） | 缺页界标记 → 应在 line 346 前补 `// p.634`（p.633 末 "...wave nature of matter." 与 p.634 起 "33-10 Light and Matter" 之间无标记；`// p.635` 在 line 360，跳过 p.634） | 录入订正（页界注释遗漏） | `build/agents/ProofIV-ch33/scan/p0633.png`、`p0634.png` |
+| p.613 | `figures/ch33-figures.typ:111`（(a) `steps(..., (26,21,17,14,11,9,7,5))`） | 8 个阶梯柱 → 扫描为 7 个递减柱 | 存疑待裁定（插图重绘柱数，语义仍是弱光延迟分布） | `build/agents/ProofIV-ch33/zoom15-613-fig33-2.png` |
+| p.613 | `figures/ch33-figures.typ:116`（(b) `steps(..., (44,13,9,6,4,3,2))`） | 7 个阶梯柱 → 扫描为 4 个（首柱高、后三柱骤降） | 存疑待裁定（插图重绘柱数，语义仍是强光更快） | `build/agents/ProofIV-ch33/zoom15-613-fig33-2.png` |
+| p.615 | `figures/ch33-figures.typ:148`（`steps(84, 92, 15, (5, 8, 12))`） | L 柱画成高度 5（非零）→ 扫描 after 10 draws 的 L 柱为 0（仅基线），标注 0/2/8 本身正确 | 存疑待裁定（插图重绘柱高与标注不自洽） | `build/agents/ProofIV-ch33/zoom13-615-fig33-4.png` |
+| p.615 | `figures/ch33-figures.typ:151/154`（`steps(..., (22,8,26))`、`(16,7,32)`） | 中间柱相对高度偏高 → 扫描 after 100 draws 为 43:6:51、after 1000 draws 为 275:107:618；柱顶标注数值源码正确 | 存疑待裁定（插图重绘比例） | `build/agents/ProofIV-ch33/zoom13-615-fig33-4.png` |
+
+### 3. 未决项
+
+- 上述 p.627、p.628 三处图题文字与 p.634 页界标记属确定的录入遗漏／失真，按"先登记、再改源码"由主会话裁定合入；本次只登记未改。
+- Fig. 33-2 阶梯柱数、Fig. 33-4 柱高比例 4 项属重绘与扫描的视觉差异，柱顶标注与图题文字均正确，是否调整重绘由主会话裁定。
+- 题 17 缺答案已由本次据答案文字判定（此前笔记称无法一一确定），是否同步更新 `notes/answers-notes.md:45` 由主会话决定；不补造答案。
+- 答案第 18 题 "λ = 0.73 angstrom" 与题 18 的 "speed 1.0×10⁶ m/sec"（按 h/mv 约 7.3 Å）存在约 10 倍数值疑点；源码与扫描均一致，属原书疑点，照录，未列入差异表。
+- p.620 剑号残迹、notes 8 处原书疑点、p.629–631 图号缺首字符均为已登记照录项，本次复核无新结论。
+
+### 主会话复核合入（2026-11-24）
+
+- 已按 `REVISIONS.md` 第十节合入 p.627 Fig. 33-11 图题 (d) 漏句、p.628 Fig. 33-12 漏词 `by an electron microscope`、p.634 `// p.634` 页界标记。主会话已看图确认 900 dpi 证据。
+- **复核排除**：终校员建议德文 `Biprismo`→`Biprismus`；主会话 900 dpi 复核确认原书印作 `Biprismo`，源码正确，未改。
+- 未决：Fig. 33-2/33-4 柱数与比例、答案第 18 题数值疑点维持照录；正文第 17 题缺答案属已登记的原文不一致，不补造。

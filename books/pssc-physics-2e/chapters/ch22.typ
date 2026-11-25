@@ -17,12 +17,12 @@ $ arrow(bold(F))_1 Delta t_1 = m (Delta arrow(bold(v)))_1 $
 
 and
 
-$ arrow(bold(F))_2 Delta t_2 = m (Delta arrow(bold(v)))_2 $
+$ arrow(bold(F))_2 Delta t_2 = m (Delta arrow(bold(v)))_2. $
 
 If we add these two statements vectorially we get
 
 $ arrow(bold(F))_1 Delta t_1 + arrow(bold(F))_2 Delta t_2 = m (Delta arrow(bold(v)))_1 + m (Delta arrow(bold(v)))_2 \
-  = m[(Delta arrow(bold(v)))_1 + (Delta arrow(bold(v)))_2] $
+  = m[(Delta arrow(bold(v)))_1 + (Delta arrow(bold(v)))_2]. $
 
 Thus, the total impulse during $Delta t = Delta t_1 + Delta t_2$ just equals the mass times the total change in vector velocity that occurs during $Delta t$.
 
@@ -33,7 +33,7 @@ Thus, the total impulse during $Delta t = Delta t_1 + Delta t_2$ just equals the
 
 When we deal with a continuously varying force we can still obtain the total impulse by adding up all the impulses in short time intervals. We can take each time interval so short that $arrow(bold(F))$ is essentially constant during it. Then the total impulse, which is the sum of all the $arrow(bold(F)) Delta t$'s, gives the total change $m Delta arrow(bold(v))$ in the motion.
 
-When the force changes magnitude but always points in the same direction, we can add the impulses up by finding the area under the F-t curve. A simple case is shown in Fig. 22-2, and an example in which the force changes continuously in Fig. 22-3. If the force changes direction, however, this graphical method is not enough. We must add the little impulses $arrow(bold(F)) Delta t$ in their correct directions, using vector addition to find the total impulse. If the first little impulse occurs at time $t$, when the moving object has velocity $arrow(bold(v))$, and the final impulse occurs at time $t'$, when the object has velocity $arrow(bold(v))'$, then
+When the force changes magnitude but always points in the same direction, we can add the impulses up by finding the area under the F-t curve. A simple case is shown in Fig. 22-2, and an example in which the force changes continuously in Fig. 22-3. If the force changes direction, however, this graphical method is not enough. We must add the little impulses $arrow(bold(F)) Delta t$ in their correct directions, using vector addition to find the total impulse. If the first little impulse occurs at time $t$, when the moving object has velocity $arrow(bold(v))$, and the final impulse occurs at time $t'$ when the object has velocity $arrow(bold(v))'$, then
 
 $ "total impulse" = m(arrow(bold(v))' - arrow(bold(v))) = m arrow(bold(v))' - m arrow(bold(v)). $
 
@@ -46,9 +46,9 @@ Often a large force acts only for a very short time interval. Think what happens
 // 图来源：CeTZ 重绘 p.379
 #fig("22-2", fig-22-2())[The force is $F_1$ in the time interval $Delta t_1$, and changes to $F_2$ in time interval $Delta t_2$. If the direction does not change, the total impulse in time $Delta t_1 + Delta t_2$ is $F_1 Delta t_1 + F_2 Delta t_2$, the shaded area under the curve.]
 
-// FIG 22-3: 线条图（连续变化的力-时间曲线，纵轴 Force、横轴 Time，标出小矩形阴影面积 FΔt 与短间隔 Δt），印刷页 p.379 右栏下部；原书图注全文：22-3 When the force is continuously changing, we can break up the area under the F-t curve into a large number of small areas that are nearly rectangles. (See shaded area.) Each such area FΔt is a little impulse. The total impulse is the sum of all these small impulses. Therefore, as long as the force points in the same direction, the area under the curve is the total impulse.
+// FIG 22-3: 线条图（连续变化的力-时间曲线，纵轴 Force、横轴 Time，标出小矩形阴影面积 FΔt 与短间隔 Δt），印刷页 p.379 右栏下部；原书图注全文：22-3 When the force is continually changing, we can break up the area under the F-t curve into a large number of small areas that are nearly rectangles. (See shaded area.) Each such area FΔt is a little impulse. The total impulse is the sum of all these small impulses. Therefore, as long as the force points in the same direction, the area under the curve is the total impulse.
 // 图来源：CeTZ 重绘 p.379
-#fig("22-3", fig-22-3())[When the force is continuously changing, we can break up the area under the F-t curve into a large number of small areas that are nearly rectangles. (See shaded area.) Each such area $F Delta t$ is a little impulse. The total impulse is the sum of all these small impulses. Therefore, as long as the force points in the same direction, the area under the curve is the total impulse.]
+#fig("22-3", fig-22-3())[When the force is continually changing, we can break up the area under the F-t curve into a large number of small areas that are nearly rectangles. (See shaded area.) Each such area $F Delta t$ is a little impulse. The total impulse is the sum of all these small impulses. Therefore, as long as the force points in the same direction, the area under the curve is the total impulse.]
 
 // p.380
 // FIG 22-4: 照片（高速摄影：网球拍击球瞬间，球与拍面大幅变形），印刷页 p.380 左栏；原书图注全文：22-4 This high-speed photograph shows a familiar example of an impulsive force. Notice the large distortion of the racket and the ball. (Courtesy: Harold E. Edgerton.)
@@ -119,9 +119,9 @@ Take a chemical explosion as another example. When a man fires a rifle, the gase
 #fig("22-7", image("/books/pssc-physics-2e/figures/fig22-7.png", width: 100%))[A multiple-flash picture of the motion of the two pucks after being pushed apart by the spring. The flash rate was 4 per second, and the scale is in centimeters.]
 
 // 以下为 p.383 内容（页界 /* p.383 */ 已标在上段跨页续句处）。
-// FIG 22-8: 频闪电影帧（七幅放大画面，等质量台球对心碰撞，入射球停下、被撞球以同样速度前进；带刻度尺），印刷页 p.383 左栏；原书图注全文：22-8 Enlarged movie frames showing a head-on collision between two billiard balls of equal mass. The time interval between pictures is 1/24 second; the scale is in centimeters. Notice that all of the momentum of the incident ball is transferred to the ball initially at rest.
+// FIG 22-8: 频闪电影帧（七幅放大画面，等质量台球对心碰撞，入射球停下、被撞球以同样速度前进；带刻度尺），印刷页 p.383 左栏；原书图注全文：22-8 Enlarged movie frames showing a head-on collision between two billiard balls of equal mass. The time interval between pictures is 1/48 second; the scale is in centimeters. Notice that all of the momentum of the incident ball is transferred to the ball initially at rest.
 // 图来源：扫描裁剪 p.383
-#fig("22-8", image("/books/pssc-physics-2e/figures/fig22-8.png", width: 60%))[Enlarged movie frames showing a head-on collision between two billiard balls of equal mass. The time interval between pictures is $1/24$ second; the scale is in centimeters. Notice that all of the momentum of the incident ball is transferred to the ball initially at rest.]
+#fig("22-8", image("/books/pssc-physics-2e/figures/fig22-8.png", width: 60%))[Enlarged movie frames showing a head-on collision between two billiard balls of equal mass. The time interval between pictures is $1/48$ second; the scale is in centimeters. Notice that all of the momentum of the incident ball is transferred to the ball initially at rest.]
 
 So far we have examined only cases in which both of the interacting bodies were originally at rest. What can we say about the changes in the momenta of two interacting bodies when one or both are originally in motion?
 
@@ -376,7 +376,7 @@ By examining the emission and absorption of light (as we shall do to some extent
 
   We now can estimate how much of the mass of a rocket we must throw away to get an earth satellite into orbit. We already know that we need a satellite speed of about 8 km/sec for circular motion around the earth. To get this with the smallest loss of rocket mass, we should make the exhaust velocity $v_"e"$ just as high as possible. How large can we possibly make $v_"e"$? This depends on the fuel, and for chemical fuels we can at best get something like 3 km/sec. These chemical fuels are just not powerful enough to get us higher exhaust velocities. Furthermore, the maximum possible $v_"e"$ is probably not yet obtained in practice. Therefore, we shall use $v_"e" = 2$ km/sec. This corresponds to gas temperatures of better than 3000°C, and only skillful nozzle design prevents much of the gas from bombarding the rocket casing and vaporizing it.
 
-  When $v_"e" = 2$ km/sec, $v \/ v_"e"$ for a rocket that would circle the earth is $8/2$, or 4. Referring again to Fig. 22-20(a), we see that at this velocity ratio the mass ratio, $m/m_"o"$, is 0.02, or $1/50$. Ninety-eight percent of the original mass has to be ejected so that the remaining 2 percent attains a velocity of 8 km/sec. In addition we have to get the rocket up to its orbit, forcing it up against air resistance and the gravitational pull of the earth. This means that we must eject still more mass; and only about $1/100$ of the original mass goes into orbit. You can see why it takes tons of rocket to get kilograms of satellite into orbit.
+  When $v_"e" = 2$ km/sec, $v \/ v_"e"$ for a rocket that would circle the earth is $8/2$, or 4. Referring again to Fig. 22-20(a), we see that at this velocity ratio the mass ratio, $m/m_"o"$, is 0.02, or $1/50$. Ninety-eight percent of the original mass has to be ejected so that the remaining 2 percent attains a velocity of 8 km/sec. In addition we have to get the rocket up to its orbit, forcing it up against air resistance and the gravitational pull of the earth. This means that we must eject still more mass; and only about $1/200$ of the original mass goes into orbit. You can see why it takes tons of rocket to get kilograms of satellite into orbit.
 ]
 
 // p.397
@@ -384,7 +384,7 @@ By examining the emission and absorption of light (as we shall do to some extent
 #sidebar[
   #align(center)[#text(size: 1.15em, weight: "bold")[FOR HOME, DESK, AND LAB]]
 
-  + #short-problem("22-1")[You push a body with a force of 3 newtons for $1/4$ sec. What impulse do you give the body? (Section 1.)]
+  + #short-problem("22-1")[You push a body with a force of 3 newtons for $1/2$ sec. What impulse do you give the body? (Section 1.)]
 
   + #short-problem("22-1")[How great is the impulse that gives an 8.00-kg mass a change in velocity of 4.00 m/sec? (Section 1.)]
 
@@ -463,7 +463,7 @@ By examining the emission and absorption of light (as we shall do to some extent
     #fig("22-23", fig-22-23())[For Problem 19.]
 
   + An astronaut with a total mass $M$ (including his equipment) has been accidentally separated from his spacecraft and is at rest with respect to the ship at a distance $d$. His tank contains a mass $m_"o"$ of oxygen ($m_"o" << M$) and is equipped with a nozzle through which the gas can be very rapidly ejected at an average speed of $v$. He must/* p.399 */ release oxygen for propulsion to get back to the spacecraft but also needs oxygen for breathing. He breathes oxygen at a rate $R$. \
-    #h(1em)\(a) If he releases an amount $m$ of oxygen for propulsion, what speed $v$ will he acquire? How long will it take him to reach the spacecraft? \
+    #h(1em)\(a) If he releases an amount $m$ of oxygen for propulsion, what speed $V$ will he acquire? How long will it take him to reach the spacecraft? \
     #h(1em)\(b) How long can he breathe on the remaining oxygen? \
     #h(1em)\(c) If he is to return successfully to his craft, his breathing time, $t_"B"$, must be equal to (or greater than) his travel time $t_"T"$. What condition does this place on $m$? \
     #h(1em)\(d) Calculate how much oxygen the astronaut may safely release for propulsion if $M = 100$ kg, $m_"o" = 0.5$ kg, $d = 45$ m, $v = 50$ m/sec, and $R = 2.5 times 10^(-4)$ kg/sec.

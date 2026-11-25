@@ -17,7 +17,7 @@
 // 负指数写法统一 $10^(-N)$；单位上标沿用 ch05 的 Unicode ²（正文）与 Typst 数学（公式内）。
 
 // p.318
-AUTOMOBILES move down highways or wind in and out of traffic; passenger planes fly high above us; jet planes and artificial satellites streak across the sky; the stars perform their regular progression. What makes anything move? Is there a single cause common to all motion? Is any cause necessary?
+AUTOMOBILES move down highways or wind in and out of traffic; passenger planes fly high above us; jet planes and artificial satellites streak across the sky; the stars perform their regular progression. What makes each of them go? What makes anything move? Is there a single cause common to all motion? Is any cause necessary?
 
 So far in our study of physics we have been concerned almost entirely with building up a systematic way of describing and analyzing physical phenomena. We have measured the sizes of atoms, the distances to stars, and the lengths of time intervals; we have learned to recognize the angles in reflection and the patterns of interference of waves. In the study of motion this systematic description of observations is called _kinematics_ (Chapter 5). It is the description of motion without regard to the causes of the motions. But description alone can never enable us to satisfy our desire to do something new, to control motions, to go beyond the mere description of what occurs. In this part of the book we shall take the next step: we shall examine the causes of motions or of changes in motion. This study is called _dynamics_.
 
@@ -37,7 +37,7 @@ Amid the complex motions of complicated bodies—flying, tumbling, and vibrating
 
 Questions about the causes of motion arose in the mind of man more than twenty-five centuries ago, but our present answers were not found until the time of Galileo (1564–1642) and Newton (1642–1727).
 
-Let us start in terms of our own personal experience. What sort of thing do we associate with the cause of motion? The answer is muscular pulls or pushes (Fig. 19-1). To move a piano across a room you have to do a lot of pushing. To move a sheet of paper off your desk takes very little push. These pulls or pushes we call _forces_. The notion of force as used in physics certainly started this way. Later, as understanding grew, the idea of force was extended to include all causes of motion. The pull of a magnet on a nail is a force; it can change the nail's motion in the same way that a muscular force can.
+Let us start in terms of our own personal experience. What sort of thing do we associate with the "cause of motion"? The answer is muscular pulls or pushes (Fig. 19-1). To move a piano across a room you have to do a lot of pushing. To move a sheet of paper off your desk takes very little push. These pulls or pushes we call _forces_. The notion of force as used in physics certainly started this way. Later, as understanding grew, the idea of force was extended to include all causes of motion. The pull of a magnet on a nail is a force; it can change the nail's motion in the same way that a muscular force can.
 
 More specifically, what is the relation between force and motion? Suppose we move a desk across the floor. We must apply a force all the time to keep it moving steadily from one side of the room to the other. Similarly, a horse must keep pulling on a wagon to keep it rolling at constant speed. Everyday experience seems to indicate that it is necessary to exert a force constantly in order to maintain a steady motion, such as motion in a straight line with constant speed (Fig. 19-2). Aristotle (384–322 B.C.) had noted this fact. He concluded that a constant force was required to produce a constant velocity. It then follows that bodies would come to rest in the absence of force.
 
@@ -90,11 +90,11 @@ Galileo's law of inertia tells us that an object on which no force acts moves wi
 
 We shall begin our study of this question with the simplest experiment we can imagine. We shall apply a single force to a single object. To minimize other effects we use one of the same Dry Ice pucks on the same glass surface with which we examined motion with no force. The force we now apply is therefore the only force we need consider.
 
-We need some way to recognize when the applied force is constant. For this purpose we employ a spring in the form of a loop attached to the puck (Fig. 19-6 a). It is common experience that the force exerted by a spring increases in some manner with the stretch in the spring. Also, whenever a particular spring is stretched a definite amount it seems to exert the same force. We shall assume that the force exerted by our loop is the same whenever it is stretched the same amount [Fig. 19-6(b)].
+We need some way to recognize when the applied force is constant. For this purpose we employ a spring in the form of a loop attached to the puck [Fig. 19-6(a)]. It is common experience that the force exerted by a spring increases in some manner with the stretch of the spring. Also, whenever a particular spring is stretched a definite amount it seems to exert the same force. We shall assume that the force exerted by our loop is the same whenever it is stretched the same amount [Fig. 19-6(b)].
 
-// FIG 19-6: 照片两幅（(a) 未拉伸的弹簧环，(b) 拉伸的弹簧环），印刷页 p.323 右栏上部；图题全文：19-6 (a) Unstretched spring loop before being mounted on puck. (b) The loop extended. Whenever this loop is stretched the same definite amount, we seem to get the same force.
+// FIG 19-6: 照片两幅（(a) 未拉伸的弹簧环，(b) 拉伸的弹簧环），印刷页 p.323 右栏上部；图题全文：19-6 (a) Unextended spring loop before being mounted on puck. (b) The loop extended. Whenever this loop is stretched the same definite amount, we seem to get the same force.
 // 图来源：扫描裁剪 p.323
-#fig("19-6", image("/books/pssc-physics-2e/figures/fig19-6.png", width: 100%))[(a) Unstretched spring loop before being mounted on puck. (b) The loop extended. Whenever this loop is stretched the same definite amount, we seem to get the same force.]
+#fig("19-6", image("/books/pssc-physics-2e/figures/fig19-6.png", width: 100%))[(a) Unextended spring loop before being mounted on puck. (b) The loop extended. Whenever this loop is stretched the same definite amount, we seem to get the same force.]
 
 Now we pull our puck in such a way that the loop is always stretched the same amount, and record the motion of the puck by flash photography. The result of such an experiment is shown in Fig. 19-7. In this experiment the light flashed at intervals of $10/24$ second. We can see the successive positions of the puck, and we can see that the extension of the loop remained constant. The puck started from rest and moved/* p.324 */ on a straight-line path in the direction of the force we applied. Therefore, we can analyze this motion with the methods that we learned in Chapter 5.
 
@@ -190,7 +190,7 @@ We have used this procedure to put a doubled force on the same puck as before. T
 
 Further experiments show that this result is general. Whenever we double the force on a given object, we double the rate at which its velocity changes. Moreover, if we make the force three times as large by putting three identical loops side by side, we triple the rate at which the velocity changes. From many measurements of this kind we conclude that the change in velocity of a body in a given time interval is proportional to the force $F$ that acts on the body.
 
-We have now found two things. The change in velocity $Delta v$ increases with the length of time interval $Delta t$ and it is greater the greater the force. We can combine this information in one statement: $Delta v$ is proportional to $F Delta t$.
+We have now found two things. The change in velocity $Delta v$ increases with the length of time interval $Delta t$, and it is greater the greater the force. We can combine this information in one statement: $Delta v$ is proportional to $F Delta t$.
 
 == Inertial Mass
 

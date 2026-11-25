@@ -51,3 +51,11 @@ Fig. 10-3 内嵌表的数据已在图注旁以注释记录（0→●●●●，
 
 - 本章无未录入页（p.186 为 Part II 扉页，归 main.typ）。
 - 7 张 todofig 待插图批次（照片 5 张 + 线条图 1 张 + 照片拼版 1 张；10-2 为四幅线图可 CeTZ 重绘，其余照片裁剪位图）。
+
+## ⑦ 终校记录（2026-11-24）
+
+- 核对范围：原书印刷页 p.178–185，扫描路径 `build/agents/ch10-proof/scan/p0178.png`–`p0185.png`，另查看多处 600 dpi 局部证据；p.186 Part II 扉页不计入本章。
+- 发现 7 处正文录入差异：p.180 `measurements` 应为 `measurement`；`ours` 应为 `yours`；`particles of silver` 应为 `patterns of silver`；漏 `to`；漏 `may`；p.182 漏冠词 `a`；p.184 分号误为冒号。
+- Fig. 10-3 图题发现 `top left` 应为 `top, left`，`scalar` 应为 `scaler`；历史 notes 的 `scalar` 结论已被 600 dpi 扫描否定。
+- Fig. 10-2 内容性重绘不一致：扫描 (d) 为 `1 meter` + `1/4 meter` 两段，当前多出 `1/2 meter`；(b)/(c) 的尺长与桌边关系也需按扫描恢复。另有多处源码页界注释定位错误，待统一登记。
+- 其余正文、数字/单位、图号图题/出处/引用、栏目三题、FURTHER READING 与跨页衔接未发现问题。本轮只核对内容，版面后置。

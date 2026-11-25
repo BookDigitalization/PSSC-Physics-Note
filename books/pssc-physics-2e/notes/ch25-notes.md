@@ -125,3 +125,58 @@
 
 - 无。MuPDF `unknown keyword: 'Qq'` 警告为已知无害项。ViewImage 对空白页 p.461 返回空白图，用文字层确认为空页。
 - 注：orange-book 运行页眉把节号渲染为 "25.7"（模板已知限制，目录同），未处理。
+
+---
+
+## 终校记录（Part III，2026-11-24，待主会话登记）
+
+终校员批次：ProofIII-ch25（2026-11-24）。范围：印刷页 p.444–462 全部 19 页 + 书末 Answers p.683–684（ch25 条目）。只核对、不修订源码；本节差异清单待主会话登记后再改。
+
+### 1. 实际逐页看图清单（200 dpi 整页，疑点另放大）
+
+- p.444 ✔、p.445 ✔、p.446 ✔、**p.447 ✘（右栏整栏漏录，见第 2 节 D1）**、p.448 ✔、p.449 ✔、p.450 ✔、p.451 ✔、p.452 ✔、p.453 ✔、p.454 ✔、p.455 ✔、p.456 ✔、p.457 ✔、p.458 ✔、p.459 ✔、p.460 ✔。
+- p.461 ✔（空白页，确认无任何文字）；p.462 ✔（两横线间印 "part IV"，无其他文字；属 main.typ `#part`，已正确排除）。
+- p.683 ✔、p.684 ✔（Answers 的 chapter 25 区块逐条核对；p.683 起始 3 条、p.684 其余 12 条）。
+- 全部页面均用 ViewImage 看图核对，未以 OCR 文字层为依据；OCR 仅用于渲染定位。
+
+### 2. 差异清单（印刷页｜源码位置｜当前内容→扫描正确内容｜分类｜证据文件）
+
+证据均在 `build/agents/ProofIII-ch25/`。
+
+- **D1**　p.447｜`chapters/ch25.typ:78`（"…replace $m v^2$ by $frac(1,3) m v^2$. In a" 之后、`// p.448` #sidebar 之前）｜当前从左栏末 "In a" 直接跳到 p.448 框注；扫描右栏整栏漏录，应补：承接 "In a **manner of speaking, only** $frac(1,3)$ **of the molecular motions are perpendicular to the wall—the other** $frac(2,3)$ **are parallel to the wall at right angles to each other. Consequently, the gas pressure is**" + 行间公式 $P = frac(1,3)(m v^2) frac(N, V)$ + "**Now since** $frac(m v^2, 2)$ **is the kinetic energy** $E_K$," + 行间公式 $frac(1,3) m v^2 = frac(2,3)(frac(m v^2, 2)) = frac(2,3) E_K$ + "**We can, therefore, write our expression for the pressure as**" + 行间公式 $P = frac(2,3) E_K frac(N, V)$ + 三段正文（"This equation says that the pressure is ⅔ of the kinetic energy…determining the pressure."／"Finally, in a gas the molecular speeds…contributions of the individual molecules."／"We should be careful to say that the kinetic energy…average kinetic energy in this motion."，末段 *averaged* 为斜体，末句 600 dpi 确认带逗号："This is the center-of-mass motion, and the gas pressure therefore depends on…"）｜**录入订正（整栏漏文，本章唯一重大差异）**｜`scan/p0447.png`、`z447-rightcol.png`、`z447-eqs-600.png`、`z447-rightcol-tail600.png`
+  - 佐证：现源码 §25-2 的 "The molecular model, as we found in the last section, predicts that $P = (frac(2,3) E_K) frac(N, V)$" 正以该栏末公式为前提，缺文后逻辑悬空。
+- **D2**　p.446｜`figures/ch25-figures.typ` `fig-25-1()`｜(a) 图内只有字母 A；扫描墙上有 "area A of wall" 文字标签并带弧线指示，应补该标注｜录入订正（插图标注缺漏）｜`scan/p0446.png`
+- **D3**　p.448｜`fig-25-2()`｜坐标轴字母错位：扫描 z 轴竖直（垂直墙面）、y 向右、x 斜向观察者且三轴均有标签；当前 x 水平、y 竖直、斜轴无标签——与框内正文 "we have chosen z as the direc-tion perpendicular to the wall" 矛盾｜录入订正（插图内容）｜`scan/p0448.png`
+- **D4**　p.448｜`fig-25-2()`｜阴影三角形错位：图题 "in the shaded right triangle $v^2 = v_parallel^2 + v_z^2$" 指顶点为 v–v∥–v_z 的三角形；当前 `fill: shade` 画的是 v_x–v_y–v∥ 三角形，与图题不符｜录入订正（插图内容）｜`scan/p0448.png`
+- **D5**　p.450｜`fig-25-3()`｜三处：① (a) 添加了原书没有的 "v" 标签（500 dpi 放大确认 (a) 无任何字母）；② 原书三幅画只有 (a)、(b) 两个标号（第三幅无标号，图题以 "(b)" 概括转动与振动），当前加了 "(c)"，属编造标号；③ 原书每幅画有三脚坐标架（三条细轴交于中心），当前全部缺｜录入订正（插图内容；第③项的繁简取舍可与负责人商定）｜`z450-fig25-3a.png`、`scan/p0450.png`
+- **D6**　p.454｜`fig-25-4()`｜当前新增原书没有的图内标注：两个 $m$、$h$ 尺寸线（双箭头）、"insulated container"、"paddle wheel"；原书图内无任何文字，仅图题提到 h 与 m｜存疑待裁定（有助理解的添加 vs 忠实原则；Part IV 批次口径为按扫描恢复，删否请负责人定）｜`scan/p0454.png`
+
+### 3. 疑点撤销（终校过程中排除）
+
+- p.458 题 12(b)：200 dpi 初读疑作 "1.24 joules"（与正文 12.4 J/(mole·°K) 矛盾）；900 dpi 放大确认为 **12.4 joules**，源码正确，疑点撤销。证据：`z458-p12b.png`。
+- 渲染 Answers 时页码换算曾差一页（p0683.png/p0684.png 实为印刷页 p.682/p.683），已按 PDF 页 = 印刷页 + 24 重渲染并以页眉页码确认；ch25 答案区块实际跨印刷页 p.683–684，与 `answers.typ` 注释一致。
+
+### 4. 口径说明（不算差异）
+
+- p.453 Mayer/Joule 生卒年连接号原书为 en dash（1814–1878、1818–1898），源码作连字符，沿用既有章口径，照录不改。
+- p.449 k 大分式分母 "(273° K)" °K 间有空格、数据列表 "273°K" 紧排——扫描确认与源码及既有笔记一致。
+- REVISIONS.md 已登记的存疑照录项（v̄/公式无横线混用、v⊥ 与 v∥ 不呼应、V⃗′ 未定义、题 13(a) 2.4 × 10⁻²、题 11 两处 1/3、11(b) 0.6025 × 10²⁴）本次复核均与扫描一致，维持照录，非新发现。
+- 旧笔记第 2 节所列 todofig（25-1…25-4、25-5）已全部完成替换（现状为 CeTZ 重绘 ×4 + 灰度位图 ×1），无占位遗留。
+
+### 5. 逐项结论（无差异项）
+
+- 正文逐字：p.444–460 除 D1 外与扫描逐字一致（含斜体 state/from/to/and/net/all/is/many/closed/A/B、破折号、引号）。
+- 公式：p.445–449、451–452、455 各行间/行内公式的字母、横线记号、分数、指数、小数点、单位（newtons/m²、joule/molecule-°K、273°K）全部一致。
+- 节标题：25-1…25-7 与页眉一致；框注标题、FOR HOME 栏目题一致。
+- 页界注释：`/* p.445 */`（plus the｜energy）、`/* p.457 */`（transfer｜mechanism）、`/* p.458 */`（ex｜perience）、`/* p.459 */`（at｜one atmospheric）、`/* p.460 */`（题 26 前）及各 `// p.N` 行全部落在真跨页点，无同页跨栏误标。
+- FOR HOME 题号：1–31 连续无缺号；星号题 1,3,4,5,7,8,9,10,14,16,18,19,20,21,26 与扫描一致（题 13 无星）；各题节号括注与 `#short-problem("25-N")` 一致。
+- 图题：Fig. 25-1…25-5 图题全文与扫描逐字一致；正文引用 Fig. 25-1/2/3/4/5 位置一致；25-5 位图四标签（totally reflecting walls/hot/cold/to vacuum pump）齐全、裁剪完整。
+- Answers：ch25 恰 15 条（题号 1,3,4,5,7,8,9,10,14,16,18,19,20,21,26），文字与 `back-matter/answers.typ` 逐字一致；普通 Problems 无答案，未编造。
+- 章末完整：正文止于 p.460 FURTHER READING 末条 SANDFORT；p.461 空白、p.462 Part IV 扉页正确排除（与 REVISIONS.md 已登记口径一致）。
+
+### 6. 未决项
+
+1. **D1（p.447 右栏缺文）**：待主会话登记 REVISIONS 后由修订批次补录；补录时以上方转录为准（末段 *averaged* 斜体、末句 "motion, and" 逗号已经 600 dpi 确认）。
+2. **D2–D5**：插图内容修订待合入（D5 第③项三脚坐标架的取舍可商定）。
+3. **D6**：Fig. 25-4 新增标注删否待负责人裁定。
+4. 无新增 `#unclear`；本章原登记存疑项无变化。

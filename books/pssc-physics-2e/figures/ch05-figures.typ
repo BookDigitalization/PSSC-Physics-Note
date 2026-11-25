@@ -403,8 +403,11 @@
   content((4, 31), rot(90deg, text(size: fig-font-size)[Velocity (mi/hr)]))
   content((55, 2.5), text(size: fig-font-size)[Time (hours)])
 
-  let curve = ((15, 30), (25, 34.5), (35, 38.2), (45, 40.9), (55, 43.1), (65, 44.8), (75, 46.2), (85, 47.4), (95, 48.5))
-  line((35, 10), (95, 10), (95, 48.5), (85, 47.4), (75, 46.2), (65, 44.8), (55, 43.1), (45, 40.9), (35, 38.2), close: true, fill: shade, stroke: none)
+  let curve = range(81).map(i => {
+    let u = i / 80
+    (15 + i, 30 + (160 * u - 180 * u * u + 80 * u * u * u) / 3 - (64 / 3) * u * (u - 0.25) * (u - 0.5) * (u - 1))
+  })
+  line((35, 10), (95, 10), ..curve.slice(20).rev(), close: true, fill: shade, stroke: none)
   line(..curve, stroke: fig-stroke)
 })
 
@@ -430,19 +433,30 @@
   content((4, 31), rot(90deg, text(size: fig-font-size)[Velocity (mi/hr)]))
   content((55, 2.5), text(size: fig-font-size)[Time (hours)])
 
-  line((35, 10), (95, 10), (95, 48.5), (85, 47.4), (75, 46.2), (65, 44.8), (55, 43.1), (45, 40.9), (35, 38.2), close: true, fill: shade, stroke: none)
-  line((15, 30), (25, 34.5), (35, 38.2), (45, 40.9), (55, 43.1), (65, 44.8), (75, 46.2), (85, 47.4), (95, 48.5), stroke: fig-stroke)
-
-  line((35, 43), (55, 43), (55, 45), (75, 45), (75, 47), (95, 47), stroke: fig-thin-stroke)
-  line((35, 38), (55, 38), (55, 40), (75, 40), (75, 42), (95, 42), stroke: fig-thin-stroke)
+  let curve = range(81).map(i => {
+    let u = i / 80
+    (15 + i, 30 + (160 * u - 180 * u * u + 80 * u * u * u) / 3 - (64 / 3) * u * (u - 0.25) * (u - 0.5) * (u - 1))
+  })
+  line((35, 10), (95, 10), ..curve.slice(20).rev(), close: true, fill: shade, stroke: none)
+  line(..curve, stroke: fig-stroke)
+  for i in range(3) {
+    let xa = 35 + i * 20
+    let xb = xa + 20
+    let ya = curve.at(20 + i * 20).at(1)
+    let yb = curve.at(40 + i * 20).at(1)
+    line((xa, yb), (xb, yb), stroke: fig-thin-stroke)
+    line((xa, ya), (xb, ya), stroke: fig-thin-stroke)
+    line((xa, ya), (xa, yb), stroke: fig-thin-stroke)
+    line((xb, ya), (xb, yb), stroke: fig-thin-stroke)
+  }
   content((50, 54), text(size: fig-font-size)[Car A])
   line((49, 52), (43, 45), stroke: fig-thin-stroke, mark: (end: ">"))
   content((56, 33), text(size: fig-font-size)[Car B])
-  line((55, 35), (47, 39), stroke: fig-thin-stroke, mark: (end: ">"))
+  line((55, 35), (47, 40), stroke: fig-thin-stroke, mark: (end: ">"))
 })
 
 // ---------------------------------------------------------------------------
-// Fig. 5-11 (p.60) 同 5-10，但阶梯更细密（七级）。
+// Fig. 5-11 (p.60) 同 5-10，但阶梯更细密（六级）。
 // ---------------------------------------------------------------------------
 #let fig-5-11() = fig-canvas(100, 58, {
   import "@preview/cetz:0.4.2" as cetz
@@ -463,25 +477,30 @@
   content((4, 31), rot(90deg, text(size: fig-font-size)[Velocity (mi/hr)]))
   content((55, 2.5), text(size: fig-font-size)[Time (hours)])
 
-  line((35, 10), (95, 10), (95, 48.5), (85, 47.4), (75, 46.2), (65, 44.8), (55, 43.1), (45, 40.9), (35, 38.2), close: true, fill: shade, stroke: none)
-  line((15, 30), (25, 34.5), (35, 38.2), (45, 40.9), (55, 43.1), (65, 44.8), (75, 46.2), (85, 47.4), (95, 48.5), stroke: fig-stroke)
-
-  for i in range(7) {
-    let xa = 35 + i * (60 / 7)
-    let xb = 35 + (i + 1) * (60 / 7)
-    line((xa, 39 + i * 1.6), (xb, 39 + i * 1.6), stroke: fig-thin-stroke)
-    line((xb, 39 + i * 1.6), (xb, 39 + (i + 1) * 1.6), stroke: fig-thin-stroke)
-    line((xa, 44 + i * 0.9), (xb, 44 + i * 0.9), stroke: fig-thin-stroke)
-    line((xb, 44 + i * 0.9), (xb, 44 + (i + 1) * 0.9), stroke: fig-thin-stroke)
+  let curve = range(81).map(i => {
+    let u = i / 80
+    (15 + i, 30 + (160 * u - 180 * u * u + 80 * u * u * u) / 3 - (64 / 3) * u * (u - 0.25) * (u - 0.5) * (u - 1))
+  })
+  line((35, 10), (95, 10), ..curve.slice(20).rev(), close: true, fill: shade, stroke: none)
+  line(..curve, stroke: fig-stroke)
+  for i in range(6) {
+    let xa = 35 + i * 10
+    let xb = xa + 10
+    let ya = curve.at(20 + i * 10).at(1)
+    let yb = curve.at(30 + i * 10).at(1)
+    line((xa, yb), (xb, yb), stroke: fig-thin-stroke)
+    line((xa, ya), (xb, ya), stroke: fig-thin-stroke)
+    line((xa, ya), (xa, yb), stroke: fig-thin-stroke)
+    line((xb, ya), (xb, yb), stroke: fig-thin-stroke)
   }
   content((50, 54), text(size: fig-font-size)[Car A])
-  line((49, 52), (43, 45), stroke: fig-thin-stroke, mark: (end: ">"))
+  line((49, 52), (40, 43.04), stroke: fig-thin-stroke, mark: (end: ">"))
   content((56, 33), text(size: fig-font-size)[Car B])
-  line((55, 35), (47, 39), stroke: fig-thin-stroke, mark: (end: ">"))
+  line((55, 35), (40, 40), stroke: fig-thin-stroke, mark: (end: ">"))
 })
 
 // ---------------------------------------------------------------------------
-// Fig. 5-12 (p.61) 匀速直线 position-time：过原点，(60 s, 30 m)。
+// Fig. 5-12 (p.61) 匀速直线 position-time：过原点，斜率 +0.60 m/sec。
 // 纵轴 Position x (meters)：0/10/20/30；横轴 Time (seconds)：0/20/40/60。
 // ---------------------------------------------------------------------------
 #let fig-5-12() = fig-canvas(100, 54, {
@@ -502,11 +521,11 @@
   }
   content((4, 28), rot(90deg, text(size: fig-font-size)[Position x (meters)]))
   content((55, 1), text(size: fig-font-size)[Time (seconds)])
-  line((16, 8), (94, 47), stroke: fig-stroke)
+  line((16, 8), (81, 47), stroke: fig-stroke)
 })
 
 // ---------------------------------------------------------------------------
-// Fig. 5-13 (p.62) 同速但初位置 +10 m：直线 (0,10)→(60,42)。
+// Fig. 5-13 (p.62) 同速但初位置 +10 m：斜率 +0.60 m/sec。
 // ---------------------------------------------------------------------------
 #let fig-5-13() = fig-canvas(100, 58, {
   import "@preview/cetz:0.4.2" as cetz
@@ -526,7 +545,7 @@
   }
   content((4, 30), rot(90deg, text(size: fig-font-size)[Position x (meters)]))
   content((55, 1), text(size: fig-font-size)[Time (seconds)])
-  line((16, 19), (94, 54), stroke: fig-stroke)
+  line((16, 19), (87.5, 55.3), stroke: fig-stroke)
 })
 
 // ---------------------------------------------------------------------------
@@ -583,7 +602,7 @@
   line((16, 17.5), (31, 17.5), stroke: dashy)
   line((16, 28.75), (31, 28.75), stroke: dashy)
   line((16, 10), (91, 47.5), stroke: fig-stroke)
-  line((16, 25), (91, 47.5), stroke: fig-stroke)
+  line((16, 25), (91, 43.75), stroke: fig-stroke)
 
   content((53, 36), text(size: fig-font-size)[B])
   line((50, 35), (41, 33), stroke: fig-thin-stroke, mark: (end: ">"))
@@ -603,7 +622,7 @@
   line((16, 8), (16, 58), stroke: fig-stroke, mark: (end: ">"))
   line((16, 8), (94, 8), stroke: fig-stroke, mark: (end: ">"))
   for v in (10, 20, 30) {
-    let yy = 8 + (v - 10) * 2.4 + 12
+    let yy = 8 + v * 1.6
     line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
     content((12.5, yy), text(size: fig-font-size)[#v])
   }
@@ -624,7 +643,10 @@
   content((80, 32), text(size: fig-font-size)[10 meters])
   line((87, 24), (87, 56), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
   content((72, 58), text(size: fig-font-size)[20 meters])
-  content((36, 6), text(size: fig-font-size)[4.0 sec elapsed])
+  line((16, 24), (72, 24), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  line((72, 24), (91, 24), stroke: dashy)
+  line((72, 56), (91, 56), stroke: dashy)
+  content((43, 21), text(size: fig-font-size)[4.0 sec elapsed])
 })
 
 // ---------------------------------------------------------------------------
@@ -639,7 +661,7 @@
   content((4, 30), rot(90deg, text(size: fig-font-size)[Position x]))
   content((62, 2), text(size: fig-font-size)[Time (t)])
 
-  line((20, 18), (86, 48), stroke: fig-stroke)
+  line((20, 17), (86, 50), stroke: fig-stroke)
   line((16, 26), (38, 26), stroke: dashy)
   line((16, 42), (70, 42), stroke: dashy)
   line((38, 10), (38, 26), stroke: dashy)
@@ -649,7 +671,7 @@
   line((78, 26), (78, 42), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
   content((84, 35), text(size: fig-font-size)[$x_2 - x_1$])
 
-  content((37, 24), text(size: fig-font-size)[$x_1$])
+  content((9, 26), text(size: fig-font-size)[$x_1$])
   content((9, 42), text(size: fig-font-size)[$x_2$])
   content((38, 7.5), text(size: fig-font-size)[$t_1$])
   content((70, 7.5), text(size: fig-font-size)[$t_2$])
@@ -726,8 +748,13 @@
   }
   content((59, 31), rot(90deg, text(size: fig-font-size)[Position x (meters)]))
   line((68, 20), (95, 50), stroke: fig-stroke)
-  line((68, 50), (95, 50), stroke: dashy)
-  line((95, 10), (95, 50), stroke: dashy)
+  for (t, v) in ((1, 10), (2, 15), (3, 20)) {
+    let xx = 68 + t * 9
+    let yy = 10 + v * 2
+    line((68, yy), (xx, yy), stroke: dashy)
+    line((xx, 10), (xx, yy), stroke: dashy)
+  }
+  content((82, 2), text(size: fig-font-size)[Time (seconds)])
   content((80, 54), text(size: fig-font-size)[Slope = 5.0 m/sec])
 })
 
@@ -862,12 +889,18 @@
   content((4, 33), rot(90deg, text(size: fig-font-size)[Position x (meters)]))
   content((60, 2), text(size: fig-font-size)[Time (seconds)])
 
-  line((16, 10), (56, 27.8), (96, 46), stroke: fig-stroke)
-  let p1 = (44.8, 25.8)
-  let p2 = (68.8, 37.4)
+  let curve = range(81).map(i => {
+    let u = i / 80
+    (16 + i, 10 + 50.4 * u - 14.4 * u * u)
+  })
+  line(..curve, stroke: fig-stroke)
+  let p1 = curve.at(29)
+  let p2 = curve.at(53)
+  let slope = (p2.at(1) - p1.at(1)) / (p2.at(0) - p1.at(0))
+  line((32, p1.at(1) + (32 - p1.at(0)) * slope), (82, p1.at(1) + (82 - p1.at(0)) * slope), stroke: dashy)
   circle(p1, radius: 0.9, stroke: fig-stroke, fill: white)
   circle(p2, radius: 0.9, stroke: fig-stroke, fill: white)
-  circle((56, 29.8), radius: 0.8, stroke: fig-stroke, fill: white)
+  circle(curve.at(40), radius: 0.8, stroke: fig-stroke, fill: white)
   line((p1.at(0), p1.at(1)), (p2.at(0), p1.at(1)), stroke: fig-thin-stroke)
   line((p2.at(0), p1.at(1)), (p2.at(0), p2.at(1)), stroke: fig-thin-stroke)
   content((50, 22.5), text(size: fig-font-size)[Point 1])
@@ -925,21 +958,25 @@
     line((15.2, yy), (16, yy), stroke: fig-thin-stroke)
     content((12.5, yy), text(size: fig-font-size)[#(str(v))])
   }
-  for t in (49.5, 50.0, 50.5) {
-    let xx = 16 + (t - 49.5) * 80
+  for t in ("49.5", "50.0", "50.5") {
+    let xx = 16 + (float(t) - 49.5) * 80
     line((xx, 10), (xx, 11.4), stroke: fig-thin-stroke)
-    content((xx, 6.5), text(size: fig-font-size)[#(str(t))])
+    content((xx, 6.5), text(size: fig-font-size)[#t])
   }
   content((4, 33), rot(90deg, text(size: fig-font-size)[Position x (meters)]))
   content((60, 2), text(size: fig-font-size)[Time (seconds)])
 
-  line((16, 10), (56, 27.8), (96, 46), stroke: fig-stroke)
-  line((16, 9), (96, 47), stroke: fig-thin-stroke)
-  circle((56, 28.8), radius: 0.9, stroke: fig-stroke, fill: white)
+  let curve = range(81).map(i => {
+    let u = i / 80
+    (16 + i, 10 + 50.4 * u - 14.4 * u * u)
+  })
+  line(..curve, stroke: fig-stroke)
+  line((16, 13.6), (96, 49.6), stroke: fig-thin-stroke)
+  circle(curve.at(40), radius: 0.9, stroke: fig-stroke, fill: white)
   content((24, 41), text(size: fig-font-size)[Tangent])
-  line((33, 40), (44, 35), stroke: fig-thin-stroke, mark: (end: ">"))
+  line((33, 40), (80, 42.4), stroke: fig-thin-stroke, mark: (end: ">"))
   content((66, 33), text(size: fig-font-size)[Point of tangency])
-  line((65, 32), (58, 29.5), stroke: fig-thin-stroke, mark: (end: ">"))
+  line((65, 32), (58, 31.7), stroke: fig-thin-stroke, mark: (end: ">"))
 })
 
 // ---------------------------------------------------------------------------
@@ -965,14 +1002,40 @@
   content((4, 29), rot(90deg, text(size: fig-font-size)[Position x (meters)]))
   content((58, 1), text(size: fig-font-size)[Time (seconds)])
 
-  line((16, 17), (30, 24), (40, 38), (54, 45), (70, 49), (92, 52), stroke: fig-stroke)
-  line((30, 25), (77, 49), stroke: fig-stroke)
-  circle((30, 25), radius: 0.9, stroke: fig-stroke, fill: white)
-  circle((77, 49), radius: 0.9, stroke: fig-stroke, fill: white)
-  line((28, 25), (28, 49), stroke: dashy)
-  line((28, 49), (77, 49), stroke: dashy)
-  content((20, 37), rot(90deg, text(size: fig-font-size)[$Delta x$]))
-  content((52, 11), text(size: fig-font-size)[$Delta t$])
+  // 读数自 p.70 放大图：t 轴 0/20/40，x 轴 0/10/20/30；两标记点在 (10 s, 15 m) 与 (30 s, 约 35 m)
+  let P(t, m) = (16 + t * 1.9, 8 + m * 1.3)
+  let pts = ((0, 8), (4, 8), (7, 10.2), (10, 15), (13, 22), (16, 27.8), (20, 32), (24, 33.4), (28, 34.4), (30, 35), (34, 35.5), (38, 37.8), (41, 40))
+  // Catmull-Rom 平滑采样
+  let smooth = ()
+  for i in range(pts.len() - 1) {
+    let p0 = pts.at(calc.max(i - 1, 0))
+    let p1 = pts.at(i)
+    let p2 = pts.at(i + 1)
+    let p3 = pts.at(calc.min(i + 2, pts.len() - 1))
+    for k in range(8) {
+      let u = k / 8
+      let c(a, b, c_, d) = 0.5 * ((2 * b) + (-a + c_) * u + (2 * a - 5 * b + 4 * c_ - d) * u * u + (-a + 3 * b - 3 * c_ + d) * u * u * u)
+      smooth.push(P(c(p0.at(0), p1.at(0), p2.at(0), p3.at(0)), c(p0.at(1), p1.at(1), p2.at(1), p3.at(1))))
+    }
+  }
+  smooth.push(P(..pts.last()))
+  line(..smooth, stroke: fig-stroke)
+  line(P(10, 15), P(30, 35), stroke: fig-thin-stroke)
+  // 虚线：水平（x=15 m、x≈35 m）、竖直（t=10 s、t=30 s 连到时间轴）
+  line(P(2.4, 15), P(10, 15), stroke: dashy)
+  line(P(2.4, 35), P(30, 35), stroke: dashy)
+  line(P(10, 15), P(10, 3.6), stroke: dashy)
+  line(P(30, 35), P(30, 3.6), stroke: dashy)
+  circle(P(10, 15), radius: 0.9, stroke: fig-stroke, fill: white)
+  circle(P(30, 35), radius: 0.9, stroke: fig-stroke, fill: white)
+  // Δx 箭头（向上）与 Δt 箭头（向右）
+  line(P(5.5, 15), P(5.5, 21.5), stroke: fig-thin-stroke)
+  line(P(5.5, 29.5), P(5.5, 35), stroke: fig-thin-stroke, mark: (end: ">"))
+  content(P(5.5, 25.5), text(size: fig-font-size)[$Delta x$])
+  line(P(10, 9.6), P(17, 9.6), stroke: fig-thin-stroke)
+  line(P(22, 9.6), P(30, 9.6), stroke: fig-thin-stroke, mark: (end: ">"))
+  line(P(10, 8.4), P(10, 10.8), stroke: fig-thin-stroke)
+  content(P(19.5, 9.6), text(size: fig-font-size)[$Delta t$])
 })
 
 // ---------------------------------------------------------------------------
@@ -1030,7 +1093,7 @@
 })
 
 // ---------------------------------------------------------------------------
-// Fig. 5-30 (p.71) 减速：直线 (0,40)→(60 s,-10 mi/hr)，负斜率。
+// Fig. 5-30 (p.71) 减速：初速 40 mi/hr，约 67 s 过零后继续为负。
 // ---------------------------------------------------------------------------
 #let fig-5-30() = fig-canvas(100, 58, {
   import "@preview/cetz:0.4.2" as cetz
@@ -1044,14 +1107,14 @@
     content((12.5, yy), text(size: fig-font-size)[#v])
   }
   for t in (0, 10, 20, 30, 40, 50, 60) {
-    let xx = 16 + t * 1.3
+    let xx = 16 + t
     line((xx, 32), (xx, 33.4), stroke: fig-thin-stroke)
     content((xx, 28.5), text(size: fig-font-size)[#t])
   }
   content((4, 44), rot(90deg, text(size: fig-font-size)[Velocity (mi/hr)]))
   content((62, 24), text(size: fig-font-size)[Time (seconds)])
 
-  line((16, 54), (94, 26.5), stroke: fig-stroke)
+  line((16, 54), (94, 28.26), stroke: fig-stroke)
 })
 
 // ---------------------------------------------------------------------------
@@ -1108,7 +1171,7 @@
   line((16, 49), (52, 49), stroke: dashy)
   line((52, 14), (52, 49), stroke: dashy)
   line((44, 28), (44, 49), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  content((46, 39), text(size: fig-font-size)[$Delta v$ = 30 m/sec])
+  content((46, 39), text(size: fig-font-size)[$Delta v$ = -30 m/sec])
   line((52, 54), (88, 54), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
   content((56, 57), text(size: fig-font-size)[$Delta t$ = 20 sec])
   content((51, 50), text(size: fig-font-size)[1])
@@ -1263,7 +1326,11 @@
   content((4, 30), rot(90deg, text(size: fig-font-size)[Velocity (mi/hr)]))
   content((58, 2), text(size: fig-font-size)[Time (hours)])
 
-  line((16, 12.5), (26.4, 25), (36.8, 35), (47.2, 41), (57.6, 44), (68, 45), (95, 45), stroke: fig-stroke)
+  let curve = range(46).map(i => {
+    let u = i / 45
+    (16 + 44 * u, 10 + 34.5 * (2 * u - u * u))
+  })
+  line(..curve, (95, 44.5), stroke: fig-stroke)
 })
 
 // ---------------------------------------------------------------------------
@@ -1320,7 +1387,7 @@
   content((4, 30), rot(90deg, text(size: fig-font-size)[Position (miles)]))
   content((60, 2), text(size: fig-font-size)[Time (hours)])
 
-  line((16, 10), (41, 45), (73.5, 45), (66, 10), (16, 10), stroke: fig-stroke)
+  line((16, 10), (41, 45), (91, 45), (66, 10), (16, 10), stroke: fig-stroke)
 })
 
 // ---------------------------------------------------------------------------
@@ -1343,12 +1410,13 @@
   for (idx, t) in ("0.00", "0.20", "0.40", "0.60", "0.80", "1.00").enumerate() {
     let xx = 14 + idx * 7.6
     line((xx, 58), (xx, 59.4), stroke: fig-thin-stroke)
+    content((xx, 54.5), text(size: fig-font-size)[#t])
   }
   content((4, 82), rot(90deg, text(size: fig-font-size)[Position (miles)]))
   content((33, 55), text(size: fig-font-size)[Time (hours)])
-  line((14, 58), (52, 99), stroke: fig-stroke)
-  line((14, 99), (52, 99), stroke: dashy)
-  line((52, 58), (52, 99), stroke: dashy)
+  line((14, 58), (52, 100), stroke: fig-stroke)
+  line((14, 100), (52, 100), stroke: dashy)
+  line((52, 58), (52, 100), stroke: dashy)
   content((34, 105), text(size: fig-font-size)[(a)])
 
   // (b)
@@ -1364,10 +1432,11 @@
     line((xx, 58), (xx, 59.4), stroke: fig-thin-stroke)
     content((xx, 54.5), text(size: fig-font-size)[#t])
   }
-  content((79, 102), text(size: fig-font-size)[Position])
-  line((62, 72), (94, 100), stroke: fig-stroke)
-  line((62, 100), (94, 100), stroke: dashy)
-  line((94, 58), (94, 100), stroke: dashy)
+  content((59, 58), text(size: fig-font-size)[0])
+  content((62, 54.5), text(size: fig-font-size)[0])
+  line((62, 72), (93.8, 100), stroke: fig-stroke)
+  line((62, 100), (93.8, 100), stroke: dashy)
+  line((93.8, 58), (93.8, 100), stroke: dashy)
   content((94, 106), text(size: fig-font-size)[(b)])
 
   // (c)
@@ -1394,7 +1463,7 @@
   line((62, 8), (62, 53), stroke: fig-stroke, mark: (end: ">"))
   line((62, 8), (96, 8), stroke: fig-stroke, mark: (end: ">"))
   for v in (190, 195, 200) {
-    let yy = 8 + (v - 190) * 1.5
+    let yy = 8 + (v - 190) * 4
     line((61.2, yy), (62, yy), stroke: fig-thin-stroke)
     content((58, yy), text(size: fig-font-size)[#v])
   }
@@ -1403,9 +1472,9 @@
     line((xx, 8), (xx, 9.4), stroke: fig-thin-stroke)
     content((xx, 4.5), text(size: fig-font-size)[#t])
   }
-  content((79, 52), text(size: fig-font-size)[Weight (pounds)])
+  content((51, 32), rot(90deg, text(size: fig-font-size)[Weight (pounds)]))
   content((78, 2), text(size: fig-font-size)[Weeks of dieting])
-  line((62, 23), (79, 8), stroke: fig-stroke)
+  line((62, 48), (79, 8), stroke: fig-stroke)
   content((94, 56), text(size: fig-font-size)[(d)])
 })
 
@@ -1466,7 +1535,7 @@
 
 // ---------------------------------------------------------------------------
 // Fig. 5-42 (p.79, For Problem 16) 网格上 position-time 曲线（求最大速度等）。
-// 纵轴 Position (miles)：0…60（每 10）；横轴 Time (hours)：0…2.0（每 0.2）。
+// 纵轴 Position (miles)：0…60（每 10）；横轴 Time (hours)：0…2.20，标数每 0.50。
 // ---------------------------------------------------------------------------
 #let fig-5-42() = fig-canvas(100, 58, {
   import "@preview/cetz:0.4.2" as cetz
@@ -1477,17 +1546,27 @@
     line((16, yy), (94, yy), stroke: fig-thin-stroke)
     content((13, yy), text(size: fig-font-size)[#v])
   }
-  for (idx, t) in (0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0).enumerate() {
-    let xx = 16 + idx * 7.8
+  for idx in range(23) {
+    let xx = 16 + idx * (78 / 22)
     line((xx, 10), (xx, 46), stroke: fig-thin-stroke)
-    content((xx, 6.5), text(size: fig-font-size)[#(str(t))])
+    if calc.rem(idx, 5) == 0 {
+      let lbl = ("0.00", "0.50", "1.00", "1.50", "2.00").at(calc.floor(idx / 5))
+      content((xx, 6.5), text(size: fig-font-size)[#lbl])
+    }
   }
   line((16, 10), (16, 48), stroke: fig-stroke, mark: (end: ">"))
   line((16, 10), (95, 10), stroke: fig-stroke, mark: (end: ">"))
   content((4, 28), rot(90deg, text(size: fig-font-size)[Position (miles)]))
   content((58, 2), text(size: fig-font-size)[Time (hours)])
 
-  line((16, 10), (27, 14), (32.6, 25), (36.4, 30), (53, 34), (75, 40.6), (80.8, 40.6), (84, 40.6), stroke: fig-stroke)
+  let curve = (
+    (0, 0), (0.1, 0), (0.2, 1.5), (0.3, 5), (0.4, 12), (0.45, 18),
+    (0.5, 26), (0.55, 31), (0.6, 33), (0.7, 35), (0.8, 37),
+    (0.9, 39), (1.0, 41), (1.1, 43), (1.2, 45), (1.3, 47),
+    (1.4, 49), (1.5, 51), (1.55, 51.7), (1.6, 52), (1.65, 51.9),
+    (1.7, 51.6), (1.75, 51.2),
+  ).map(p => (16 + p.at(0) * 78 / 2.2, 10 + p.at(1) * 0.6))
+  line(..curve, stroke: fig-stroke)
 })
 
 // ---------------------------------------------------------------------------
@@ -1513,5 +1592,18 @@
   content((4, 28), rot(90deg, text(size: fig-font-size)[Velocity (m/sec)]))
   content((58, 2), text(size: fig-font-size)[Time (seconds)])
 
-  line((16, 10), (31.6, 31), (47.2, 38.5), (55, 39.1), (70.6, 29.5), (78.4, 30.1), (94, 34), stroke: fig-stroke)
+  let curve = range(91).map(t => {
+    let v = if t <= 47 {
+      let u = t / 47
+      100 * (2 * u - u * u)
+    } else if t <= 74 {
+      let u = (t - 47) / 27
+      100 - 32 * (3 * u * u - 2 * u * u * u)
+    } else {
+      let u = (t - 74) / 16
+      68 + 12 * u * u
+    }
+    (16 + t * 0.78, 10 + v * 0.3)
+  })
+  line(..curve, stroke: fig-stroke)
 })

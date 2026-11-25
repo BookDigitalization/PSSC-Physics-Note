@@ -123,8 +123,7 @@ B. The wavelength of some of the strongest visible lines in the spectra of a few
   [6103.6], [5400.6], [5890],
   [6707.8], [5832.5], [5896],
   [], [5852.5], [],
-  [], [6402.2], [],
-  [Mercury], [], [Potassium],
+  [Mercury], [6402.2], [Potassium],
   [4358.4], [], [4044],
   [5460.7], [], [4047],
 )
@@ -264,7 +263,7 @@ Of the many interference patterns we can see, among the most common are those we
 
 // FIG 18-F: 彩色图版，PDF 325–326，不占印刷页码，留插图批次。正文 p.307 节 18-9 引用（"(Fig. 18-F opposite page 302)"），p.308、p.313 题 27 再引用；图版页图题全文照录。
 // 图来源：PDF p.325 彩色裁剪（保留彩色，未灰度化/二值化）
-#plate("18-F", image("/books/pssc-physics-2e/figures/plate18-F.png", height: 20cm))[Bright interference seen in red light reflected from the same soap film. Top: at almost the same time that Fig. 18-E was photographed. Below: at a later time. Because the film has drained more, the dark region extends farther down at the top.]
+#plate("18-F", image("/books/pssc-physics-2e/figures/plate18-F.png", height: 20cm))[Right: interference seen in red light reflected from the same soap film. Top: at almost the same time that Fig. 18-E was photographed. Below: at a later time. Because the film has drained more, the dark region extends farther down at the top.]
 
 // FIG 18-G: 彩色图版，PDF 325–326，不占印刷页码，留插图批次。正文 p.307 节 18-9 引用（"(Fig. 18-G opposite page 303)"），p.313 题 23/26/28 再引用；图版页图题全文照录。
 // 图来源：PDF p.326 彩色裁剪（保留彩色，未灰度化/二值化）
@@ -329,6 +328,15 @@ In explaining interference patterns we have concentrated on those produced by li
 // FIG 18-H: 彩色图版，PDF 325–326，不占印刷页码，留插图批次。正文 p.310 节 18-11 引用（"The procedure is illustrated in Fig. 18-H"），p.312 题 10 再引用；图版页图题全文照录。
 // 图来源：PDF p.326 彩色裁剪（保留彩色，未灰度化/二值化）
 #plate("18-H", image("/books/pssc-physics-2e/figures/plate18-H.png", height: 20cm))[Formation of a white light diffraction pattern from the diffraction patterns of the spectral colors.]
+
+// PDF 326 左侧插页说明（不占印刷页码）
+#sidebar[
+  #text(weight: "bold")[How a Colored Diffraction Pattern Is Formed by White Light]
+
+  From top to bottom in Fig. 18-H you see the diffraction patterns of the same slit in red light, green light, blue light, and white light. If you look down the center line, you see that light of every spectral color is at a maximum. Their combination in the pattern at the bottom looks white. Now look down the line AA. The red light is moderately intense; the green almost absent; and the blue completely gone. In the white light pattern we see red. A little bit to the left of the line AA in addition to red, there will be more yellow and green and there you see yellow. To the right of the line the red disappears but the intensity of blue rises. What do you see in the white light pattern?
+
+  Try the line BB, a little farther out on the same side of the center. Here the red light is almost absent, the green light is bright and the blue light has almost disappeared. The resulting yellowish color in the white light pattern arises from the yellow-green region of the spectrum. Run down any line of your own choosing and see how the white light pattern is formed.
+]
 
 // p.311
 == Conclusion

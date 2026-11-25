@@ -205,11 +205,14 @@ These equations can be understood by noticing that the nodal lines are determine
 
 // FIG 17-17: 照片（四幅不同相位延迟的干涉照片：p = 0、…、p = 1/2 在第三幅），印刷页 p.291 左栏；原书图注全文：17-17 The interference from two point sources with different phase delays p of the right-hand source. In the top picture the sources are in phase; p = 0. In the subsequent pictures p increases, passing through p = 1/2 in the third photograph.
 // 图来源：扫描裁剪 p.291（a–d 四幅）
+// 版式：扫描为自上而下单列四幅（图题 "top picture / third photograph" 依赖此顺序），2026-11-25 由 2×2 改回单列
 #fig("17-17", grid(
-    columns: (1fr, 1fr),
+    columns: 1,
     gutter: 4pt,
-    image("/books/pssc-physics-2e/figures/fig17-17a.png", width: 100%), image("/books/pssc-physics-2e/figures/fig17-17b.png", width: 100%),
-    image("/books/pssc-physics-2e/figures/fig17-17c.png", width: 100%), image("/books/pssc-physics-2e/figures/fig17-17d.png", width: 100%),
+    image("/books/pssc-physics-2e/figures/fig17-17a.png", width: 44%),
+    image("/books/pssc-physics-2e/figures/fig17-17b.png", width: 44%),
+    image("/books/pssc-physics-2e/figures/fig17-17c.png", width: 44%),
+    image("/books/pssc-physics-2e/figures/fig17-17d.png", width: 44%),
   ))[The interference from two point sources with different phase delays $p$ of the right-hand source. In the top picture the sources are in phase; $p = 0$. In the subsequent pictures $p$ increases, passing through $p = 1/2$ in the third photograph.]
 
 // FIG 17-18: 线条图（白点行、黑点行、虚线圆，标 S₁、S₂），印刷页 p.291 右栏；原书图注全文：17-18 The row of white dots represents a line of double crests formed when S₁ and S₂ are in phase. The black dots represent a line of double crests which results when S₂ has a phase delay. The delayed waves from S₂ are represented by dashed circles.

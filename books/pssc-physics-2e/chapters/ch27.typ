@@ -232,19 +232,19 @@ In the Coulomb experiment described at the beginning of this section, we now hav
 
 $ k = frac(F r^2, q_1 q_2) \
   = frac((6.7 times 10^(-4) "newton")(0.15 "meter")^2, (2.5 times 10^(11) "elem. ch.")(2.5 times 10^(11) "elem. ch.")) \
-  = 2.4 times 10^(-28) frac("newton" dot "m"^2, ("elem. ch.")^2). $
+  = 2.4 times 10^(-28) frac("newton-m"^2, ("elem. ch.")^2). $
 
-We can check on the value of $k$ by doing other Coulomb experiments and using the large balance to measure the charges. As we expect, the value of $k$ always comes out the same. It is one of the universal constants of nature. A great deal of work with all sorts of experiments has gone into measuring $k$ accurately. The results of all these experiments are in close agreement, and the value given by the best experiments is almost exactly $2.306 times 10^(-28) "newton" dot "m"^2\/("elem. ch.")^2$.
+We can check on the value of $k$ by doing other Coulomb experiments and using the large balance to measure the charges. As we expect, the value of $k$ always comes out the same. It is one of the universal constants of nature. A great deal of work with all sorts of experiments has gone into measuring $k$ accurately. The results of all these experiments are in close agreement, and the value given by the best experiments is almost exactly $2.306 times 10^(-28) "newton-m"^2\/("elem. ch.")^2$.
 
 Consequently, we now write Coulomb's law as
 
-$ F = (2.306 times 10^(-28) frac("newton" dot "m"^2, ("elem. ch.")^2)) frac(q_1 q_2, r^2) $
+$ F = (2.306 times 10^(-28) frac("newton-m"^2, ("elem. ch.")^2)) frac(q_1 q_2, r^2) $
 
 where $q_1$ and $q_2$ are the numbers of elementary charges and $r$ is the separation.
 
 As we remarked in the last section, once we can measure an ordinary charge by counting the elementary charges, we should be able to devise a procedure for measuring any charge in terms of elementary charges without going to the extreme of bringing each charge into a large electrical balance. Our knowledge of the value of $k$ is the key to measuring charges. By charge sharing we can always get two equal charges. After measuring the force between them at a definite distance we know $F$, $r$, and $k$ in Coulomb's law, and we can therefore work out $q$ in elementary charges. Using one of the charged bodies as a standard, we can then measure the number of elementary charges on any other body by measuring the force between it and the standard.
 
-In addition to giving us a practical way of counting the numbers of elementary charges by measuring electric forces between ordinary-sized objects, the constant $2.306 times 10^(-28) "newton" dot "m"^2\/("elem. ch.")^2$ tells us directly the force between two elementary charges one meter apart. They exert just $2.306 times 10^(-28)$ newton on each other. No doubt that force looks absolutely negligible. But in fact it is huge. The gravitational attraction between two hydrogen atoms at this distance is about $2 times 10^(-64)$ newton. The electric force between two elementary charges is $10^36$ times as big. (If you say this in terms of millions of millions, you have to say the word "million" six times over.) The force is so big that two moles of elementary charge (two collections of $6 times 10^23$ charges) placed one on each side of the earth would push on each other with a force of half a million newtons—50 tons. Two moles of the heaviest atoms placed at opposite ends of a diameter of the earth would have no appreciable gravitational effect on each other.
+In addition to giving us a practical way of counting the numbers of elementary charges by measuring electric forces between ordinary-sized objects, the constant $2.306 times 10^(-28) "newton-m"^2\/("elem. ch.")^2$ tells us directly the force between two elementary charges one meter apart. They exert just $2.306 times 10^(-28)$ newton on each other. No doubt that force looks absolutely negligible. But in fact it is huge. The gravitational attraction between two hydrogen atoms at this distance is about $2 times 10^(-64)$ newton. The electric force between two elementary charges is $10^36$ times as big. (If you say this in terms of millions of millions, you have to say the word "million" six times over.) The force is so big that two moles of elementary charge (two collections of $6 times 10^23$ charges) placed one on each side of the earth would push on each other with a force of half a million newtons—50 tons. Two moles of the heaviest atoms placed at opposite ends of a diameter of the earth would have no appreciable gravitational effect on each other.
 
 == Conservation of Charge
 

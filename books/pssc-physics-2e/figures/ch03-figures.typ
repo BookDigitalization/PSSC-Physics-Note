@@ -144,262 +144,350 @@
   content((84, 10), text(size: fig-font-size)[near star])
 }, width: 60%)
 
-// ---- Fig. 3-10b  micrometer caliper, simplified  (扫描 p.30 右栏) ----
-// 千分卡尺简化示意：底座 + 立柱 + 套筒 + 水平测微螺杆 + 带刻度圆盘 +
-// 上方一列螺纹（标 Pitch）+ 左侧尺寸线（标 1）。图中数字为真文字。
-#let fig-3-10b() = fig-canvas(100, 62, {
+// ---- Fig. 3-10b  micrometer caliper  (扫描 p.30 右栏) ----
+// 横尺 10、20；圆盘下/左/上/右依次为 0、25、50、75。
+// 两个 l 分别量测砧到螺杆端面、横尺原点到圆盘轴线的水平距离。
+#let fig-3-10b() = fig-canvas(100, 70, {
   let trotate = rotate
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   let hair = (paint: fig-ink, thickness: fig-thin-stroke)
-
-  // 底座（L 形）
-  line((16, 8), (63, 8), stroke: fig-stroke)
-  line((16, 8), (16, 13), stroke: fig-stroke)
-  line((63, 8), (63, 15), stroke: fig-stroke)
-  // 立柱（框）
-  rect((40, 15), (50, 40), stroke: fig-stroke)
-  // 套筒（水平圆筒）
-  rect((50, 26), (84, 38), stroke: fig-stroke)
-  // 测微螺杆（自左穿入立柱）
-  line((20, 31), (40, 31), stroke: fig-stroke)
-  line((24, 28), (24, 34), stroke: fig-stroke)   // 测砧
-  // 套筒右端旋钮
-  rect((84, 27), (92, 37), stroke: fig-stroke)
-
-  // 圆盘刻度（套筒下方圆形刻度盘，数字 0–9 绕下半圈）
-  circle((70, 19), radius: 8, stroke: fig-stroke)
-  let dial-nums = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9)
-  let dial-degs = (200, 215, 230, 245, 260, 275, 290, 305, 320, 335)
-  for i in range(dial-nums.len()) {
-    let a = dial-degs.at(i) * 1deg
-    let px = 70 + 11 * calc.cos(a)
-    let py = 19 + 11 * calc.sin(a)
-    content((px, py), text(size: fig-font-size)[#dial-nums.at(i)])
-  }
-  // 指针
-  line((70, 19), (70 + 6 * calc.cos(250deg), 19 + 6 * calc.sin(250deg)),
-       stroke: fig-stroke, mark: (end: ">"))
-
-  // 螺纹（右上方一列小的螺旋圈）
-  for i in range(6) {
-    let y = 44 + i * 2.6
-    circle((84, y), radius: (4.0, 1.1), stroke: hair)
-  }
-  // Pitch 标注
-  line((90, 50), (85.5, 49), stroke: hair, mark: (end: ">"))
-  content((92, 52), text(size: fig-font-size)[Pitch])
-
-  // 左侧尺寸线（标 1）
-  line((22, 12), (24, 12), stroke: hair)
-  line((22, 40), (24, 40), stroke: hair)
-  line((23, 12), (23, 40), stroke: hair, mark: (start: ">", end: ">"))
-  content((18, 26), text(size: fig-font-size)[1])
-})
-
-// ---- Fig. 3-12  locating a point (a) on a surface, (b) in a volume  (扫描 p.32) ----
-// 弧线用多段折线采样绘制（规避 arc API 差异），图中数字为真文字。
-#let fig-3-12() = fig-canvas(100, 190, {
-  let trotate = rotate
-  import "@preview/cetz:0.4.2" as cetz
-  import cetz.draw: *
-  let hair = (paint: fig-ink, thickness: fig-thin-stroke)
-  let dot = (paint: fig-ink, thickness: fig-stroke)
-
-  // 采样一段圆弧（圆心 cx,cy，半径 r，角度 a0->a1 度），返回折线段
-  let arcpts(cx, cy, r, a0, a1) = {
-    let pts = ()
-    let n = 24
-    for i in range(n + 1) {
-      let a = (a0 + (a1 - a0) * i / n) * 1deg
-      pts.push((cx + r * calc.cos(a), cy + r * calc.sin(a)))
-    }
-    pts
-  }
-
-  // ============ (a) 扇形刻度盘 ============
-  let cx = 50; let cy = 96
-  let ro = 46; let ri = 26
-  let a0 = 145; let a1 = 35   // 从左上到右上
-  // 外弧、内弧
-  line(..arcpts(cx, cy, ro, a0, a1), stroke: dot)
-  line(..arcpts(cx, cy, ri, a0, a1), stroke: dot)
-  // 两条边界半径
-  let pa0 = (cx + ro * calc.cos(a0 * 1deg), cy + ro * calc.sin(a0 * 1deg))
-  let pb0 = (cx + ri * calc.cos(a0 * 1deg), cy + ri * calc.sin(a0 * 1deg))
-  let pa1 = (cx + ro * calc.cos(a1 * 1deg), cy + ro * calc.sin(a1 * 1deg))
-  let pb1 = (cx + ri * calc.cos(a1 * 1deg), cy + ri * calc.sin(a1 * 1deg))
-  line(pa0, pb0, stroke: dot)
-  line(pa1, pb1, stroke: dot)
-  // 外弧数字 0–10（沿弧外侧）
-  for i in range(11) {
-    let a = (a0 + (a1 - a0) * i / 10) * 1deg
-    let r = ro + 5
-    content((cx + r * calc.cos(a), cy + r * calc.sin(a)),
-            text(size: fig-font-size)[#i])
-    // 短刻线
-    line((cx + ro * calc.cos(a), cy + ro * calc.sin(a)),
-         ((cx + (ro - 2.5) * calc.cos(a)), (cy + (ro - 2.5) * calc.sin(a))),
-         stroke: hair)
-  }
-  // 中间径向"尺"：从内弧到外弧，标 0(内)…6(外)
-  let ra = 88 * 1deg
-  let s0 = (cx + (ri - 1) * calc.cos(ra), cy + (ri - 1) * calc.sin(ra))
-  let s1 = (cx + (ro + 1) * calc.cos(ra), cy + (ro + 1) * calc.sin(ra))
-  line(s0, s1, stroke: dot)
-  line((cx + (ri - 1) * calc.cos(ra) - 2.2, cy + (ri - 1) * calc.sin(ra)),
-       (cx + (ri - 1) * calc.cos(ra) + 2.2, cy + (ri - 1) * calc.sin(ra)),
-       stroke: dot)
-  for i in range(7) {
-    let r = ri + 2.5 + i * (ro - ri - 5) / 6
-    content((cx + (r - 3.5) * calc.cos(ra), cy + (r - 3.5) * calc.sin(ra)),
-            text(size: fig-font-size)[#i])
-  }
-  // 黑点（在径向尺左侧）
-  circle((cx + 34 * calc.cos(ra) - 2.0, cy + 34 * calc.sin(ra)),
-         radius: 1.3, fill: fig-ink)
-  content((5, 100), text(size: fig-font-size)[(a)])
-
-  // ============ (b) 圆柱体积内定位 ============
-  let ccx = 50; let top = 78; let bot = 20
-  let rx = 26; let ry = 8
-  // 椭圆用参数折线绘制
-
+  let dashed = (paint: fig-ink, thickness: fig-thin-stroke, dash: "dashed")
   let ellipse(cx, cy, rx, ry) = {
     let pts = ()
-    for i in range(49) {
-      let a = i * 360deg / 48
+    for i in range(81) {
+      let a = i * 360deg / 80
       pts.push((cx + rx * calc.cos(a), cy + ry * calc.sin(a)))
     }
     pts
   }
-  // 画顶面、底面椭圆
-  line(..ellipse(ccx, top, rx, ry), stroke: dot)
-  line(..ellipse(ccx, bot, rx, ry), stroke: dot)
-  // 左右竖母线
-  line((ccx - rx, top), (ccx - rx, bot), stroke: dot)
-  line((ccx + rx, top), (ccx + rx, bot), stroke: dot)
-  // 左侧锯齿开口（剖开的前缘）
-  line((ccx - rx, top), (ccx - 14, top - 4), stroke: dot)
-  line((ccx - 14, top - 4), (ccx - 14, bot + 2), stroke: dot)
-  for i in range(10) {
-    let yy = top - 4 - i * (top - 4 - (bot + 2)) / 10
-    line((ccx - 14, yy), (ccx - 11, yy - 1.2), stroke: hair)
+
+  // 透视底座及固定测砧（左）、螺杆支架（右）。
+  line((7, 7), (61, 3.5), (72, 8), (72, 10), (52, 11),
+       stroke: fig-stroke)
+  line((7, 7), (7, 9), (9, 9), stroke: fig-stroke)
+  line((7, 9), (61, 5.5), (72, 10), stroke: fig-stroke)
+  line((61, 3.5), (61, 5.5), stroke: fig-stroke)
+  line((9, 9), (9, 32), (10.8, 32.4), (10.8, 9), (9, 9),
+       stroke: fig-stroke)
+  line((10.8, 9), (23.5, 13), (23.5, 34.5), (10.8, 32.4),
+       stroke: fig-stroke)
+  line((9, 32), (21.8, 34.8), (23.5, 34.5), stroke: hair)
+  line((23.5, 13), (37, 12.2), stroke: fig-stroke)
+  line((37, 7.2), (37, 36.5), (39.3, 37.2), (39.3, 7.2),
+       (51, 11.5), (51, 32.5), stroke: fig-stroke)
+  line((37, 36.5), (46, 38.3), (48, 38.1), stroke: fig-stroke)
+
+  // 同轴的测微螺杆：端面面对左测砧，右段连接刻度圆盘。
+  line(..ellipse(28.2, 23, 0.7, 1.5), stroke: fig-stroke)
+  line((28.2, 24.5), (37, 24), stroke: fig-stroke)
+  line((28.2, 21.5), (37, 21), stroke: fig-stroke)
+  for i in range(12) {
+    let x = 28.4 + i * 0.7
+    line((x + 0.45, 24.45 - i * 0.04), (x, 23.5 - i * 0.04),
+         (x + 0.1, 21.5 - i * 0.04), stroke: hair)
   }
-  // 顶面周向数字 0–8
+  line(..ellipse(45.4, 22.3, 0.65, 1.5), stroke: fig-stroke)
+  line((45.4, 23.8), (52.2, 23.2), stroke: fig-stroke)
+  line((45.4, 20.8), (52.2, 20.5), stroke: fig-stroke)
   for i in range(9) {
-    let a = (180 - i * 22) * 1deg
-    let px = ccx + rx * calc.cos(a)
-    let py = top + ry * calc.sin(a)
-    line((px, py), (px, py + 3), stroke: hair)
-    content((px, py + 5), text(size: fig-font-size)[#i])
+    let x = 45.6 + i * 0.7
+    line((x + 0.4, 23.8 - i * 0.06), (x, 22.8 - i * 0.04),
+         (x + 0.1, 20.8 - i * 0.03), stroke: hair)
   }
-  // 右侧竖向数字 0–9（底 0，向上递增）
-  for i in range(10) {
-    let yy = bot + 2 + i * (top - 2 - (bot + 2)) / 9
-    line((ccx + rx, yy), (ccx + rx + 3, yy), stroke: hair)
-    content((ccx + rx + 5, yy), text(size: fig-font-size)[#i])
+
+  // 横尺从支架上缘向右伸出；每十格标 10、20，中间五格加长。
+  line((46, 38), (66, 37.5), (66, 32.5), (46, 33), (46, 38),
+       stroke: fig-stroke)
+  line((66, 37.5), (66.7, 37.8), (66.7, 32.5), (66, 32.5),
+       stroke: fig-stroke)
+  for i in range(21) {
+    let x = 46.6 + i * 0.91
+    let y = 33 - (x - 46) * 0.025
+    let h = if calc.rem(i, 10) == 0 { 2.5 }
+            else if calc.rem(i, 5) == 0 { 2 } else { 1.3 }
+    line((x, y), (x, y + h), stroke: hair)
   }
-  // 中间截面椭圆（活塞面）上的点与数字 0–3
-  let midy = bot + 13
-  line(..ellipse(ccx, midy, rx, ry * 0.8), stroke: hair)
-  circle((ccx + 6, midy + 3), radius: 1.3, fill: fig-ink)
-  for i in range(4) {
-    let a = (200 - i * 20) * 1deg
-    content((ccx + (10 + i * 5) * calc.cos(a), midy - 5 - i * 0.5),
-            text(size: fig-font-size)[#i])
+  content((55.7, 36.2), text(size: fig-font-size)[10])
+  content((64.3, 35.9), text(size: fig-font-size)[20])
+
+  // 圆盘竖直，轴线水平；上缘紧邻横尺。100 等分，图上每五格一刻。
+  line(..ellipse(58.4, 21.6, 5.4, 10.7), stroke: fig-stroke)
+  line(..ellipse(57.9, 21.6, 5.7, 10.7), stroke: hair)
+  for i in range(20) {
+    let a = (-90 - i * 18) * 1deg
+    let major = calc.rem(i, 5) == 0
+    let r = if major { 0.73 } else { 0.89 }
+    line((58.4 + 5.4 * calc.cos(a), 21.6 + 10.7 * calc.sin(a)),
+         (58.4 + 5.4 * r * calc.cos(a), 21.6 + 10.7 * r * calc.sin(a)),
+         stroke: hair)
   }
-  content((5, 62), text(size: fig-font-size)[(b)])
+  content((58.4, 15.8), text(size: fig-font-size)[0])
+  content((58.4, 27.8), text(size: fig-font-size)[50])
+  content((55.2, 21.6), trotate(90deg)[#text(size: fig-font-size)[25]])
+  content((61.6, 22.6), trotate(-90deg)[#text(size: fig-font-size)[75]])
+  line(..ellipse(58.4, 21.6, 0.85, 1.5), stroke: fig-stroke)
+
+  // 左 l：测砧内表面到活动螺杆端面，而非竖直高度。
+  line((16.8, 23.3), (28.2, 23), stroke: dashed)
+  line((16.8, 23.3), (16.8, 43), stroke: dashed)
+  line((28.2, 25), (28.2, 43), stroke: dashed)
+  line((16.8, 41), (21.3, 41), stroke: hair, mark: (start: ">"))
+  line((23.7, 41), (28.2, 41), stroke: hair, mark: (end: ">"))
+  content((22.5, 41), text(size: fig-font-size)[$l$])
+  // 右 l：横尺原点到圆盘轴线的水平位移。
+  line((47, 38.3), (47, 48.5), stroke: dashed)
+  line((58.4, 38), (58.4, 48.5), stroke: dashed)
+  line((47, 46.5), (51.5, 46.5), stroke: hair, mark: (start: ">"))
+  line((53.9, 46.5), (58.4, 46.5), stroke: hair, mark: (end: ">"))
+  content((52.7, 46.5), text(size: fig-font-size)[$l$])
+
+  // 放大的水平螺纹：Pitch 指相邻两牙的轴向间距。
+  for i in range(8) {
+    let x = 66.5 + i * 2.2
+    line((x, 62), (x + 0.6, 63.2), (x + 1.7, 61.5),
+         (x + 2.2, 53.8), (x + 1.6, 52.5), (x + 0.5, 54),
+         (x, 62), stroke: fig-stroke)
+    line((x + 0.6, 63.2), (x + 1.1, 54), (x + 1.6, 52.5), stroke: hair)
+  }
+  line((76.9, 52.5), (76.9, 45.5), stroke: dashed)
+  line((79.1, 52.5), (79.1, 45.5), stroke: dashed)
+  line((72.2, 47), (76.9, 47), stroke: hair, mark: (end: ">"))
+  line((83.6, 47), (79.1, 47), stroke: hair, mark: (end: ">"))
+  content((88, 47), text(size: fig-font-size)[Pitch])
+})
+
+// ---- Fig. 3-12  locating a point (a) on a surface, (b) in a volume  (扫描 p.32) ----
+// 坐标按扫描 400 dpi（a）/ 300 dpi（b）裁剪图的像素量取后换算，y 取反。
+// (a) 扇形环：外弧刻度 0–10（刻度线朝外），内弧中部断开；指针（双线）自外弧约 3.1 处斜落至内缘，
+//     指针右侧小尺 0–6；黑点在指针左侧。(b) 剖开的圆筒：顶部竖线 0–8、右壁竖尺 0–9、
+//     活塞面上带 0–3 刻度的径向臂与黑点。
+#let fig-3-12() = fig-canvas(100, 160, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+  let hair = (paint: fig-ink, thickness: fig-thin-stroke)
+  let dot = (paint: fig-ink, thickness: fig-stroke)
+  let tx(body) = text(size: fig-font-size, body)
+
+  // ============ (a) ============
+  let sa = 0.082
+  let A(x, y) = (3 + x * sa, 160 - y * sa)
+  let acx = 570; let acy = 705   // 外弧圆心（裁剪图像素）
+  let ro = 600; let ri = 245
+  let apt(r, deg) = A(acx + r * calc.cos(deg * 1deg), acy - r * calc.sin(deg * 1deg))
+  let arcA(r, d0, d1) = range(41).map(i => apt(r, d0 + (d1 - d0) * i / 40))
+  line(..arcA(ro, 140, 40), stroke: dot)
+  line(..arcA(ri, 140, 107), stroke: dot)
+  line(..arcA(ri, 88, 40), stroke: dot)
+  line(apt(ro, 140), apt(ri, 140), stroke: dot)
+  line(apt(ro, 40), apt(ri, 40), stroke: dot)
+  for i in range(11) {
+    let d = 140 - 10 * i
+    line(apt(ro, d), apt(ro + 25, d), stroke: hair)
+    content(apt(ro + 58, d), tx[#i])
+  }
+  // 指针（双线）：扫描上自外弧 3 与 4 之间（约 3.1）斜落至内缘
+  line(A(362, 143), A(490, 472), stroke: hair)
+  line(A(372, 142), A(500, 470), stroke: dot)
+  // 指针右侧小尺 0–6
+  for i in range(7) {
+    let yy = 462 - i * 47.3
+    let xx = 372 + (yy - 142) * 128 / 328
+    line(A(xx + 2, yy), A(xx + 20, yy), stroke: hair)
+    content(A(xx + 38, yy - 2), tx[#i])
+  }
+  circle(A(400, 282), radius: 1.3, fill: fig-ink)
+  content(A(130, 568), tx[(a)])
+
+  // ============ (b) ============
+  let sb = 0.105
+  let B(x, y) = (13 + x * sb, 106 - y * sb)
+  let bl(..pts) = pts.pos().map(p => B(p.at(0), p.at(1)))
+  // 左侧壁（外面）与切口
+  line(..bl((40, 180), (40, 850), (60, 895), (150, 930)), stroke: dot)
+  line(..bl((150, 250), (162, 930)), stroke: dot)
+  line(..bl((155, 245), (170, 265)), stroke: hair)
+  // 筒口后缘（顶部椭圆后半）
+  line(..bl((40, 175), (70, 130), (150, 95), (310, 82), (450, 95), (540, 125), (585, 160)), stroke: dot)
+  line(..bl((40, 185), (95, 215), (150, 245)), stroke: dot)
+  // 右壁（双线）
+  line(..bl((575, 160), (575, 820)), stroke: dot)
+  line(..bl((587, 165), (584, 820)), stroke: hair)
+  line(..bl((575, 820), (584, 820)), stroke: hair)
+  // 顶部竖线 0–8：（x, 线下端 y, 标签 y）
+  for p in ((95, 215, 70), (135, 235, 50), (185, 510, 42), (245, 497, 35), (310, 495, 30),
+            (370, 497, 35), (435, 505, 42), (490, 520, 55), (528, 540, 62)).enumerate() {
+    let i = p.at(0)
+    let v = p.at(1)
+    line(B(v.at(0), 92 - (v.at(2) - 70) * 0.2 + 0), B(v.at(0), v.at(1)), stroke: hair)
+    content(B(v.at(0), v.at(2)), tx[#i])
+  }
+  // 活塞面（椭圆）及其下的实体
+  let ell = range(49).map(i => {
+    let a = i * 360deg / 48
+    B(368 + 205 * calc.cos(a), 590 - 90 * calc.sin(a))
+  })
+  line(..ell, close: true, stroke: dot)
+  line(..bl((163, 590), (166, 885), (300, 915), (420, 900), (470, 880), (555, 830), (572, 590)), stroke: dot)
+  // 径向臂：原点小圆点，刻度 0–3，黑点
+  line(B(310, 585), B(465, 525), stroke: dot)
+  circle(B(310, 585), radius: 0.5, fill: fig-ink)
+  for p in ((1, 375, 568, 375, 595), (2, 418, 552, 418, 580), (3, 460, 535, 458, 560)) {
+    line(B(p.at(1), p.at(2)), B(p.at(1) - 3, p.at(2) + 14), stroke: hair)
+    content(B(p.at(3), p.at(4)), tx[#p.at(0)])
+  }
+  content(B(317, 607), tx[0])
+  circle(B(403, 533), radius: 1.2, fill: fig-ink)
+  // 右侧竖尺 0–9
+  for p in ((9, 283), (8, 333), (7, 384), (6, 435), (5, 486), (4, 537), (3, 587), (2, 635), (1, 685), (0, 737)) {
+    line(B(585, p.at(1)), B(610, p.at(1)), stroke: hair)
+    content(B(632, p.at(1)), tx[#p.at(0)])
+  }
+  content(B(30, 960), tx[(b)])
 })
 
 // ---- Fig. 3-13  measurement of a surface (hand on a grid)  (扫描 p.33) ----
-// 张开的左手轮廓覆在方格网上；边缘处若干单位格被进一步细分为小格（阴影），
-// 表示对不规则边缘不断细分。细网格用于表现"细分"，均为真线条。
-#let fig-3-13() = fig-canvas(100, 112, {
+// 扫描：单位方格只在手形轮廓之内（左缘、四指下方的 4 列×若干行），
+// 加密细网格（阴影）只在左缘一小块、右侧（第四指与掌右缘）和拇指内。
+// 坐标取自 200 dpi 裁剪图像素（y 向下），细网格按轮廓多边形求交裁剪，均为真线条。
+#let fig-3-13() = fig-canvas(100, 114, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   let hair = (paint: fig-ink, thickness: fig-thin-stroke)
   let dot = (paint: fig-ink, thickness: fig-stroke)
+  let s = 100 / 640
+  let P(x, y) = (x * s, 114 - y * s)
 
-  // 方格网（4 列 × 11 行，格宽约 9，覆盖 x 26..62, y 4..103）
-  let gx0 = 26; let gy0 = 4; let cw = 9; let ch = 9
-  for i in range(5) {
-    line((gx0 + i * cw, gy0), (gx0 + i * cw, gy0 + 11 * ch), stroke: hair)
+  let hand = (
+    (30, 650), (48, 625), (45, 590), (35, 520), (40, 460), (52, 410), (57, 370),
+    (50, 300), (48, 230), (47, 180), (52, 125), (65, 115), (88, 115), (100, 135),
+    (108, 180), (112, 250), (120, 310), (130, 328), (145, 320), (148, 250),
+    (152, 160), (160, 80), (165, 50), (180, 36), (205, 40), (218, 65), (222, 100),
+    (220, 180), (218, 260), (222, 295), (235, 300), (245, 280), (248, 200),
+    (255, 120), (262, 70), (275, 25), (300, 12), (325, 20), (342, 50), (340, 100),
+    (335, 150), (325, 200), (315, 250), (305, 300), (310, 325), (322, 326),
+    (332, 300), (345, 250), (365, 200), (380, 140), (392, 100), (410, 80),
+    (435, 78), (452, 95), (450, 130), (440, 170), (425, 230), (410, 300),
+    (395, 380), (380, 440), (368, 480), (375, 495), (400, 500), (430, 480),
+    (460, 440), (490, 410), (520, 400), (555, 405), (578, 420), (582, 440),
+    (560, 480), (520, 520), (480, 560), (450, 600), (420, 625), (380, 640),
+    (340, 650), (300, 675), (270, 700), (240, 718),
+  )
+
+  // 与轮廓多边形的扫描线交点
+  let cross-h(yy) = {
+    let xs = ()
+    for i in range(hand.len()) {
+      let p = hand.at(i)
+      let q = hand.at(calc.rem(i + 1, hand.len()))
+      if (p.at(1) <= yy and q.at(1) > yy) or (q.at(1) <= yy and p.at(1) > yy) {
+        xs.push(p.at(0) + (yy - p.at(1)) * (q.at(0) - p.at(0)) / (q.at(1) - p.at(1)))
+      }
+    }
+    xs.sorted()
   }
-  for j in range(12) {
-    line((gx0, gy0 + j * ch), (gx0 + 4 * cw, gy0 + j * ch), stroke: hair)
+  let cross-v(xx) = {
+    let ys = ()
+    for i in range(hand.len()) {
+      let p = hand.at(i)
+      let q = hand.at(calc.rem(i + 1, hand.len()))
+      if (p.at(0) <= xx and q.at(0) > xx) or (q.at(0) <= xx and p.at(0) > xx) {
+        ys.push(p.at(1) + (xx - p.at(0)) * (q.at(1) - p.at(1)) / (q.at(0) - p.at(0)))
+      }
+    }
+    ys.sorted()
   }
-  // 细分阴影格：在指定格内画更密的交叉细网格（表示把单位格再细分）
-  let hatch(cx, cy, w, h, n) = {
-    for k in range(1, n) {
-      line((cx + k * w / n, cy), (cx + k * w / n, cy + h), stroke: hair)
-      line((cx, cy + k * h / n), (cx + w, cy + k * h / n), stroke: hair)
+  // 区域 1：左缘（x<65, 368<y<548）；区域 2：x>=335（指尖段 x>=345）
+  let xmin2(yy) = if yy < 255 { 345 } else { 335 }
+  let step = 9
+  // 水平细线
+  for yy in range(368 + 4, 548, step: step) {
+    let xs = cross-h(yy)
+    for k in range(0, xs.len() - 1, step: 2) {
+      let a = calc.max(xs.at(k), 0)
+      let b = calc.min(xs.at(k + 1), 65)
+      if a < b { line(P(a, yy), P(b, yy), stroke: hair) }
     }
   }
-  // 左侧一列若干格细分
-  hatch(gx0, gy0 + 3 * ch, cw, ch, 5)
-  hatch(gx0, gy0 + 4 * ch, cw, ch, 5)
-  // 右侧（掌根外缘）若干格细分
-  hatch(gx0 + 3 * cw, gy0 + 2 * ch, cw, ch, 5)
-  hatch(gx0 + 3 * cw, gy0 + 3 * ch, cw, ch, 5)
-  // 拇指区域细分
-  hatch(gx0 + 4 * cw, gy0 + 2 * ch, cw, ch, 6)
+  for yy in range(80, 640, step: step) {
+    let xs = cross-h(yy)
+    for k in range(0, xs.len() - 1, step: 2) {
+      let a = calc.max(xs.at(k), xmin2(yy))
+      let b = xs.at(k + 1)
+      if a < b { line(P(a, yy), P(b, yy), stroke: hair) }
+    }
+  }
+  // 竖直细线
+  for xx in range(20, 65, step: step) {
+    let ys = cross-v(xx)
+    for k in range(0, ys.len() - 1, step: 2) {
+      let a = calc.max(ys.at(k), 368)
+      let b = calc.min(ys.at(k + 1), 548)
+      if a < b { line(P(xx, a), P(xx, b), stroke: hair) }
+    }
+  }
+  for xx in range(338, 585, step: step) {
+    let ys = cross-v(xx)
+    for k in range(0, ys.len() - 1, step: 2) {
+      let a = ys.at(k)
+      if xx < 345 { a = calc.max(a, 255) }
+      let b = ys.at(k + 1)
+      if a < b { line(P(xx, a), P(xx, b), stroke: hair) }
+    }
+  }
 
-  // 手掌轮廓（折线近似，手指朝上，拇指在右侧伸出）
-  let hand = (
-    (28, 4), (27, 30), (28, 55), (28, 72), (31, 78), (36, 78), (38, 72),
-    (38, 56), (40, 51), (40, 54), (41, 84), (44, 90), (49, 90), (51, 84),
-    (51, 54), (53, 49), (53, 52), (55, 92), (58, 98), (63, 98), (65, 92),
-    (65, 52), (67, 49), (67, 52), (69, 86), (72, 91), (77, 91), (79, 86),
-    (79, 50), (82, 46), (88, 40), (95, 30), (97, 22), (92, 18),
-    (84, 24), (76, 32), (72, 36), (70, 30), (70, 4),
+  // 单位方格（仅在轮廓内；纵线 x=65,158,248,335；横线 y=95,185,275,368,455,548）
+  let vlines = ((65, 115, 662), (158, 80, 692), (248, 175, 706), (335, 260, 642))
+  for v in vlines { line(P(v.at(0), v.at(1)), P(v.at(0), v.at(2)), stroke: dot) }
+  let hsegs = (
+    (185, 48, 106), (185, 155, 216), (185, 250, 330),
+    (95, 160, 220), (95, 270, 336),
+    (275, 55, 335), (368, 57, 335), (455, 45, 335), (548, 40, 335),
   )
-  line(..hand, (28, 4), stroke: dot)
+  for h in hsegs { line(P(h.at(1), h.at(0)), P(h.at(2), h.at(0)), stroke: dot) }
+
+  // 手的轮廓（外缘；底边为直线）
+  line(..hand.map(p => P(p.at(0), p.at(1))), close: true, stroke: dot)
 })
 
 // ---- Fig. 3-15  sight lines from a small boat  (扫描 p.38 左栏, For Problem 12) ----
-// 小艇俯视（船头朝右尖、船尾在左带舵），艇上观测者与仪器；
-// 三支视线箭头：垂直向上(90°)一支、左上与右下斜向(45°)各一支；左侧为岸。
-#let fig-3-15() = fig-canvas(100, 62, {
-  let trotate = rotate
+// 小艇俯视（船头朝右、船尾在左带舷外马达），观测者坐在船中偏上，船长在下方；
+// 四支箭头：观测者处左上 45°、垂直向上、右上 45° 三支视线，
+// 另有自船长位置沿船头方向（水平向右）一支。坐标按扫描裁剪图像素换算（y 取反）。
+#let fig-3-15() = fig-canvas(118, 50, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   let hair = (paint: fig-ink, thickness: fig-thin-stroke)
   let dot = (paint: fig-ink, thickness: fig-stroke)
+  let s = 118 / 891
+  let P(x, y) = (x * s, 49.5 - y * s)
+  let poly(..pts) = pts.pos().map(p => P(p.at(0), p.at(1)))
 
-  // 船体外形（细长，船头在右端尖）
-  let hull = (
-    (24, 26), (30, 18), (58, 15), (82, 17), (92, 24),
-    (95, 28), (92, 33), (82, 41), (58, 43), (30, 40), (24, 32),
-  )
-  line(..hull, (24, 26), stroke: dot)
-  // 内舱线
-  let inner = (
-    (30, 27), (34, 21), (58, 19), (80, 21), (88, 27),
-    (88, 30), (80, 36), (58, 38), (34, 35), (30, 30),
-  )
-  line(..inner, (30, 27), stroke: hair)
-  // 船尾舵/螺旋桨（左侧）
-  circle((20, 29), radius: 4.5, stroke: dot)
-  line((20, 24.5), (20, 33.5), stroke: dot)
+  // 船体外形（船头在右端）
+  let hull = poly((168, 148), (300, 132), (450, 122), (540, 125), (610, 150),
+    (670, 185), (712, 225), (712, 235), (670, 285), (610, 325), (540, 345),
+    (450, 350), (300, 340), (172, 322))
+  line(..hull, close: true, stroke: dot)
+  // 内舷线
+  line(..poly((190, 160), (300, 148), (450, 138), (520, 140)), stroke: hair)
+  line(..poly((190, 312), (300, 328), (450, 336), (520, 332)), stroke: hair)
+  // 风挡
+  line(..poly((520, 145), (545, 175), (552, 240), (548, 300), (520, 335)), stroke: hair)
+  // 舷外马达（船尾）
+  rect(P(115, 222), P(215, 266), radius: 3, stroke: dot)
+  line(..poly((130, 244), (205, 244)), stroke: hair)
+  // 观测者（上方）：座椅与身体
+  line(..poly((420, 190), (445, 150), (475, 165), (460, 210)), close: true, stroke: hair)
+  circle(P(480, 170), radius: 15 * s, stroke: dot)
+  // 船长（下方）：座椅与身体
+  rect(P(420, 258), P(445, 308), stroke: hair)
+  circle(P(458, 284), radius: 14 * s, stroke: dot)
+  rect(P(492, 262), P(520, 300), stroke: hair)
 
-  // 观测者（船中偏右，简化为坐着的方形+头）
-  rect((70, 30), (77, 38), stroke: dot)     // 身体/座椅
-  circle((73.5, 40), radius: 2.2, stroke: dot)  // 头
-  // 仪器（右下方圆形罗盘状物）
-  circle((72, 22), radius: 4.5, stroke: dot)
-  circle((72, 22), radius: 2.0, stroke: hair)
-
-  // 三支视线箭头（自观测者头部附近出发）
-  let eye = (73.5, 42)
-  line(eye, (73.5, 60), stroke: fig-stroke, mark: (end: ">"))        // 90° 垂直向上
-  line(eye, (49, 59), stroke: fig-stroke, mark: (end: ">"))          // 45° 左上
-  line(eye, (97, 24), stroke: fig-stroke, mark: (end: ">"))          // 45° 右下（穿出船头方向）
-
-  // 左侧岸（不规则海岸线与灌木丛）
-  line((2, 40), (8, 42), (12, 39), (16, 43), (21, 41), stroke: hair)
-  for i in range(5) {
-    let bx = 4 + i * 3.2
-    circle((bx, 47 + calc.rem(i, 2) * 1.5), radius: 2.2, stroke: hair)
-  }
+  // 四支箭头
+  let ar = fig-stroke
+  line(P(412, 145), P(345, 85), stroke: ar, mark: (end: ">"))   // 左上 45°
+  line(P(452, 135), P(452, 40), stroke: ar, mark: (end: ">"))   // 垂直向上
+  line(P(490, 160), P(570, 70), stroke: ar, mark: (end: ">"))   // 右上 45°
+  line(P(520, 280), P(860, 272), stroke: ar, mark: (end: ">"))  // 船长处沿船头方向
 })

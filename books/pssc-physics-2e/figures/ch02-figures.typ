@@ -65,7 +65,7 @@
 })
 
 // ---- Fig. 2-8  For Problem 1（三柱视错觉图）(扫描 p.18) ----
-// 外框内约 7 条向右收敛的透视斜线，三根圆顶柱 1、2、3 由左至右渐高；数字为真文字。
+// 外框内约 7 条向右收敛的透视斜线；三根圆顶柱实际等高，仅由左至右竖向上移；数字为真文字。
 #let fig-2-8() = fig-canvas(100, 47, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
@@ -81,21 +81,22 @@
   line((4, 8.4), (96, 8), stroke: fig-stroke)
   line((4, 5), (96, 3.6), stroke: fig-stroke)
 
-  // 三根圆顶柱：左低右高
-  let pillar = (x, base, top) => {
+  // 三根圆顶柱等高（23 个坐标单位），上下端一起平移，不改变第 1 题的测量判断。
+  let pillar = (x, base) => {
+    let top = base + 23
     line(
       (x - 2, base), (x - 2, top - 2), (x - 1.2, top), (x + 1.2, top),
       (x + 2, top - 2), (x + 2, base),
       close: true, fill: white, stroke: fig-stroke,
     )
   }
-  pillar(30, 8.4, 27)
-  pillar(56, 8, 31)
-  pillar(82, 7.5, 35)
+  pillar(30, 4.5)
+  pillar(56, 6.8)
+  pillar(82, 9)
 
-  content((25.5, 4.8), text(size: fig-font-size)[1])
-  content((51.5, 4.3), text(size: fig-font-size)[2])
-  content((77.5, 3.9), text(size: fig-font-size)[3])
+  content((25.5, 9.7), text(size: fig-font-size)[1])
+  content((51.5, 12), text(size: fig-font-size)[2])
+  content((77.5, 14.2), text(size: fig-font-size)[3])
 })
 
 // ---- Fig. 2-9  For Problem 14（落球计时装置）(扫描 p.19) ----

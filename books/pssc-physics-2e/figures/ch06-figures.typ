@@ -118,10 +118,10 @@
     content((36, oy + 27), text(size: fig-font-size)[$arrow(bold(d))_1$])
     content((55, oy + 27), text(size: fig-font-size)[$arrow(bold(d))_2$])
     content((54, oy + 68), text(size: fig-font-size)[$arrow(bold(s))$])
-    // TODO: 原书 p.84 图 6-3 (a)(b) 中 A→B 竖直箭头左侧标注模糊，
-    // 形为数字 "1" 加一个横置小半箭头状符号，无法确认为 $arrow(bold(r))$，
-    // 按底线不凭常识补，用黄底如实标出（详见 notes/ch06-figures-notes.md）。
-    content((37, oy + 52), text(size: fig-font-size)[#unclear[1 ?]])
+    // 原书 p.84 图 6-3 (a)(b)：A→B 竖直箭头左侧的标注是逆时针转 90° 的 r⃗
+    // （800 dpi 放大：左为带钩竖线=转向后的箭头帽，右为横置粗体 r），
+    // 与图题及正文 r⃗ + s⃗ = t⃗ 一致；依据见 REVISIONS 第十二节。
+    content((37, oy + 52), std.rotate(-90deg, text(size: fig-font-size)[$arrow(bold(r))$]))
     if oy == 75 {
       content((10, oy + 70), text(size: fig-font-size)[(a)])
       line(A, B, stroke: fig-stroke, mark: (end: ">"))
@@ -161,7 +161,7 @@
   content((69, 61), text(size: fig-font-size)[$C$])
   content((37, 52), text(size: fig-font-size)[$arrow(bold(p))$])
   content((56, 70), text(size: fig-font-size)[$arrow(bold(q))$])
-  content((56, 47), text(size: fig-font-size)[$arrow(bold(r))$])
+  content((56, 47), text(size: fig-font-size)[$arrow(bold(t))$])
   content((36, 23), text(size: fig-font-size)[$arrow(bold(d))_1$])
   content((52, 23), text(size: fig-font-size)[$arrow(bold(d))_2$])
 })
@@ -260,19 +260,19 @@
   import cetz.draw: *
   let dash-stroke = (paint: fig-ink, thickness: fig-stroke, dash: "dashed")
   // 上段
-  line((10, 106), (29, 119), stroke: fig-stroke, mark: (end: ">"))
-  line((36, 118), (29, 142), stroke: fig-stroke, mark: (end: ">"))
+  line((10, 106), (50, 119), stroke: fig-stroke, mark: (end: ">"))
+  line((70, 118), (53, 142), stroke: fig-stroke, mark: (end: ">"))
   content((20, 104), text(size: fig-font-size)[$arrow(bold(a))$])
   content((35, 130), text(size: fig-font-size)[$arrow(bold(b))$])
   // 中段
-  line((12, 56), (32, 68), stroke: fig-stroke, mark: (end: ">"))
-  line((30, 91), (38, 66), stroke: fig-stroke, mark: (end: ">"))
+  line((12, 56), (52, 69), stroke: fig-stroke, mark: (end: ">"))
+  line((53, 91), (70, 67), stroke: fig-stroke, mark: (end: ">"))
   content((21, 54), text(size: fig-font-size)[$arrow(bold(a))$])
   content((37, 84), text(size: fig-font-size)[$-arrow(bold(b))$])
   // 下段（三角形：L 左、U 上右、D 下右）
   let L = (14, 20)
-  let U = (33, 34)
-  let D = (41, 9)
+  let U = (54, 33)
+  let D = (71, 9)
   line(L, U, stroke: dash-stroke, mark: (end: ">"))
   line(U, D, stroke: dash-stroke, mark: (end: ">"))
   line(L, D, stroke: fig-stroke, mark: (end: ">"))
@@ -289,14 +289,14 @@
   import cetz.draw: *
   let dash-stroke = (paint: fig-ink, thickness: fig-stroke, dash: "dashed")
   // 上组（与 6-8 上段同样的两个矢量，彼此分离不交叉）
-  line((10, 100), (29, 113), stroke: fig-stroke, mark: (end: ">"))
-  line((36, 112), (29, 137), stroke: fig-stroke, mark: (end: ">"))
+  line((10, 100), (50, 113), stroke: fig-stroke, mark: (end: ">"))
+  line((70, 112), (53, 136), stroke: fig-stroke, mark: (end: ">"))
   content((20, 97), text(size: fig-font-size)[$arrow(bold(a))$])
   content((38, 125), text(size: fig-font-size)[$arrow(bold(b))$])
   // 下组
-  let L = (15, 55)
+  let L = (18, 44)
   let M = (35, 20)
-  let R = (88, 42)
+  let R = (75, 33)
   line(M, L, stroke: dash-stroke, mark: (end: ">"))
   line(M, R, stroke: dash-stroke, mark: (end: ">"))
   line(L, R, stroke: fig-stroke, mark: (end: ">"))
@@ -325,6 +325,7 @@
   line((31, 22), (73, 31), stroke: fig-stroke, mark: (end: ">"))
   line((52, 20), (63, 22), stroke: fig-stroke, mark: (end: ">"))
   circle((31, 15), radius: 0.9, fill: fig-ink)
+  circle((52, 20), radius: 0.9, fill: fig-ink)
   circle((42, 17), radius: 0.9, fill: fig-ink)
   circle((73, 24), radius: 0.9, fill: fig-ink)
   circle((63, 22), radius: 0.9, fill: fig-ink)
@@ -354,15 +355,15 @@
   content((56, 59), text(size: fig-font-size)[(b)])
   let O = (63, 12)
   let V = (63, 46)
-  let W = (84, 46)
+  let W = (70, 46) // v_w = v_a/5（扫描 p.88：约 34:175 px）
   line(O, V, stroke: fig-stroke, mark: (end: ">"))
   line(V, W, stroke: fig-stroke, mark: (end: ">"))
   line(O, W, stroke: fig-stroke, mark: (end: ">"))
   content((63, 50), text(size: fig-font-size)[$arrow(v)_w = 50 "km/hr east"$])
   content((40, 30), text(size: fig-font-size)[$arrow(v)_a = 250 "km/hr north"$])
-  content((76, 33), text(size: fig-font-size)[$arrow(v)_g$])
-  line((63, 5), (94, 5), stroke: fig-thin-stroke)
-  for (xx, lab) in ((63, [0]), (75, [100]), (87, [200])) {
+  content((72, 33), text(size: fig-font-size)[$arrow(v)_g$])
+  line((63, 5), (90.2, 5), stroke: fig-thin-stroke)
+  for (xx, lab) in ((63, [0]), (76.6, [100]), (90.2, [200])) {
     line((xx, 5), (xx, 6.5), stroke: fig-thin-stroke)
     content((xx, 1), text(size: fig-font-size)[#lab])
   }
@@ -388,24 +389,23 @@
   line(O, U, stroke: fig-stroke, mark: (end: ">"))
   line(U, R, stroke: fig-stroke, mark: (end: ">"))
   line(O, R, stroke: fig-stroke, mark: (end: ">"))
-  content((30, 30), text(size: fig-font-size)[$arrow(v)_w$])
-  content((22, 24), text(size: fig-font-size)[1 mi/hr])
-  content((54, 56), text(size: fig-font-size)[$arrow(v)_c$])
-  content((50, 61), text(size: fig-font-size)[½ mi/hr])
-  content((74, 32), text(size: fig-font-size)[$arrow(v)_b$])
+  content((31, 30), text(size: fig-font-size)[$arrow(v)_w$])
+  content((33.5, 24), text(size: fig-font-size)[1 mi/hr])
+  content((53, 56), text(size: fig-font-size)[$arrow(v)_c$ #h(0.6em) ½ mi/hr])
+  content((64, 33), text(size: fig-font-size)[$arrow(v)_b$])
 })
 
 // ---------------------------------------------------------------- 6-13 p.89
-// 速度三角形：v_c 向左、v_w 斜向右下、合速度 v_b 竖直向下 (.86 mi/hr)。
+// 速度三角形：v_w 向左上，v_c 向右，合速度 v_b 竖直向上。
 #let fig-6-13() = fig-canvas(100, 58, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let TL = (28, 50)
+  let TL = (46, 50)
   let TR = (70, 50)
   let BR = (70, 8)
-  line(TR, TL, stroke: fig-stroke, mark: (end: ">"))
-  line(TL, BR, stroke: fig-stroke, mark: (end: ">"))
-  line(TR, BR, stroke: fig-stroke, mark: (end: ">"))
+  line(TL, TR, stroke: fig-stroke, mark: (end: ">"))
+  line(BR, TL, stroke: fig-stroke, mark: (end: ">"))
+  line(BR, TR, stroke: fig-stroke, mark: (end: ">"))
   content((38, 54), text(size: fig-font-size)[$arrow(v)_c$])
   content((32, 58), text(size: fig-font-size)[½ mi/hr])
   content((13, 30), text(size: fig-font-size)[$arrow(v)_w$])
@@ -425,18 +425,19 @@
   content((16, 7), text(size: fig-font-size)[$O$])
   content((94, 10), text(size: fig-font-size)[$x$])
   content((18, 65), text(size: fig-font-size)[$y$])
-  let T = (46, 12)
+  let T = (46, 18)
   let H = (78, 46)
   line(T, H, stroke: fig-stroke, mark: (end: ">"))
   content((61, 34), text(size: fig-font-size)[$arrow(bold(A))$])
-  line(T, (78, 12), stroke: fig-thin-stroke, mark: (end: ">"))
+  line(T, (78, 18), stroke: fig-thin-stroke, mark: (end: ">"))
   line(T, (46, 46), stroke: fig-thin-stroke, mark: (end: ">"))
-  line((46, 46), H, stroke: dashS)
-  line((78, 12), H, stroke: dashS)
-  line((30, 51), (46, 46), stroke: fig-thin-stroke)
-  content((8, 57), text(size: fig-font-size)[Component of A])
+  line((20, 46), (88, 46), stroke: dashS)
+  line((78, 12), (78, 54), stroke: dashS)
+  line((30, 51), (46, 36), stroke: fig-thin-stroke, mark: (end: ">"))
+  content((8, 57), text(size: fig-font-size)[Component of $arrow(bold(A))$])
   content((8, 52), text(size: fig-font-size)[in the $y$ direction])
-  content((44, 4), text(size: fig-font-size)[Component of A in the $x$ direction])
+  content((44, 4), text(size: fig-font-size)[Component of $arrow(bold(A))$ in the $x$ direction])
+  line((60, 7), (62, 18), stroke: fig-thin-stroke, mark: (end: ">"))
 })
 
 // ---------------------------------------------------------------- 6-15 p.90
@@ -485,9 +486,9 @@
   line((70, 10), (70, 50), stroke: fig-stroke, mark: (end: ">"))
   content((73, 34), text(size: fig-font-size)[north component])
   content((73, 28), text(size: fig-font-size)[20 mi/hr north])
-  line((28, 10), (70, 50), stroke: fig-stroke, mark: (end: ">"))
+  line((50, 10), (70, 50), stroke: fig-stroke, mark: (end: ">"))
   content((39, 39), text(size: fig-font-size)[velocity])
-  line((28, 10), (70, 10), stroke: fig-stroke, mark: (end: ">"))
+  line((50, 10), (70, 10), stroke: fig-stroke, mark: (end: ">"))
   content((28, 4), text(size: fig-font-size)[east component])
   content((28, 0), text(size: fig-font-size)[10 mi/hr east])
 })
@@ -532,10 +533,12 @@
   }
   content((6, 61), text(size: fig-font-size)[$arrow(v)$])
   content((18, 61), text(size: fig-font-size)[$arrow(v) + Delta arrow(v)$])
-  line((25, 62), (27, 52), stroke: fig-thin-stroke)
-  content((28, 54), text(size: fig-font-size)[$Delta arrow(v)$])
-  line((30, 4), (94, 4), stroke: fig-thin-stroke)
-  for (xx, lab) in ((30, [0]), (46, [100]), (70, [300]), (94, [500])) {
+  line((25, 62), (25, 49), stroke: fig-thin-stroke, mark: (end: ">"))
+  content((33, 33), text(size: fig-font-size)[$Delta arrow(v)$])
+  line((31, 35), (25, 40), stroke: fig-thin-stroke, mark: (end: ">"))
+  line((37, 35), (47, 32), stroke: fig-thin-stroke, mark: (end: ">"))
+  line((30, 4), (80, 4), stroke: fig-thin-stroke)
+  for (xx, lab) in ((30, [0]), (40, [100]), (50, []), (60, [300]), (70, []), (80, [500])) {
     line((xx, 4), (xx, 5.6), stroke: fig-thin-stroke)
     content((xx, 0), text(size: fig-font-size)[#lab])
   }
@@ -547,17 +550,16 @@
 #let fig-6-20() = fig-canvas(100, 50, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let dashS = (paint: fig-ink, thickness: fig-thin-stroke, dash: "dashed")
-  line((14, 42), (20, 40), (24, 36), stroke: fig-thin-stroke)
-  line((18, 43), (18, 38), stroke: fig-thin-stroke, mark: (end: ">"))
-  content((7, 46), text(size: fig-font-size)[path])
-  line((34, 36), (70, 36), stroke: fig-stroke, mark: (end: ">"))
-  content((42, 43), text(size: fig-font-size)[horizontal component])
-  content((48, 39), text(size: fig-font-size)[2 m/sec])
-  line((34, 36), (78, 18), stroke: fig-stroke, mark: (end: ">"))
-  line((70, 36), (78, 18), stroke: dashS)
-  content((48, 14), text(size: fig-font-size)[instantaneous velocity])
-  content((7, 18), text(size: fig-font-size)[path])
+  // 曲线经过矢量共尾点，切线的水平投影与水平分量等长。
+  let path = range(0, 81).map(x => (10 + x, 44 - 0.003 * x * x))
+  line(..path, stroke: fig-thin-stroke)
+  line((24, 48), (24, 43.4), stroke: fig-thin-stroke, mark: (end: ">"))
+  content((24, 50), text(size: fig-font-size)[path])
+  line((44, 40.532), (80, 40.532), stroke: fig-stroke, mark: (end: ">"))
+  content((55, 48), text(size: fig-font-size)[horizontal component])
+  content((60, 44), text(size: fig-font-size)[2 m/sec])
+  line((44, 40.532), (80, 33.188), stroke: fig-stroke, mark: (end: ">"))
+  content((48, 24), text(size: fig-font-size)[instantaneous velocity])
 })
 
 // ---------------------------------------------------------------- 6-21 p.93
@@ -565,27 +567,36 @@
 #let fig-6-21() = fig-canvas(100, 100, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  line((55, 92), (90, 92), stroke: fig-thin-stroke)
-  for (xx, lab) in ((55, [0]), (67, [2]), (78, [4]), (90, [6])) {
-    line((xx, 92), (xx, 93.5), stroke: fig-thin-stroke)
-    content((xx, 88), text(size: fig-font-size)[#lab])
+  // 同一长度单位：速度 2 m/sec 为 12，距离 0.2 m 为 12。
+  line((55, 86), (91, 86), stroke: fig-thin-stroke)
+  for k in range(7) {
+    line((55 + 6*k, 86), (55 + 6*k, 87.5), stroke: fig-thin-stroke)
+    if calc.rem(k, 2) == 0 {
+      content((55 + 6*k, 82), text(size: fig-font-size)[#k])
+    }
   }
-  content((64, 96), text(size: fig-font-size)[Velocity scale])
-  content((90, 88), text(size: fig-font-size)[m/sec])
-  let traj = ((20, 80), (30, 72), (40, 60), (50, 46), (60, 30), (70, 16), (80, 6))
+  content((70, 92), text(size: fig-font-size)[Velocity scale])
+  content((73, 78), text(size: fig-font-size)[m/sec])
+  let traj = range(0, 81).map(k => {
+    let t = k / 200
+    (20 + 120*t, 92 - 294*t*t)
+  })
   line(..traj, stroke: fig-thin-stroke)
-  line((20, 80), (34, 80), stroke: fig-stroke, mark: (end: ">"))
-  line((32, 70), (46, 66), stroke: fig-stroke, mark: (end: ">"))
-  line((46, 52), (58, 44), stroke: fig-stroke, mark: (end: ">"))
-  line((58, 32), (68, 18), stroke: fig-stroke, mark: (end: ">"))
-  line((68, 18), (76, 2), stroke: fig-stroke, mark: (end: ">"))
-  line((22, 10), (58, 10), stroke: fig-thin-stroke)
-  for (xx, lab) in ((22, [0.0]), (34, [0.2]), (46, [0.4]), (58, [0.6])) {
-    line((xx, 10), (xx, 11.5), stroke: fig-thin-stroke)
-    content((xx, 6), text(size: fig-font-size)[#lab])
+  for k in range(5) {
+    let t = k / 10
+    let x = 20 + 120*t
+    let y = 92 - 294*t*t
+    line((x, y), (x + 12, y - 58.8*t), stroke: fig-stroke, mark: (end: ">"))
   }
-  content((34, 14), text(size: fig-font-size)[Distance scale])
-  content((60, 6), text(size: fig-font-size)[meters])
+  line((18, 18), (54, 18), stroke: fig-thin-stroke)
+  for k in range(7) {
+    line((18 + 6*k, 18), (18 + 6*k, 19.5), stroke: fig-thin-stroke)
+    if calc.rem(k, 2) == 0 {
+      content((18 + 6*k, 14), text(size: fig-font-size)[#(k / 10)])
+    }
+  }
+  content((34, 23), text(size: fig-font-size)[Distance scale])
+  content((36, 10), text(size: fig-font-size)[meters])
 })
 
 // ---------------------------------------------------------------- 6-22 p.94
@@ -594,16 +605,15 @@
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   let O = (16, 54)
-  line(O, (62, 54), stroke: fig-stroke, mark: (end: ">"))
-  line(O, (59, 42), stroke: fig-stroke, mark: (end: ">"))
-  line(O, (54, 30), stroke: fig-stroke, mark: (end: ">"))
-  line(O, (47, 18), stroke: fig-stroke, mark: (end: ">"))
-  line(O, (39, 6), stroke: fig-stroke, mark: (end: ">"))
+  for k in range(5) {
+    line(O, (40, 54 - 11.76*k), stroke: fig-stroke, mark: (end: ">"))
+  }
+  line((40, 54), (40, 6.96), stroke: (paint: fig-ink, thickness: fig-thin-stroke, dash: "dashed"))
   for (yy, lab) in ((54, [0.00 sec]), (42, [0.10 sec]), (30, [0.20 sec]), (18, [0.30 sec]), (6, [0.40 sec])) {
     content((66, yy), text(size: fig-font-size)[#lab])
   }
-  line((55, 3), (90, 3), stroke: fig-thin-stroke)
-  for (xx, lab) in ((55, [0]), (66, [1]), (78, [2]), (90, [3])) {
+  line((55, 3), (91, 3), stroke: fig-thin-stroke)
+  for (xx, lab) in ((55, [0]), (67, [1]), (79, [2]), (91, [3])) {
     line((xx, 3), (xx, 4.5), stroke: fig-thin-stroke)
     content((xx, -1), text(size: fig-font-size)[#lab])
   }
@@ -620,18 +630,34 @@
     line((x0, y0), (x0 + ww, y0), stroke: fig-thin-stroke, mark: (end: ">"))
     line((x0, y0), (x0, y0 + hh), stroke: fig-thin-stroke, mark: (end: ">"))
     line(..curve, stroke: fig-stroke)
-    content((x0 + ww / 2, y0 - 3), text(size: fig-font-size)[t (sec)])
-    content((x0 - 2, y0 + hh / 2), text(size: fig-font-size)[#ylab])
+    for t in (0, 0.5, 1.0, 1.5) {
+      let x = x0 + ww*t/1.75
+      line((x, y0), (x, y0+1), stroke: fig-thin-stroke)
+      content((x, y0 - 5), text(size: fig-font-size)[#t])
+    }
+    let ymax = if y0 == 20 { 5 } else { 10 }
+    let step = if ymax == 5 { 1 } else { 5 }
+    for n in range(0, ymax+1, step: step) {
+      let y = y0 + hh*n/ymax
+      line((x0,y),(x0+1,y),stroke:fig-thin-stroke)
+      content((x0 - 4, y),text(size:fig-font-size)[#n])
+    }
+    content((x0+ww/2, y0 - 10),text(size:fig-font-size)[t (sec)])
+    content((x0 - 10, y0+hh/2),text(size:fig-font-size)[#ylab])
     content((x0 + 2, y0 + hh - 3), text(size: fig-font-size)[#lab])
   }
   content((28, 127), text(size: fig-font-size)[Horizontal Components])
   content((74, 127), text(size: fig-font-size)[Vertical Components])
-  panel(12, 100, 32, 20, ((12,100),(44,100)), [$a_h = 0 m/sec^2$], [$a_h$])
-  panel(56, 100, 32, 20, ((56,118),(88,118)), [$a_v = +9.8 m/sec^2$], [$a_v$])
-  panel(12, 64, 32, 20, ((12,69),(44,69)), [$v_h = +2.00 m/sec$], [$v_h$])
-  panel(56, 64, 32, 20, ((56,64),(88,83)), [$v_v = (+9.8 m/sec^2)t$], [$v_v$])
-  panel(12, 20, 32, 22, ((12,20),(44,41)), [$x = (+2.00 m/sec)t$], [$x$])
-  panel(56, 20, 32, 22, ((56,20),(62,21),(68,24),(74,29),(80,35),(86,42)), [$y = 1/2 (+9.8 m/sec^2) t^2$], [$y$])
+  panel(12,100,32,20,((12,100),(44,100)),[$a_h = 0 "m/sec"^2$],[$a_h$ (m/sec²)])
+  panel(56,100,32,20,((56,119.6),(88,119.6)),[$a_v = +9.8 "m/sec"^2$],[$a_v$ (m/sec²)])
+  panel(12,64,32,20,((12,68),(44,68)),[$v_h = +2.00 "m/sec"$],[$v_h$ (m/sec)])
+  panel(56,64,32,20,((56,64),(78.86,88.5)),[$v_v = (+9.8 "m/sec"^2)t$],[$v_v$ (m/sec)])
+  panel(12,20,32,22,((12,20),(44,35.4)),[$x = (+2.00 "m/sec")t$],[$x$ (m)])
+  let parabola = range(51).map(k => {
+    let t = 1.05*k/50
+    (56+32*t/1.75,20+22*4.9*t*t/5)
+  })
+  panel(56,20,32,22,parabola,[$y = 1/2 (+9.8 "m/sec"^2)t^2$],[$y$ (m)])
 })
 
 // ---------------------------------------------------------------- 6-24 p.96
@@ -640,13 +666,13 @@
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   content((5, 106), text(size: fig-font-size)[(a)])
-  let path = ((16,98),(30,94),(44,86),(58,78),(70,72),(80,70))
+  let path = ((16,98),(30,94),(44,90.889),(58,86),(70,80),(80,70))
   line(..path, stroke: fig-thin-stroke)
   content((26, 98), text(size: fig-font-size)[$t_1$])
   content((56, 82), text(size: fig-font-size)[$t_2$])
   line((30, 94), (48, 90), stroke: fig-stroke, mark: (end: ">"))
   content((36, 98), text(size: fig-font-size)[$arrow(v)_1$])
-  line((58, 78), (84, 68), stroke: fig-stroke, mark: (end: ">"))
+  line((58,86),(82,74),stroke:fig-stroke,mark:(end:">"))
   content((68, 82), text(size: fig-font-size)[$arrow(v)_2$])
   line((30, 64), (80, 64), stroke: fig-thin-stroke)
   for (xx, lab) in ((30,[0]),(43,[5]),(56,[10]),(69,[15]),(80,[20])) {
@@ -657,17 +683,14 @@
   content((83, 60), text(size: fig-font-size)[m/sec])
   content((5, 56), text(size: fig-font-size)[(b)])
   let O = (30, 44)
-  line(O, (64, 44), stroke: fig-stroke, mark: (end: ">"))
+  line(O,(48,40),stroke:fig-stroke,mark:(end:">"))
   content((46, 47), text(size: fig-font-size)[$arrow(v)_1$])
-  line(O, (56, 28), stroke: fig-stroke, mark: (end: ">"))
+  line(O,(54,32),stroke:fig-stroke,mark:(end:">"))
   content((39, 32), text(size: fig-font-size)[$arrow(v)_2$])
-  line((64, 44), (56, 28), stroke: fig-stroke, mark: (end: ">"))
+  line((48,40),(54,32),stroke:fig-stroke,mark:(end:">"))
   content((66, 36), text(size: fig-font-size)[$Delta arrow(v) = arrow(a) Delta t$])
-  line((12, 8), (28, 8), stroke: fig-thin-stroke)
-  line((12, 8), (12, 15), stroke: fig-thin-stroke)
-  line((28, 8), (28, 15), stroke: fig-thin-stroke)
-  line((12, 15), (28, 15), stroke: fig-thin-stroke)
-  content((20, 11), text(size: fig-font-size)[$arrow(a) = Delta arrow(v) / Delta t$])
+  line((22,24),(28,16),stroke:fig-stroke,mark:(end:">"))
+  content((20,11),text(size:fig-font-size)[$arrow(a) = Delta arrow(v) / Delta t$])
   line((46, 8), (78, 8), stroke: fig-thin-stroke)
   for (xx, lab) in ((46,[0]),(62,[2.5]),(78,[5.0])) {
     line((xx, 8), (xx, 9.5), stroke: fig-thin-stroke)
@@ -678,27 +701,18 @@
 })
 
 // ---------------------------------------------------------------- 6-25 p.97
-// 快艇每 10 秒的相继速度矢量首尾相接沿曲线排列，越往后越长、越偏下。
-#let fig-6-25() = fig-canvas(100, 72, {
+// 五个分开的速度，与 Fig. 6-26 使用同一向量组。
+#let fig-6-25() = fig-canvas(100,100,{
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let p0 = (16, 62)
-  let p1 = (25, 59)
-  let p2 = (33, 52)
-  let p3 = (40, 42)
-  let p4 = (45, 29)
-  let p5 = (48, 8)
-  line(..(p0, p1, p2, p3, p4, p5), stroke: fig-thin-stroke)
-  line(p0, p1, stroke: fig-stroke, mark: (end: ">"))
-  line(p1, p2, stroke: fig-stroke, mark: (end: ">"))
-  line(p2, p3, stroke: fig-stroke, mark: (end: ">"))
-  line(p3, p4, stroke: fig-stroke, mark: (end: ">"))
-  line(p4, p5, stroke: fig-stroke, mark: (end: ">"))
-  content((16, 66), text(size: fig-font-size)[$arrow(v)_0$])
-  content((26, 63), text(size: fig-font-size)[$arrow(v)_1$])
-  content((34, 56), text(size: fig-font-size)[$arrow(v)_2$])
-  content((41, 45), text(size: fig-font-size)[$arrow(v)_3$])
-  content((46, 30), text(size: fig-font-size)[$arrow(v)_4$])
+  let tails = ((25,94),(32,85),(41,74),(50,56),(49,34))
+  let vectors = ((10,-9),(11,-13),(10,-20),(6,-29),(-9,-44))
+  for i in range(5) {
+    let p = tails.at(i)
+    let v = vectors.at(i)
+    line(p,(p.at(0)+v.at(0),p.at(1)+v.at(1)),stroke:fig-stroke,mark:(end:">"))
+    content((p.at(0)+9,p.at(1)-3),text(size:fig-font-size)[$arrow(v)_#i$])
+  }
 })
 
 // ---------------------------------------------------------------- 6-26 p.97
@@ -709,26 +723,22 @@
   let dashS = (paint: fig-ink, thickness: fig-thin-stroke, dash: "dashed")
   content((5, 58), text(size: fig-font-size)[(a)])
   let O = (24, 56)
-  let heads = ((50,52),(48,40),(44,28),(36,17),(26,6))
+  let heads = ((34,47),(35,43),(34,36),(30,27),(15,12))
   for i in range(5) {
     line(O, heads.at(i), stroke: fig-stroke, mark: (end: ">"))
     content((heads.at(i).at(0) + 2, heads.at(i).at(1)), text(size: fig-font-size)[$arrow(v)_#i$])
   }
   content((5, 22), text(size: fig-font-size)[(b)])
-  let M = (58, 56)
-  let a1 = (82, 52)
-  let a2 = (78, 40)
-  let a3 = (72, 27)
-  line(M, a1, stroke: fig-stroke, mark: (end: ">"))
-  line(M, a2, stroke: fig-stroke, mark: (end: ">"))
-  line(M, a3, stroke: fig-stroke, mark: (end: ">"))
-  line(a1, a2, stroke: dashS, mark: (end: ">"))
-  line(a2, a3, stroke: dashS, mark: (end: ">"))
-  content((58, 48), text(size: fig-font-size)[$arrow(v)_0$])
-  content((56, 36), text(size: fig-font-size)[$arrow(v)_1$])
-  content((54, 24), text(size: fig-font-size)[$arrow(v)_2$])
-  content((84, 47), text(size: fig-font-size)[$Delta arrow(v) = arrow(v)_1 - arrow(v)_0$])
-  content((80, 32), text(size: fig-font-size)[$Delta arrow(v) = arrow(v)_2 - arrow(v)_1$])
+  let M = (72,56)
+  let heads = ((82,47),(83,43),(82,36),(78,27),(63,12))
+  for p in heads {
+    line(M,p,stroke:dashS,mark:(end:">"))
+  }
+  for i in range(4) {
+    line(heads.at(i),heads.at(i+1),stroke:fig-stroke,mark:(end:">"))
+  }
+  content((88,49),text(size:fig-font-size)[$Delta arrow(v) = arrow(v)_1 - arrow(v)_0$])
+  content((88,39),text(size:fig-font-size)[$Delta arrow(v) = arrow(v)_2 - arrow(v)_1$])
 })
 
 // ---------------------------------------------------------------- 6-27 p.97
@@ -736,20 +746,22 @@
 #let fig-6-27() = fig-canvas(100, 58, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  content((6, 54), text(size: fig-font-size)[(a)])
-  let O1 = (46, 52)
-  for p in ((18,8),(22,15),(27,23),(33,31),(40,39)) {
-    line(O1, p, stroke: fig-stroke, mark: (end: ">"))
+  // 原图显示 v_2 到 v_4：每两秒一个速度，十个变化。
+  let heads = ((35,32),(34.2,29.8),(33.2,27.5),(32,25.1),(30.6,22.6),(29,20),(27.2,17.3),(25.2,14.5),(23,11.6),(20.6,8.6),(18,5.5))
+  for ox in (0,50) {
+    let shifted = heads.map(p => (p.at(0)+ox,p.at(1)))
+    for p in shifted {
+      line((24+ox,52),p,stroke:if ox == 0 { fig-stroke } else { fig-thin-stroke },mark:(end:">"))
+    }
+    if ox == 50 {
+      for i in range(10) {
+        line(shifted.at(i),shifted.at(i+1),stroke:fig-stroke,mark:(end:">"))
+      }
+    }
+    content((6+ox,54),text(size:fig-font-size)[#if ox == 0 { [(a)] } else { [(b)] }])
   }
-  content((14, 5), text(size: fig-font-size)[$arrow(v)_4$])
-  content((36, 38), text(size: fig-font-size)[$arrow(v)_2$])
-  content((56, 54), text(size: fig-font-size)[(b)])
-  let O2 = (96, 52)
-  for p in ((66,8),(72,15),(78,23),(84,31),(90,39)) {
-    line(O2, p, stroke: fig-thin-stroke, mark: (end: ">"))
-  }
-  content((62, 5), text(size: fig-font-size)[$arrow(v)_4$])
-  content((84, 38), text(size: fig-font-size)[$arrow(v)_2$])
+  content((38,32),text(size:fig-font-size)[$arrow(v)_2$])
+  content((17,3),text(size:fig-font-size)[$arrow(v)_4$])
 })
 
 // ---------------------------------------------------------------- 6-28 p.98
@@ -757,13 +769,14 @@
 #let fig-6-28() = fig-canvas(100, 64, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let O = (52, 60)
-  for p in ((18,6),(30,4),(42,4),(54,5),(64,8)) {
-    line(O, p, stroke: fig-stroke, mark: (end: ">"))
+  let O = (48,60)
+  let heads = ((61,24),(58,20),(54,16),(49,12),(43,9),(36,6))
+  for p in heads {
+    line(O,p,stroke:fig-stroke,mark:(end:">"))
   }
-  line(O, (18,6), stroke: fig-stroke)
-  content((14, 4), text(size: fig-font-size)[$arrow(v)_0$])
-  content((66, 9), text(size: fig-font-size)[$arrow(v)_4$])
+  for i in range(5) {
+    line(heads.at(i),heads.at(i+1),stroke:fig-stroke,mark:(end:">"))
+  }
 })
 
 // ---------------------------------------------------------------- 6-29 p.98
@@ -775,31 +788,33 @@
   // (a) 圆与切向速度
   content((5, 124), text(size: fig-font-size)[(a)])
   circle((28, 98), radius: 20, stroke: fig-thin-stroke)
-  line((28, 78), (40, 74), stroke: fig-stroke, mark: (end: ">"))
-  line((46, 87), (56, 95), stroke: fig-stroke, mark: (end: ">"))
-  line((48, 110), (38, 118), stroke: fig-stroke, mark: (end: ">"))
-  line((28, 118), (16, 114), stroke: fig-stroke, mark: (end: ">"))
-  line((10, 98), (4, 88), stroke: fig-stroke, mark: (end: ">"))
-  content((38, 72), text(size: fig-font-size)[$arrow(v)_1$])
-  content((57, 96), text(size: fig-font-size)[$arrow(v)_2$])
-  content((40, 120), text(size: fig-font-size)[$arrow(v)_3$])
-  content((12, 118), text(size: fig-font-size)[$arrow(v)_4$])
-  content((2, 84), text(size: fig-font-size)[$arrow(v)_5$])
+  for i in range(5) {
+    let a = (-90+36*i)*1deg
+    let P = (28+20*calc.cos(a),98+20*calc.sin(a))
+    let H = (P.at(0)-13*calc.sin(a),P.at(1)+13*calc.cos(a))
+    line(P,H,stroke:fig-stroke,mark:(end:">"))
+    content((H.at(0)+2,H.at(1)),text(size:fig-font-size)[$arrow(v)_#(i+1)$])
+  }
   // (b) 共起点扇形 ＋ Δv
   content((5, 82), text(size: fig-font-size)[(b)])
   let O = (26, 62)
-  let h = ((46,60),(45,52),(42,45),(37,39),(30,35))
+  let h = range(5).map(i => (26+20*calc.cos(36*i*1deg),62+20*calc.sin(36*i*1deg)))
   for i in range(5) {
     line(O, h.at(i), stroke: fig-stroke, mark: (end: ">"))
     content((h.at(i).at(0) - 1, h.at(i).at(1) - 1), text(size: fig-font-size)[$arrow(v)_#(i+1)$])
   }
-  line(h.at(1), h.at(2), stroke: dashS, mark: (end: ">"))
-  line(h.at(2), h.at(3), stroke: dashS, mark: (end: ">"))
+  for i in range(4) {
+    line(h.at(i),h.at(i+1),stroke:fig-stroke,mark:(end:">"))
+  }
   content((52, 52), text(size: fig-font-size)[$Delta arrow(v) = arrow(v)_3 - arrow(v)_2$])
   content((52, 45), text(size: fig-font-size)[$Delta arrow(v) = arrow(v)_2 - arrow(v)_1$])
   // (c) 短间隔扇形
   content((5, 28), text(size: fig-font-size)[(c)])
   let Q = (26, 16)
+  let heads = range(8).map(i => (Q.at(0)+20*calc.cos(12*i*1deg),Q.at(1)+20*calc.sin(12*i*1deg)))
+  for i in range(7) {
+    line(heads.at(i),heads.at(i+1),stroke:fig-stroke,mark:(end:">"))
+  }
   for ang in (0, 12, 24, 36, 48, 60, 72, 84) {
     let r = 20
     let x = Q.at(0) + r * calc.cos(ang * 1deg)
@@ -832,22 +847,25 @@
   import cetz.draw: *
   let dashS = (paint: fig-ink, thickness: fig-thin-stroke, dash: "dashed")
   content((5, 66), text(size: fig-font-size)[(a)])
-  let O = (22, 44)
-  line(O, (52, 50), stroke: fig-stroke, mark: (end: ">"))
-  content((34, 52), text(size: fig-font-size)[$arrow(v)_1$])
-  line(O, (44, 28), stroke: fig-stroke, mark: (end: ">"))
-  content((38, 23), text(size: fig-font-size)[$arrow(a) Delta t$])
-  line((52, 50), (44, 28), stroke: dashS)
-  line(O, (48, 33), stroke: dashS)
-  line((48, 33), (44, 28), stroke: dashS)
+  let O = (22,58)
+  let H = (52,48)
+  let P = (58,46)
+  let E = (55,37)
+  line(O,H,stroke:fig-stroke,mark:(end:">"))
+  content((34,59),text(size:fig-font-size)[$arrow(v)_1$])
+  line(H,E,stroke:fig-stroke,mark:(end:">"))
+  content((61,35),text(size:fig-font-size)[$arrow(a) Delta t$])
+  line(H,P,stroke:dashS,mark:(end:">"))
+  line(P,E,stroke:dashS,mark:(end:">"))
   content((56, 44), text(size: fig-font-size)[component of $arrow(a) Delta t$ along $arrow(v)_1$])
   content((6, 24), text(size: fig-font-size)[component of $arrow(a) Delta t$ perpendicular to $arrow(v)_1$])
   content((5, 14), text(size: fig-font-size)[(b)])
-  let M = (26, 12)
-  line(M, (58, 18), stroke: fig-stroke, mark: (end: ">"))
-  content((38, 19), text(size: fig-font-size)[$arrow(v)_1$])
-  line(M, (70, 2), stroke: fig-stroke, mark: (end: ">"))
-  content((56, 5), text(size: fig-font-size)[$arrow(v)_2$])
+  let M = (26,25)
+  line(M,(56,15),stroke:fig-stroke,mark:(end:">"))
+  content((38,28),text(size:fig-font-size)[$arrow(v)_1$])
+  line(M,(59,4),stroke:fig-stroke,mark:(end:">"))
+  line((56,15),(59,4),stroke:dashS)
+  content((43,8),text(size:fig-font-size)[$arrow(v)_2$])
 })
 
 // ---------------------------------------------------------------- 6-32 p.100

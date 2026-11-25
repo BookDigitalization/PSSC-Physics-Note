@@ -38,17 +38,23 @@
     yy = yy + 1.8
   }
 }
-// 点画的电离连续区。
-#let stipple-band(p0, p1) = {
+// 点画的电离连续区（小点伪随机撒布；r 为点半径，n 为点数）。
+#let stipple-band(p0, p1, r: 0.3, n: 60) = {
   let x0 = p0.at(0)
   let y0 = p0.at(1)
   let x1 = p1.at(0)
   let y1 = p1.at(1)
   cetz.draw.rect((x0, y0), (x1, y1), stroke: none, fill: ion-shade)
-  let rel = ((0.1, 0.25), (0.3, 0.7), (0.5, 0.3), (0.7, 0.8), (0.9, 0.4),
-             (0.2, 0.9), (0.6, 0.6), (0.8, 0.15), (0.4, 0.5), (0.95, 0.85))
-  for p in rel { dot((x0 + p.at(0) * (x1 - x0), y0 + p.at(1) * (y1 - y0))) }
+  let s = 7
+  for i in range(n) {
+    s = calc.rem(s * 75 + 74, 65537)
+    let u = s / 65537
+    s = calc.rem(s * 75 + 74, 65537)
+    let v = s / 65537
+    cetz.draw.circle((x0 + u * (x1 - x0), y0 + v * (y1 - y0)), radius: r, fill: fig-ink, stroke: none)
+  }
 }
+
 // 原子“bill-board”：矩形能级板 + 能级线 + 核点 + 底部能量条。
 #let billboard(x, y, level: 0, ion: false) = {
   cetz.draw.rect((x, y), (x + 16, y + 20), stroke: fig-stroke, fill: none)
@@ -64,326 +70,439 @@
 }
 
 // ---------------- 34-1 电子碰撞实验装置（p.640）----------------
-#let fig-34-1() = fig-canvas(100, 68, {
+#let fig-34-1() = fig-canvas(640, 560, width: 72%, {
   import cetz.draw: *
-  // 电子枪
-  rect((8, 22), (34, 44), stroke: fig-stroke, fill: none)
-  line((11, 29), (19, 34), (11, 39), stroke: fig-stroke) // 阴极 V 形
-  dsh((19, 34), (60, 34)) // 电子束
-  rect((18, 44), (22, 58), stroke: fig-stroke, fill: none) // 枪真空泵管
-  line((17, 58), (23, 58), stroke: fig-stroke)
-  lab((7, 60), [to high speed])
-  lab((7, 57), [vacuum pump])
-  // 绝缘体
-  rect((34, 31), (37, 37), stroke: fig-stroke, fill: shade)
-  lab((24, 14), [insulator])
-  line((30, 16), (35, 33), stroke: fig-stroke)
-  // 气体室（导体壁）
-  rect((37, 18), (63, 48), stroke: fig-stroke, fill: shade)
-  for p in ((42,24),(48,22),(55,25),(59,30),(43,33),(50,35),(57,38),(46,42),(53,44),(60,42),(41,38),(55,29)) {
-    dot(p)
+  let P(x, y) = (x - 15, 640 - y)
+  let t(x, y, s) = content(P(x, y), text(size: fig-font-size)[#s])
+  let ln(..pts, st: fig-stroke) = line(..pts.pos().map(p => P(..p)), stroke: st)
+  let heavy = fig-stroke * 2.2
+  // 抽气管
+  for (x0, x1, y0, y1) in ((143, 178, 235, 345), (437, 470, 170, 300)) {
+    rect(P(x0, y0), P(x1, y1), stroke: fig-stroke, fill: white)
+    ln((x0 + 8, y0), (x0 + 8, y1), st: fig-thin-stroke)
+    ln((x1 - 8, y0), (x1 - 8, y1), st: fig-thin-stroke)
   }
-  lab((46, 51), [gas])
-  arw((48, 49), (50, 44))
-  rect((50, 48), (54, 60), stroke: fig-stroke, fill: none) // 右侧真空泵管
-  line((49, 60), (55, 60), stroke: fig-stroke)
-  lab((56, 61), [to high speed])
-  lab((56, 58), [vacuum pump])
-  // 右壁开口与斜向测量通道
-  line((63, 48), (63, 40), stroke: fig-stroke)
-  line((63, 34), (63, 18), stroke: fig-stroke)
-  arw((63, 37), (73, 43))
-  line((73, 43), (92, 43), stroke: fig-stroke)
-  arw((92, 43), (92, 36))
-  lab((74, 48), [electron energy])
-  lab((74, 45), [measurement made here])
-  lab((66, 29), [electron after])
-  lab((66, 26), [collisions in gas])
-  arw((66, 32), (64, 37))
-  lab((54, 12), [conductor])
-  arw((56, 14), (52, 18))
-  // 加速电压括号
-  line((8, 9), (34, 9), stroke: fig-stroke)
-  line((8, 7), (8, 11), stroke: fig-stroke)
-  line((34, 7), (34, 11), stroke: fig-stroke)
-  lab((20, 4), [$V_A$])
+  // 枪壳（粗线）与连接管
+  ln((60, 508), (60, 368), (143, 368), st: heavy)
+  ln((178, 368), (245, 368), st: heavy)
+  ln((143, 345), (143, 368), st: fig-stroke); ln((178, 345), (178, 368), st: fig-stroke)
+  ln((60, 508), (245, 508), st: heavy)
+  ln((245, 358), (245, 380), st: heavy); ln((245, 497), (245, 520), st: heavy)
+  // 阴极 V 形
+  ln((62, 424), (115, 438), (62, 452), st: heavy)
+  // 左侧引线与加速电压
+  ln((32, 413), (48, 413), (48, 462), (32, 462), st: fig-stroke)
+  ln((48, 413), (48, 632), st: fig-stroke)
+  ln((235, 560), (235, 632), st: fig-stroke)
+  ln((48, 610), (120, 610), st: fig-stroke); ln((165, 610), (235, 610), st: fig-stroke)
+  ln((48, 598), (48, 622)); ln((235, 598), (235, 622))
+  t(142, 608, [$V_A$])
+  // 气体室（阴影壁）
+  rect(P(248, 308), P(422, 562), stroke: fig-stroke, fill: none)
+  rect(P(260, 320), P(410, 550), stroke: fig-stroke, fill: none)
+  for i in range(0, 14) {
+    let x = 250 + i * 12
+    ln((x, 320), (x + 8, 308), st: fig-thin-stroke); ln((x, 562), (x + 8, 550), st: fig-thin-stroke)
+  }
+  for i in range(0, 20) {
+    let y = 322 + i * 12
+    ln((248, y + 8), (260, y), st: fig-thin-stroke); ln((410, y + 8), (422, y), st: fig-thin-stroke)
+  }
+  // 左壁小孔（喷口）
+  rect(P(248, 427), P(262, 449), stroke: none, fill: white)
+  ln((212, 428), (262, 428)); ln((212, 447), (262, 447)); ln((212, 428), (212, 447))
+  // 右壁小孔
+  rect(P(408, 381), P(424, 399), stroke: none, fill: white)
+  // 气体分子点
+  for p in ((280,345),(310,340),(345,350),(385,340),(290,380),(330,372),(400,365),(300,420),(365,410),(395,430),(285,470),(320,455),(355,480),(385,495),(300,510),(340,520),(375,530),(275,520),(400,475),(330,420),(260,400),(350,335),(310,490),(395,395)) {
+    circle(P(..p), radius: 1.6, fill: fig-ink, stroke: none)
+  }
+  for (a, b) in (((330, 388), (305, 364)), ((385, 400), (362, 415)), ((365, 398), (358, 372)), ((350, 465), (338, 450)), ((325, 523), (318, 540)), ((395, 440), (380, 440))) {
+    line(P(..a), P(..b), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink, scale: 0.7))
+  }
+  // 电子束点线
+  for x in range(125, 215, step: 14) { circle(P(x, 437), radius: 1.2, fill: fig-ink, stroke: none) }
+  for x in range(268, 400, step: 14) { circle(P(x, 437), radius: 1.2, fill: fig-ink, stroke: none) }
+  line(P(432, 388), P(480, 380), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink, scale: 0.7))
+  // 右侧管道
+  ln((425, 330), (462, 330), (462, 320), (600, 320), st: fig-stroke)
+  ln((462, 336), (600, 336), st: fig-thin-stroke)
+  ln((432, 541), (600, 541), st: fig-stroke)
+  ln((432, 551), (600, 551), st: fig-thin-stroke)
+  line(P(540, 292), P(536, 352), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink, scale: 0.8))
+  // 文字
+  t(140, 160, [to high speed]); t(140, 185, [vacuum pump])
+  t(465, 100, [to high speed]); t(465, 125, [vacuum pump])
+  t(550, 190, [electron]); t(550, 218, [energy]); t(550, 244, [measurement]); t(550, 271, [made here])
+  t(326, 272, [gas])
+  line(P(350, 272), P(362, 300), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink, scale: 0.8))
+  t(545, 420, [electron after]); t(545, 448, [collisions in gas])
+  line(P(458, 410), P(444, 394), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink, scale: 0.8))
+  t(163, 528, [insulator])
+  line(P(120, 515), P(104, 514), P(104, 505), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink, scale: 0.8))
+  t(382, 588, [conductor])
+  line(P(335, 592), P(312, 580), P(310, 568), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink, scale: 0.8))
 })
 
 // ---------------- 34-2 汞/铯能级图（p.641）----------------
-#let fig-34-2() = fig-canvas(104, 66, {
-  let rot = rotate
+#let fig-34-2() = fig-canvas(640, 700, width: 62%, {
   import cetz.draw: *
-  rect((2, 2), (102, 64), stroke: fig-thin-stroke, fill: none)
-  cetz.draw.content((8, 24), rot(90deg)[#text(size: fig-font-size)[Energy above ground state in ev]])
-  // (a) mercury
-  lab((24, 59), [(a)])
-  lab((21, 55), [mercury])
-  line((26, 8), (26, 54), stroke: fig-stroke)
-  stipple-band((26, 50), (38, 56))
-  lab((46, 53), [ionization])
-  let lv = ((48, [10.4]), (40, [8.84]), (32, [6.67]), (24, [4.86]))
-  for e in lv {
-    line((26, e.at(0)), (32, e.at(0)), stroke: fig-stroke)
-    dsh((32, e.at(0)), (38, e.at(0)))
-    lab((40, e.at(0) - 1), e.at(1))
+  let P(x, y) = (x - 15, 710 - y)
+  let t(x, y, s) = content(P(x, y), text(size: fig-font-size)[#s])
+  let ln(..pts, st: fig-stroke) = line(..pts.pos().map(p => P(..p)), stroke: st)
+  let hv = fig-stroke * 1.4
+  rect(P(15, 8), P(655, 708), stroke: fig-stroke, fill: none)
+  content(P(70, 380), angle: 90deg, text(size: fig-font-size, weight: "bold")[Energy above ground state in ev])
+  t(193, 66, [(a)]); t(193, 105, [mercury])
+  t(483, 66, [(b)]); t(483, 105, [cesium])
+  // mercury
+  ln((162, 145), (162, 667), st: hv)
+  stipple-band(P(162, 218), P(215, 148), r: 1.3, n: 260)
+  t(278, 178, [ionization])
+  ln((162, 218), (215, 218), st: hv); ln((226, 218), (236, 218), (246, 218), st: fig-stroke)
+  for (y, s) in ((218, [10.4]), (284, [8.84]), (380, [6.67]), (458, [4.86])) {
+    if y > 218 { ln((162, y), (215, y), st: hv) }
+    ln((226, y), (232, y), st: fig-stroke); ln((240, y), (246, y), st: fig-stroke)
+    t(287, y, s)
   }
-  line((24, 8), (34, 8), stroke: fig-stroke)
-  lab((36, 8), [$0$])
-  lab((42, 12), [ground state])
-  // (b) cesium
-  lab((66, 59), [(b)])
-  lab((63, 55), [cesium])
-  line((68, 8), (68, 34), stroke: fig-stroke)
-  stipple-band((68, 31), (80, 37))
-  lab((88, 34), [ionization])
-  for e in ((29, [3.87]), (22, [2.3]), (16, [1.38])) {
-    line((68, e.at(0)), (74, e.at(0)), stroke: fig-stroke)
-    dsh((74, e.at(0)), (80, e.at(0)))
-    lab((82, e.at(0) - 1), e.at(1))
+  // cesium
+  ln((425, 427), (425, 667), st: hv)
+  stipple-band(P(425, 503), P(478, 430), r: 1.3, n: 260)
+  t(527, 466, [ionization])
+  ln((425, 503), (478, 503), st: hv); ln((482, 503), (488, 503), st: fig-stroke); ln((496, 503), (502, 503), st: fig-stroke)
+  t(553, 503, [3.87])
+  for (y, s) in ((573, [2.3]), (612, [1.38])) {
+    ln((425, y), (478, y), st: fig-stroke)
+    t(553, y, s)
   }
-  line((66, 8), (76, 8), stroke: fig-stroke)
-  lab((78, 8), [$0$])
+  // ground state 基线
+  ln((120, 667), (155, 667), st: hv); ln((165, 667), (260, 667), st: hv)
+  t(272, 667, [0])
+  ln((280, 667), (298, 667), st: hv)
+  t(352, 654, [ground]); t(345, 684, [state])
+  ln((390, 667), (418, 667), st: hv); ln((428, 667), (470, 667), st: hv)
+  t(533, 667, [0]); ln((543, 667), (570, 667), st: hv)
 })
 
 // ---------------- 34-3 电子碰撞能量变化三幅（p.643）----------------
-#let fig-34-3() = fig-canvas(100, 80, {
+#let fig-34-3() = fig-canvas(1410, 1120, width: 85%, {
   import cetz.draw: *
-  // (a) 弹性碰撞
-  lab((2, 74), [(a)])
-  lab((38, 74), [before])
-  lab((72, 74), [after])
-  lab((6, 66), [energy levels of atom])
-  arw((26, 66), (31, 65))
-  billboard(30, 48)
-  lab((47, 54), [energy of atom])
-  arw((47, 53), (43, 50))
-  load-bar(12, 54, 9)
-  dot((13, 52))
-  arw((14, 52), (28, 55))
-  billboard(66, 48)
-  load-bar(88, 54, 5)
-  dot((89, 52))
-  arw((89, 52), (97, 54))
-  // (b) 非弹性碰撞，激发到第二能级
-  lab((2, 44), [(b)])
-  lab((38, 44), [before])
-  lab((72, 44), [after])
-  billboard(30, 18)
-  lab((47, 24), [energy of atom])
-  arw((47, 23), (43, 20))
-  load-bar(12, 24, 6)
-  dot((13, 22))
-  arw((14, 22), (28, 25))
-  billboard(66, 18, level: 1)
-  load-bar(88, 24, 2)
-  dot((89, 22))
-  arw((89, 22), (97, 24))
-  // (c) 返回基态发射光子
-  lab((2, 14), [(c)])
-  billboard(30, 0, level: 1)
-  lab((47, 8), [energy of atom])
-  arw((47, 7), (43, 3))
-  billboard(66, 0)
-  wavy(74, 5, 96, 5, amp: 1.4, cycles: 5)
-  load-bar(86, 10, 3)
-  arw((94, 5), (98, 5))
+  let P(x, y) = (x, 1120 - y)
+  let t(x, y, s, ..a) = content(P(x, y), text(size: fig-font-size, ..a)[#s])
+  let ln(..pts, st: fig-stroke) = line(..pts.pos().map(p => P(..p)), stroke: st)
+  let hv = fig-stroke * 3
+  let wd = (paint: white, thickness: 1.2pt, dash: "dashed")
+  let arrow(..pts) = line(..pts.pos().map(p => P(..p)), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink, scale: 0.8))
+  let panel(y0, y1) = rect(P(12, y0), P(1405, y1), stroke: none, fill: rgb("#E8E8E8"))
+  // 原子板：x0,y0 左上；rows 为细线 y；bar 为粗线 y；dotat 为核点 y
+  let board(x0, y0, y1, rows, bar, dotat: none) = {
+    rect(P(x0, y0), P(x0 + 118, y1), stroke: fig-stroke, fill: white)
+    for y in rows { ln((x0 + 10, y), (x0 + 100, y), st: fig-stroke) }
+    ln((x0 + 12, bar), (x0 + 100, bar), st: hv)
+    if dotat != none { circle(P(x0 + 57, dotat), radius: 4.5, fill: fig-ink, stroke: none) }
+  }
+  // 条纹“load”
+  let load(x0, y0, x1, y1) = {
+    rect(P(x0, y0), P(x1, y1), stroke: fig-stroke, fill: white)
+    let y = y0 + 4
+    while y < y1 { ln((x0, y), (x1, y), st: fig-thin-stroke); y = y + 5 }
+    rect(P(x0, y0), P(x0 + (x1 - x0) / 2, y1), stroke: none, fill: fig-ink.transparentize(70%))
+  }
+  let electron(x, y, ax0, ay0, ax1, ay1) = {
+    ln((ax0, ay0), (ax1, ay1), st: fig-stroke)
+    line(P(ax1 - 10, ay1 + 3), P(ax1, ay1), stroke: fig-stroke, mark: (end: ">", fill: fig-ink, scale: 0.8))
+    circle(P(x, y), radius: 6, fill: fig-ink, stroke: none)
+  }
+  // (a)
+  panel(2, 350)
+  t(117, 28, [(a)]); t(434, 33, [before], weight: "bold"); t(960, 35, [after], weight: "bold")
+  board(450, 82, 250, (100, 118, 135, 172), 234, dotat: 188)
+  circle(P(507, 234), radius: 5, fill: fig-ink, stroke: none)
+  board(865, 82, 252, (100, 118, 135, 172), 236, dotat: 188)
+  circle(P(917, 236), radius: 5, fill: fig-ink, stroke: none)
+  load(262, 243, 285, 302)
+  electron(273, 316, 222, 327, 325, 303)
+  line(P(285, 247), P(500, 190), stroke: wd); line(P(285, 302), P(500, 236), stroke: wd)
+  load(1138, 158, 1160, 215)
+  electron(1148, 226, 1097, 233, 1198, 218)
+  line(P(985, 180), P(1138, 165), stroke: wd); line(P(965, 236), P(1138, 215), stroke: wd)
+  t(265, 150, [energy levels of atom])
+  line(P(390, 152), P(430, 150), P(475, 138), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink, scale: 0.8))
+  t(706, 243, [energy of atom])
+  arrow((620, 243), (555, 238)); arrow((796, 245), (868, 236))
+  // (b)
+  panel(390, 725)
+  t(125, 425, [(b)])
+  board(452, 455, 625, (470, 488, 507, 543), 604, dotat: 526)
+  circle(P(507, 604), radius: 5, fill: fig-ink, stroke: none)
+  load(270, 572, 298, 665)
+  electron(287, 677, 235, 689, 340, 665)
+  line(P(298, 574), P(505, 528), stroke: wd); line(P(298, 662), P(505, 610), stroke: wd)
+  board(865, 455, 628, (470, 490, 510, 603), 543)
+  load(905, 545, 930, 608)
+  ln((915, 505), (929, 515), st: fig-thin-stroke)
+  load(1140, 580, 1156, 595)
+  electron(1152, 603, 1100, 605, 1198, 603)
+  line(P(1030, 605), P(1140, 600), stroke: wd)
+  t(716, 601, [energy of atom])
+  arrow((632, 604), (556, 608)); line(P(806, 590), P(830, 560), P(866, 538), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink, scale: 0.8))
+  // (c)
+  panel(767, 1105)
+  t(118, 800, [(c)])
+  board(452, 850, 1025, (868, 885, 905, 1000), 937)
+  board(865, 850, 1025, (868, 885, 905, 937), 1000)
+  load(1135, 902, 1157, 960)
+  let pts = range(0, 41).map(i => P(1095 + i * 2.75, 983 - 8 * calc.sin(i * 45deg) - (i * 0.2)))
+  line(..pts, stroke: fig-stroke, mark: (end: ">", fill: fig-ink, scale: 0.8))
+  t(703, 975, [energy of atom])
+  arrow((620, 968), (560, 940)); arrow((790, 975), (866, 995))
 })
 
 // ---------------- 34-6 光子碰撞能量变化四幅（p.647）----------------
-#let fig-34-6() = fig-canvas(100, 100, {
+#let fig-34-6() = fig-canvas(1420, 1470, width: 66%, {
   import cetz.draw: *
-  // (a) 光子能量不足，弹性散射
-  lab((2, 94), [(a)])
-  lab((38, 94), [before])
-  lab((72, 94), [after])
-  lab((6, 86), [energy levels of atom])
-  arw((26, 86), (31, 85))
-  billboard(30, 70, ion: true)
-  lab((47, 76), [energy of atom])
-  arw((47, 75), (43, 72))
-  load-bar(11, 74, 4)
-  wavy(6, 72, 28, 72, amp: 1.6, cycles: 5)
-  billboard(66, 70)
-  load-bar(82, 74, 4)
-  wavy(66, 72, 96, 72, amp: 1.6, cycles: 5)
-  // (b) 光子被吸收，激发到第一激发态
-  lab((2, 68), [(b)])
-  billboard(30, 44, ion: true)
-  lab((45, 50), [energy of atom])
-  arw((45, 49), (43, 46))
-  load-bar(11, 48, 6)
-  wavy(6, 46, 28, 46, amp: 1.6, cycles: 5)
-  billboard(66, 44, level: 1, ion: true)
-  lab((80, 56), [photon absorbed])
-  // (c) 能量过多，光子再发射（弹性散射）
-  lab((2, 42), [(c)])
-  billboard(30, 18, ion: true)
-  lab((45, 24), [energy of atom])
-  arw((45, 23), (43, 20))
-  load-bar(11, 22, 5)
-  wavy(6, 20, 28, 20, amp: 1.6, cycles: 5)
-  billboard(66, 18, ion: true)
-  load-bar(82, 22, 5)
-  wavy(66, 20, 96, 20, amp: 1.6, cycles: 5)
-  // (d) 能量足以电离
-  lab((2, 16), [(d)])
-  billboard(30, -6, ion: true)
-  lab((45, 0), [energy of atom])
-  arw((45, -1), (43, -4))
-  load-bar(11, -2, 10)
-  wavy(6, -4, 28, -4, amp: 1.6, cycles: 5)
-  billboard(66, -6, level: 7, ion: true)
-  lab((84, 6), [same as])
-  arw((86, 4), (80, 1))
-  load-bar(90, -2, 2)
-  dot((91, -4))
-  arw((91, -4), (98, -4))
+  let P(x, y) = (x - 140, 1470 - y)
+  let t(x, y, s, ..a) = content(P(x, y), text(size: fig-font-size, ..a)[#s])
+  let ln(..pts, st: fig-stroke) = line(..pts.pos().map(p => P(..p)), stroke: st)
+  let hv = fig-stroke * 3
+  let wd = (paint: white, thickness: 1.2pt, dash: "dashed")
+  let mk = (end: ">", fill: fig-ink, scale: 0.8)
+  let arrow(..pts) = line(..pts.pos().map(p => P(..p)), stroke: fig-thin-stroke, mark: mk)
+  let panel(y0, y1) = rect(P(148, y0), P(1548, y1), stroke: none, fill: rgb("#E8E8E8"))
+  // 原子板：左上 (x0,y0)，宽 110，高 h；rows 细线，bar 粗线（可为 none）；带点画电离区
+  let board(x0, y0, h, rows, bar, dotat: none, ion: 28) = {
+    rect(P(x0, y0), P(x0 + 110, y0 + h), stroke: fig-stroke, fill: white)
+    stipple-band(P(x0 + 6, y0 + 7 + ion), P(x0 + 104, y0 + 7), r: 1.3, n: 180)
+    for y in rows { ln((x0 + 8, y), (x0 + 100, y), st: fig-stroke) }
+    if bar != none { ln((x0 + 10, bar), (x0 + 98, bar), st: hv) }
+    if dotat != none { circle(P(x0 + 50, dotat), radius: 4.5, fill: fig-ink, stroke: none) }
+  }
+  let load(x0, y0, x1, y1) = {
+    rect(P(x0, y0), P(x1, y1), stroke: fig-stroke, fill: white)
+    let y = y0 + 4
+    while y < y1 { ln((x0, y), (x1, y), st: fig-thin-stroke); y = y + 5 }
+    rect(P(x0, y0), P(x0 + (x1 - x0) / 2, y1), stroke: none, fill: fig-ink.transparentize(70%))
+  }
+  let photon(x0, y0, x1, y1) = {
+    let n = 48
+    let pts = range(0, n + 1).map(i => {
+      let u = i / n
+      P(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u + 9 * calc.sin(u * 8 * 360deg))
+    })
+    line(..pts, stroke: fig-stroke, mark: mk)
+  }
+  // (a)
+  panel(38, 380)
+  t(280, 68, [(a)]); t(580, 70, [before], weight: "bold"); t(1103, 70, [after], weight: "bold")
+  board(600, 123, 162, (183, 205), 265, dotat: 229)
+  board(1017, 125, 163, (186, 212), 270, dotat: 230)
+  load(417, 282, 442, 330); photon(352, 360, 505, 318)
+  line(P(443, 285), P(640, 232), stroke: wd); line(P(442, 330), P(640, 272), stroke: wd)
+  load(1285, 205, 1307, 255); photon(1215, 278, 1365, 258)
+  line(P(1130, 225), P(1285, 210), stroke: wd); line(P(1130, 270), P(1285, 255), stroke: wd)
+  t(462, 145, [energy]); t(450, 171, [levels]); t(462, 198, [of atom])
+  line(P(512, 184), P(560, 185), P(605, 182), stroke: fig-thin-stroke, mark: mk)
+  t(848, 189, [energy]); t(852, 215, [of atom])
+  line(P(800, 205), P(750, 245), P(698, 270), stroke: fig-thin-stroke, mark: mk)
+  line(P(905, 203), P(960, 245), P(1018, 268), stroke: fig-thin-stroke, mark: mk)
+  // (b)
+  panel(397, 742)
+  t(281, 428, [(b)])
+  board(590, 468, 160, (525, 551), 614, dotat: 550)
+  board(1003, 463, 165, (508, 525), 543, ion: 30)
+  load(1045, 548, 1068, 613); ln((1015, 608), (1040, 608), st: fig-stroke)
+  load(405, 597, 430, 680); photon(342, 712, 500, 672)
+  line(P(430, 600), P(630, 553), stroke: wd); line(P(430, 678), P(630, 620), stroke: wd)
+  t(1207, 541, [photon]); t(1207, 567, [absorbed])
+  t(835, 554, [energy]); t(840, 580, [of atom])
+  line(P(790, 582), P(740, 612), P(690, 616), stroke: fig-thin-stroke, mark: mk)
+  line(P(890, 570), P(950, 556), P(1007, 538), stroke: fig-thin-stroke, mark: mk)
+  // (c)
+  panel(758, 1100)
+  t(282, 790, [(c)])
+  board(592, 828, 160, (868, 912), 969, dotat: 897)
+  board(1023, 823, 163, (870, 910), 966, dotat: 893)
+  load(410, 943, 435, 1030); photon(352, 1062, 500, 1025)
+  line(P(435, 945), P(640, 898), stroke: wd); line(P(435, 1025), P(645, 970), stroke: wd)
+  load(1288, 875, 1310, 948); photon(1220, 970, 1372, 950)
+  line(P(1135, 893), P(1288, 880), stroke: wd); line(P(1135, 963), P(1288, 953), stroke: wd)
+  t(845, 902, [energy]); t(847, 927, [of atom])
+  line(P(800, 935), P(750, 965), P(698, 970), stroke: fig-thin-stroke, mark: mk)
+  line(P(895, 915), P(960, 950), P(1022, 963), stroke: fig-thin-stroke, mark: mk)
+  // (d)
+  panel(1118, 1462)
+  t(278, 1153, [(d)])
+  board(598, 1183, 157, (1228, 1243, 1268), 1330, dotat: 1330, ion: 30)
+  load(410, 1270, 437, 1380); photon(362, 1455, 510, 1415)
+  line(P(437, 1275), P(603, 1215), stroke: wd); line(P(437, 1365), P(610, 1335), stroke: wd)
+  rect(P(1020, 1190), P(1130, 1350), stroke: fig-stroke, fill: white)
+  stipple-band(P(1028, 1219), P(1122, 1203), r: 1.3, n: 120)
+  ln((1030, 1252), (1058, 1252)); ln((1092, 1252), (1116, 1252))
+  ln((1030, 1277), (1058, 1277)); ln((1030, 1340), (1056, 1340)); ln((1092, 1340), (1116, 1340))
+  ln((1030, 1225), (1115, 1225), st: hv)
+  load(1065, 1222, 1085, 1345)
+  // 圈出电离区的白色椭圆与白色弯箭头
+  let ep = range(0, 49).map(i => P(1075 + 92 * calc.cos(i * 7.5deg), 1212 + 30 * calc.sin(i * 7.5deg)))
+  line(..ep, stroke: (paint: white, thickness: 2.5pt))
+  line(P(1170, 1220), P(1260, 1235), P(1270, 1275), stroke: (paint: white, thickness: 2.5pt), mark: (end: ">", fill: white))
+  t(1250, 1195, [same]); t(1262, 1218, [as])
+  load(1283, 1292, 1297, 1308)
+  circle(P(1295, 1316), radius: 4, fill: fig-ink, stroke: none)
+  line(P(1238, 1323), P(1345, 1308), stroke: fig-stroke, mark: mk)
+  t(860, 1285, [energy]); t(860, 1310, [of atom])
+  line(P(808, 1300), P(750, 1328), P(705, 1332), stroke: fig-thin-stroke, mark: mk)
+  line(P(915, 1292), P(980, 1250), P(1030, 1215), stroke: fig-thin-stroke, mark: mk)
 })
 
 // ---------------- 34-7a 氢原子能级图（p.648）----------------
-#let fig-34-7a() = fig-canvas(100, 86, {
-  let rot = rotate
+#let fig-34-7a() = fig-canvas(800, 740, width: 70%, {
   import cetz.draw: *
-  rect((2, 2), (98, 84), stroke: fig-thin-stroke, fill: none)
-  cetz.draw.content((7, 26), rot(90deg)[#text(size: fig-font-size)[Energy above ground state in ev]])
-  cetz.draw.content((93, 26), rot(90deg)[#text(size: fig-font-size)[Energy below ionized state in ev]])
-  // 左能量轴（以基态为零）
-  line((20, 8), (20, 62), stroke: fig-stroke)
-  for t in (8, 16, 24, 32, 40, 48, 56) {
-    line((20, t), (21.5, t), stroke: fig-thin-stroke)
-  }
-  for e in ((8,[0]),(16,[2]),(24,[4]),(32,[6]),(40,[8]),(48,[10]),(56,[12])) {
-    lab((15, e.at(0) - 1.5), e.at(1))
-  }
-  lab((14, 61), [13.6])
+  let P(x, y) = (x, 740 - y)
+  let t(x, y, s, ..a) = content(P(x, y), text(size: fig-font-size, ..a)[#s])
+  let ln(..pts, st: fig-stroke) = line(..pts.pos().map(p => P(..p)), stroke: st)
+  let mk = (end: ">", fill: fig-ink, scale: 0.9)
+  let down(x, y0, y1) = line(P(x, y0), P(x, y1), stroke: fig-stroke * 1.4, mark: mk)
   // 电离连续区
-  stipple-band((20, 63), (80, 69))
-  lab((82, 65), [ionization])
-  // 右能量轴（以电离态为零）
-  line((86, 8), (86, 63), stroke: fig-stroke)
-  for e in ((8,[-13.6]),(16,[-12]),(24,[-10]),(32,[-8]),(40,[-6]),(48,[-4]),(56,[-2]),(62,[0])) {
-    line((84.5, e.at(0)), (86, e.at(0)), stroke: fig-thin-stroke)
-    lab((88, e.at(0) - 1.5), e.at(1))
+  stipple-band(P(177, 165), P(600, 62), r: 1.5, n: 700)
+  // 左轴（以基态为零）
+  ln((177, 165), (177, 686), st: fig-stroke * 1.4)
+  for (y, s) in ((686, [0]), (609, [2]), (531, [4]), (455, [6]), (378, [8]), (300, [10]), (222, [12]), (165, [13.6])) {
+    ln((177, y), (192, y), st: fig-stroke)
+    t(158, y, s)
   }
-  // 束缚能级（水平线）
-  for y in (8, 40, 48, 52, 55, 57, 59) {
-    line((20, y), (80, y), stroke: fig-thin-stroke)
+  // 能级线
+  ln((177, 686), (605, 686))
+  for y in (297, 222, 200, 187, 180, 175, 170, 165) { ln((177, y), (600, y), st: fig-thin-stroke) }
+  ln((610, 160), (618, 160), st: fig-thin-stroke); ln((622, 160), (630, 160), st: fig-thin-stroke)
+  // 右轴（以电离态为零）
+  ln((637, 160), (637, 686), st: fig-stroke * 1.4)
+  for (y, s) in ((162, [0]), (238, [$-2$]), (315, [$-4$]), (392, [$-6$]), (470, [$-8$]), (548, [$-10$]), (625, [$-12$]), (686, [$-13.6$])) {
+    ln((620, y), (637, y), st: fig-stroke)
+    content(P(651, y), anchor: "west", text(size: fig-font-size)[#s])
   }
-  // Lyman 系：高能级 -> 基态
-  arw((28, 50), (28, 8))
-  lab((25, 26), [$alpha$])
-  arw((38, 53), (38, 8))
-  lab((35, 32), [$beta$])
-  arw((48, 56), (48, 8))
-  lab((45, 28), [$gamma$])
-  lab((56, 24), [etc.])
-  lab((34, 4), [Lyman series])
-  // Balmer 系：高能级 -> n=2
-  arw((56, 48), (56, 40))
-  lab((55, 43), [$H_alpha$])
-  arw((64, 52), (64, 40))
-  lab((63, 43), [$H_beta$])
-  arw((70, 55), (70, 40))
-  lab((69, 43), [$H_gamma$])
-  arw((76, 57), (76, 40))
-  lab((75, 43), [$H_delta$])
-  lab((81, 42), [etc.])
-  lab((58, 36), [Balmer series])
+  t(665, 108, [ionization])
+  content(P(125, 400), angle: 90deg, text(size: fig-font-size)[Energy above ground state in ev])
+  content(P(722, 400), angle: 90deg, text(size: fig-font-size)[Energy below ionized state in ev])
+  // Lyman 系
+  down(233, 297, 686); down(290, 222, 686); down(348, 200, 686)
+  t(218, 565, [$alpha$]); t(277, 565, [$beta$]); t(337, 565, [$gamma$]); t(385, 565, [etc.])
+  t(292, 715, [Lyman series])
+  // Balmer 系
+  down(407, 222, 297); down(465, 200, 297); down(520, 183, 297); down(578, 177, 297)
+  t(378, 252, [$H_alpha$]); t(436, 252, [$H_beta$]); t(492, 252, [$H_gamma$]); t(549, 252, [$H_delta$])
+  t(603, 254, [etc.])
+  t(488, 328, [Balmer series])
 })
 
 // ---------------- 34-10 环形窄水槽水波（p.654）----------------
-#let fig-34-10() = fig-canvas(100, 54, {
+#let fig-34-10() = fig-canvas(510, 740, width: 46%, {
   import cetz.draw: *
-  // (a) 整数倍波长：波峰叠波峰
-  lab((4, 46), [(a)])
-  ell(50, 38, 32, 8)
-  ell(50, 38, 26, 6, st: fig-thin-stroke)
-  line((18, 38), (18, 26), stroke: fig-stroke)
-  line((82, 38), (82, 26), stroke: fig-stroke)
-  ell(50, 26, 32, 8, st: fig-thin-stroke)
-  wavy(22, 30, 78, 30, amp: 2.6, cycles: 6)
-  wavy(22, 30, 78, 30, amp: 2.6, cycles: 6)
-  // (b) 非整数倍：波峰波谷不重合
-  lab((4, 18), [(b)])
-  ell(50, 18, 32, 8)
-  ell(50, 18, 26, 6, st: fig-thin-stroke)
-  line((18, 18), (18, 6), stroke: fig-stroke)
-  line((82, 18), (82, 6), stroke: fig-stroke)
-  ell(50, 6, 32, 8, st: fig-thin-stroke)
-  wavy(22, 10, 78, 10, amp: 2.6, cycles: 5)
-  wavy(22, 10, 78, 10, amp: 2.6, cycles: 6.3)
+  let P(x, y) = (x - 60, 780 - y)
+  let t(x, y, s) = content(P(x, y), text(size: fig-font-size)[#s])
+  let wf = (paint: white, thickness: 1.6pt)
+  let wfd = (paint: white, thickness: 0.8pt, dash: "dashed")
+  let ring(dy) = {
+    let top = range(0, 49).map(i => P(315 + 240 * calc.cos(i * 7.5deg), 189 + dy - 81 * calc.sin(i * 7.5deg)))
+    let inner = range(0, 49).map(i => P(317 + 206 * calc.cos(i * 7.5deg), 233 + dy - 39 * calc.sin(i * 7.5deg)))
+    let bot = range(0, 25).map(i => P(315 + 240 * calc.cos(i * 7.5deg), 281 + dy + 81 * calc.sin(i * 7.5deg)))
+    rect(P(60, 120 + dy), P(570, 380 + dy), stroke: none, fill: rgb("#E8E8E8"))
+    line(..top, stroke: fig-stroke * 1.4)
+    line(..inner, stroke: fig-stroke * 1.4)
+    line(..bot.map(p => (p.at(0), p.at(1))), stroke: fig-stroke * 1.4)
+    line(P(75, 189 + dy), P(75, 281 + dy), stroke: fig-stroke * 1.4)
+    line(P(555, 189 + dy), P(555, 281 + dy), stroke: fig-stroke * 1.4)
+  }
+  let curve(dy, pts, st) = catmull(..pts.map(p => P(p.at(0), p.at(1) + dy)), tension: 0.5, stroke: st)
+  // (a)
+  ring(0)
+  t(85, 62, [(a)])
+  curve(0, ((82, 215), (100, 265), (130, 322), (165, 340), (215, 305), (265, 278), (320, 310), (380, 350), (440, 330), (490, 260), (510, 252), (545, 285)).map(p => p), wf)
+  curve(0, ((115, 160), (150, 135), (215, 190), (270, 182), (345, 118), (400, 140), (430, 195), (500, 180), (520, 150)), wfd)
+  // (b)
+  ring(404)
+  t(85, 472, [(b)])
+  curve(0, ((85, 640), (105, 695), (150, 735), (205, 672), (240, 700), (262, 722)), wf)
+  curve(0, ((240, 738), (265, 715), (290, 682), (340, 710), (390, 750), (450, 715), (520, 650), (555, 700)), wf)
+  curve(0, ((125, 600), (165, 545), (230, 595), (290, 610), (350, 530), (410, 540), (455, 600), (520, 610)), wfd)
 })
 
 // ---------------- 34-13 真空管电路（p.657）----------------
-#let fig-34-13() = fig-canvas(100, 70, {
+#let fig-34-13() = fig-canvas(670, 520, width: 62%, {
   import cetz.draw: *
-  rect((3, 3), (97, 67), stroke: fig-thin-stroke, fill: none)
-  // 阴极 S 与灯丝
-  line((24, 20), (24, 54), stroke: fig-stroke)
-  line((14, 45), (22, 48), (14, 51), stroke: fig-stroke)
-  lab((22, 57), [S])
-  // 底部导线与三个可变电压电源
-  line((24, 20), (28, 20), stroke: fig-stroke)
-  line((28, 16), (28, 24), stroke: fig-stroke)
-  line((31, 18), (31, 22), stroke: fig-stroke)
-  line((27, 24), (32, 17), stroke: fig-thin-stroke)
-  lab((26, 10), [$V_1$])
-  line((31, 20), (52, 20), stroke: fig-stroke)
-  line((52, 16), (52, 24), stroke: fig-stroke)
-  line((55, 18), (55, 22), stroke: fig-stroke)
-  line((51, 24), (56, 17), stroke: fig-thin-stroke)
-  lab((50, 10), [$V_2$])
-  line((55, 20), (82, 20), stroke: fig-stroke)
-  line((82, 16), (82, 24), stroke: fig-stroke)
-  line((85, 18), (85, 22), stroke: fig-stroke)
-  line((81, 24), (86, 17), stroke: fig-thin-stroke)
-  lab((80, 10), [$V_3$])
-  line((85, 20), (92, 20), stroke: fig-stroke)
-  // 两个栅极
-  dsh((38, 14), (38, 64))
-  lab((36, 66), [$G_1$])
-  dsh((70, 14), (70, 64))
-  lab((68, 66), [$G_2$])
-  // 板极 P 与电流表 I
-  line((78, 34), (78, 56), stroke: fig-stroke)
-  lab((79, 58), [P])
-  line((78, 46), (88, 46), stroke: fig-stroke)
-  cetz.draw.circle((92, 46), radius: 5, stroke: fig-stroke)
-  lab((92, 46), [$I$])
-  line((92, 41), (92, 20), stroke: fig-stroke)
+  let P(x, y) = (x, 520 - y)
+  let t(x, y, s) = content(P(x, y), text(size: fig-font-size, weight: "bold")[#s])
+  let ln(..pts, st: fig-stroke * 1.5) = line(..pts.pos().map(p => P(..p)), stroke: st)
+  rect(P(8, 8), P(655, 510), stroke: fig-stroke, fill: none)
+  // 阴极 S 及灯丝 V
+  ln((112, 143), (142, 143), (142, 293), (55, 293))
+  ln((35, 208), (130, 222), (35, 243), st: fig-stroke)
+  ln((85, 293), (85, 410), (122, 410))
+  // 栅极
+  ln((180, 62), (180, 410), st: (paint: fig-ink, dash: "dashed", thickness: 0.8pt))
+  ln((482, 62), (482, 410), st: (paint: fig-ink, dash: "dashed", thickness: 0.8pt))
+  // 可变电源 V1, V2
+  for x in (123, 321) {
+    ln((x, 385), (x, 435)); ln((x + 19, 392), (x + 19, 428))
+    line(P(x - 18, 432), P(x + 49, 396), stroke: fig-stroke, mark: (end: ">", fill: fig-ink, scale: 0.8))
+  }
+  ln((142, 410), (321, 410)); ln((340, 410), (528, 410))
+  // 电源 V3、电流表 I、板极 P
+  ln((527, 385), (527, 435)); ln((546, 392), (546, 428))
+  ln((546, 410), (595, 410), (595, 348))
+  circle(P(595, 315), radius: 33, stroke: fig-stroke * 1.5)
+  ln((595, 282), (595, 222), (513, 222))
+  ln((513, 148), (513, 293), st: fig-stroke * 2.5)
+  t(595, 316, [I])
+  t(183, 50, [G$""_1$]); t(482, 50, [G$""_2$]); t(128, 127, [S]); t(515, 130, [P])
+  t(143, 470, [V$""_1$]); t(335, 470, [V$""_2$]); t(538, 470, [V$""_3$])
 })
 
 // ---------------- 34-14 能级机械模型（p.658）----------------
-#let fig-34-14() = fig-canvas(100, 70, {
+#let fig-34-14() = fig-canvas(1120, 640, width: 80%, {
   import cetz.draw: *
-  // 地面 G
-  line((8, 6), (66, 6), (92, 18), (34, 18), close: true, stroke: fig-stroke, fill: shade)
-  lab((16, 12), [G])
-  arw((20, 12), (30, 9))
-  // 台阶主体（四层平台 A/B/C/D）
-  line((32, 10), (66, 10), (66, 34), (32, 34), close: true, stroke: fig-stroke, fill: shade)
-  for i in range(9) { line((33.5 + i * 3.5, 10), (33.5 + i * 3.5, 34), stroke: fig-thin-stroke) }
-  // C 平台（左）
-  line((24, 34), (42, 34), (52, 40), (34, 40), close: true, stroke: fig-stroke, fill: shade)
-  line((24, 26), (42, 26), (42, 34), (24, 34), stroke: fig-stroke, fill: shade)
-  // B 平台（中）
-  line((42, 40), (58, 40), (68, 46), (52, 46), close: true, stroke: fig-stroke, fill: shade)
-  // A 平台（顶，带油灰球）
-  line((46, 52), (76, 52), (88, 58), (58, 58), close: true, stroke: fig-stroke, fill: none)
-  for p in ((52,54),(58,55),(64,54),(70,56),(76,55),(55,56),(67,57),(80,56)) {
-    ell(p.at(0), p.at(1), 1.1, 0.5, st: fig-thin-stroke)
+  let P(x, y) = (x, 640 - y)
+  let t(x, y, s) = content(P(x, y), text(size: fig-font-size, weight: "bold")[#s])
+  let poly(..pts, st: fig-stroke * 1.5, fill: none) = line(..pts.pos().map(p => P(..p)), close: true, stroke: st, fill: fill)
+  let ln(..pts, st: fig-stroke * 1.5) = line(..pts.pos().map(p => P(..p)), stroke: st)
+  let hatch(xl, ytl, ybl, xr, ytr, ybr) = {
+    let x = xl + 6
+    while x < xr - 2 {
+      let u = (x - xl) / (xr - xl)
+      ln((x, ytl + (ytr - ytl) * u + 3), (x, ybl + (ybr - ybl) * u - 3), st: fig-thin-stroke * 0.8)
+      x = x + 7
+    }
   }
-  for i in range(7) { line((49 + i * 4, 46), (49 + i * 4, 52), stroke: fig-thin-stroke) }
-  // D 平台（右）
-  line((68, 30), (82, 30), (92, 36), (78, 36), close: true, stroke: fig-stroke, fill: shade)
-  for i in range(4) { line((70 + i * 3, 30), (70 + i * 3, 10), stroke: fig-thin-stroke) }
+  let arc-arrow(..pts) = line(..pts.pos().map(p => P(..p)), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink, scale: 0.9))
+  rect(P(8, 15), P(1110, 625), stroke: fig-stroke, fill: none)
+  // 地面 G
+  ln((130, 517), (718, 572), (992, 385), (872, 378))
+  ln((130, 517), (298, 447))
+  // A：顶面、前面、右侧面
+  poly((414, 103), (505, 82), (865, 90), (790, 118), fill: white)
+  poly((414, 103), (790, 118), (790, 455), (695, 515), (695, 320), (652, 272), (648, 142), (525, 137), (414, 165), fill: white)
+  poly((790, 118), (865, 90), (868, 415), (790, 455), fill: white)
+  hatch(790, 118, 455, 865, 90, 415)
+  // B：顶面与右侧阴影面
+  poly((430, 165), (555, 168), (648, 143), (523, 138), fill: white)
+  poly((558, 168), (648, 143), (652, 272), (558, 305), fill: white)
+  hatch(558, 168, 305, 648, 143, 272)
+  // D：顶面与右侧面
+  poly((565, 315), (652, 272), (782, 278), (695, 320), fill: white)
+  poly((695, 320), (782, 278), (790, 455), (695, 515), fill: white)
+  hatch(695, 320, 515, 782, 278, 455)
+  // 前大面（含 C 台阶）
+  poly((302, 203), (400, 203), (430, 205), (430, 165), (555, 168), (558, 305), (565, 315), (695, 320), (695, 515), (302, 482), fill: white)
+  ln((302, 482), (695, 515), st: fig-stroke * 2.5)
+  // A 顶面上的油灰球
+  for (x, y) in ((495, 97), (525, 93), (548, 88), (560, 98), (585, 92), (598, 100), (618, 95), (672, 98), (705, 96), (728, 106), (758, 100), (775, 104), (808, 102)) {
+    circle(P(x, y), radius: 6, stroke: fig-stroke, fill: white)
+  }
   // 标注
-  lab((74, 63), [A])
-  arw((73, 61), (68, 57))
-  lab((48, 44), [B])
-  arw((50, 43), (54, 44))
-  lab((18, 40), [C])
-  arw((23, 39), (30, 37))
-  lab((74, 27), [D])
-  arw((73, 28), (78, 33))
+  t(680, 37, [A]); t(477, 213, [B]); t(337, 132, [C]); t(722, 222, [D]); t(250, 583, [G])
+  arc-arrow((672, 50), (655, 80), (648, 103))
+  arc-arrow((345, 145), (385, 170), (398, 200))
+  arc-arrow((478, 198), (468, 168), (522, 152))
+  arc-arrow((722, 235), (700, 270), (680, 298))
+  arc-arrow((258, 570), (300, 535), (355, 520))
 })
+

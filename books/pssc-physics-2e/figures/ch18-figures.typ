@@ -9,6 +9,16 @@
 #let dashy = (paint: fig-ink, dash: "dashed")
 #let lab(p, body) = cetz.draw.content(p, text(size: fig-font-size)[#body])
 
+// 角度弧：折线绘制（角度单位：度）。
+#let arcpts-18(cx, cy, r, a0, a1, n: 16) = {
+  let pts = ()
+  for i in range(0, n + 1) {
+    let a = (a0 + (a1 - a0) * i / n) * 1deg
+    pts = pts + ((cx + r * calc.cos(a), cy + r * calc.sin(a)),)
+  }
+  pts
+}
+
 // ---------------------------------------------------------------------------
 // Fig. 18-1 (p.296) 两个普通点光源 S1、S2 相距 d，屏幕在距离 L 处。
 // 图来源：CeTZ 重绘（扫描 p.296）
@@ -35,78 +45,105 @@
 // Fig. 18-2 (p.297) Young 实验装置：white light → barrier(S) → barrier(S1,S2) → screen。
 // 图来源：CeTZ 重绘（扫描 p.297；原为半色调示意图，标注照录为真文字）
 // ---------------------------------------------------------------------------
-#let fig-18-2() = fig-canvas(100, 58, {
+#let fig-18-2() = fig-canvas(98, 48, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 按扫描 p.297 的 200 dpi 裁图坐标换算（0.07 单位/px）
+  let px(x) = x * 0.07
+  let py(y) = (680 - y) * 0.07
+  let q(x, y) = (px(x), py(y))
+  let thick = 1.8pt + fig-ink
 
-  for y0 in (14, 20, 26, 32, 38) {
-    line((8, y0), (30, y0), stroke: fig-thin-stroke, mark: (end: ">"))
+  // 左侧近平行的斜细线（white light）
+  for i in range(0, 15) {
+    let y0 = 330 + i * 25
+    line(q(90 + (i - 7) * 4, y0 + 40), q(340 + (i - 7) * 4, y0 - 12 - i * 1.2), stroke: fig-thin-stroke)
   }
-  lab((8, 44), [white light])
-
-  line((30, 10), (36, 14), (36, 48), (30, 44), close: true, stroke: fig-stroke, fill: none)
-  circle((33, 28), radius: 1, stroke: none, fill: fig-ink)
-  lab((30, 51), [barrier])
-  lab((28, 28), [$S$])
-  for r in (8, 14, 20, 26) {
-    arc((33, 28), radius: r, start: -45deg, stop: 45deg, stroke: fig-thin-stroke)
+  // 第一块板：左、下边虚线，上、右边粗线
+  line(q(322, 185), q(322, 510), q(552, 603), stroke: dashy)
+  line(q(322, 185), q(550, 248), q(550, 605), stroke: thick)
+  circle(q(428, 382), radius: 0.5, stroke: none, fill: fig-ink)
+  lab(q(447, 412), [$S$])
+  lab(q(360, 157), [barrier])
+  lab(q(60, 357), [white light])
+  // 第二块板
+  line(q(727, 127), q(727, 432), q(962, 510), stroke: fig-stroke)
+  line(q(727, 127), q(962, 183), q(962, 510), stroke: thick)
+  lab(q(770, 100), [barrier])
+  circle(q(826, 311), radius: 0.5, stroke: none, fill: fig-ink)
+  circle(q(843, 316), radius: 0.5, stroke: none, fill: fig-ink)
+  lab(q(852, 293), [$S_2$])
+  lab(q(814, 337), [$S_1$])
+  // 屏
+  line(q(1103, 72), q(1103, 362), q(1330, 420), stroke: fig-stroke)
+  line(q(1103, 72), q(1330, 118), q(1330, 420), stroke: thick)
+  lab(q(1150, 48), [screen])
+  // 第一块板右缘到 S1、S2 的收拢光束；第二块板右缘到屏的发散光束
+  for y in (270, 285, 302, 322, 345, 365) {
+    line(q(560, 340 + (y - 300) * 0.1), q(905, y), stroke: fig-thin-stroke)
   }
-
-  line((64, 10), (70, 14), (70, 48), (64, 44), close: true, stroke: fig-stroke, fill: none)
-  circle((67, 33), radius: 1, stroke: none, fill: fig-ink)
-  circle((67, 23), radius: 1, stroke: none, fill: fig-ink)
-  lab((63, 51), [barrier])
-  lab((61, 35), [$S_1$])
-  lab((61, 20), [$S_2$])
-  for r in (10, 18, 26, 34) {
-    arc((67, 33), radius: r, start: -50deg, stop: 50deg, stroke: fig-thin-stroke)
-    arc((67, 23), radius: r, start: -50deg, stop: 50deg, stroke: fig-thin-stroke)
+  for y in (205, 225, 248, 268, 285, 296) {
+    line(q(980, 262), q(1170, y), stroke: fig-thin-stroke)
   }
-
-  line((92, 8), (97, 12), (97, 46), (92, 42), close: true, stroke: fig-stroke, fill: none)
-  for y0 in (20, 24, 28, 32, 36) {
-    line((93, y0), (96, y0 + 1), stroke: fig-stroke)
+  // 屏上条纹
+  for i in range(0, 8) {
+    let x = 1165 + i * 15
+    line(q(x, 207 + i * 1.2), q(x + 2, 285 - i * 0.8), stroke: fig-stroke)
   }
-  lab((90, 51), [screen])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 18-3 (p.298) 波纹干涉示意图：source / barrier / S1,S2 / screen，右侧 light、dark、central maximum。
 // 图来源：CeTZ 重绘（扫描 p.298）
 // ---------------------------------------------------------------------------
-#let fig-18-3() = fig-canvas(100, 62, {
+#let fig-18-3() = fig-canvas(100, 58, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-
-  rect((8, 6), (92, 56), stroke: fig-thin-stroke, fill: none)
-
-  circle((24, 31), radius: 1.4, stroke: none, fill: fig-ink)
-  for r in range(2, 29, step: 3) {
-    circle((24, 31), radius: r, stroke: fig-thin-stroke, fill: none)
+  // 按扫描 p.298 的 100 dpi 网格坐标换算（0.16 单位/px）；图框 x∈[210,722]、y∈[113,448]（y 向下）
+  let px(x) = (x - 205) * 0.16
+  let py(y) = (455 - y) * 0.16
+  let sp = 11.5
+  let xb = 475
+  // 在 [xmin,xmax]×[113,448] 内画以 (cx,cy) 为心、半径 r 的圆（折线，跨出则断开）
+  let ring(cx, cy, r, xmin, xmax) = {
+    let seg = ()
+    for i in range(0, 361) {
+      let ang = calc.pi * i / 180
+      let x = cx + r * calc.cos(ang)
+      let y = cy - r * calc.sin(ang)
+      if x >= xmin and x <= xmax and y >= 113 and y <= 448 { seg = seg + ((px(x), py(y)),) }
+      else {
+        if seg.len() > 1 { line(..seg, stroke: 0.7pt + fig-ink) }
+        seg = ()
+      }
+    }
+    if seg.len() > 1 { line(..seg, stroke: 0.7pt + fig-ink) }
   }
-  lab((20, 36), [source])
-
-  line((50, 6), (50, 56), stroke: fig-stroke)
-  lab((50, 59), [barrier])
-  circle((50, 37), radius: 1, stroke: none, fill: fig-ink)
-  circle((50, 25), radius: 1, stroke: none, fill: fig-ink)
-  lab((46, 39), [$S_1$])
-  lab((46, 21), [$S_2$])
-
-  for r in range(3, 48, step: 3) {
-    arc((50, 37), radius: r, start: -90deg, stop: 90deg, stroke: fig-thin-stroke)
-    arc((50, 25), radius: r, start: -90deg, stop: 90deg, stroke: fig-thin-stroke)
+  // 左半：以 source 为心的同心圆；右半：以 S1、S2 为心的圆（仅 barrier 右侧）
+  for k in range(1, 27) { ring(235, 282, k * sp, 210, xb) }
+  for k in range(1, 24) {
+    ring(xb, 258, k * sp, xb, 722)
+    ring(xb, 308, k * sp, xb, 722)
   }
-
-  line((90, 6), (90, 56), stroke: 1.2pt + fig-ink)
-  lab((90, 59), [screen])
-  for y0 in (52, 38, 24, 10) {
-    lab((92, y0), [light])
+  rect((px(210), py(448)), (px(722), py(113)), stroke: fig-stroke, fill: none)
+  // barrier（竖线，中间留两缝）与屏（右侧粗线）
+  line((px(xb), py(113)), (px(xb), py(250)), stroke: 1.8pt + fig-ink)
+  line((px(xb), py(266)), (px(xb), py(300)), stroke: 1.8pt + fig-ink)
+  line((px(xb), py(316)), (px(xb), py(448)), stroke: 1.8pt + fig-ink)
+  line((px(722), py(113)), (px(722), py(448)), stroke: 1.8pt + fig-ink)
+  circle((px(235), py(282)), radius: 0.7, stroke: none, fill: fig-ink)
+  lab((px(268), py(270)), box(fill: white, inset: 1pt)[source])
+  lab((px(464), py(260)), box(fill: white, inset: 0.5pt)[$S_1$])
+  lab((px(464), py(308)), box(fill: white, inset: 0.5pt)[$S_2$])
+  lab((px(494), py(105)), [barrier])
+  lab((px(702), py(105)), [screen])
+  // 屏侧 9 个 light / dark（自上而下依次交替），中央 light 带 central maximum 引线
+  let ys = (142, 180, 216, 250, 283, 314, 344, 380, 416)
+  for (i, y) in ys.enumerate() {
+    lab((px(745), py(y)), if calc.rem(i, 2) == 0 [light] else [dark])
   }
-  for y0 in (45, 31, 17) {
-    lab((92, y0), [dark])
-  }
-  lab((76, 33), [central maximum])
+  line((px(762), py(263)), (px(708), py(280)), stroke: fig-thin-stroke)
+  lab((px(790), py(262)), [central \ maximum])
 })
 
 // ---------------------------------------------------------------------------
@@ -162,104 +199,124 @@
 // Fig. 18-8 (p.303) 一排点源 A、B、C（宽 w）到远处点 P 的近平行光线，中心线与 θ。
 // 图来源：CeTZ 重绘（扫描 p.303）
 // ---------------------------------------------------------------------------
-#let fig-18-8() = fig-canvas(100, 70, {
+#let fig-18-8() = fig-canvas(32, 85, width: 45%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-
-  line((10, 12), (94, 12), stroke: fig-stroke)
-  for i in range(0, 23) {
-    circle((24 + i * 2.4, 12), radius: 0.75, stroke: none, fill: fig-ink)
+  // 按扫描 p.303 的 100 dpi 页面坐标换算（0.1 单位/px）
+  let px(x) = (x - 120) * 0.1
+  let py(y) = (945 - y) * 0.1
+  let q(x, y) = (px(x), py(y))
+  let yb = 886
+  line(q(140, 888), q(418, 884), stroke: 2pt + fig-ink)
+  for i in range(0, 29) {
+    circle(q(178 + i * 6.0, yb + 1 - i * 0.1), radius: 0.35, stroke: none, fill: fig-ink)
   }
-  circle((24, 12), radius: 1.6, stroke: none, fill: fig-ink)
-  circle((48, 12), radius: 1.6, stroke: none, fill: fig-ink)
-  circle((72, 12), radius: 1.6, stroke: none, fill: fig-ink)
-  lab((23, 6), [$A$])
-  lab((47, 6), [$B$])
-  lab((71, 6), [$C$])
-  line((24, 4), (72, 4), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((46, 0), [$w$])
-
-  line((48, 13), (48, 66), stroke: dashy)
-  lab((50, 64), [center line])
-  for x0 in (24, 36, 48, 60, 72) {
-    line((x0, 13), (x0 + 14, 66), stroke: fig-thin-stroke, mark: (end: ">"))
+  for x in (178, 262, 347) { circle(q(x, yb), radius: 0.55, stroke: none, fill: fig-ink) }
+  lab(q(172, 903), [$A$])
+  lab(q(262, 903), [$B$])
+  lab(q(348, 903), [$C$])
+  // 中心线（竖虚线）与三条近平行射线
+  line(q(262, yb), q(262, 205), stroke: dashy)
+  content(q(250, 310), angle: 90deg, text(size: fig-font-size)[center line])
+  for (x0, x1) in ((178, 315), (262, 365), (347, 410)) {
+    line(q(x0, yb), q(x1, 130), stroke: fig-thin-stroke, mark: (end: ">"))
   }
-  lab((70, 68), [to P])
-
-  line((22, 17), (78, 7), stroke: fig-stroke)
-  line((24, 16), (27, 17.5), (29, 15), stroke: fig-thin-stroke)
-  arc((48, 32), radius: 7, start: 90deg, stop: 106deg, stroke: fig-thin-stroke)
-  lab((42, 36), [$theta$])
+  lab(q(363, 112), [to P])
+  // 波前直线与直角记号
+  line(q(182, 857), q(347, 884), stroke: fig-stroke)
+  line(q(183, 857), q(188, 868), q(194, 860), stroke: fig-thin-stroke)
+  // θ（中心线与 B 的射线之间）及波前与基线夹角
+  line(q(262, 762), q(279, 762), stroke: fig-thin-stroke)
+  lab(q(273, 745), [$theta$])
+  line(q(220, 858), q(220, 886), stroke: fig-thin-stroke)
+  lab(q(207, 872), [$theta$])
+  // w 尺寸线
+  line(q(178, 925), q(350, 925), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  line(q(178, 915), q(178, 936), stroke: fig-thin-stroke)
+  line(q(350, 915), q(350, 936), stroke: fig-thin-stroke)
+  lab(q(262, 925), box(fill: white, inset: 1pt)[$w$])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 18-9 (p.303) sinθ=λ/w： outermost 与 first pair 相差 λ 与 1/2 λ，波相消。
 // 图来源：CeTZ 重绘（扫描 p.303）
 // ---------------------------------------------------------------------------
-#let fig-18-9() = fig-canvas(100, 62, {
+#let fig-18-9() = fig-canvas(92, 94, width: 70%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-
-  line((10, 10), (94, 10), stroke: fig-stroke)
-  for i in range(0, 25) {
-    circle((20 + i * 2.5, 10), radius: 0.8, stroke: none, fill: fig-ink)
+  // 按扫描 p.303 的 200 dpi 裁图坐标换算（0.15 单位/px）
+  let px(x) = (x - 30) * 0.15
+  let py(y) = (625 - y) * 0.15
+  let q(x, y) = (px(x), py(y))
+  line(q(40, 500), q(545, 500), stroke: 2pt + fig-ink)
+  for i in range(0, 21) {
+    circle(q(100 + i * 17.25, 500), radius: 0.45, stroke: none, fill: fig-ink)
   }
-  lab((18, 5), [$A$])
-  lab((48, 5), [$B$])
-  lab((78, 5), [$C$])
-  line((20, 3), (80, 3), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((47, -1), [$w$])
-
-  line((50, 11), (50, 58), stroke: dashy)
-  lab((52, 58), [center line])
-  for x0 in (20, 50, 80) {
-    line((x0, 11), (x0 + 11, 58), stroke: fig-thin-stroke, mark: (end: ">"))
+  for x in (100, 270, 445) { circle(q(x, 500), radius: 0.7, stroke: none, fill: fig-ink) }
+  lab(q(100, 527), [$A$])
+  lab(q(278, 542), [$B$])
+  lab(q(445, 522), [$C$])
+  lab(q(195, 521), [sources])
+  // 中心线、射线、to P
+  line(q(272, 495), q(272, 45), stroke: dashy)
+  content(q(258, 300), angle: 90deg, text(size: fig-font-size)[center line])
+  for (x0, x1, y1) in ((100, 320, 48), (270, 462, 110), (445, 600, 185)) {
+    line(q(x0, 500), q(x1, y1), stroke: fig-thin-stroke, mark: (end: ">"))
   }
-  lab((78, 60), [to P])
-
-  line((18, 18), (84, 7), stroke: fig-stroke)
-  line((30, 30), (60, 24), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((43, 32), [$lambda$])
-  line((60, 24), (78, 21), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((66, 27), [$1/2 lambda$])
-  arc((50, 20), radius: 6, start: 90deg, stop: 106deg, stroke: fig-thin-stroke)
-  lab((43, 25), [$theta$])
-  lab((13, 14), [outer])
-  lab((55, 14), [first pair])
+  lab(q(475, 65), [to P])
+  // 波前直线、直角记号
+  line(q(118, 342), q(445, 497), stroke: fig-stroke)
+  line(q(165, 364), q(190, 358), q(184, 385), stroke: fig-thin-stroke)
+  // λ、1/2 λ 尺寸线与 θ
+  line(q(55, 488), q(140, 362), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  lab(q(108, 425), [$lambda$])
+  line(q(213, 485), q(262, 418), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  lab(q(212, 432), [$1/2 lambda$])
+  line(..arcpts-18(px(272), py(415), 9, 63, 90), stroke: fig-thin-stroke)
+  lab(q(303, 380), [$theta$])
+  lab(q(347, 484), [$theta$])
+  // first pair 弧（自 B 到 C，两端箭头）与 w 尺寸线
+  bezier(q(262, 507), q(435, 508), q(300, 548), q(400, 548), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  lab(q(365, 548), box(fill: white, inset: 1pt)[first pair])
+  line(q(105, 588), q(445, 588), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  line(q(105, 570), q(105, 610), stroke: fig-thin-stroke)
+  line(q(445, 570), q(445, 610), stroke: fig-thin-stroke)
+  lab(q(272, 588), box(fill: white, inset: 1pt)[$w$])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 18-10 (p.304) sinθ=2λ/w：点源分 4 区间 1/2/3/4，成对相消。
 // 图来源：CeTZ 重绘（扫描 p.304）
 // ---------------------------------------------------------------------------
-#let fig-18-10() = fig-canvas(100, 56, {
+#let fig-18-10() = fig-canvas(83, 60, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-
-  line((10, 14), (94, 14), stroke: fig-stroke)
-  for i in range(0, 33) {
-    circle((18 + i * 2, 14), radius: 0.8, stroke: none, fill: fig-ink)
+  // 按扫描 p.304 的 200 dpi 裁图坐标换算（0.17 单位/px）
+  let px(x) = (x - 60) * 0.17
+  let py(y) = (415 - y) * 0.17
+  let q(x, y) = (px(x), py(y))
+  line(q(65, 295), q(520, 295), stroke: 2pt + fig-ink)
+  for g in (125, 210, 295, 380) {
+    for i in range(0, 6) { circle(q(g + i * 14, 295), radius: 0.4, stroke: none, fill: fig-ink) }
   }
-  for x in (18, 34, 50, 66, 82) {
-    line((x, 12), (x, 16), stroke: fig-thin-stroke)
+  circle(q(462, 295), radius: 0.7, stroke: none, fill: fig-ink)
+  // 区间分隔线、编号、w 尺寸线
+  for x in (120, 205, 290, 375) { line(q(x, 298), q(x, 360), stroke: fig-stroke) }
+  line(q(462, 298), q(462, 410), stroke: fig-stroke)
+  line(q(120, 393), q(462, 393), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  line(q(120, 362), q(120, 410), stroke: fig-stroke)
+  lab(q(290, 393), box(fill: white, inset: 1pt)[$w$])
+  for (x, n) in ((165, "1"), (248, "2"), (330, "3"), (415, "4")) { lab(q(x, 337), [#n]) }
+  // 近平行射线与波前
+  for x0 in (125, 205, 290, 375, 462) {
+    line(q(x0, 295), q(540, 295 - 0.53 * (540 - x0)), stroke: fig-thin-stroke, mark: (end: ">"))
   }
-  lab((25, 9), [1])
-  lab((41, 9), [2])
-  lab((57, 9), [3])
-  lab((73, 9), [4])
-  line((18, 5), (82, 5), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((48, 1), [$w$])
-
-  line((16, 24), (86, 14), stroke: fig-stroke)
-  for x0 in (20, 32, 44, 56, 68, 80) {
-    line((x0, 15), (x0 + 10, 52), stroke: fig-thin-stroke, mark: (end: ">"))
-  }
-  line((20, 34), (68, 27), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((43, 38), [$2 lambda$])
-  line((34, 42), (50, 39), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((41, 45), [$lambda$])
-  line((58, 30), (66, 29), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((59, 34), [$1/2 lambda$])
+  line(q(385, 160), q(462, 293), stroke: fig-stroke)
+  line(q(378, 175), q(395, 172), q(390, 158), stroke: fig-thin-stroke)
+  lab(q(250, 205), [$2 lambda$])
+  lab(q(295, 232), [$3/2 lambda$])
+  lab(q(348, 245), [$lambda$])
+  lab(q(402, 265), [$1/2 lambda$])
 })
 
 // ---------------------------------------------------------------------------
@@ -408,103 +465,133 @@
 // Fig. 18-20 (p.310) 透射光：未反射光线 a 与两次反射光线 b 叠加。
 // 图来源：CeTZ 重绘（扫描 p.310；原为半色调示意图）
 // ---------------------------------------------------------------------------
-#let fig-18-20() = fig-canvas(100, 56, {
+#let fig-18-20() = fig-canvas(90, 68, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-
-  rect((24, 22), (88, 30), fill: shade, stroke: fig-thin-stroke)
-  for x in range(26, 88, step: 7) {
-    line((x, 22), (x + 5, 30), stroke: fig-thin-stroke)
+  // 按扫描 p.310 的 200 dpi 裁图坐标换算（0.15 单位/px）
+  let px(x) = (x - 30) * 0.15
+  let py(y) = (470 - y) * 0.15
+  let q(x, y) = (px(x), py(y))
+  rect(q(88, 302), q(568, 230), fill: shade, stroke: fig-thin-stroke)
+  for x in range(100, 560, step: 55) {
+    line(q(x, 300), q(x + 25, 232), stroke: fig-thin-stroke)
   }
-  line((28, 52), (52, 30), stroke: fig-stroke, mark: (end: ">"))
-  line((52, 30), (60, 22), (68, 4), stroke: fig-stroke, mark: (end: ">"))
-  line((52, 30), (48, 22), (56, 30), (64, 22), (74, 4), stroke: fig-thin-stroke, mark: (end: ">"))
-  lab((66, 1), [$a$])
-  lab((76, 1), [$b$])
-  lab((47, 24), [1])
-  lab((57, 30), [2])
+  line(q(255, 50), q(291, 232), stroke: 2.2pt + fig-ink, mark: (end: ">"))
+  line(q(291, 232), q(303, 300), stroke: fig-stroke, mark: (end: ">"))
+  line(q(303, 300), q(314, 410), stroke: fig-stroke, mark: (end: ">"))
+  line(q(291, 232), q(306, 135), stroke: fig-stroke, mark: (end: ">"))
+  line(q(303, 300), q(317, 232), stroke: fig-stroke, mark: (end: ">"))
+  line(q(317, 232), q(333, 132), stroke: fig-stroke, mark: (end: ">"))
+  line(q(317, 232), q(355, 425), stroke: dashy)
+  line(q(342, 345), q(346, 365), stroke: fig-stroke, mark: (end: ">"))
+  lab(q(287, 148), [1])
+  lab(q(350, 150), [2])
+  lab(q(308, 420), [$a$])
+  lab(q(372, 418), [$b$])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 18-21 (p.310) 膜厚 λ/2：透射光线 a 与两次反射光线 b 相互加强。
 // 图来源：CeTZ 重绘（扫描 p.310；原为半色调示意图）
 // ---------------------------------------------------------------------------
-#let fig-18-21() = fig-canvas(100, 56, {
+#let fig-18-21() = fig-canvas(90, 68, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-
-  line((12, 18), (12, 30), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((3, 24), [$1/2 lambda$])
-
-  rect((28, 18), (90, 30), fill: shade, stroke: fig-thin-stroke)
-  for x in range(30, 90, step: 7) {
-    line((x, 18), (x + 5, 30), stroke: fig-thin-stroke)
+  // 按扫描 p.310 的 200 dpi 裁图坐标换算（0.15 单位/px）
+  let px(x) = (x - 30) * 0.15
+  let py(y) = (470 - y) * 0.15
+  let q(x, y) = (px(x), py(y))
+  rect(q(138, 333), q(580, 193), fill: shade, stroke: fig-thin-stroke)
+  for x in range(150, 570, step: 55) {
+    line(q(x, 330), q(x + 25, 196), stroke: fig-thin-stroke)
   }
-  line((44, 52), (54, 30), stroke: fig-stroke, mark: (end: ">"))
-  line((54, 30), (62, 18), (70, 3), stroke: fig-stroke, mark: (end: ">"))
-  line((54, 30), (50, 18), (58, 30), (66, 18), (76, 3), stroke: fig-thin-stroke, mark: (end: ">"))
-  lab((68, 1), [$a$])
-  lab((78, 1), [$b$])
+  // ½λ 尺寸线
+  line(q(55, 195), q(120, 195), stroke: fig-thin-stroke)
+  line(q(55, 335), q(120, 335), stroke: fig-thin-stroke)
+  line(q(88, 197), q(88, 333), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  lab(q(78, 265), box(fill: white, inset: 1pt)[$1/2 lambda$])
+  // 入射线贯穿膜至下表面；下表面向上反射；虚线 b 向下穿出
+  line(q(252, 60), q(305, 333), stroke: 2.2pt + fig-ink, mark: (mark: ">", pos: 0.5))
+  line(q(305, 333), q(326, 440), stroke: fig-stroke, mark: (end: ">"))
+  line(q(305, 333), q(335, 193), stroke: fig-stroke, mark: (end: ">"))
+  line(q(335, 193), q(388, 445), stroke: dashy)
+  line(q(350, 255), q(354, 275), stroke: fig-stroke, mark: (end: ">"))
+  lab(q(312, 452), [$a$])
+  lab(q(405, 447), [$b$])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 18-22 (p.312, For Problem 6) 单缝直射光 + 玻璃板反射光构成双缝源，60 cm，放大镜与眼。
 // 图来源：CeTZ 重绘（扫描 p.312）
 // ---------------------------------------------------------------------------
-#let fig-18-22() = fig-canvas(100, 56, {
+#let fig-18-22() = fig-canvas(98, 33, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-
-  rect((4, 4), (96, 52), stroke: fig-thin-stroke, fill: none)
-  circle((12, 30), radius: 1.4, stroke: none, fill: fig-ink)
-  lab((7, 35), [light source])
-  line((12, 30), (12, 18), stroke: fig-stroke)
-  lab((14, 30), [single slit])
-
-  line((12, 30), (84, 24), stroke: fig-stroke, mark: (end: ">"))
-  line((12, 18), (84, 20), stroke: dashy)
-  lab((12, 11), [virtual image of slit])
-
-  rect((46, 8), (82, 16), fill: shade, stroke: fig-stroke)
-  for x in (50, 58, 66, 74) {
-    line((x, 9), (x + 3, 15), stroke: fig-thin-stroke)
-  }
-  lab((62, 5), [glass plate])
-
-  circle((86, 24), radius: 3, stroke: fig-stroke, fill: none)
-  circle((94, 24), radius: 3.5, stroke: fig-stroke, fill: none)
-  circle((95, 23), radius: 1, stroke: none, fill: fig-ink)
-
-  line((14, 44), (84, 44), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((46, 47), [60 cm])
+  // 按扫描 p.312 的 100 dpi 页面坐标换算（0.14 单位/px）
+  let px(x) = (x - 115) * 0.14
+  let py(y) = (990 - y) * 0.14
+  let q(x, y) = (px(x), py(y))
+  rect(q(115, 985), q(815, 752), stroke: fig-thin-stroke, fill: none)
+  // 光源、单缝（竖粗线）
+  circle(q(172, 862), radius: 0.7, stroke: fig-stroke, fill: white)
+  line(q(188, 905), q(188, 815), stroke: 2pt + fig-ink)
+  content(q(150, 838), text(size: fig-font-size)[light \ source])
+  lab(q(225, 853), [single slit])
+  // 60 cm 尺寸线
+  line(q(190, 830), q(688, 830), stroke: fig-thin-stroke)
+  lab(q(440, 830), box(fill: white, inset: 1pt)[60 cm])
+  line(q(190, 813), q(190, 847), stroke: fig-stroke)
+  line(q(688, 815), q(688, 850), stroke: fig-stroke)
+  // 光线与虚线（虚像）
+  line(q(175, 862), q(712, 893), stroke: 1.4pt + fig-ink)
+  line(q(190, 868), q(712, 893), stroke: fig-stroke)
+  line(q(188, 900), q(455, 900), stroke: dashy)
+  line(q(185, 935), q(455, 908), stroke: dashy)
+  lab(q(250, 945), [virtual image of slit])
+  circle(q(188, 935), radius: 0.35, stroke: none, fill: fig-ink)
+  // 玻璃板（带斜线阴影）
+  rect(q(455, 930), q(690, 903), stroke: fig-stroke, fill: none)
+  for x in range(480, 690, step: 45) { line(q(x, 928), q(x + 12, 905), stroke: fig-thin-stroke) }
+  lab(q(560, 942), [glass plate])
+  // 透镜与眼（示意）
+  bezier(q(718, 862), q(718, 905), q(738, 875), q(738, 892), stroke: fig-stroke, fill: none)
+  bezier(q(718, 862), q(718, 905), q(700, 875), q(700, 892), stroke: fig-stroke, fill: none)
+  circle(q(755, 885), radius: 1.6, stroke: fig-stroke, fill: none)
+  circle(q(752, 885), radius: 0.5, stroke: none, fill: fig-ink)
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 18-23 (p.313, For Problem 12) 光线斜穿单缝（小于 90°），人眼观察。
 // 图来源：CeTZ 重绘（扫描 p.313）
 // ---------------------------------------------------------------------------
-#let fig-18-23() = fig-canvas(100, 48, {
+#let fig-18-23() = fig-canvas(98, 25, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-
-  rect((4, 4), (96, 44), stroke: fig-thin-stroke, fill: none)
-
-  circle((18, 28), radius: 3, stroke: fig-stroke, fill: none)
-  circle((18, 20), radius: 3, stroke: fig-stroke, fill: none)
-  line((15, 20), (15, 28), stroke: fig-stroke)
-  line((21, 20), (21, 28), stroke: fig-stroke)
-  lab((18, 36), [$S$])
-  lab((18, 7), [straight filament source])
-
-  line((22, 25), (62, 19), stroke: fig-stroke, mark: (end: ">"))
-  line((22, 19), (62, 13), stroke: fig-stroke, mark: (end: ">"))
-  line((62, 8), (62, 16), stroke: fig-stroke)
-  line((62, 22), (62, 34), stroke: fig-stroke)
-
-  arc((62, 16), radius: 8, start: 180deg, stop: 201deg, stroke: fig-thin-stroke)
-  lab((48, 22), [less than $90 degree$])
-
-  circle((84, 20), radius: 7, stroke: fig-stroke, fill: none)
-  circle((79, 20), radius: 1, stroke: none, fill: fig-ink)
-  line((76, 18), (73, 16), (76, 14), stroke: fig-thin-stroke)
+  // 按扫描 p.313 的 100 dpi 页面坐标换算（0.14 单位/px）
+  let px(x) = (x - 130) * 0.14
+  let py(y) = (255 - y) * 0.14
+  let q(x, y) = (px(x), py(y))
+  rect(q(130, 250), q(815, 92), stroke: fig-thin-stroke, fill: none)
+  // 灯丝光源：灯泡、竖直灯丝、底座，周围放射短线，`S`
+  circle(q(225, 160), radius: 2.0, stroke: fig-stroke, fill: none)
+  line(q(215, 130), q(215, 185), stroke: fig-stroke)
+  line(q(235, 130), q(235, 185), stroke: fig-stroke)
+  line(q(205, 200), q(245, 200), stroke: fig-stroke)
+  lab(q(225, 110), [$S$])
+  line(q(200, 105), q(215, 125), stroke: fig-thin-stroke)
+  line(q(270, 105), q(245, 125), stroke: fig-thin-stroke)
+  lab(q(225, 230), [straight filament source])
+  // 向右的平行光线
+  for y in (132, 140, 150, 158, 170, 178, 188, 196) {
+    line(q(150, y), q(490, y - 3), stroke: fig-thin-stroke)
+  }
+  // 狭缝板（斜置）、斜入射光线、less than 90°
+  line(q(655, 100), q(670, 195), stroke: 1.6pt + fig-ink)
+  line(q(570, 152), q(662, 148), stroke: fig-stroke, mark: (end: ">"))
+  line(q(600, 128), q(615, 142), stroke: fig-thin-stroke)
+  lab(q(560, 112), [less than $90 degree$])
+  // 观察者头（示意）
+  circle(q(740, 160), radius: 3.8, stroke: fig-stroke, fill: none)
+  circle(q(716, 152), radius: 0.4, stroke: none, fill: fig-ink)
+  line(q(720, 168), q(716, 200), q(745, 205), stroke: fig-thin-stroke)
 })

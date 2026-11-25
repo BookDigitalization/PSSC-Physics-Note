@@ -208,15 +208,14 @@
 
   circle(c, radius: 44, stroke: fig-stroke, fill: none)
   circle(c, radius: 40.5, stroke: fig-stroke, fill: none)
-  circle(c, radius: 30.5, stroke: fig-stroke, fill: none)
 
-  // 外球旋转箭头（左上部，指左）与内球旋转箭头（底部，指右）
+  // 外球旋转箭头：左上部与右下部各一枚，沿环顺时针
   line(
     ..curve-pts(a => (50 + 42.2 * calc.cos(a), 58 + 42.2 * calc.sin(a)), 118deg, 148deg, 16),
     stroke: fig-stroke, mark: (end: ">"),
   )
   line(
-    ..curve-pts(a => (50 + 30.5 * calc.cos(a), 58 + 30.5 * calc.sin(a)), 253deg, 287deg, 16),
+    ..curve-pts(a => (50 + 42.2 * calc.cos(a), 58 + 42.2 * calc.sin(a)), 315deg, 295deg, 16),
     stroke: fig-stroke, mark: (end: ">"),
   )
 
@@ -299,84 +298,104 @@
 })
 
 // ---------------------------------------------------------------------------
-// Fig. 21-4 (p.360 右栏) 托勒密体系简化图：以 Earth 为心的同心圆轨道，
-// 各行星以"点＋外环"符号置于轨道上（Saturn 大圆越出画面被裁）。
+// Fig. 21-4 (p.360 右栏) 托勒密体系简化图：Earth 左上带月轨圆与新月 Moon；
+// 各行星均轮为弧线（带运动方向箭头），行星置于小本轮上（含辐线与箭头）；
+// Sun 为均轮上的点（无本轮）。
 // ---------------------------------------------------------------------------
 #let fig-21-4() = fig-canvas(110, 88, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let c = (42, 46)
-
-  for rr in (8, 14, 20.5, 27.5, 35, 41) {
-    circle(c, radius: rr, stroke: fig-thin-stroke, fill: none)
-  }
-  // Saturn 大圆（画面内可见的两段弧）
-  for (a0, a1) in ((-113deg, 56deg), (123deg, 146deg)) {
+  // 均轮弧（圆心偏画面左上），箭头示沿弧运动方向
+  let oc = (5, 80)
+  let arcs = (
+    (39, -95deg, -15deg), (49, -90deg, -12deg), (60, -88deg, -10deg),
+    (63, -88deg, -9deg), (67, -86deg, -8deg), (81, -80deg, -6deg),
+  )
+  for a in arcs {
     line(
-      ..curve-pts(a => (42 + 49 * calc.cos(a), 46 + 49 * calc.sin(a)), a0, a1, 36),
-      stroke: fig-thin-stroke,
+      ..curve-pts(th => (oc.at(0) + a.at(0) * calc.cos(th), oc.at(1) + a.at(0) * calc.sin(th)), a.at(1), a.at(2), 30),
+      stroke: fig-thin-stroke, mark: (end: ">"),
     )
   }
 
-  // 行星：点 + 外环
-  let planets = (
-    (44.1, 38.3), (47.5, 35.2), [Moon],
-    (28.8, 41.2), (24, 38.8), [Mercury],
-    (39.1, 25.7), (39.5, 21.8), [Venus],
-    (47.7, 19.2), (48, 15.6), [Sun],
-    (77, 46), (81.5, 46), [Mars],
-    (73.4, 72.4), (78, 74.6), [Jupiter],
-    (90.5, 52.8), (97.5, 53.6), [Saturn],
+  // 行星本轮：圆 + 辐线（带箭头）+ 中心点
+  let epis = (
+    (28.8, 49, 4.7, 0deg), (33.5, 40.2, 5.2, 20deg), (57.1, 44.6, 5.2, 100deg),
+    (69.6, 63.5, 5.2, 200deg), (75.9, 40.9, 5.8, -30deg),
   )
-  for i in range(0, planets.len(), step: 3) {
-    circle(planets.at(i), radius: 2.4, stroke: fig-thin-stroke, fill: none)
-    circle(planets.at(i), radius: 0.85, stroke: none, fill: fig-ink)
-    lab(planets.at(i + 1), planets.at(i + 2))
+  for e in epis {
+    circle((e.at(0), e.at(1)), radius: e.at(2), stroke: fig-thin-stroke, fill: none)
+    circle((e.at(0), e.at(1)), radius: 0.8, stroke: none, fill: fig-ink)
+    line((e.at(0), e.at(1)),
+      (e.at(0) + e.at(2) * calc.cos(e.at(3)), e.at(1) + e.at(2) * calc.sin(e.at(3))),
+      stroke: fig-thin-stroke, mark: (end: ">"))
   }
 
-  // Earth
-  circle((42, 46), radius: 1.3, stroke: none, fill: fig-ink)
-  line((41.3, 45.3), (42.7, 46.7), stroke: white)
-  lab((42, 50.3), [Earth])
+  // 行星与太阳标注
+  lab((39.5, 50.3), [Mercury])
+  lab((43, 40), [Venus])
+  circle((37.2, 29.5), radius: 0.9, stroke: none, fill: fig-ink)
+  lab((41.5, 29.9), [Sun])
+  lab((56, 48.8), [Mars])
+  lab((58.6, 60.9), [Jupiter])
+  lab((83, 43.8), [Saturn])
+
+  // Earth（左上）与月轨圆、新月 Moon
+  circle((20, 64.7), radius: 8.9, stroke: fig-thin-stroke, fill: none)
+  circle((20, 64.7), radius: 1.3, stroke: none, fill: fig-ink)
+  line((19.3, 64), (20.7, 65.4), stroke: white)
+  circle((28.4, 67.7), radius: 1.5, stroke: none, fill: fig-ink)
+  circle((29.1, 67.7), radius: 1.3, stroke: none, fill: white)
+  lab((23.5, 70.5), [Earth])
+  lab((32.5, 59.5), [Moon])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 21-5 (p.360 右栏) 本轮运动：大圆（均轮）上串 9 个小本轮，行星点在
 // 本轮上；粗线为行星实际轨迹（中段折返打圈），Earth 在大圆内右下。
 // ---------------------------------------------------------------------------
-#let fig-21-5() = fig-canvas(100, 66, {
+#let fig-21-5() = fig-canvas(100, 69.7, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let c = (50, 26)
+  // 扫描像素坐标（660×460，y 向下）换算到画布
+  let tf(x, y) = (x * 100 / 660, (460 - y) * 100 / 660)
+  let c = (325, 415)
+  let R = 288
+  let on-arc(a, r) = tf(c.at(0) + r * calc.cos(a), c.at(1) - r * calc.sin(a))
 
-  // 均轮大圆（底部越出画面，画可见弧）
+  // 均轮大圆弧（圆心即 Earth），右端带箭头
   line(
-    ..curve-pts(a => (50 + 36 * calc.cos(a), 26 + 36 * calc.sin(a)), -46deg, 226deg, 68),
-    stroke: fig-thin-stroke,
+    ..curve-pts(a => on-arc(a, R), 183deg, -3deg, 70),
+    stroke: fig-thin-stroke, mark: (end: ">"),
   )
 
-  // 9 个本轮与行星点
-  for i in range(9) {
-    let th = 118deg - i * 12deg
-    let cc = (50 + 36 * calc.cos(th), 26 + 36 * calc.sin(th))
-    circle(cc, radius: 6.5, stroke: fig-thin-stroke, fill: none)
-    let pa = th + 70deg
-    circle((cc.at(0) + 6.5 * calc.cos(pa), cc.at(1) + 6.5 * calc.sin(pa)), radius: 0.85, stroke: none, fill: fig-ink)
+  // 8 个本轮（圆心在均轮上）
+  for i in range(8) {
+    let th = 113deg - i * 8deg
+    circle(on-arc(th, R), radius: 65 * 100 / 660, stroke: fig-thin-stroke, fill: none)
   }
 
-  // 行星实际轨迹（粗线）：左上起点 → 沿本轮顶部 → 中段折返圈 → 右下箭头
+  // 行星实际轨迹（粗线）：中段折返成圈
   line(
-    (16, 48.5), (20, 51), (27, 53), (34, 53.5), (41, 52), (47, 48),
-    (51, 43), (54, 37), (53, 32.5), (50, 31), (49.5, 34), (52, 39),
-    (57, 41), (63, 40), (69, 37), (75, 32.5), (81, 27.5), (86, 22.5),
-    (89, 19),
-    stroke: fig-stroke, mark: (end: ">"),
+    ..(
+      (95, 160), (118, 135), (165, 105), (220, 90), (270, 100), (305, 115),
+      (322, 130), (336, 165), (327, 200), (312, 168), (322, 130), (345, 115),
+      (385, 95), (440, 88), (480, 95), (520, 122),
+    ).map(q => tf(q.at(0), q.at(1))),
+    stroke: fig-stroke,
   )
+  // 运动方向箭头
+  for ar in (((165, 105), (185, 98)), ((350, 112), (372, 100)), ((455, 89), (475, 92))) {
+    line(tf(..ar.at(0)), tf(..ar.at(1)), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
+  }
+  // 行星各时刻位置
+  for q in ((118, 135), (220, 90), (310, 118), (345, 117), (313, 168), (340, 168), (327, 200), (450, 88), (521, 123)) {
+    circle(tf(..q), radius: 0.85, stroke: none, fill: fig-ink)
+  }
 
-  lab((10, 47.5), [planet])
-  circle((66, 10), radius: 1.3, stroke: none, fill: fig-ink)
-  line((65.3, 9.3), (66.7, 10.7), stroke: white)
-  lab((70.5, 10), [Earth])
+  lab(tf(65, 127), [planet])
+  circle(tf(..c), radius: 0.8, stroke: fig-thin-stroke, fill: white)
+  lab(tf(372, 412), [Earth])
 })
 
 // ---------------------------------------------------------------------------
@@ -394,13 +413,9 @@
     circle(c, radius: rr, stroke: fig-stroke, fill: none)
   }
 
-  // 中心太阳 Sol
+  // 中心太阳 Sol（无放射线）
   circle((50, 50), radius: 3, stroke: fig-stroke, fill: none)
   circle((50, 50), radius: 0.9, stroke: none, fill: fig-ink)
-  for k in range(8) {
-    let a = k * 45deg
-    line((50 + 3.6 * calc.cos(a), 50 + 3.6 * calc.sin(a)), (50 + 5 * calc.cos(a), 50 + 5 * calc.sin(a)), stroke: fig-thin-stroke)
-  }
   lab((44.5, 44), [Sol.])
 
   // 地球圈顶部的小月亮轨道（Terra）
@@ -413,15 +428,15 @@
   arc-text(c, 47, 150deg, 62deg, ("I. Stellarum fixarum sphaera immobilis.",))
   arc-text(c, 40, 134deg, 70deg, ("II. Saturnus anno ", ($overline("xxx")$, 4), " revoluitur."))
   arc-text(c, 33, 130deg, 74deg, ("III. Iovis ", ($overline("xii")$, 4), " annorum revolutio."))
-  // TODO p.361：IV 圈铭文中段印刷漫漶，"biennis" 依字形与文义读出
-  arc-text(c, 26, 130deg, 78deg, ("IIII. Martis ", (yb[biennis], 7.5), " revolutio."))
+  // IIII 圈：扫描读作 bima（旧稿猜作 biennis，字形不符），见 REVISIONS 第十五节 Fig. 21-6
+  arc-text(c, 26, 130deg, 78deg, ("IIII. Martis bima revolutio.",))
   arc-text(c, 20, 170deg, 118deg, ("V. Telluris",))
   arc-text(c, 20, 88deg, 15deg, ("cum orbe Lunari",))
   arc-text(c, 20, -5deg, -78deg, ("annua revolutio.",))
-  // TODO p.361：VI 圈铭文后半漫漶，试读 "mense reducitur."
-  arc-text(c, 14.5, 166deg, -92deg, ("VI. Veneris nono ", (yb[mense reducitur.], 16.5)))
-  // TODO p.361：VII 圈铭文后半漫漶，试读 "diebus reducitur."
-  arc-text(c, 10, 170deg, -118deg, ("VII. Mercurii ", ($overline("lxxx")$, 4), " ", (yb[diebus reducitur.], 17.5)))
+  // VI 圈：扫描清楚是 Venus（旧稿作 Veneris）；后半漫漶，据哥白尼原图标准铭文补全，见 REVISIONS
+  arc-text(c, 14.5, 166deg, -92deg, ("VI. Venus nono mense reducitur.",))
+  // VII 圈：扫描清楚是 Mercurius … dierum（旧稿作 Mercurii … diebus reducitur）；末尾 spacio circuit 漫漶，据原图补全，见 REVISIONS
+  arc-text(c, 10, 170deg, -118deg, ("VII. Mercurius ", ($overline("lxxx")$, 4), " dierum spacio circuit."))
 })
 
 // ---------------------------------------------------------------------------
@@ -572,216 +587,223 @@
 // Fig. 21-9 (p.364 右栏) 开普勒等面积定律：椭圆上 Mars，Sun 在左焦点附近；
 // 近日侧扇形 A 弧宽、远侧扇形 B 弧窄但矢径长，面积相等；t1–t4 标注。
 // ---------------------------------------------------------------------------
-#let fig-21-9() = fig-canvas(100, 58, {
+#let fig-21-9() = fig-canvas(100, 67.7, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let c = (50, 28)
-  let ep = a => (50 + 38 * calc.cos(a), 28 + 20 * calc.sin(a))
+  // 扫描像素坐标（620×420，y 向下）换算到画布
+  let tf(x, y) = (x * 100 / 620, (420 - y) * 100 / 620)
+  let ep = a => tf(300 + 275 * calc.cos(a), 200 - 195 * calc.sin(a))
 
-  let t2 = ep(140deg)
-  let t4 = ep(218deg)
-  let t3 = ep(42deg)
-  let t1 = ep(-40deg)
-  let sun = (26, 28)
+  let t3 = ep(138deg)
+  let t4 = ep(-136.5deg)
+  let t2 = ep(15.8deg)
+  let t1 = ep(-10.3deg)
+  let sun = tf(150, 200)
 
-  // 扇形 A（近日侧，弧宽）与 B（远侧，弧窄）
-  line(sun, t2, ..curve-pts(ep, 140deg, 218deg, 20), t4, close: true, fill: shade, stroke: none)
-  line(sun, t3, ..curve-pts(ep, 42deg, -40deg, 20), t1, close: true, fill: shade, stroke: none)
+  // 扇形 A（近日侧，弧宽）与 B（远侧，窄）
+  line(sun, t3, ..curve-pts(ep, 138deg, 223.5deg, 20), t4, close: true, fill: shade, stroke: none)
+  line(sun, t2, ..curve-pts(ep, 15.8deg, -10.3deg, 8), t1, close: true, fill: shade, stroke: none)
 
   // 椭圆
   line(..curve-pts(ep, 0deg, 360deg, 96), stroke: fig-stroke)
 
   // 矢径
-  line(sun, t2, stroke: fig-thin-stroke)
-  line(sun, t4, stroke: fig-thin-stroke)
   line(sun, t3, stroke: fig-thin-stroke)
+  line(sun, t4, stroke: fig-thin-stroke)
+  line(sun, t2, stroke: fig-thin-stroke)
   line(sun, t1, stroke: fig-thin-stroke)
 
   // 顶部运动方向箭头（指向左）
-  line(ep(96deg), ep(112deg), stroke: fig-stroke, mark: (end: ">"))
+  line(ep(68deg), ep(84deg), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
 
   // Mars 与 Sun
-  circle(ep(76deg), radius: 1.5, stroke: none, fill: fig-ink)
-  lab((63.5, 49.5), [Mars])
-  circle(sun, radius: 2, stroke: fig-stroke, fill: white)
-  circle(sun, radius: 0.7, stroke: none, fill: fig-ink)
-  lab((26, 23), [Sun])
+  circle(ep(62deg), radius: 1.0, stroke: none, fill: fig-ink)
+  lab(tf(480, 38), [Mars])
+  circle(sun, radius: 1.6, stroke: fig-stroke, fill: white)
+  circle(sun, radius: 0.55, stroke: none, fill: fig-ink)
+  lab(tf(172, 228), [Sun])
 
-  lab((16, 43.5), [$t_2$])
-  lab((15, 12.5), [$t_4$])
-  lab((82, 43.5), [$t_3$])
-  lab((82.5, 12.5), [$t_1$])
-  lab((21, 29.5), [A])
-  lab((55, 29.5), [B])
+  lab(tf(80, 62), [$t_3$])
+  lab(tf(92, 352), [$t_4$])
+  lab(tf(568, 138), [$t_2$])
+  lab(tf(575, 240), [$t_1$])
+  lab(tf(80, 197), [A])
+  lab(tf(405, 192), [B])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 21-10 (p.366 左栏) 主要行星近似圆轨道（俯视）：Pluto/Neptune/Uranus
 // 轨道沿左上对角标注；Pluto 轨道左下段虚线（纸面以下）。
 // ---------------------------------------------------------------------------
-#let fig-21-10() = fig-canvas(100, 78, {
+#let fig-21-10() = fig-canvas(100, 95.5, width: 75%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let c = (38, 36)
-
-  for rr in (26.5, 20.5, 14.5, 9.5, 6, 3.5) {
-    circle(c, radius: rr, stroke: fig-thin-stroke, fill: none)
-  }
-  // Pluto 轨道：实线 + 左下虚线段
-  line(
-    ..curve-pts(a => (38 + 33 * calc.cos(a), 36 + 33 * calc.sin(a)), -60deg, 175deg, 60),
-    stroke: fig-thin-stroke,
+  // 扫描像素坐标（660×630，y 向下）换算到画布；各轨道为偏心圆，在右侧近乎相切
+  let tf(x, y) = (x * 100 / 660, (630 - y) * 100 / 660)
+  let circ(cx, cy, r, a0, a1, st) = line(
+    ..curve-pts(a => tf(cx + r * calc.cos(a), cy - r * calc.sin(a)), a0, a1, 72),
+    stroke: st,
   )
-  line(
-    ..curve-pts(a => (38 + 33 * calc.cos(a), 36 + 33 * calc.sin(a)), 175deg, 300deg, 32),
-    stroke: dashy,
-  )
+  // Neptune、Uranus、Saturn、Jupiter、Mars、Earth
+  circ(394, 357, 209, 0deg, 360deg, fig-thin-stroke)
+  circ(432, 385, 170, 0deg, 360deg, fig-thin-stroke)
+  circ(397, 360, 72, 0deg, 360deg, fig-thin-stroke)
+  circ(397, 360, 40, 0deg, 360deg, fig-thin-stroke)
+  circ(397, 360, 14, 0deg, 360deg, fig-thin-stroke)
+  circ(397, 360, 8, 0deg, 360deg, fig-thin-stroke)
+  // Pluto：纸面以下的部分为虚线
+  circ(320, 315, 270, 200deg, 380deg, fig-thin-stroke)
+  circ(320, 315, 270, 20deg, 200deg, dashy)
 
-  // 太阳与行星点
-  circle(c, radius: 1.5, stroke: fig-thin-stroke, fill: none)
-  circle(c, radius: 0.6, stroke: none, fill: fig-ink)
-  for (rr, da) in ((14.5, 75deg), (9.5, 75deg), (6, 75deg), (3.5, 75deg)) {
-    circle((38 + rr * calc.cos(da), 36 + rr * calc.sin(da)), radius: 0.8, stroke: none, fill: fig-ink)
+  // 轨道运动方向小箭头（向左）
+  for (x, y) in ((365, 47), (390, 150), (405, 288), (415, 320)) {
+    line(tf(x + 14, y), tf(x - 4, y), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink))
   }
 
-  lab((8, 70), [orbit of Pluto])
-  lab((17, 62), [orbit of Neptune])
-  lab((25, 54), [orbit of Uranus])
-  lab((38, 53.5), [Saturn])
-  lab((48, 49.5), [Jupiter])
-  lab((48, 45.5), [Mars])
-  lab((48, 42), [Earth])
-  line((45.8, 48.8), (44.4, 44.2), stroke: fig-thin-stroke, mark: (end: ">"))
-  line((45.7, 44.9), (42.5, 41.3), stroke: fig-thin-stroke, mark: (end: ">"))
-  line((45.3, 41.4), (40.8, 39), stroke: fig-thin-stroke, mark: (end: ">"))
+  lab(tf(185, 40), [orbit of Pluto])
+  lab(tf(327, 125), [orbit of Neptune])
+  lab(tf(400, 196), [orbit of Uranus])
+  lab(tf(375, 271), [Saturn])
+  lab(tf(525, 320), [Jupiter])
+  lab(tf(515, 355), [Mars])
+  lab(tf(512, 390), [Earth])
+  line(tf(476, 322), tf(432, 333), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
+  line(tf(478, 355), tf(418, 357), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
+  line(tf(480, 388), tf(405, 366), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 21-11 (p.366 下半页) 斜视行星轨道：各轨道成扁椭圆、近乎共面（平行四边形
 // 平面 A–B）；Pluto 轨道倾斜出平面，左下段虚线；内行星标注带指示箭头。
 // ---------------------------------------------------------------------------
-#let fig-21-11() = fig-canvas(100, 62, {
+#let fig-21-11() = fig-canvas(100, 64.1, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let c = (52, 37)
-  let phi = 8deg
-  let el = (rx, ry) => {
-    let f = a => {
-      let x = rx * calc.cos(a)
-      let y = ry * calc.sin(a)
-      (c.at(0) + x * calc.cos(phi) - y * calc.sin(phi), c.at(1) + x * calc.sin(phi) + y * calc.cos(phi))
-    }
-    f
+  // 扫描像素坐标（1420×910，y 向下）换算到画布
+  let tf(x, y) = (x * 100 / 1420, (910 - y) * 100 / 1420)
+  let pl(..pts) = pts.pos().map(q => tf(q.at(0), q.at(1)))
+
+  // 公共平面的四条边（右上角被 Pluto 轨道遮断，上边在 A 处断开）
+  line(..pl((10, 465), (470, 130), (765, 140)), stroke: fig-stroke)
+  line(..pl((803, 142), (1385, 160)), stroke: fig-stroke)
+  line(..pl((1405, 448), (1190, 730), (10, 583)), stroke: fig-stroke)
+
+  // 各行星轨道：平行于公共平面的扁椭圆（Neptune … Venus）
+  let cx = 800
+  let cy = 402
+  for rx in (595, 385, 190, 100, 40, 27, 20) {
+    line(
+      ..curve-pts(a => tf(cx + rx * calc.cos(a), cy - rx * 0.235 * calc.sin(a)), 0deg, 360deg, 80),
+      stroke: fig-thin-stroke,
+    )
   }
+  circle(tf(cx, cy), radius: 0.5, stroke: none, fill: fig-ink)
 
-  // 公共平面（平行四边形）
-  line((2, 41), (52, 60), (98, 39), (48, 20), close: true, stroke: fig-stroke)
+  // Pluto 轨道：倾斜的大椭圆，纸面（平面）以上实线，以下虚线
+  catmull(
+    ..pl(
+      (725, 175), (780, 152), (870, 110), (960, 72), (1050, 50), (1150, 42), (1250, 50),
+      (1330, 75), (1385, 115), (1395, 160), (1380, 230), (1320, 330), (1230, 430),
+      (1130, 515), (1050, 570), (985, 610),
+    ),
+    tension: 0.5, stroke: fig-stroke,
+  )
+  catmull(
+    ..pl(
+      (985, 610), (900, 650), (800, 690), (700, 730), (600, 780), (480, 830),
+      (350, 865), (250, 880), (150, 870), (60, 840), (15, 790), (8, 740), (20, 680),
+      (60, 620), (130, 540), (220, 450), (310, 370), (420, 285), (530, 225),
+      (640, 195), (725, 175),
+    ),
+    tension: 0.5, stroke: dashy,
+  )
 
-  // 各行星轨道扁椭圆
-  for (rx, dashed) in ((44, true), (30, false), (24.5, false), (19, false), (13.5, false), (9.5, false), (6.5, false), (4, false)) {
-    let f = el(rx, rx * 0.3)
-    if dashed {
-      line(..curve-pts(f, -40deg, 190deg, 60), stroke: fig-thin-stroke)
-      line(..curve-pts(f, 190deg, 320deg, 34), stroke: dashy)
-    } else {
-      line(..curve-pts(f, 0deg, 360deg, 72), stroke: fig-thin-stroke)
-    }
-  }
-
-  // 太阳
-  circle(c, radius: 1.8, stroke: fig-thin-stroke, fill: none)
-  circle(c, radius: 0.7, stroke: none, fill: fig-ink)
-
-  lab((39, 40.5), [Jupiter])
-  lab((55, 41), [Mars])
-  lab((61, 40.5), [Earth])
-  lab((68, 39), [Venus])
-  line((41.5, 39.6), (48, 37.3), stroke: fig-thin-stroke, mark: (end: ">"))
-  line((54.5, 39.6), (53, 37.4), stroke: fig-thin-stroke, mark: (end: ">"))
-  line((59.5, 39.3), (56, 37.3), stroke: fig-thin-stroke, mark: (end: ">"))
-  line((65.5, 38.4), (58, 36.9), stroke: fig-thin-stroke, mark: (end: ">"))
-  lab((44, 31), [Saturn])
-  lab((38, 27.5), [Uranus])
-  lab((34.5, 24), [Neptune])
-  lab((34, 10), [Pluto])
-  lab((49, 53.5), [A])
-  lab((64, 18), [B])
+  lab(tf(612, 345), [Jupiter])
+  lab(tf(752, 332), [Mars])
+  lab(tf(855, 332), [Earth])
+  lab(tf(967, 350), [Venus])
+  bezier(tf(655, 350), tf(718, 388), tf(690, 352), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink))
+  line(tf(758, 346), tf(782, 392), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink))
+  line(tf(832, 348), tf(811, 392), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink))
+  bezier(tf(930, 350), tf(816, 402), tf(900, 395), stroke: fig-thin-stroke, mark: (end: ">", fill: fig-ink))
+  lab(tf(630, 442), [Saturn])
+  lab(tf(595, 496), [Uranus])
+  lab(tf(552, 555), [Neptune])
+  lab(tf(520, 772), [Pluto])
+  lab(tf(703, 197), [A])
+  lab(tf(902, 655), [B])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 21-12 (p.367 左栏) 行星与太阳视圆面大小比较：左侧大圆弧为太阳边缘，
 // 各行星圆面自上而下按相对大小排成一列（Jupiter/Saturn/Uranus/Neptune 带阴影）。
 // ---------------------------------------------------------------------------
-#let fig-21-12() = fig-canvas(100, 74, {
+#let fig-21-12() = fig-canvas(100, 140.2, width: 50%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描像素坐标（660×925，y 向下）换算到画布
+  let tf(x, y) = (x * 100 / 660, (925 - y) * 100 / 660)
+  let u = 100 / 660
+  let pl(..pts) = pts.pos().map(q => tf(q.at(0), q.at(1)))
 
-  rect((6, 4), (94, 70), stroke: fig-stroke, fill: none)
-
-  // 太阳边缘大圆弧
-  line(
-    ..curve-pts(a => (-32 + 65 * calc.cos(a), 37 + 65 * calc.sin(a)), -30.5deg, 30.5deg, 26),
-    stroke: fig-stroke,
+  // 外框与太阳边缘大圆弧
+  rect(tf(10, 10), tf(648, 912), stroke: fig-stroke, fill: none)
+  catmull(
+    ..pl((545, 12), (430, 45), (300, 110), (180, 200), (110, 300), (60, 420), (40, 560), (60, 700), (110, 820), (180, 912)),
+    tension: 0.5, stroke: (paint: fig-ink, thickness: 1.4pt),
   )
-  content((37, 44), text(size: fig-font-size)[edge of Sun's disc], angle: 62deg)
+  content(tf(150, 215), text(size: fig-font-size)[edge of Sun's disc], angle: 49deg)
 
-  // 行星列
-  circle((44, 62), radius: 0.55, stroke: none, fill: fig-ink)
-  lab((49.5, 62), [Mercury])
-  circle((44, 57.5), radius: 1.5, stroke: fig-stroke, fill: none)
-  lab((50, 57.5), [Venus])
-  circle((44, 53), radius: 1.5, stroke: fig-stroke, fill: none)
-  lab((50, 53), [Earth])
-  circle((44, 48.5), radius: 0.8, stroke: none, fill: fig-ink)
-  lab((49.5, 48.5), [Mars])
+  // 小行星
+  circle(tf(345, 178), radius: 4 * u, stroke: none, fill: fig-ink)
+  lab(tf(450, 168), [Mercury])
+  circle(tf(345, 217), radius: 4.5 * u, stroke: fig-stroke, fill: none)
+  lab(tf(440, 214), [Venus])
+  circle(tf(345, 258), radius: 4.5 * u, stroke: fig-stroke, fill: none)
+  lab(tf(435, 258), [Earth])
+  circle(tf(345, 298), radius: 4 * u, stroke: fig-stroke, fill: none)
+  lab(tf(435, 298), [Mars])
 
-  circle((45, 38), radius: 6.5, stroke: fig-stroke, fill: none)
-  for rr in (5.5, 4.5, 3.5) {
+  // Jupiter
+  circle(tf(345, 425), radius: 58 * u, stroke: fig-stroke, fill: none)
+  for rr in (50, 43, 36, 29) {
     line(
-      ..curve-pts(a => (45 + rr * calc.cos(a), 38 + rr * calc.sin(a)), 190deg, 255deg, 14),
+      ..curve-pts(a => tf(345 + rr * calc.cos(a), 425 - rr * calc.sin(a)), -88deg, 5deg, 14),
       stroke: fig-thin-stroke,
     )
   }
-  lab((54.5, 38), [Jupiter])
+  lab(tf(485, 412), [Jupiter])
 
-  circle((45, 26.5), radius: 4.8, stroke: fig-stroke, fill: none)
-  // 土星环
-  line(
-    ..curve-pts(a => {
-      let x = 10 * calc.cos(a)
-      let y = 2.6 * calc.sin(a)
-      (45 + x * calc.cos(-18deg) - y * calc.sin(-18deg), 26.5 + x * calc.sin(-18deg) + y * calc.cos(-18deg))
-    }, 0deg, 360deg, 48),
-    stroke: fig-stroke,
-  )
-  for rr in (3.8, 2.9) {
+  // Saturn（球体 + 倾斜光环）
+  circle(tf(360, 566), radius: 50 * u, stroke: fig-stroke, fill: none)
+  for rr in (42, 35, 28) {
     line(
-      ..curve-pts(a => (45 + rr * calc.cos(a), 26.5 + rr * calc.sin(a)), 190deg, 250deg, 12),
+      ..curve-pts(a => tf(360 + rr * calc.cos(a), 566 - rr * calc.sin(a)), -80deg, 20deg, 12),
       stroke: fig-thin-stroke,
     )
   }
-  lab((54.5, 26.5), [Saturn])
-
-  circle((45, 17.5), radius: 2.9, stroke: fig-stroke, fill: none)
-  for rr in (2.2, 1.5) {
+  for (rx, ry) in ((88, 22), (74, 15)) {
     line(
-      ..curve-pts(a => (45 + rr * calc.cos(a), 17.5 + rr * calc.sin(a)), 195deg, 250deg, 10),
+      ..curve-pts(a => {
+        let x = rx * calc.cos(a)
+        let y = ry * calc.sin(a)
+        tf(350 + x * calc.cos(17deg) - y * calc.sin(17deg), 592 - x * calc.sin(17deg) - y * calc.cos(17deg))
+      }, 0deg, 360deg, 48),
       stroke: fig-thin-stroke,
     )
   }
-  lab((50.5, 17.5), [Uranus])
+  lab(tf(515, 572), [Saturn])
 
-  circle((45, 11.5), radius: 2.9, stroke: fig-stroke, fill: none)
-  for rr in (2.2, 1.5) {
-    line(
-      ..curve-pts(a => (45 + rr * calc.cos(a), 11.5 + rr * calc.sin(a)), 195deg, 250deg, 10),
-      stroke: fig-thin-stroke,
-    )
+  // Uranus、Neptune（带新月形阴影）
+  for (y, nm, lx) in ((685, [Uranus], 448), (790, [Neptune], 453)) {
+    circle(tf(350, y), radius: 22 * u, stroke: fig-stroke, fill: none)
+    circle(tf(355, y + 5), radius: 13 * u, stroke: none, fill: fig-ink)
+    circle(tf(351, y + 1), radius: 12 * u, stroke: none, fill: white)
+    lab(tf(lx, y + 3), nm)
   }
-  lab((50.5, 11.5), [Neptune])
 
-  circle((45, 6.5), radius: 0.9, stroke: fig-stroke, fill: none)
-  lab((49.5, 6.5), [Pluto])
+  circle(tf(345, 877), radius: 4.5 * u, stroke: fig-stroke, fill: none)
+  lab(tf(455, 876), [Pluto])
 })
 
 // ---------------------------------------------------------------------------
@@ -789,45 +811,49 @@
 // 轨道）与外椭圆（火星轨道），F_e、F_M 指向太阳，R_1、R_2 为日行距离线，
 // 公式标注上下。
 // ---------------------------------------------------------------------------
-#let fig-21-14() = fig-canvas(100, 70, {
+#let fig-21-14() = fig-canvas(100, 94.5, width: 75%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 扫描像素坐标（550×520，y 向下）换算到画布
+  let tf(x, y) = (x * 100 / 550, (520 - y) * 100 / 550)
+  let u = 100 / 550
+  let hv = (end: ">", fill: fig-ink)
 
-  // 内椭圆（地球轨道）与外椭圆（火星轨道）
+  // 内椭圆（地球轨道）与外椭圆（火星轨道，右端越出图框，截断）
   line(
-    ..curve-pts(a => (46 + 26 * calc.cos(a), 34 + 10 * calc.sin(a)), 0deg, 360deg, 72),
+    ..curve-pts(a => tf(325 + 160 * calc.cos(a), 239 - 59 * calc.sin(a)), 0deg, 360deg, 72),
     stroke: fig-stroke,
   )
   line(
-    ..curve-pts(a => (48 + 44 * calc.cos(a), 30 + 20 * calc.sin(a)), 0deg, 360deg, 96),
+    ..curve-pts(a => tf(325 + 280 * calc.cos(a), 258 - 122 * calc.sin(a)), 24deg, 336deg, 90),
     stroke: fig-stroke,
   )
 
   // Sun
-  circle((60, 35), radius: 2, stroke: fig-stroke, fill: white)
-  circle((60, 35), radius: 0.7, stroke: none, fill: fig-ink)
-  lab((66.5, 36.5), [Sun])
+  circle(tf(325, 240), radius: 8 * u, stroke: fig-stroke, fill: white)
+  circle(tf(325, 240), radius: 2.5 * u, stroke: none, fill: fig-ink)
+  lab(tf(362, 228), [Sun])
 
   // Earth 与 F_e
-  circle((23.5, 39), radius: 1.3, stroke: none, fill: fig-ink)
-  lab((16.5, 40.5), [Earth])
-  line((25.5, 38.3), (56, 35.5), stroke: fig-stroke, mark: (end: ">"))
-  lab((38, 41), [$arrow(F)_e$])
+  circle(tf(190, 210), radius: 6 * u, stroke: none, fill: fig-ink)
+  lab(tf(150, 205), [Earth])
+  line(tf(205, 214), tf(285, 232), stroke: fig-stroke, mark: hv)
+  lab(tf(240, 197), [$arrow(F)_e$])
 
-  // R_1 距离线（指向左下）
-  line((58, 33.5), (30, 25.5), stroke: fig-stroke, mark: (end: ">"))
-  lab((40, 24.3), [$R_1$])
+  // R_1、R_2 距离线（双向箭头）
+  line(tf(183, 263), tf(318, 242), stroke: fig-thin-stroke, mark: (start: ">", end: ">", fill: fig-ink))
+  lab(tf(262, 274), [$R_1$])
+  line(tf(334, 250), tf(500, 352), stroke: fig-thin-stroke, mark: (start: ">", end: ">", fill: fig-ink))
+  lab(tf(461, 308), [$R_2$])
 
-  // Mars、R_2 与 F_M
-  circle((86.9, 20.6), radius: 1.5, stroke: none, fill: fig-ink)
-  lab((91.5, 17.5), [Mars])
-  line((62, 33), (82, 23), stroke: fig-stroke, mark: (end: ">"))
-  lab((75.5, 30.5), [$R_2$])
-  line((80, 22), (66, 31.5), stroke: fig-stroke, mark: (end: ">"))
-  lab((62.5, 25), [$arrow(F)_M$])
+  // Mars 与 F_M
+  circle(tf(450, 376), radius: 6 * u, stroke: none, fill: fig-ink)
+  lab(tf(493, 390), [Mars])
+  line(tf(440, 368), tf(398, 320), stroke: fig-stroke, mark: hv)
+  lab(tf(404, 357), [$arrow(F)_M$])
 
-  lab((46, 66), [$arrow(F)_e = 4pi^2 K (m_e / R_1^2)$])
-  lab((58, 4.5), [$arrow(F)_M = 4pi^2 K (m_M / R_2^2)$])
+  lab(tf(290, 52), [$F_e = 4pi^2 K thin display(m_e / R_1^2)$])
+  lab(tf(350, 445), [$F_M = 4pi^2 K thin display(m_M / R_2^2)$])
 })
 
 // ---------------------------------------------------------------------------
@@ -925,11 +951,13 @@
   lab((10.1, 67.2), [H])
   lab((88.3, 67.2), [H])
 
-  // 左上滑轮与绳（原图此角被裁）
+  // 左上滑轮 m 与绳（绳末端带小重锤）
   circle((2.5, 60.5), radius: 2.2, stroke: fig-stroke, fill: none)
   circle((2.5, 60.5), radius: 0.5, stroke: none, fill: fig-ink)
+  lab((0.9, 63.5), [$m$])
   line((4.7, 61.2), (37.6, 62.4), stroke: fig-thin-stroke)
   line((2.5, 58.3), (2.5, 51), stroke: fig-thin-stroke)
+  circle((2.5, 50.2), radius: 0.8, stroke: fig-stroke, fill: white)
 
   // 顶部小滑轮 p 与绞盘 M M，下连 P
   circle((45.8, 66.5), radius: 0.9, stroke: fig-stroke, fill: none)
@@ -1028,8 +1056,8 @@
   lab((6, 16.8), [T])
   rect((89.5, 21), (96.5, 27), stroke: fig-thin-stroke, fill: none)
   // 右箱内火焰
-  bezier((92.5, 22), (92, 23.5), (93.5, 24), (93, 25.2), stroke: fig-thin-stroke, fill: none)
-  bezier((93, 25.2), (93.8, 24), (94.3, 23.2), (93.5, 22), stroke: fig-thin-stroke, fill: none)
+  bezier((92.5, 22), (93, 25.2), (92, 23.5), (93.5, 24), stroke: fig-thin-stroke, fill: none)
+  bezier((93, 25.2), (93.5, 22), (93.8, 24), (94.3, 23.2), stroke: fig-thin-stroke, fill: none)
   rect((84, 18.2), (95.5, 20.2), stroke: fig-thin-stroke, fill: none)
   lab((88.5, 16.8), [T])
 })

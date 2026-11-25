@@ -148,3 +148,49 @@
 - Git Bash 多次出现 `add_item` 崩溃（`add_item ("\??\…PortableGit", "/", …) failed`，Exit Code `-1073741819`）；按简报预案改用 PowerShell 执行编译与 uv 命令。
 - 局部裁剪脚本首版页索引差一（PyMuPDF 0 起计），已修正；仅影响临时脚本。
 - 文本层搜索题干时因换行未命中，改用宽松关键词定位页码；不影响源码。
+
+---
+
+## 终校记录（Part IV，2026-11-24，待主会话登记）
+
+核对员：ProofIV-ch31。仅核对，未修改任何源码（chapters/、figures/、back-matter/、REVISIONS.md、CHECKLIST.md、TERMINOLOGY.md、common/、main.typ 均未动；未 git add/commit/push；未编译整书）。打印页范围 p.572–593（22 页）。
+
+### 1. 实际逐页看过的页（ViewImage 整页，200 dpi）
+
+p.572 ✔、p.573 ✔、p.574 ✔、p.575 ✔、p.576 ✔、p.577 ✔、p.578 ✔、p.579 ✔、p.580 ✔、p.581 ✔、p.582 ✔、p.583 ✔、p.584 ✔、p.585 ✔、p.586 ✔、p.587 ✔、p.588 ✔、p.589 ✔、p.590 ✔、p.591 ✔、p.592 ✔、p.593 ✔ —— **22 页全部逐页看图**，OCR 文字层仅用于定位，未作为录入依据。
+
+疑点处用 PyMuPDF 局部放大到 400–600 dpi（脚本 `build/agents/ProofIV-ch31/zoom.py`，图片同目录 `z*.png`），一律 `uv run --with pymupdf python ...`（MuPDF 报 `syntax error: unknown keyword: 'Qq'` 为 PDF 内容流噪声，渲染结果正常）。放大取证页：p.573、p.583、p.587、p.589、p.591、p.593。未生成 todofig；本章插图（30 处 `#fig`）与 11 张灰度位图均已在位，旧笔记的「todofig 待插图批次」状态已过时，本轮按现状核对。
+
+### 2. 逐项结论
+
+- **正文逐字**：p.572–586、p.588–593 与扫描一致；p.573 漏一整段、p.587 一段措辞与扫描不同（见差异 1、2）。
+- **公式/分数/指数/正负号/小数点/单位**：逐式核对一致（φ_B=bold(B)_⊥A、φ_B=Σ(B_⊥ΔA)、cal(E)=−Δφ_B/Δt、2πrE=−Δφ_B/Δt、2πrB=2πKI、等效电流 2πK/(4πk)·Δφ_E/Δt=1/(9×10^16 m²/sec²)·Δφ_E/Δt、k=2.3×10^(-28)、K=2×10^(-7)、B′=v²B/(9×10^16)、v=3×10^8 m/sec、1/240 second、19.1 rps 等）；p.585 K/k 大小写混用、p.589 `irasers`、p.591 第 16 题 `40 newtons/amp-m` 均为 REVISIONS 第三节已登记的原书存疑照录项，**不作为新发现**。
+- **节标题与小标题**：`31-1 Induced Current` … `31-9 Evidence for Electromagnetic Radiation; The Electromagnetic Spectrum` 齐全、顺序与扫描一致；MAGNETIC FLUX 方框、FOR HOME, DESK, AND LAB、FURTHER READING 小标题一致。
+- **页界注释与跨页断词**：13 处行内 `/* p.N */` 落点逐一与扫描行末/次页行首吻合（completed|outside、hold|the magnet、induced|in the loop、outside the|field、de|creases、of the|induced EMF、we|predict、公式|the circulation law、pro|cess、elec|tric、sig|nals、of the right kind of|atom、through|the doughnut）；断词均还原为完整词，不补字、不断行。
+- **习题/栏目题号**：FOR HOME 习题 1–31 连续无跳号；题 5 星号与 `induced, (b)` 逗号、题 24 `1/240` 分数均与扫描一致。
+- **图号图题出处与正文引用**：Fig. 31-1…31-26（含子图 a/b/c）图号、图题全文与正文引用一致；`Figure 29-2 shows…`（p.572 前向引用）、`[Fig. 30-7 (a)]`（p.582 方括号）、Fig. 31-21 图题无编号前缀（正文引用在右栏）均照原书。
+- **图中标签/刻度/箭头/子图**：Fig. 31-8a/b、31-9、31-12/13、31-15–31-20、31-23–31-26 的标注、箭头、子图与扫描一致；**Fig. 31-21 频谱刻度、Fig. 31-22 右侧磁场标注**有差异（见差异 4、6）；Fig. 31-16a 图题编号原书印作 `16a`，照录（见差异 5）。
+- **带星 short problems ↔ 书末 Answers（p.679–686）**：正文星号题 1、2、4、5、6、7、9、10、11、12、18、23、25、26、27、29 共 16 题，与 `back-matter/answers.typ:693–726` chapter 31 的 16 条答案题号一一对应，无多无缺；普通 Problems（3、8、13–17、19–22、24、28、30、31）无答案，未编造。`answers.typ:711/714` 题 11/12 的花体 E 照录为 `&` 已登记，非本章新发现。
+
+### 3. 差异清单（印刷页｜源码位置｜当前内容→扫描正确内容｜分类｜证据文件）
+
+1. **p.573｜`chapters/ch31.typ:21` 与 `:31` 之间（`== Relative Motion` 前）**｜（漏录，当前直接由 "…has induced a current in the loop." 接节标题）→ 应补入整段："It probably will not surprise you that doubling the velocity of the loop doubles the current; that if you move the loop at the same speed to the right instead of to the left, the current is reversed, but not changed in magnitude; or that turning the magnet upside down does the same thing, just reverses the induced current."｜**录入订正（整段漏录）**｜`build/agents/ProofIV-ch31/z573-righttop.png`、`z573-righttop2.png`（500 dpi）。
+2. **p.587｜`chapters/ch31.typ:321`**｜"If we look at the sum of all the $E_l l$'s, we notice that the right end of the loop is far away, and the contributions from the two sides parallel to x will cancel each other as one traverses the whole loop. There must be an $E$ upward in the y direction along the back segment of the loop and an $E$ downward in the left leg of the loop, we can get the magnitude of $E$ from" → "If we look to see what contributes to the sum of all the E_l l's, we notice that the right end of the loop is far away, and the contributions from the two sides parallel to x would cancel each other as one traverses the whole loop. There must be an E⃗ somewhere to satisfy the circulation law, and an E⃗ upward in the y direction along the back segment of the loop will just do it. We can get the magnitude of E⃗ from"（含 will→would、整句改写、三处 E 加矢量箭头）｜**录入订正（措辞与记号）**｜`z587-para-full.png`、`z587-e-notation2.png`（500–600 dpi）。
+3. **p.587｜`chapters/ch31.typ:325`**｜"Can you check that $E$ is up along y, not down, by Lenz's law?" → "Can you check that E⃗ is up along y, not down, by Lenz's law?"（此处 E 在原书带矢量箭头；同段 "Therefore, E = vB" 的 E 无箭头，两者须分别照录）｜**录入订正（矢量记号）**｜`z587-e-notation.png`（500 dpi）。
+4. **p.589｜`figures/ch31-figures.typ:359,366`（`fig-31-21` 频率/波长刻度）**｜频率刻度 `$10^4,10^8,10^12,10^16,10^20$`（5 格、步长 10⁴）→ 扫描为 `$10^4,10^6,10^8,10^10,10^12,10^14,10^16,10^18$`（8 格、步长 10²，末格 10^18 而非 10^20）；波长刻度 `$10^4,10^0,10^-4,10^-8,10^-12$` → 扫描为 `$10^4,10^2,10^0,10^-2,10^-4,10^-6,10^-8,10^-10$`（8 格、步长 10⁻²，末格 10⁻¹⁰ 而非 10⁻¹²）｜**录入订正（图内刻度）**｜`z589-spectrum2.png`、`z589-wl-ticks.png`、`z589-spectrum3.png`（500–600 dpi）。
+5. **p.583｜`chapters/ch31.typ:224`（Fig. 31-16a 图题）**｜数字版由 `#fig("31-16a", …)` 自动呈现 "Fig. 31-16a" → 扫描图题印作 "16a"（"31-" 缺失，同页 31-16b 完整）；按项目图号统一由组件呈现的既有约定，源码无前缀属正确，数字版编号无需改｜**原书如此（照录，非录入错误）**｜`z583-fig16a-cap2.png`（600 dpi）。
+6. **p.591｜`figures/ch31-figures.typ:385`（`fig-31-22` 右侧磁场标注）**｜当前画 1 条向右箭头并标 `$N$` → 扫描为上下两条平行向右箭头，中间标矢量 `$arrow(B)$`（磁场方向），无 N 极标注；源码注释"右边 B 点接至电磁铁 N 极"系误读｜**录入订正（图内标注/箭头）**｜`z591-fig22-arrowlab.png`、`z591-fig31-22.png`（500–600 dpi）。
+
+### 4. 未决项
+
+- 差异 2、3 涉及 `$arrow(E)$` 与 `$E$` 的逐处取舍：本章按扫描逐处区分（p.581 "the lines of E" 无箭头、p.582–583 有箭头、p.587 三处有箭头但 "E = vB" 无箭头），`common/TERMINOLOGY.md` 待定表尚未收录矢量记号口径；改源码前请主会话确认是否登记该口径。
+- 差异 4 频谱图刻度：数字版 CeTZ 图的频段括号位置随刻度改动，若主会话采纳扫描刻度，需一并重排 bands 位置（radio/microwave/infrared/visible/ultraviolet/x-rays/γ-rays 的相对边界）。
+- 差异 5 已按 REVISIONS 第三节「图号首位缺字符」同类先例处理为照录；若主会话决定为 p.583 单独补登一条存疑照录，由主会话统一登记，本轮未改 REVISIONS.md。
+- 差异 1 漏录整段篇幅较大（约 3 行、含 3 个 that 从句），请主会话按"先登记再改源码"流程处理；本轮仅核对报告。
+
+### 主会话复核合入（2026-11-24）
+
+- 已按 `REVISIONS.md` 第十节合入差异 1/2/3/4/6：p.573 漏段、p.587 整句按扫描重录并逐处使用 `$arrow(E)$`（同段 `E = vB` 不加箭头）、Fig. 31-21 频率/波长轴改为 8 格并重排 bands、Fig. 31-22 改两条平行箭头加 `$arrow(B)$`，删除误读的 `N`。
+- 主会话已看图确认 `z573-righttop2.png`、`z587-para-full.png`、`z589-spectrum2.png`、`z589-wl-ticks.png`、`z591-fig31-22.png`；成书 `book-31-21.png`、`book-31-22.png` 无溢出或重叠。
+- 未决：差异 5（p.583 图题印作 `16a`）按既有图号统一口径照录，不另改源码。
+

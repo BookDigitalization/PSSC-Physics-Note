@@ -11,7 +11,7 @@
 
 // ---------------------------------------------------------------------------
 // Fig. 9-2 (p.162) 房间中氧气分子的小立方体；右侧放大一对氧分子。
-// 图中标注：立方体棱长 5 × 10⁻⁶ m、分子直径 2.4 × 10⁻¹⁰ m；立方体内 3 个分子。
+// 图中标注：立方体棱长 5 × 10⁻⁹ m、分子直径 2.4 × 10⁻¹⁰ m；立方体内 3 个分子。
 // 原图为「线条＋半色调分子」混合图；线条与两处尺寸数字均须为真文字，故 CeTZ 重绘。
 // ---------------------------------------------------------------------------
 #let fig-9-2() = fig-canvas(100, 62, {
@@ -44,7 +44,7 @@
   line((14, 10), (50, 10), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
   line((14, 15), (14, 9), stroke: fig-thin-stroke)
   line((50, 15), (50, 9), stroke: fig-thin-stroke)
-  content((32, 6), text(size: fig-font-size)[$5 times 10^(-6) thin "m"$])
+  content((32, 6), text(size: fig-font-size)[$5 times 10^(-9) thin "m"$])
 
   // 右侧放大分子与直径尺寸线。
   circle((78, 38), radius: (5.2, 3.4), fill: shade, stroke: fig-thin-stroke)
@@ -294,10 +294,11 @@
   for t in (0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0) {
     let x = 12 + t * 14.8
     line((x, 44), (x, 45.6), stroke: fig-thin-stroke)
-    let lbl = if t == 0 { "0" } else if t == 5 { "5.00" } else { if calc.rem(t, 1) == 0 { str(t) + ".00" } else { str(t) } }
+    let lbl = if t == 0 { "0" } else if t == 5 { "5.00" } else { if calc.rem(t, 1) == 0 { str(t) + ".00" } else { str(t) + "0" } }
     content((x, 47.5), text(size: 6pt)[#lbl])
   }
-  content((95, 45.5), text(size: 6pt)[$times 10^(-24)$ \ "cm. mercury/" \ "molec./m"^3])
+  content((95, 47.5), text(size: 6pt)[$times 10^(-24)$])
+  content((95, 43), text(size: 6pt)[$"cm. mercury" / "molec./m"^3$])
 
   // 开氏温标 0–450 °K。
   line((12, 34), (87, 34), stroke: fig-stroke)

@@ -1,497 +1,839 @@
 // Ch.27 (Coulomb's Law and the Elementary Electric Charge) CeTZ 线条图 —— p.485–p.505。
 // 照片／半色调插图另存 fig27-*.png 灰度位图。
-// 图的结构与标注依据 chapters/ch27.typ 的 // FIG 注释与对应扫描页；图中文字均为真文字。
+// 重画依据：扫描 200 dpi（27-32、27-33 为 100 dpi）裁图的像素坐标（x 向右、y 向下），经 P 换算为画布坐标（1 单位 = 10 px，y 向上）；图中文字均为真文字。
 #import "/common/series.typ": fig-canvas, fig-ink, fig-stroke, fig-thin-stroke, fig-font-size
 #import "@preview/cetz:0.4.2" as cetz
 
-#let shade = rgb("#EEEEEE")
-#let plate-shade = rgb("#D9D9D9")
+#let shade = rgb("#E8E8E8")
+#let thick = 1.5 * fig-stroke
+#let thick2 = 2.5 * fig-stroke
 #let lab(p, body) = cetz.draw.content(p, text(size: fig-font-size)[#body])
-#let arw(a, b) = cetz.draw.line(a, b, stroke: fig-stroke, mark: (end: ">"))
-#let dsh(a, b) = cetz.draw.line(a, b, stroke: (paint: fig-ink, dash: "dashed"))
-#let dot(p) = cetz.draw.circle(p, radius: 0.9, fill: fig-ink, stroke: none)
-#let ball(p, r, sign: none) = {
-  cetz.draw.circle(p, radius: r, stroke: fig-stroke)
-  if sign != none { lab((p.at(0) - r * 0.45, p.at(1) + r * 0.35), sign) }
+#let dashy = (paint: fig-ink, dash: "dashed")
+#let mkP(H, ox: 0) = (x, y) => ((x + ox) / 10, (H - y) / 10)
+#let pm(s) = if s == "+" { [$+$] } else { [$−$] }
+#let small(body, sz) = if sz == none { body } else { text(size: sz, body) }
+
+// 多段折线（像素点）。
+#let pl(P, ..pts, stroke: fig-stroke, close: false, fill: none) = {
+  cetz.draw.line(..pts.pos().map(p => P(p.at(0), p.at(1))), stroke: stroke, close: close, fill: fill)
 }
-#let battery(x, y, n: 1) = {
-  for i in range(n) {
-    let bx = x + i * 9
-    cetz.draw.rect((bx, y), (bx + 7, y + 6), stroke: fig-stroke, fill: none)
-    cetz.draw.line((bx + 1.5, y + 6), (bx + 1.5, y + 8), stroke: fig-stroke)
-    cetz.draw.line((bx + 5.5, y + 6), (bx + 5.5, y + 8), stroke: fig-stroke)
-    lab((bx + 0.2, y + 9), [$-$])
-    lab((bx + 5.3, y + 9), [$+$])
+// 带实心箭头的线段。
+#let ar(P, a, b, stroke: fig-stroke, both: false) = {
+  cetz.draw.line(P(a.at(0), a.at(1)), P(b.at(0), b.at(1)), stroke: stroke,
+    mark: if both { (start: "stealth", end: "stealth", fill: fig-ink, scale: 0.5) } else { (end: "stealth", fill: fig-ink, scale: 0.5) })
+}
+// 虚线段。
+#let dsh(P, a, b) = cetz.draw.line(P(a.at(0), a.at(1)), P(b.at(0), b.at(1)), stroke: dashy)
+// 实心点（像素半径）。
+#let dot(P, c, r: 6) = cetz.draw.circle(P(c.at(0), c.at(1)), radius: r / 10, fill: fig-ink, stroke: none)
+// 空心圆（像素半径）。
+#let ring(P, c, r, stroke: fig-stroke, fill: none) = cetz.draw.circle(P(c.at(0), c.at(1)), radius: r / 10, stroke: stroke, fill: fill)
+// 文字标签（像素位置）。
+#let tx(P, x, y, body, sz: none) = lab(P(x, y), small(body, sz))
+// 椭圆（像素半径）。
+#let ell(P, c, rx, ry, fill: none) = {
+  let fl = fill
+  import cetz.draw: *
+  circle(P(c.at(0), c.at(1)), radius: (rx / 10, ry / 10), fill: fl, stroke: fig-stroke)
+}
+// 椭圆弧折线（角度为数学方向，y 向上）。
+#let arcpl(P, c, rx, ry, a0, a1, stroke: fig-stroke) = {
+  let n = 24
+  let pts = range(0, n + 1).map(i => {
+    let a = a0 + (a1 - a0) * i / n
+    (c.at(0) + rx * calc.cos(a * 1deg), c.at(1) - ry * calc.sin(a * 1deg))
+  })
+  pl(P, ..pts, stroke: stroke)
+}
+// 放符号：pts 为 ((x, y, "+"), …)
+#let signs(P, pts, sz: none) = {
+  for s in pts { lab(P(s.at(0), s.at(1)), small(pm(s.at(2)), sz)) }
+}
+// 立体电池：前面 (x0,y0)-(x1,y1)，顶面与右侧面向右上偏移 dx、dy。
+#let bat3d(P, x0, y0, x1, y1, dx: 28, dy: 15) = {
+  pl(P, (x0, y0), (x1, y0), (x1, y1), (x0, y1), close: true, fill: white)
+  pl(P, (x0, y0), (x0 + dx, y0 - dy), (x1 + dx, y0 - dy), (x1, y0), close: true, fill: white)
+  pl(P, (x1, y0), (x1 + dx, y0 - dy), (x1 + dx, y1 - dy), (x1, y1), close: true, fill: white)
+  for i in range(1, 5) {
+    let t = i / 5
+    pl(P, (x1 + dx * t, y0 - dy * t), (x1 + dx * t, y1 - dy * t), stroke: fig-thin-stroke)
   }
 }
+// 电池接线柱（小圆）与连线。
+#let post(P, c) = cetz.draw.circle(P(c.at(0), c.at(1)), radius: 0.6, fill: fig-ink, stroke: none)
 
-// 27-2：电荷平分，三行 (a)(b)(c)。
-#let fig-27-2() = fig-canvas(110, 48, {
+// ---------------------------------------------------------------------------
+// Fig. 27-2 (p.485) 电荷分享：(a) 带电球与不带电球；(b) 接触；(c) 分开。裁图 660×620 px。
+// ---------------------------------------------------------------------------
+#let fig-27-2() = fig-canvas(66, 62, width: 79%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  ball((20, 36), 9, sign: [$+$])
-  lab((17, 39), [$+$]); lab((23, 35), [$+$]); lab((17, 33), [$+$]); lab((23, 39), [$+$])
-  ball((88, 36), 9)
-  lab((3, 40), [(a)])
-  ball((47, 19), 9, sign: [$+$]); lab((44, 22), [$+$]); lab((50, 18), [$+$])
-  ball((65, 19), 9, sign: [$+$]); lab((62, 22), [$+$]); lab((68, 18), [$+$])
-  lab((3, 23), [(b)])
-  ball((28, 4), 9, sign: [$+$]); lab((25, 7), [$+$]); lab((31, 3), [$+$])
-  ball((86, 4), 9, sign: [$+$]); lab((83, 7), [$+$]); lab((89, 3), [$+$])
-  lab((3, 8), [(c)])
+  let P = mkP(620)
+  tx(P, 50, 90, [(a)])
+  ring(P, (183, 150), 60, stroke: thick)
+  ring(P, (502, 150), 60, stroke: thick)
+  signs(P, ((163, 120, "+"), (200, 118, "+"), (223, 143, "+"), (223, 172, "+"), (200, 194, "+"), (165, 194, "+"), (145, 172, "+"), (145, 144, "+")))
+  tx(P, 50, 295, [(b)])
+  ring(P, (218, 347), 60, stroke: thick)
+  ring(P, (342, 347), 60, stroke: thick)
+  signs(P, ((218, 311, "+"), (180, 350, "+"), (262, 347, "+"), (222, 385, "+"), (343, 311, "+"), (304, 350, "+"), (385, 348, "+"), (344, 386, "+")))
+  tx(P, 50, 470, [(c)])
+  ring(P, (187, 545), 60, stroke: thick)
+  ring(P, (505, 540), 60, stroke: thick)
+  signs(P, ((188, 503, "+"), (146, 545, "+"), (229, 545, "+"), (188, 585, "+"), (506, 497, "+"), (464, 540, "+"), (546, 540, "+"), (508, 580, "+")))
 })
 
-// 27-3：同一距离 d 下比较 A、B 对 X 的力。
-#let fig-27-3() = fig-canvas(110, 62, {
+// ---------------------------------------------------------------------------
+// Fig. 27-3 (p.485) 比较 A、B 的电荷：同一距离 d 处对 X 的力。裁图 660×490 px。
+// ---------------------------------------------------------------------------
+#let fig-27-3() = fig-canvas(66, 49, width: 98%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  ball((28, 48), 9); lab((28, 48), [$A$])
-  ball((88, 48), 9); lab((88, 48), [$X$])
-  arw((19, 48), (2, 48))
-  lab((4, 52), [$arrow(bold(F))_A$])
-  line((28, 34), (28, 38), stroke: fig-thin-stroke)
-  line((88, 34), (88, 38), stroke: fig-thin-stroke)
-  line((29, 36), (87, 36), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((57, 39), [$d$])
-  line((2, 30), (108, 30), stroke: fig-stroke)
-  ball((28, 14), 9); lab((28, 14), [$B$])
-  ball((88, 14), 9); lab((88, 14), [$X$])
-  arw((19, 14), (2, 14))
-  lab((4, 18), [$arrow(bold(F))_B$])
-  line((28, 2), (28, 6), stroke: fig-thin-stroke)
-  line((88, 2), (88, 6), stroke: fig-thin-stroke)
-  line((29, 4), (87, 4), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((57, 7), [$d$])
+  let P = mkP(490)
+  ring(P, (234, 125), 40, stroke: thick)
+  tx(P, 234, 127, [$A$])
+  ring(P, (555, 125), 40, stroke: thick)
+  tx(P, 555, 125, [$X$])
+  ar(P, (232, 75), (140, 75), stroke: thick2)
+  tx(P, 163, 45, [$arrow(bold(F))_A$])
+  pl(P, (235, 172), (235, 232))
+  pl(P, (556, 172), (556, 232))
+  ar(P, (350, 212), (238, 212))
+  ar(P, (442, 212), (553, 212))
+  tx(P, 396, 212, [$d$])
+  pl(P, (30, 247), (640, 247), stroke: thick)
+  ring(P, (237, 420), 40, stroke: thick)
+  tx(P, 237, 422, [$B$])
+  ring(P, (558, 420), 40, stroke: thick)
+  tx(P, 558, 422, [$X$])
+  ar(P, (234, 375), (85, 375), stroke: thick2)
+  tx(P, 140, 345, [$arrow(bold(F))_B$])
+  pl(P, (237, 316), (237, 378))
+  pl(P, (557, 316), (557, 382))
+  ar(P, (350, 318), (240, 318))
+  ar(P, (442, 318), (554, 318))
+  tx(P, 396, 318, [$d$])
 })
 
 // 27-4 为半色调图，见 figures/fig27-4.png。
 
-// 27-5：三个固定电荷的力矢量及矢量求和。
-#let fig-27-5() = fig-canvas(130, 62, {
+// ---------------------------------------------------------------------------
+// Fig. 27-5 (p.487) 三个固定电荷 1、2、3 对可动电荷的力；(b) 矢量和。裁图 660×840 px。
+// ---------------------------------------------------------------------------
+#let fig-27-5() = fig-canvas(66, 84, width: 61%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  lab((4, 57), [(a)])
-  dot((12, 46)); lab((15, 46), [1])
-  dot((10, 30)); lab((13, 30), [2])
-  dot((18, 16)); lab((21, 16), [3])
-  circle((58, 42), radius: 2, stroke: fig-stroke)
-  arw((58, 42), (94, 42)); lab((76, 45), [$arrow(bold(F))_1$])
-  arw((58, 42), (45, 24)); lab((42, 27), [$arrow(bold(F))_2$])
-  arw((58, 42), (38, 58)); lab((32, 55), [$arrow(bold(F))_3$])
-  arw((58, 42), (83, 58)); lab((84, 55), [$arrow(bold(F))$])
-  lab((72, 57), [(b)])
-  dot((72, 12))
-  arw((72, 12), (100, 12)); lab((86, 8), [$arrow(bold(F))_1$])
-  arw((72, 12), (84, 3)); lab((80, 2), [$arrow(bold(F))_2$])
-  arw((84, 3), (106, 28)); lab((99, 20), [$arrow(bold(F))_3$])
-  arw((72, 12), (106, 28)); lab((104, 31), [$arrow(bold(F))$])
+  let P = mkP(840)
+  tx(P, 95, 60, [(a)])
+  dot(P, (160, 205), r: 5); tx(P, 182, 208, [1])
+  dot(P, (178, 350), r: 5); tx(P, 200, 352, [2])
+  dot(P, (503, 300), r: 5); tx(P, 525, 302, [3])
+  dot(P, (392, 205), r: 7)
+  ar(P, (392, 205), (490, 205)); tx(P, 435, 238, [$arrow(bold(F))_1$])
+  ar(P, (392, 205), (472, 152)); tx(P, 438, 148, [$arrow(bold(F))_2$])
+  ar(P, (392, 205), (268, 100)); tx(P, 310, 180, [$arrow(bold(F))_3$])
+  ar(P, (392, 205), (440, 50), stroke: thick2); tx(P, 398, 108, [$arrow(bold(F))$])
+  tx(P, 95, 497, [(b)])
+  dot(P, (245, 697), r: 7)
+  ar(P, (245, 697), (297, 538), stroke: thick2); tx(P, 243, 610, [$arrow(bold(F))$])
+  ar(P, (245, 697), (345, 697), stroke: (paint: fig-ink, dash: "dashed", thickness: fig-stroke)); tx(P, 293, 722, [$arrow(bold(F))_1$])
+  ar(P, (345, 697), (413, 648), stroke: (paint: fig-ink, dash: "dashed", thickness: fig-stroke)); tx(P, 406, 690, [$arrow(bold(F))_2$])
+  ar(P, (413, 648), (297, 538), stroke: (paint: fig-ink, dash: "dashed", thickness: fig-stroke)); tx(P, 378, 570, [$arrow(bold(F))_3$])
 })
 
-// 27-6：带电平面上方的可动电荷，靠近平面时合力趋于抵消。
-#let fig-27-6() = fig-canvas(100, 58, {
+// ---------------------------------------------------------------------------
+// Fig. 27-6 (p.487) A、B 两固定电荷在平面上，对可动电荷 C、C' 的力。裁图 660×730 px。
+// ---------------------------------------------------------------------------
+#let fig-27-6() = fig-canvas(66, 73, width: 97%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  line((8, 4), (92, 12), stroke: fig-stroke)
-  line((8, 4), (24, 26), stroke: fig-stroke)
-  line((24, 26), (92, 32), stroke: fig-stroke)
-  ball((22, 10), 2); lab((12, 8), [$A$])
-  ball((80, 16), 2); lab((86, 15), [$B$])
-  dot((52, 52)); lab((56, 53), [$C$])
-  arw((52, 48), (52, 56)); arw((52, 48), (45, 40)); arw((52, 48), (59, 40))
-  lab((46, 56), [$arrow(bold(F))$])
-  dot((52, 34)); lab((56, 32), [$C'$])
-  arw((52, 34), (45, 39)); arw((52, 34), (59, 39)); arw((52, 34), (52, 44))
-  lab((60, 43), [$arrow(bold(F))'$])
+  let P = mkP(730)
+  // 平面
+  pl(P, (95, 337), (170, 340))
+  pl(P, (200, 341), (270, 343))
+  pl(P, (300, 345), (380, 348))
+  pl(P, (420, 350), (500, 353))
+  pl(P, (540, 355), (630, 357))
+  pl(P, (95, 337), (45, 450))
+  pl(P, (45, 452), (630, 490))
+  pl(P, (630, 357), (632, 488))
+  tx(P, 95, 385, [$A$]); ell(P, (118, 415), 9, 6)
+  tx(P, 597, 400, [$B$]); ell(P, (572, 425), 9, 6)
+  // 到 C、C' 的虚线
+  dsh(P, (118, 415), (345, 100)); dsh(P, (572, 425), (345, 100))
+  dsh(P, (118, 415), (345, 285)); dsh(P, (572, 425), (345, 285))
+  // C
+  tx(P, 313, 122, [$C$])
+  ar(P, (345, 105), (343, 63), stroke: thick)
+  ar(P, (345, 105), (325, 82)); ar(P, (345, 105), (362, 85))
+  // C'
+  tx(P, 288, 288, [$C'$])
+  ar(P, (345, 285), (345, 215), stroke: thick)
+  ar(P, (345, 285), (282, 250)); ar(P, (345, 285), (402, 250))
 })
 
-// 27-7：均匀带电平面两侧的场矢量。
-#let fig-27-7() = fig-canvas(100, 48, {
+// ---------------------------------------------------------------------------
+// Fig. 27-7 (p.487) 均匀带电平面的力场。裁图 650×~340 px。
+// ---------------------------------------------------------------------------
+#let fig-27-7() = fig-canvas(65, 34, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  line((4, 24), (96, 24), stroke: fig-stroke)
-  for x in range(12, 92, step: 10) {
-    lab((x, 25), [$+$])
-    arw((x, 28), (x, 44))
-    arw((x, 20), (x, 4))
+  let P = mkP(340)
+  let xs = (55, 117, 180, 243, 308, 372, 437, 505, 567)
+  for x in xs {
+    ar(P, (x, 68), (x, 20), stroke: thick)
+    ar(P, (x, 152), (x, 98), stroke: thick)
+    ar(P, (x, 180), (x, 232), stroke: thick)
+    ar(P, (x, 258), (x, 312), stroke: thick)
   }
+  for i in range(0, 8) {
+    let xm = (xs.at(i) + xs.at(i + 1)) / 2
+    tx(P, xm - 12, 150, [$+$]); tx(P, xm + 12, 150, [$+$])
+    tx(P, xm - 12, 182, [$+$]); tx(P, xm + 12, 182, [$+$])
+  }
+  tx(P, 25, 150, [$+$]); tx(P, 25, 182, [$+$])
+  pl(P, (45, 166), (590, 166), stroke: fig-thin-stroke)
 })
 
 // 27-8、27-9 为半色调／照片，见 figures/fig27-8.png、fig27-9a…f.png。
 
-// 27-10：两平行板之间的均匀力场。
-#let fig-27-10() = fig-canvas(100, 55, {
+// ---------------------------------------------------------------------------
+// Fig. 27-10 (p.490) 两平行板之间的力场及边缘。裁图 650×800 px。
+// ---------------------------------------------------------------------------
+#let fig-27-10() = fig-canvas(65, 80, width: 62%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  line((30, 6), (30, 50), stroke: fig-stroke)
-  line((70, 6), (70, 50), stroke: fig-stroke)
-  for y in (14, 24, 34, 44) {
-    lab((26, 14), [$-$]); lab((26, 24), [$-$]); lab((26, 34), [$-$]); lab((26, 44), [$-$])
-    lab((72, 14), [$+$]); lab((72, 24), [$+$]); lab((72, 34), [$+$]); lab((72, 44), [$+$])
-    arw((33, y), (67, y))
+  let P = mkP(800)
+  pl(P, (260, 135), (260, 632), stroke: thick2)
+  pl(P, (412, 125), (412, 632), stroke: thick2)
+  for i in range(0, 21) {
+    let y = 122 + 24.8 * i
+    tx(P, 282, y, [$−$]); tx(P, 392, y, [$+$])
   }
-  lab((4, 28), [negatively\charged])
-  lab((76, 28), [positively\charged])
+  // 板间场线（箭头向右）
+  for i in range(0, 21) {
+    let y = 135 + 24.8 * i
+    ar(P, (270, y), (404, y), stroke: fig-thin-stroke)
+  }
+  // 边缘弯曲场线
+  for (a, b, c1, c2) in (((247, 138), (437, 138), (250, 25), (435, 25)), ((247, 616), (437, 616), (250, 735), (435, 735)),
+                        ((135, 118), (258, 182), (160, 170), (215, 185)), ((540, 110), (414, 182), (520, 170), (465, 188)),
+                        ((135, 665), (258, 598), (160, 612), (215, 595)), ((540, 665), (414, 600), (520, 612), (465, 595))) {
+    bezier(P(a.at(0), a.at(1)), P(b.at(0), b.at(1)), P(c1.at(0), c1.at(1)), P(c2.at(0), c2.at(1)), stroke: fig-thin-stroke)
+  }
+  signs(P, ((233, 165, "+"), (437, 160, "-"), (233, 573, "+"), (437, 573, "-")))
+  tx(P, 143, 325, text(weight: "bold")[negatively \ charged])
+  ar(P, (205, 322), (262, 312))
+  tx(P, 520, 325, text(weight: "bold")[positively \ charged])
+  ar(P, (472, 330), (414, 345))
 })
 
 // 27-11 为电子显微照片，见 figures/fig27-11.png。
 
-// 27-12：从高处经窄锥俯视带电平面。
-#let fig-27-12() = fig-canvas(120, 64, {
+// ---------------------------------------------------------------------------
+// Fig. 27-12 (p.491) 通过窄锥俯视带电平面：上图较低，下图较高。裁图 680×830 px。
+// ---------------------------------------------------------------------------
+#let fig-27-12() = fig-canvas(68, 83, width: 54%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  for py in (54, 26) {
-    dot((16, py))
-    line((18, py - 1), (86, py - 24), stroke: fig-stroke)
-    line((18, py - 2), (108, py - 24), stroke: fig-stroke)
-    line((18, py - 2), (96, py - 34), stroke: fig-thin-stroke)
-    line((86, py - 24), (110, py - 20), (98, py - 34), (76, py - 31),
-      close: true, stroke: fig-stroke, fill: shade)
-    dsh((16, py - 2), (16, py - 27))
-    lab((3, py - 15), [height])
-    if py < 30 {
-      lab((72, py - 8), [shaded patch is area of plane visible through cone as above])
-    }
-  }
-  arw((18, 53), (84, 29))
-  lab((58, 58), [force on charge exerted by charge in shaded patch])
+  let P = mkP(830)
+  // ---- 上图 ----
+  dot(P, (88, 62), r: 6)
+  ar(P, (88, 62), (60, 38), stroke: thick)
+  pl(P, (95, 40), (82, 42), stroke: thick)
+  tx(P, 300, 40, text(size: fig-font-size)[force on charge exerted by charge \ in shaded patch], sz: none)
+  pl(P, (225, 290), (262, 266), (375, 278), (340, 310), close: true, fill: shade)
+  pl(P, (120, 100), (135, 95), (143, 110), (125, 118), close: true, fill: shade)
+  pl(P, (88, 62), (222, 290))
+  pl(P, (132, 100), (352, 275))
+  dsh(P, (140, 108), (293, 285))
+  dsh(P, (128, 112), (268, 283))
+  ar(P, (88, 80), (88, 255), both: true, stroke: dashy)
+  dsh(P, (88, 262), (225, 288))
+  ar(P, (262, 272), (352, 276), stroke: dashy)
+  tx(P, 128, 190, [height])
+  tx(P, 478, 185, text(size: fig-font-size)[shaded patch is \ area of plane visible \ through cone])
+  ar(P, (375, 222), (358, 262))
+  // ---- 下图 ----
+  dot(P, (88, 375), r: 6)
+  ar(P, (88, 375), (58, 345), stroke: thick)
+  tx(P, 305, 405, text(size: fig-font-size)[force exerted by charge \ in shaded patch])
+  ar(P, (165, 400), (92, 383))
+  pl(P, (330, 780), (402, 727), (592, 745), (522, 810), close: true, fill: shade)
+  pl(P, (122, 418), (140, 408), (150, 422), (128, 438), close: true, fill: shade)
+  pl(P, (88, 375), (325, 775))
+  pl(P, (138, 420), (592, 745))
+  pl(P, (150, 440), (205, 560))
+  pl(P, (200, 505), (265, 615))
+  dsh(P, (120, 425), (445, 720))
+  dsh(P, (130, 430), (465, 725))
+  ar(P, (88, 395), (88, 740), both: true, stroke: dashy)
+  dsh(P, (88, 745), (330, 778))
+  tx(P, 128, 630, [height])
+  tx(P, 470, 625, text(size: fig-font-size)[shaded patch is \ area of plane visible \ through same cone \ as above])
+  ar(P, (470, 650), (500, 735))
 })
 
 // 27-13 为多重曝光照片，见 figures/fig27-13.png。
 
-// 27-14：平衡小球的两极板装置与示意画法。
-#let fig-27-14() = fig-canvas(120, 58, {
+// ---------------------------------------------------------------------------
+// Fig. 27-14 (p.492) (a) 装置示意（两极板与电池）；(b) 平衡小球的示意画法。裁图 630×890 px。
+// ---------------------------------------------------------------------------
+#let fig-27-14() = fig-canvas(63, 89, width: 51%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  line((40, 46), (78, 46), (66, 38), (28, 38), close: true, stroke: fig-stroke, fill: none)
-  line((32, 32), (72, 32), (62, 26), (22, 26), close: true, stroke: fig-stroke, fill: shade)
-  for x in (38, 48, 58, 68) { lab((x, 34), [$+$]) }
-  lab((8, 34), [(a)])
-  cetz.draw.rect((18, 8), (36, 18), stroke: fig-stroke)
-  lab((20, 19), [$+$]); lab((30, 19), [$-$])
-  arw((20, 18), (20, 26)); arw((36, 18), (72, 32))
-  lab((1, 54), [+ charges on under surface])
-  line((62, 54), (110, 54), stroke: fig-stroke)
-  line((62, 38), (110, 38), stroke: fig-stroke)
-  lab((64, 55), [$+$]); lab((64, 34), [$-$])
-  dot((86, 46))
-  arw((86, 43), (86, 34)); lab((88, 39), [$arrow(bold(F))_E$])
-  arw((86, 43), (86, 51)); lab((88, 49), [$arrow(bold(F))_g$])
-  cetz.draw.rect((72, 22), (88, 31), stroke: fig-stroke)
-  lab((73, 32), [$+$]); lab((83, 32), [$-$])
-  lab((96, 54), [(b)])
+  let P = mkP(890)
+  tx(P, 65, 55, [(a)])
+  tx(P, 380, 45, [$+$charges on under surface])
+  pl(P, (548, 55), (590, 80), (600, 112))
+  ar(P, (598, 112), (572, 140))
+  // 上极板
+  pl(P, (237, 140), (300, 112), (607, 92), (550, 125), close: true, fill: white)
+  pl(P, (237, 140), (550, 145), (550, 125))
+  pl(P, (316, 98), (607, 90))
+  dot(P, (310, 105), r: 6)
+  // 下极板（− 号）
+  pl(P, (238, 222), (330, 188), (610, 165), (520, 212), close: true, fill: white)
+  for r in range(0, 3) {
+    for c in range(0, 5) {
+      let x = 345 + c * 55 - r * 15
+      let y = 183 + r * 13
+      pl(P, (x, y), (x + 20, y - 4), stroke: fig-thin-stroke)
+    }
+  }
+  // 导线与电池
+  pl(P, (310, 105), (310, 82), (110, 82), (105, 290))
+  pl(P, (310, 235), (310, 258), (205, 262), (200, 292))
+  bat3d(P, 68, 305, 205, 400)
+  post(P, (105, 292)); post(P, (200, 292))
+  pl(P, (115, 294), (190, 294), stroke: thick)
+  // (b)
+  tx(P, 62, 490, [(b)])
+  pl(P, (185, 481), (590, 481), stroke: thick2)
+  pl(P, (185, 595), (590, 595), stroke: thick2)
+  tx(P, 265, 505, [$+$]); tx(P, 265, 573, [$−$])
+  dot(P, (365, 545), r: 4)
+  ar(P, (365, 538), (365, 515), stroke: thick)
+  ar(P, (365, 552), (365, 570), stroke: thick)
+  tx(P, 398, 520, [$arrow(bold(F))_e$]); tx(P, 398, 568, [$arrow(bold(F))_g$])
+  dot(P, (205, 481), r: 6); dot(P, (205, 595), r: 6)
+  pl(P, (205, 481), (205, 450), (125, 450), (125, 692))
+  pl(P, (205, 595), (225, 692))
+  bat3d(P, 90, 708, 232, 805)
+  post(P, (125, 692)); post(P, (225, 692))
+  pl(P, (135, 694), (215, 694), stroke: thick)
+  tx(P, 103, 672, [$+$]); tx(P, 245, 672, [$−$])
 })
 
-// 27-15：电池反接，电力与重力同向。
-#let fig-27-15() = fig-canvas(100, 55, {
+// ---------------------------------------------------------------------------
+// Fig. 27-15 (p.493) 电池反接：电力与重力同向。裁图 670×450 px。
+// ---------------------------------------------------------------------------
+#let fig-27-15() = fig-canvas(67, 45, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  line((18, 44), (88, 44), stroke: fig-stroke)
-  line((18, 30), (88, 30), stroke: fig-stroke)
-  lab((16, 46), [$-$]); lab((16, 32), [$+$])
-  dot((54, 37))
-  arw((54, 34), (54, 23)); lab((57, 27), [$arrow(bold(F))_E$])
-  arw((54, 34), (54, 16)); lab((57, 18), [$arrow(bold(F))_g$])
-  line((18, 44), (18, 16), stroke: fig-stroke)
-  line((18, 16), (38, 16), stroke: fig-stroke)
-  cetz.draw.rect((38, 5), (56, 14), stroke: fig-stroke)
-  lab((39, 15), [$+$]); lab((49, 15), [$-$])
-  line((56, 9), (88, 9), stroke: fig-stroke)
-  line((88, 9), (88, 30), stroke: fig-stroke)
+  let P = mkP(450)
+  pl(P, (175, 68), (600, 68), stroke: thick2)
+  pl(P, (175, 180), (600, 180), stroke: thick2)
+  dot(P, (338, 66), r: 7); dot(P, (338, 182), r: 7)
+  tx(P, 318, 85, [$−$]); tx(P, 315, 163, [$+$])
+  dot(P, (437, 105), r: 4)
+  ar(P, (437, 112), (437, 165), stroke: thick2)
+  tx(P, 478, 102, [$arrow(bold(F))_g$]); tx(P, 478, 150, [$arrow(bold(F))_e$])
+  pl(P, (338, 66), (338, 30), (135, 22), (135, 205), (215, 208), (225, 265))
+  pl(P, (338, 182), (340, 410), (62, 410), (62, 240), (122, 242), (125, 268))
+  bat3d(P, 97, 285, 240, 385)
+  post(P, (128, 268)); post(P, (225, 268))
+  pl(P, (138, 270), (215, 270), stroke: thick)
+  tx(P, 115, 258, [$+$]); tx(P, 245, 258, [$−$])
 })
 
 // 27-16、27-17 为装置照片，见 figures/fig27-16.png、fig27-17.png。
 
-// 27-18：终端速度与驱动力三行对照。
-#let fig-27-18() = fig-canvas(130, 92, {
+// ---------------------------------------------------------------------------
+// Fig. 27-18 (p.494) 终端速度（左）与驱动力（右）；(a)(b)(c) 三种情形。裁图 1400×1200 px。
+// ---------------------------------------------------------------------------
+#let fig-27-18() = fig-canvas(140, 120, width: 78%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  lab((16, 89), [Terminal Velocity])
-  lab((80, 89), [Driving Force])
-  for (row, tag) in ((0, [(a)]), (1, [(b)]), (2, [(c)])) {
-    let yb = 8 + row * 28
-    let yt = yb + 18
-    lab((1, yt + 3), tag)
-    // 左列：极板与小球
-    line((14, yt), (56, yt), stroke: fig-stroke)
-    line((14, yb), (56, yb), stroke: fig-stroke)
-    dot((35, yb + 9))
-    if row == 0 {
-      arw((35, yb + 14), (35, yb + 10)); lab((38, yb + 12), [$arrow(v)_0$])
-      arw((35, yb + 16), (35, yb + 12)); lab((38, yb + 15), [$arrow(F)_g$])
-    } else if row == 1 {
-      lab((14, yt + 1), [$+$]); lab((14, yb + 1), [$-$])
-      lab((34, yb + 12), [$arrow(v) = 0$])
-      arw((35, yb + 16), (35, yb + 12)); lab((38, yb + 15), [$arrow(F)_e$])
-      arw((35, yb + 12), (35, yb + 8)); lab((38, yb + 9), [$arrow(F)_g$])
-    } else {
-      lab((14, yt + 1), [$+++$]); lab((14, yb + 1), [$---$])
-      arw((35, yb + 8), (35, yb + 14)); lab((38, yb + 12), [$arrow(v)_0$])
-      arw((35, yb + 16), (35, yb + 12)); lab((38, yb + 15), [$arrow(F)_g$])
-    }
-    // 右列
-    line((78, yt), (122, yt), stroke: fig-stroke)
-    line((78, yb), (122, yb), stroke: fig-stroke)
-    dot((100, yb + 9))
-    if row == 0 {
-      arw((100, yb + 16), (100, yb + 11)); lab((103, yb + 14), [$arrow(F)_g$])
-    } else if row == 1 {
-      lab((78, yt + 1), [$+$]); lab((78, yb + 1), [$-$])
-      arw((100, yb + 9), (100, yb + 15)); lab((103, yb + 14), [$arrow(F)_e$])
-      arw((100, yb + 9), (100, yb + 4)); lab((103, yb + 5), [$arrow(F)_g$])
-    } else {
-      lab((78, yt + 1), [$+++$]); lab((78, yb + 1), [$---$])
-      arw((100, yb + 9), (100, yb + 17)); lab((103, yb + 16), [$2 arrow(F)_e$])
-      arw((100, yb + 9), (100, yb + 4)); lab((103, yb + 5), [$arrow(F)_g$])
-    }
+  let P = mkP(1200)
+  tx(P, 447, 40, [Terminal Velocity]); tx(P, 1143, 40, [Driving Force])
+  tx(P, 80, 123, [(a)]); tx(P, 80, 415, [(b)]); tx(P, 80, 840, [(c)])
+  // 极板
+  for dx in (0, 698) {
+    let x0 = 278 + dx
+    let x1 = 612 + dx
+    for y in (97, 238, 385, 530, 818, 963) { pl(P, (x0, y), (x1, y), stroke: thick2) }
   }
-  battery(14, 1, n: 1); battery(78, 1, n: 1)
+  // (a)
+  dot(P, (445, 170), r: 5); ar(P, (445, 180), (445, 205), stroke: thick); tx(P, 478, 170, [$arrow(bold(v))_0$])
+  dot(P, (1143, 170), r: 5); ar(P, (1143, 180), (1143, 203), stroke: thick2); tx(P, 1168, 163, [$arrow(bold(F))_g$])
+  // (b) 左
+  dot(P, (316, 385), r: 6)
+  pl(P, (316, 385), (316, 340), (128, 340), (128, 550), (185, 565), (185, 595))
+  dot(P, (316, 530), r: 6)
+  pl(P, (316, 530), (316, 550), (258, 566), (258, 595))
+  pl(P, (160, 595), (280, 595), (280, 683), (160, 683), close: true)
+  tx(P, 316, 402, [$+$]); tx(P, 316, 517, [$−$]); tx(P, 165, 578, [$+$]); tx(P, 275, 578, [$−$])
+  dot(P, (445, 457), r: 5); tx(P, 510, 455, [$arrow(bold(v)) = 0$])
+  // (b) 右
+  dot(P, (1014, 385), r: 6)
+  pl(P, (1014, 385), (1014, 340), (808, 340), (808, 550), (870, 565), (870, 597))
+  dot(P, (1014, 530), r: 6)
+  pl(P, (1014, 530), (1014, 550), (955, 566), (955, 597))
+  pl(P, (845, 597), (967, 597), (967, 685), (845, 685), close: true)
+  tx(P, 1014, 402, [$+$]); tx(P, 1014, 517, [$−$]); tx(P, 853, 578, [$+$]); tx(P, 958, 578, [$−$])
+  dot(P, (1143, 457), r: 5)
+  ar(P, (1143, 448), (1143, 425), stroke: thick2); tx(P, 1170, 435, [$arrow(bold(F))_e$])
+  ar(P, (1143, 466), (1143, 490), stroke: thick2); tx(P, 1170, 478, [$arrow(bold(F))_g$])
+  // (c) 左
+  dot(P, (306, 818), r: 6)
+  pl(P, (306, 818), (306, 776), (130, 776), (130, 1030), (185, 1045), (185, 1060))
+  dot(P, (306, 963), r: 6)
+  pl(P, (306, 963), (306, 990), (400, 1003), (402, 1060))
+  pl(P, (258, 1060), (258, 1035), (330, 1035), (330, 1060))
+  pl(P, (160, 1060), (282, 1060), (282, 1148), (160, 1148), close: true)
+  pl(P, (305, 1060), (427, 1060), (427, 1148), (305, 1148), close: true)
+  tx(P, 310, 836, [$+ +$]); tx(P, 310, 950, [$− −$])
+  tx(P, 168, 1047, [$+$]); tx(P, 243, 1047, [$−$]); tx(P, 315, 1047, [$+$]); tx(P, 415, 1047, [$−$])
+  dot(P, (445, 888), r: 5)
+  ar(P, (445, 880), (445, 855), stroke: thick); tx(P, 480, 890, [$-arrow(bold(v))_0$])
+  // (c) 右
+  dot(P, (1005, 818), r: 6)
+  pl(P, (1005, 818), (1005, 776), (808, 776), (808, 1030), (870, 1045), (870, 1060))
+  dot(P, (1005, 963), r: 6)
+  pl(P, (1005, 963), (1005, 990), (1088, 1003), (1090, 1060))
+  pl(P, (946, 1060), (946, 1035), (1018, 1035), (1018, 1060))
+  pl(P, (846, 1060), (968, 1060), (968, 1148), (846, 1148), close: true)
+  pl(P, (992, 1060), (1112, 1060), (1112, 1148), (992, 1148), close: true)
+  tx(P, 1008, 836, [$+ +$]); tx(P, 1008, 950, [$− −$])
+  tx(P, 857, 1047, [$+$]); tx(P, 930, 1047, [$−$]); tx(P, 1003, 1047, [$+$]); tx(P, 1101, 1047, [$−$])
+  dot(P, (1143, 888), r: 5)
+  ar(P, (1143, 880), (1143, 830), stroke: thick)
+  tx(P, 1185, 855, [$2 arrow(bold(F))_e$])
+  ar(P, (1143, 896), (1143, 918), stroke: thick2); tx(P, 1170, 898, [$arrow(bold(F))_g$])
 })
 
-// 27-19：五袋弹子的质量柱状图。
-#let fig-27-19() = fig-canvas(100, 62, {
+// ---------------------------------------------------------------------------
+// Fig. 27-19 (p.495) 五袋弹子的质量（kg）：A 0.02800、B 0.00560、C 0.01680、D 0.01120、E 0.02240。裁图 710×810 px。
+// ---------------------------------------------------------------------------
+#let fig-27-19() = fig-canvas(71, 81, width: 62%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  line((18, 6), (18, 58), stroke: fig-stroke, mark: (end: ">"))
-  line((18, 6), (96, 6), stroke: fig-stroke, mark: (end: ">"))
-  for (y, t) in ((23, [0.0100]), (40, [0.0200]), (57, [0.0300])) {
-    dsh((17, y), (94, y))
-    lab((2, y), t)
+  let P = mkP(810)
+  // 纵轴：0 → y=728，0.0100 → 500，0.0200 → 272，0.0300 → 45（每 0.01 kg = 227.7 px）
+  let yy(m) = 728 - m * 22770
+  pl(P, (250, 45), (250, 728), stroke: fig-thin-stroke)
+  pl(P, (250, 728), (620, 728), stroke: fig-thin-stroke)
+  for (m, t) in ((0.03, [0.0300]), (0.02, [0.0200]), (0.01, [0.0100])) {
+    pl(P, (250, yy(m)), (262, yy(m)), stroke: fig-thin-stroke)
+    tx(P, 200, yy(m), t)
   }
-  let bars = ((30, 40, [A]), (44, 12.5, [B]), (58, 30, [C]), (72, 20, [D]), (86, 38, [E]))
+  let bars = ((318, 0.028, [A]), (388, 0.0056, [B]), (455, 0.0168, [C]), (523, 0.0112, [D]), (590, 0.0224, [E]))
   for b in bars {
-    arw((b.at(0), 6), (b.at(0), b.at(1)))
-    lab((b.at(0) - 1.5, 3), b.at(2))
+    dsh(P, (250, yy(b.at(1))), (560, yy(b.at(1))))
+    ar(P, (b.at(0), 728), (b.at(0), yy(b.at(1))), stroke: thick)
+    tx(P, b.at(0), 752, b.at(2))
   }
-  lab((20, 59), [mass in kg])
+  cetz.draw.content(P(90, 380), angle: 90deg, text(size: fig-font-size)[mass in kg])
 })
 
-// 27-20：按实验原始顺序排列的终端速度柱状图。
-#let fig-27-20() = fig-canvas(110, 62, {
+// ---------------------------------------------------------------------------
+// 柱状图共用：白柱 + 灰底；基线 y=793（0），y=77（30）。
+// ---------------------------------------------------------------------------
+#let barchart(P, xs, hs, x0, x1, lblx, titlex) = {
+  import cetz.draw: *
+  let yv(v) = 793 - v * 23.87
+  rect(P(x0, 0), P(x1, 820), fill: shade, stroke: none)
+  pl(P, (x0 + 100, 60), (x0 + 100, 793), stroke: fig-thin-stroke)
+  for v in (0, 5, 10, 15, 20, 25, 30) {
+    tx(P, lblx, yv(v), str(v))
+    pl(P, (x0 + 100, yv(v)), (x0 + 112, yv(v)), stroke: fig-thin-stroke)
+  }
+  for (x, h) in xs.zip(hs) {
+    rect(P(x - 6, yv(h)), P(x + 6, 793), fill: white, stroke: fig-thin-stroke)
+  }
+  cetz.draw.content(P(titlex, 440), angle: 90deg, text(size: fig-font-size)[Terminal Velocity Due to Electrical Driving Force])
+}
+
+// ---------------------------------------------------------------------------
+// Fig. 27-20 (p.496) 按实验顺序排列的终端速度（26 条）。裁图 710×820 px。
+// ---------------------------------------------------------------------------
+#let fig-27-20() = fig-canvas(71, 82, width: 54%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  line((18, 5), (18, 58), stroke: fig-stroke, mark: (end: ">"))
-  line((18, 5), (106, 5), stroke: fig-stroke, mark: (end: ">"))
-  for (y, t) in ((13, [5]), (28, [10]), (43, [15]), (57, [20])) { lab((7, y), t) }
-  let hs = (13, 7, 28, 21, 19, 13, 7, 6, 13, 21, 13, 13, 14, 13,
-            13, 14, 28, 27, 13, 6, 7, 14, 13, 13, 19, 28, 20, 13)
-  for (i, h) in hs.enumerate() {
-    let x = 21 + i * 3
-    arw((x, 5), (x, 5 + h))
-  }
-  lab((7, 59), [30])
-  lab((58, 61), [Terminal velocity due to electrical driving force])
+  let P = mkP(820)
+  let xs = (180, 200, 219, 239, 258, 277, 297, 316, 334, 355, 374, 393, 412, 433, 452, 471, 491, 510, 529, 548, 568, 587, 607, 626, 645, 664)
+  let hs = (12.5, 13.4, 27.0, 20.6, 6.7, 6.8, 13.0, 6.8, 20.7, 6.7, 13.2, 13.5, 13.5, 27.4, 6.5, 16.4, 13.6, 26.6, 13.6, 6.2, 13.6, 19.4, 28.2, 20.4, 13.6, 13.2)
+  barchart(P, xs, hs, 35, 710, 140, 105)
 })
 
-// 27-21：同一数据按大小重排，聚簇于整数倍附近。
-#let fig-27-21() = fig-canvas(110, 62, {
+// ---------------------------------------------------------------------------
+// Fig. 27-21 (p.496) 同一数据按大小重排，聚簇于 6.8、13.5、20.4、27.3。裁图 660×820 px。
+// ---------------------------------------------------------------------------
+#let fig-27-21() = fig-canvas(66, 82, width: 50%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  line((18, 5), (18, 58), stroke: fig-stroke, mark: (end: ">"))
-  line((18, 5), (106, 5), stroke: fig-stroke, mark: (end: ">"))
-  let hs = (6, 6, 7, 7, 7, 13, 13, 13, 13, 13, 13, 13, 13, 13,
-            13, 13, 13, 13, 14, 14, 19, 20, 20, 21, 27, 27, 28, 28)
-  for (i, h) in hs.enumerate() {
-    let x = 21 + i * 3
-    arw((x, 5), (x, 5 + h))
+  let P = mkP(820)
+  let xs = (143, 163, 181, 201, 220, 240, 258, 277, 298, 317, 336, 355, 375, 393, 413, 433, 452, 472, 491, 511, 529, 547, 568, 587, 606, 624)
+  let hs = (6.2, 6.5, 6.5, 6.7, 6.7, 6.8, 6.8, 13.0, 13.2, 13.2, 13.4, 13.5, 13.5, 13.6, 13.6, 13.6, 13.6, 16.4, 19.4, 20.4, 20.6, 20.7, 26.6, 27.0, 27.4, 28.2)
+  barchart(P, xs, hs, 30, 660, 100, 62)
+  for (v, t) in ((27.3, [27.3]), (20.4, [20.4]), (13.5, [13.5]), (6.8, [6.8])) {
+    pl(P, (140, 793 - v * 23.87), (632, 793 - v * 23.87), stroke: thick)
+    tx(P, 192, 793 - v * 23.87 - 23, t)
   }
-  for (h, t) in ((7, [6.8]), (14, [13.5]), (21, [20.4]), (28, [27.3])) {
-    dsh((22, 5 + h), (104, 5 + h))
-    lab((26, 6 + h), t)
-  }
-  lab((7, 59), [30])
-  lab((58, 61), [Terminal velocity due to electrical driving force])
 })
 
-// 27-22：改变极板面积／间距的对照。
-#let fig-27-22() = fig-canvas(120, 86, {
+// ---------------------------------------------------------------------------
+// 27-22 共用：一对极板 + 电池。参数为像素。
+// ---------------------------------------------------------------------------
+#let platepair(P, tx0, ty0, bx0, by0, big: false, rows: 3, cols: 4) = {
+  import cetz.draw: *
+  let (a, b, c) = if big { (180, 330, 438) } else { (119, 185, 305) }
+  let q(x0, y0) = ((x0, y0), (x0 + a, y0 - 45), (x0 + a + b - 24, y0 - 40), (x0 + b, y0 + 8))
+  let tp = q(tx0, ty0)
+  let bp = q(bx0, by0)
+  pl(P, ..bp, close: true, fill: white)
+  pl(P, ..tp, close: true, fill: white)
+  // 下极板上的 − 号
+  for r in range(0, rows) {
+    for cc in range(0, cols) {
+      let u = (cc + 0.5) / cols
+      let v = (r + 0.7) / (rows + 0.4)
+      let x = bp.at(0).at(0) + u * (bp.at(3).at(0) - bp.at(0).at(0)) + v * (bp.at(1).at(0) - bp.at(0).at(0))
+      let y = bp.at(0).at(1) + u * (bp.at(3).at(1) - bp.at(0).at(1)) + v * (bp.at(1).at(1) - bp.at(0).at(1))
+      pl(P, (x - 12, y), (x + 12, y), stroke: fig-thin-stroke)
+    }
+  }
+}
+#let bat22(P, x0, y0) = {
+  bat3d(P, x0, y0 + 15, x0 + 175, y0 + 123, dx: 8, dy: 15)
+  post(P, (x0 + 28, y0)); post(P, (x0 + 143, y0 + 2))
+  pl(P, (x0 + 38, y0 + 2), (x0 + 133, y0 + 3), stroke: thick)
+}
+
+// ---------------------------------------------------------------------------
+// Fig. 27-22 (p.498) (a) 增大极板面积；(b) 极板间距加倍。裁图 1480×1170 px。
+// ---------------------------------------------------------------------------
+#let fig-27-22() = fig-canvas(148, 117, width: 85%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  lab((4, 82), [(a)])
-  for (y, w) in ((72, 24), (52, 44)) {
-    line((18, y), (18 + w, y), stroke: fig-stroke)
-    line((18, y - 8), (18 + w, y - 8), stroke: fig-stroke)
-    dot((18 + w / 2, y - 4))
-    arw((18 + w / 2, y - 4), (18 + w / 2, y + 2))
-    dsh((10, y - 8), (10, y)); lab((5, y - 4), [$d$])
-    battery(24 + w, y - 14, n: 1)
-  }
-  lab((4, 44), [(b)])
-  for (y, gap, tag) in ((38, 8, [$d$]), (24, 16, [$2 d$])) {
-    line((18, y), (62, y), stroke: fig-stroke)
-    line((18, y - gap), (62, y - gap), stroke: fig-stroke)
-    dot((40, y - gap / 2))
-    arw((40, y - gap / 2), (40, y - gap / 2 + 4))
-    dsh((10, y - gap), (10, y)); lab((4, y - gap / 2), tag)
-    battery(68, y - gap - 4, n: 1)
-  }
+  let P = mkP(1170)
+  tx(P, 203, 78, [(a)]); tx(P, 200, 700, [(b)])
+  // (a) 上：小极板
+  platepair(P, 553, 102, 553, 163)
+  dot(P, (806, 82), r: 6); pl(P, (806, 82), (806, 28), (1255, 40), (1255, 148))
+  pl(P, (815, 178), (1000, 190), (1005, 108), (1050, 105), (1140, 118), (1140, 145))
+  bat22(P, 1112, 150)
+  tx(P, 1165, 122, [$−$]); tx(P, 1275, 120, [$+$])
+  dot(P, (703, 157), r: 4); ar(P, (703, 148), (703, 120), stroke: thick2)
+  ar(P, (475, 60), (475, 100)); ar(P, (475, 212), (475, 163))
+  dsh(P, (480, 105), (550, 105)); dsh(P, (480, 163), (550, 163))
+  tx(P, 475, 130, [$d$])
+  // (a) 下：大极板
+  platepair(P, 370, 378, 370, 440, big: true, rows: 4, cols: 6)
+  dot(P, (862, 330), r: 6); pl(P, (862, 330), (868, 262), (1000, 268), (1003, 320), (1255, 330), (1255, 400))
+  pl(P, (865, 440), (1003, 447), (1005, 368), (1140, 372), (1140, 402))
+  bat22(P, 1112, 405)
+  tx(P, 1165, 382, [$−$]); tx(P, 1275, 380, [$+$])
+  dot(P, (620, 435), r: 4); ar(P, (620, 428), (620, 398), stroke: thick2)
+  ar(P, (295, 350), (295, 378)); ar(P, (295, 480), (295, 440))
+  dsh(P, (300, 378), (368, 378)); dsh(P, (300, 440), (368, 440))
+  tx(P, 295, 403, [$d$])
+  // (b) 上：间距 d
+  platepair(P, 551, 718, 551, 780)
+  dot(P, (815, 695), r: 6); pl(P, (815, 695), (818, 625), (1255, 640), (1255, 718))
+  pl(P, (820, 810), (1000, 830), (1005, 672), (1140, 675), (1140, 718))
+  bat22(P, 1112, 720)
+  tx(P, 1165, 694, [$−$]); tx(P, 1275, 694, [$+$])
+  dot(P, (680, 771), r: 4); ar(P, (680, 764), (680, 735), stroke: thick2)
+  ar(P, (475, 672), (475, 716)); ar(P, (475, 830), (475, 785))
+  dsh(P, (480, 718), (548, 718)); dsh(P, (480, 782), (548, 782))
+  tx(P, 475, 745, [$d$])
+  // (b) 下：间距 2d
+  platepair(P, 551, 945, 551, 1068)
+  dot(P, (810, 930), r: 6); pl(P, (810, 930), (812, 885), (1255, 905), (1255, 975))
+  pl(P, (815, 1095), (1000, 1110), (1010, 935), (1135, 940), (1135, 975))
+  bat22(P, 1112, 975)
+  tx(P, 1165, 958, [$−$]); tx(P, 1278, 958, [$+$])
+  dot(P, (683, 997), r: 4); ar(P, (683, 990), (683, 968), stroke: thick2)
+  ar(P, (475, 900), (475, 945)); ar(P, (475, 1115), (475, 1068))
+  dsh(P, (480, 945), (548, 945)); dsh(P, (480, 1068), (548, 1068))
+  tx(P, 478, 1000, [$2 d$])
 })
 
 // 27-23 为大电力天平照片，见 figures/fig27-23a.png、fig27-23b.png。
 
-// 27-24：电子束计数与电荷收集。
-#let fig-27-24() = fig-canvas(110, 66, {
+// ---------------------------------------------------------------------------
+// Fig. 27-24 (p.501) (a) 用电子倍增器和计数器数电子；(b) 用金属瓶收集电荷。裁图 670×780 px。
+// ---------------------------------------------------------------------------
+#let fig-27-24() = fig-canvas(67, 78, width: 56%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  for (y, tag) in ((50, [(a)]), (18, [(b)])) {
-    cetz.draw.rect((10, y + 12), (100, y + 25), stroke: fig-stroke, fill: shade)
-    lab((14, y + 22), [vacuum])
-    lab((3, y + 24), tag)
-    line((16, y + 17), (28, y + 17), stroke: fig-stroke)
-    line((24, y + 14), (24, y + 20), stroke: fig-stroke)
-    dot((13, y + 17))
-    arw((30, y + 17), (86, y + 17))
+  let P = mkP(780)
+  for (oy, tg) in ((0, [(a)]), (435, [(b)])) {
+    tx(P, 42, 15 + oy, tg)
+    pl(P, (60, 60 + oy), (655, 60 + oy), (655, 315 + oy), (60, 315 + oy), close: true, fill: shade)
+    pl(P, (78, 78 + oy), (638, 78 + oy), (638, 298 + oy), (78, 298 + oy), close: true, fill: white)
+    tx(P, 180, 128 + oy, [vacuum])
+    dot(P, (85, 212 + oy), r: 7)
+    for dy in (-34, -18, 0, 16, 32) { pl(P, (85, 212 + oy), (145, 212 + oy + dy), stroke: fig-thin-stroke) }
+    for (ya, yb) in ((150, 198), (222, 270)) {
+      pl(P, (145, ya + oy), (172, ya + oy), (172, yb + oy), (145, yb + oy), close: true)
+      for k in range(0, 5) {
+        let yk = ya + 8 + k * 9
+        pl(P, (148, yk + oy + 8), (168, yk + oy), stroke: fig-thin-stroke)
+      }
+    }
+    pl(P, (172, 210 + oy), (470, 212 + oy), stroke: thick)
+    pl(P, (470, 145 + oy), (470, 268 + oy), stroke: thick)
   }
-  line((86, 62), (86, 58), stroke: fig-stroke)
-  lab((70, 60), [electron multiplier])
-  cetz.draw.rect((78, 52), (100, 58), stroke: fig-stroke)
-  lab((83, 55), [counter])
-  ball((88, 35), 4.5)
-  cetz.draw.rect((82, 30), (94, 32), stroke: fig-stroke)
-  lab((70, 41), [metal bottle])
+  // (a) 电子倍增器与计数器
+  arcpl(P, (500, 210), 10, 10, 90, 270, stroke: fig-stroke)
+  arcpl(P, (498, 238), 9, 9, 90, 270)
+  arcpl(P, (503, 265), 9, 9, 90, 270)
+  tx(P, 525, 150, text(size: fig-font-size)[electron \ multiplier])
+  ar(P, (548, 175), (510, 228))
+  pl(P, (520, 285), (522, 345))
+  pl(P, (465, 345), (630, 345), (630, 415), (465, 415), close: true)
+  tx(P, 548, 390, text(weight: "bold")[counter])
+  // (b) 金属瓶
+  ring(P, (525, 625), 40)
+  pl(P, (487, 615), (500, 615), (500, 635), (487, 635), close: true)
+  tx(P, 548, 540, [metal bottle])
+  ar(P, (535, 560), (530, 585))
 })
 
-// 27-25：习题 2，三点间距。
-#let fig-27-25() = fig-canvas(82, 36, {
+// ---------------------------------------------------------------------------
+// Fig. 27-25 (p.502) 习题 2：A、B、C 三点，AB = 2 cm，BC = 1 cm。裁图 650×270 px。
+// ---------------------------------------------------------------------------
+#let fig-27-25() = fig-canvas(65, 27, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  cetz.draw.rect((2, 2), (80, 34), stroke: fig-stroke)
-  line((14, 20), (68, 20), stroke: fig-stroke)
-  for (x, t) in ((14, [A]), (46, [B]), (68, [C])) {
-    dot((x, 20)); lab((x - 1.5, 24), t)
+  let P = mkP(270)
+  pl(P, (5, 8), (640, 8), (640, 230), (5, 230), close: true, stroke: thick)
+  pl(P, (85, 108), (515, 108), stroke: thick)
+  for (x, t) in ((85, [$A$]), (370, [$B$]), (515, [$C$])) {
+    dot(P, (x, 108), r: 8); tx(P, x, 84, t)
   }
-  line((15, 10), (45, 10), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((27, 12), [2 cm])
-  line((47, 10), (67, 10), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((54, 12), [1 cm])
+  pl(P, (85, 125), (85, 178)); pl(P, (370, 125), (370, 178)); pl(P, (515, 125), (515, 178))
+  ar(P, (200, 160), (87, 160)); ar(P, (275, 160), (368, 160))
+  tx(P, 235, 160, [2 cm])
+  ar(P, (410, 160), (372, 160)); ar(P, (470, 160), (513, 160))
+  tx(P, 440, 160, [1 cm])
 })
 
-// 27-26：习题 3，两球直角排列。
-#let fig-27-26() = fig-canvas(82, 42, {
+// ---------------------------------------------------------------------------
+// Fig. 27-26 (p.502) 习题 3：A、B、C，AB = 2/√3 cm，BC = 1 cm。裁图 650×430 px。
+// ---------------------------------------------------------------------------
+#let fig-27-26() = fig-canvas(65, 43, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  cetz.draw.rect((2, 2), (80, 40), stroke: fig-stroke)
-  ball((22, 28), 3); lab((18, 32), [$A$])
-  ball((60, 28), 3); lab((62, 32), [$B$])
-  ball((60, 10), 3); lab((62, 8), [$C$])
-  line((22, 28), (60, 28), stroke: fig-stroke)
-  line((60, 28), (60, 10), stroke: fig-stroke)
-  lab((32, 32), [$2 / sqrt(3)$ cm])
-  lab((63, 18), [1 cm])
+  let P = mkP(430)
+  pl(P, (8, 5), (640, 5), (640, 395), (8, 395), close: true, stroke: thick)
+  pl(P, (190, 98), (455, 98), stroke: thick2)
+  pl(P, (455, 98), (455, 325), stroke: thick2)
+  ring(P, (190, 98), 18, stroke: thick, fill: white)
+  ring(P, (455, 98), 18, stroke: thick, fill: white)
+  ring(P, (455, 325), 18, stroke: thick, fill: white)
+  tx(P, 160, 85, [$A$]); tx(P, 486, 85, [$B$]); tx(P, 488, 325, [$C$])
+  tx(P, 277, 58, [$2 / sqrt(3)$ cm])
+  tx(P, 495, 205, [1 cm])
 })
 
-// 27-27：习题 4，正方形四角的电荷。
-#let fig-27-27() = fig-canvas(82, 52, {
+// ---------------------------------------------------------------------------
+// Fig. 27-27 (p.502) 习题 4：正方形四角的电荷 +q、−q、−q、+q。裁图 640×650 px。
+// ---------------------------------------------------------------------------
+#let fig-27-27() = fig-canvas(64, 65, width: 64%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  cetz.draw.rect((2, 2), (80, 50), stroke: fig-stroke)
-  for (x, y, s, t) in ((18, 38, [$+q$], [1]), (62, 38, [$-q$], [2]),
-                       (18, 10, [$-q$], [3]), (62, 10, [$+q$], [4])) {
-    ball((x, y), 6, sign: s); lab((x - 1, y - 10), t)
+  let P = mkP(650)
+  pl(P, (8, 8), (630, 8), (630, 630), (8, 630), close: true, stroke: thick)
+  for (x, y, s, n) in ((110, 135, [$+q$], [1]), (497, 135, [$-q$], [2]), (110, 520, [$-q$], [3]), (497, 520, [$+q$], [4])) {
+    ring(P, (x, y), 50, stroke: thick)
+    tx(P, x, y - 27, s)
+    tx(P, x, y + 24, n)
   }
-  line((20, 46), (60, 46), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((37, 47), [$r$])
-  line((72, 12), (72, 36), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((74, 23), [$r$])
+  pl(P, (112, 38), (112, 68))
+  pl(P, (497, 38), (497, 68))
+  ar(P, (275, 53), (114, 53))
+  ar(P, (335, 53), (495, 53))
+  tx(P, 303, 53, [$r$])
+  pl(P, (555, 132), (590, 132))
+  pl(P, (555, 518), (590, 518))
+  ar(P, (573, 305), (573, 134))
+  ar(P, (573, 345), (573, 516))
+  tx(P, 573, 325, [$r$])
 })
 
-// 27-28：习题 5，电荷分享的三步。
-#let fig-27-28() = fig-canvas(82, 58, {
+// ---------------------------------------------------------------------------
+// Fig. 27-28 (p.502) 习题 5：电荷分享的三步。裁图 640×600 px。
+// ---------------------------------------------------------------------------
+#let fig-27-28() = fig-canvas(64, 60, width: 69%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  cetz.draw.rect((2, 2), (80, 56), stroke: fig-stroke)
-  for (y, tag) in ((46, [(a)]), (28, [(b)]), (10, [(c)])) { lab((5, y + 2), tag) }
-  ball((28, 46), 5); lab((26, 52), [$A$])
-  ball((60, 46), 5); lab((58, 52), [$B$])
-  ball((30, 26), 5); ball((30, 19), 5); lab((37, 26), [$A$]); lab((37, 19), [$C$])
-  ball((60, 28), 5); lab((58, 34), [$B$])
-  ball((26, 10), 5); lab((24, 16), [$A$])
-  ball((56, 12), 5); ball((56, 5), 5); lab((63, 12), [$B$]); lab((63, 5), [$C$])
-})
-
-// 27-29：习题 6，两摆球与力矢量。
-#let fig-27-29() = fig-canvas(82, 62, {
-  import "@preview/cetz:0.4.2" as cetz
-  import cetz.draw: *
-  cetz.draw.rect((2, 2), (80, 60), stroke: fig-stroke)
-  line((50, 58), (50, 38), stroke: fig-stroke)
-  line((50, 58), (25, 25), stroke: fig-stroke)
-  ball((50, 38), 3); lab((53, 38), [$B$])
-  ball((25, 25), 3); lab((20, 30), [$A$])
-  dsh((25, 25), (50, 25)); lab((36, 27), [$X$])
-  lab((39, 47), [$l$]); lab((54, 48), [$l$])
-  arw((23, 25), (10, 25)); lab((12, 28), [$F_e$])
-  arw((25, 23), (25, 12)); lab((27, 16), [$m g$])
-  dsh((25, 23), (16, 8)); dsh((10, 25), (16, 8))
-})
-
-// 27-30：习题 7，排斥力随距离变化曲线。
-#let fig-27-30() = fig-canvas(92, 54, {
-  import "@preview/cetz:0.4.2" as cetz
-  import cetz.draw: *
-  line((14, 6), (14, 50), stroke: fig-stroke, mark: (end: ">"))
-  line((14, 6), (88, 6), stroke: fig-stroke, mark: (end: ">"))
-  for x in (29, 44, 59, 74) { line((x, 6), (x, 50), stroke: fig-thin-stroke) }
-  line((14, 28), (88, 28), stroke: fig-thin-stroke)
-  for (x, t) in ((29, [1]), (44, [2]), (59, [3]), (74, [4]), (87, [5])) { lab((x - 1, 3), t) }
-  lab((3, 28), [2.0]); lab((3, 49), [4.0])
-  let pts = ((30, 7), (31, 15), (32, 42), (34, 46), (36, 43), (39, 35),
-             (44, 30), (52, 24), (62, 19), (74, 15), (86, 12))
-  for i in range(0, pts.len() - 1) {
-    line(pts.at(i), pts.at(i + 1), stroke: fig-stroke)
+  let P = mkP(600)
+  pl(P, (8, 8), (630, 8), (630, 590), (8, 590), close: true, stroke: thick)
+  tx(P, 50, 45, [(a)]); tx(P, 50, 208, [(b)]); tx(P, 50, 430, [(c)])
+  let sph(c) = {
+    ring(P, c, 25, stroke: thick, fill: white)
+    for k in range(0, 3) { pl(P, (c.at(0) + 8 + 3 * k, c.at(1) - 14 + 2 * k), (c.at(0) + 14 + 3 * k, c.at(1) + 4 + 2 * k), stroke: fig-thin-stroke) }
   }
-  lab((1, 51), [Force of repulsion in $10^(-7)$ newtons])
+  sph((143, 108)); tx(P, 143, 60, [$A$])
+  sph((497, 108)); tx(P, 497, 60, [$B$])
+  sph((143, 320)); sph((143, 268)); tx(P, 183, 248, [$A$]); tx(P, 183, 335, [$C$])
+  sph((497, 297)); tx(P, 535, 298, [$B$])
+  sph((143, 497)); tx(P, 143, 550, [$A$])
+  sph((497, 520)); sph((497, 470)); tx(P, 538, 455, [$B$]); tx(P, 538, 540, [$C$])
 })
 
-// 27-31：习题 12，继续增加串联电池。
-#let fig-27-31() = fig-canvas(82, 82, {
+// ---------------------------------------------------------------------------
+// Fig. 27-29 (p.503) 习题 6：两悬球 A、B 与力矢量。裁图 650×630 px。
+// ---------------------------------------------------------------------------
+#let fig-27-29() = fig-canvas(65, 63, width: 66%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  cetz.draw.rect((2, 2), (80, 80), stroke: fig-stroke)
-  for (y, tag, top, bot, nb) in ((68, [(a)], [$-$], [$+$], 1),
-                                  (45, [(b)], [$- -$], [$+ +$], 2),
-                                  (22, [(c)], [$+ + +$], [$- - -$], 3)) {
-    line((22, y + 4), (72, y + 4), stroke: fig-stroke)
-    line((22, y - 4), (72, y - 4), stroke: fig-stroke)
-    lab((16, y + 5), top); lab((16, y - 3), bot)
-    dot((48, y))
-    battery(24, y - 16, n: nb)
-  }
+  let P = mkP(630)
+  pl(P, (8, 8), (640, 8), (640, 620), (8, 620), close: true, stroke: thick)
+  pl(P, (355, 62), (415, 62), stroke: thick2)
+  for k in range(0, 6) { pl(P, (358 + 10 * k, 62), (366 + 10 * k, 52), stroke: fig-thin-stroke) }
+  pl(P, (385, 62), (247, 420), stroke: thick2)
+  pl(P, (388, 62), (388, 438), stroke: thick2)
+  ring(P, (247, 425), 11, fill: white)
+  ring(P, (388, 447), 11, fill: white)
+  tx(P, 247, 302, [$l$]); tx(P, 410, 242, [$l$])
+  tx(P, 250, 342, [$A$]); ar(P, (250, 360), (248, 410), stroke: fig-thin-stroke)
+  tx(P, 478, 340, [$B$]); ar(P, (470, 360), (403, 435), stroke: fig-thin-stroke)
+  dsh(P, (258, 425), (375, 445))
+  tx(P, 322, 418, [$X$])
+  ar(P, (236, 424), (192, 422), stroke: thick)
+  tx(P, 218, 398, [$F_e$])
+  ar(P, (247, 440), (247, 535), stroke: thick)
+  tx(P, 272, 510, [$m g$])
+  dsh(P, (190, 422), (190, 540)); dsh(P, (190, 540), (247, 540))
+  dsh(P, (247, 440), (180, 590))
 })
 
-// 27-32：习题 22，悬球位于两竖直板间。
-#let fig-27-32() = fig-canvas(76, 66, {
+// ---------------------------------------------------------------------------
+// Fig. 27-30 (p.503) 习题 7：小球所受排斥力随距离变化。裁图 680×390 px。
+// ---------------------------------------------------------------------------
+#let fig-27-30() = fig-canvas(68, 39, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  cetz.draw.rect((2, 2), (74, 64), stroke: fig-stroke)
-  line((38, 60), (38, 16), stroke: fig-stroke)
-  ball((38, 16), 2)
-  line((28, 8), (28, 26), stroke: fig-stroke)
-  line((48, 8), (48, 26), stroke: fig-stroke)
-  dsh((38, 60), (56, 60)); dsh((38, 16), (56, 16))
-  line((54, 17), (54, 59), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((57, 37), [2.0 meters])
-  line((29, 11), (47, 11), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((50, 11), [2.0 cm])
+  let P = mkP(390)
+  let px(x) = 130 + x * 107
+  let py(f) = 337 - f * 54.5
+  pl(P, (130, py(4.0)), (665, py(4.0)), (665, py(0)), (130, py(0)), close: true)
+  pl(P, (130, py(2.0)), (665, py(2.0)), stroke: fig-thin-stroke)
+  for x in (1, 2, 3, 4) { pl(P, (px(x), py(4.0)), (px(x), py(0)), stroke: fig-thin-stroke) }
+  for x in (0, 1, 2, 3, 4, 5) { tx(P, px(x), 353, str(x)) }
+  for (f, t) in ((4.0, [4.0]), (2.0, [2.0]), (0, [0])) { tx(P, 108, py(f), t) }
+  let pts = ((1.2, -1.0), (1.23, 0.0), (1.27, 1.6), (1.32, 2.8), (1.38, 3.45), (1.45, 3.55), (1.55, 3.45), (1.7, 3.05), (2.0, 2.3), (2.5, 1.6), (3.0, 1.07), (3.5, 0.78), (4.0, 0.62), (5.0, 0.45))
+  cetz.draw.merge-path({
+    cetz.draw.catmull(..pts.map(p => P(px(p.at(0)), py(p.at(1)))), tension: 0.5)
+  }, stroke: thick2)
+  cetz.draw.content(P(70, 190), angle: 90deg, text(size: fig-font-size)[Force of repulsion \ in $10^(-7)$ newtons])
 })
 
-// 27-33：习题 24，抽空容器内的放射源小球。
-#let fig-27-33() = fig-canvas(82, 66, {
+// ---------------------------------------------------------------------------
+// Fig. 27-31 (p.503) 习题 12：串联 1、2、3 个电池时的极板与符号。裁图 640×1310 px。
+// ---------------------------------------------------------------------------
+#let fig-27-31() = fig-canvas(64, 131, width: 31%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  cetz.draw.rect((2, 2), (80, 64), stroke: fig-stroke)
-  let cx = 42
-  // 圆柱上下椭圆（Bezier 近似）
-  cetz.draw.bezier((cx - 22, 52), (cx + 22, 52), (cx - 22, 58), (cx + 22, 58),
-    stroke: fig-stroke, fill: none)
-  cetz.draw.bezier((cx + 22, 52), (cx - 22, 52), (cx + 22, 46), (cx - 22, 46),
-    stroke: fig-stroke, fill: none)
-  line((cx - 22, 52), (cx - 22, 16), stroke: fig-stroke)
-  line((cx + 22, 52), (cx + 22, 16), stroke: fig-stroke)
-  cetz.draw.bezier((cx + 22, 16), (cx - 22, 16), (cx + 22, 22), (cx - 22, 22),
-    stroke: fig-thin-stroke, fill: none)
-  line((cx, 52), (cx, 38), stroke: fig-thin-stroke)
-  ball((cx, 34), 9, sign: none)
-  lab((10, 60), [evacuated chamber]); arw((26, 58), (34, 52))
-  lab((58, 40), [radioactive\source]); arw((56, 39), (48, 35))
-  lab((8, 21), [small sphere]); arw((24, 24), (32, 30))
+  let P = mkP(1310)
+  pl(P, (8, 8), (630, 8), (630, 1300), (8, 1300), close: true, stroke: thick)
+  tx(P, 52, 112, [(a)]); tx(P, 52, 470, [(b)]); tx(P, 52, 880, [(c)])
+  for y in (82, 225, 468, 615, 855, 1000) { pl(P, (255, y), (588, y), stroke: thick2) }
+  for y in (160, 545, 930) { dot(P, (420, y), r: 6) }
+  // (a)
+  dot(P, (285, 82), r: 7); dot(P, (285, 225), r: 7)
+  pl(P, (285, 82), (285, 38), (103, 38), (103, 292))
+  pl(P, (285, 225), (285, 258), (205, 262), (200, 292))
+  bat3d(P, 68, 310, 185, 408, dx: 25, dy: 18)
+  post(P, (103, 292)); post(P, (200, 292))
+  pl(P, (115, 294), (190, 294), stroke: thick)
+  tx(P, 318, 70, [$−$]); tx(P, 318, 245, [$+$]); tx(P, 82, 272, [$−$]); tx(P, 218, 272, [$+$])
+  // (b)
+  dot(P, (285, 468), r: 7); dot(P, (285, 615), r: 7)
+  pl(P, (285, 468), (285, 445), (130, 445), (130, 715))
+  pl(P, (285, 615), (285, 800), (270, 830), (60, 830), (38, 800), (38, 745), (75, 740), (100, 742))
+  bat3d(P, 68, 765, 185, 825, dx: 25, dy: 18)
+  bat3d(P, 100, 745, 215, 800, dx: 25, dy: 18)
+  post(P, (103, 745)); post(P, (200, 745)); post(P, (130, 718)); post(P, (232, 722))
+  pl(P, (115, 747), (190, 747), stroke: thick)
+  pl(P, (145, 720), (220, 722), stroke: thick)
+  pl(P, (200, 722), (200, 705), (232, 705), (232, 722))
+  tx(P, 328, 458, [$− −$]); tx(P, 328, 635, [$+ +$]); tx(P, 52, 725, [$+$]); tx(P, 152, 702, [$−$])
+  // (c)
+  dot(P, (285, 855), r: 7); dot(P, (285, 1000), r: 7)
+  pl(P, (285, 855), (285, 828), (212, 840), (212, 1130), (245, 1130), (252, 1110))
+  pl(P, (285, 1000), (285, 1022), (320, 1052), (320, 1170), (270, 1235), (60, 1235), (38, 1195), (38, 1158), (75, 1145), (100, 1148))
+  bat3d(P, 68, 1175, 185, 1235, dx: 25, dy: 18)
+  bat3d(P, 100, 1150, 215, 1220, dx: 25, dy: 18)
+  bat3d(P, 130, 1130, 245, 1205, dx: 25, dy: 18)
+  post(P, (103, 1148)); post(P, (200, 1148)); post(P, (160, 1120)); post(P, (225, 1122)); post(P, (255, 1100))
+  pl(P, (115, 1150), (190, 1150), stroke: thick)
+  pl(P, (140, 1124), (215, 1126), stroke: thick)
+  pl(P, (135, 1120), (135, 1095), (160, 1095), (160, 1120))
+  pl(P, (200, 1124), (200, 1095), (232, 1095), (232, 1122))
+  tx(P, 350, 840, [$+ + +$]); tx(P, 340, 1022, [$− − −$]); tx(P, 90, 1130, [$−$]); tx(P, 268, 1100, [$+$])
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 27-32 (p.505) 习题 22：悬球在两竖直带电板之间。扫描 100 dpi 页，框 (137,98)–(447,515)。
+// ---------------------------------------------------------------------------
+#let fig-27-32() = fig-canvas(31, 42, width: 46%, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+  let P = mkP(520, ox: -135)
+  pl(P, (137, 98), (447, 98), (447, 515), (137, 515), close: true, stroke: thick)
+  pl(P, (263, 112), (302, 112), stroke: thick2)
+  pl(P, (298, 112), (323, 112))
+  pl(P, (268, 114), (265, 452), stroke: thick)
+  dot(P, (265, 455), r: 4)
+  pl(P, (248, 410), (248, 505), stroke: thick)
+  pl(P, (284, 410), (284, 505), stroke: thick)
+  // 2.0 meters 尺寸线（中间留出文字）
+  pl(P, (298, 110), (323, 110))
+  ar(P, (315, 270), (315, 112))
+  ar(P, (315, 295), (315, 455))
+  tx(P, 316, 282, [2.0 meters])
+  pl(P, (298, 455), (323, 455))
+  // 2.0 cm
+  pl(P, (265, 462), (265, 480))
+  pl(P, (276, 462), (276, 480))
+  ar(P, (240, 477), (263, 477))
+  ar(P, (300, 477), (278, 477))
+  tx(P, 318, 477, [— 2.0 cm])
+})
+
+// ---------------------------------------------------------------------------
+// Fig. 27-33 (p.505) 习题 24：抽空容器里的放射性小球。扫描 100 dpi 页，框 (137,590)–(449,880)。
+// ---------------------------------------------------------------------------
+#let fig-27-33() = fig-canvas(31, 29, width: 67%, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+  let P = mkP(880, ox: -137)
+  // 画布 y 从 590 起：用 P 但整体上移
+  let Q(x, y) = P(x, y - 0)
+  pl(Q, (137, 590), (449, 590), (449, 880), (137, 880), close: true, stroke: thick)
+  // 圆筒
+  ell(Q, (292, 672), 75, 20)
+  pl(Q, (217, 672), (217, 825))
+  pl(Q, (367, 672), (367, 825))
+  arcpl(Q, (292, 825), 75, 20, 180, 360)
+  arcpl(Q, (292, 825), 75, 20, 0, 180, stroke: fig-thin-stroke)
+  pl(Q, (233, 700), (233, 815), stroke: fig-thin-stroke)
+  pl(Q, (342, 690), (342, 815), stroke: fig-thin-stroke)
+  // 悬线与小球
+  pl(Q, (292, 662), (292, 752))
+  pl(Q, (288, 662), (296, 662))
+  ring(Q, (292, 782), 32, fill: shade)
+  // 标注
+  tx(Q, 225, 622, text(weight: "bold")[evacuated chamber])
+  ar(Q, (262, 635), (275, 662))
+  tx(Q, 410, 706, text(weight: "bold", align(left)[radioactive \ source]))
+  pl(Q, (372, 716), (360, 722), (322, 765))
+  tx(Q, 192, 830, text(weight: "bold", align(left)[small \ sphere]))
+  pl(Q, (222, 818), (240, 812), (262, 798))
 })
