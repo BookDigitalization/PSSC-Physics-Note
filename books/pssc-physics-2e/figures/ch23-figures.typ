@@ -144,26 +144,28 @@
 // Fig. 23-5 (p.407) 力—位移曲线下的矩形分割：A、B、C 三列深灰并标 F_A F_B F_C，
 // 其余浅灰；底部 x₁、x₂ 与 Δx_A Δx_B Δx_C 尺寸线。
 // ---------------------------------------------------------------------------
-#let fig-23-5() = fig-canvas(110, 72, {
+#let fig-23-5() = fig-canvas(110, 77, width: 84%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  // 曲线关键点取自扫描 200 dpi 像素：X = 24 + (px-180)/5.3，Y = 8 + (335-py)/5.3
-  let crv = ((145, 145), (180, 138), (215, 135), (250, 142), (290, 158), (330, 172), (375, 184), (420, 191), (470, 192), (520, 182), (550, 164)).map(q => (24 + (q.at(0) - 180) / 5.3, 8 + (335 - q.at(1)) / 5.3))
-  let x1 = 24
-  let x2 = 88
+  // M6 重测：曲线、x1、x2 位置按扫描（p.407）相对坐标轴的比例读取；
+  // 轴原点 (8,12)，X = 8 + (px-50)*0.1233，Y = 12 + (518-py)*0.1233（px、py 为叠合图 840px 宽裁剪坐标）
+  let crv = ((22.2, 47.3), (32.7, 49.0), (42.5, 47.5), (56.1, 43.2), (68.4, 39.7), (78.3, 38.4), (88.1, 40.1), (97.0, 43.2))
+  let x1 = 29
+  let x2 = 91.6
   let n = 7
   let w = (x2 - x1) / n
+  let b = 12
 
   // 七列矩形：前三列深灰（A、B、C），第 5、7 列深灰、第 4、6 列浅灰（照扫描）
   for k in range(0, n) {
     let xl = x1 + k * w
     let xr = xl + w
     let ytop = fy(crv, xl + w / 2)
-    rect((xl, 8), (xr, ytop), fill: if k < 3 or k == 4 or k == 6 { shade-dk } else { shade }, stroke: none)
-    line((xl, 8), (xl, fy(crv, xl)), stroke: fig-thin-stroke)
+    rect((xl, b), (xr, ytop), fill: if k < 3 or k == 4 or k == 6 { shade-dk } else { shade }, stroke: none)
+    line((xl, b), (xl, fy(crv, xl)), stroke: fig-thin-stroke)
   }
-  line((x2, 8), (x2, fy(crv, x2)), stroke: fig-thin-stroke)
+  line((x2, b), (x2, fy(crv, x2)), stroke: fig-thin-stroke)
 
   // 曲线（粗）
   line(..crv, stroke: 1.3pt + fig-ink)
@@ -172,30 +174,30 @@
   for (k, s) in ((0, [A]), (1, [B]), (2, [C])) {
     let c = x1 + (k + 0.5) * w
     let ytop = fy(crv, c)
-    rect((c - 4.2, 24), (c + 4.2, 31), fill: white, stroke: none)
-    line((c, 23.5), (c, 9.5), stroke: fig-thin-stroke, mark: (end: ">"))
-    line((c, 31.5), (c, ytop - 1.5), stroke: fig-thin-stroke, mark: (end: ">"))
-    lab((c, 27.5), [$F_#s$])
+    rect((c - 4.2, 21), (c + 4.2, 27.5), fill: white, stroke: none)
+    line((c, 20.5), (c, b + 1.5), stroke: fig-thin-stroke, mark: (end: ">"))
+    line((c, 28), (c, ytop - 1.5), stroke: fig-thin-stroke, mark: (end: ">"))
+    lab((c, 24.2), [$F_#s$])
   }
 
   // 坐标轴
-  line((8, 8), (8, 62), stroke: fig-stroke)
-  line((8, 8), (106, 8), stroke: fig-stroke)
-  lab((4, 40), [Force])
-  lab((82, 2.5), [Position $x$])
+  line((8, b), (8, 75), stroke: fig-stroke)
+  line((8, b), (106, b), stroke: fig-stroke)
+  lab((4, 44), [Force])
+  lab((80, 1.6), [Position $x$])
 
   // 底部标注：x₁、x₂ 与前三列的 Δx 尺寸线
-  lab((21.5, 5.2), [$x_1$])
-  lab((91, 5.2), [$x_2$])
+  lab((26, 9.6), [$x_1$])
+  lab((93.5, 9.2), [$x_2$])
   for k in range(0, 4) {
     let xt = x1 + k * w
-    line((xt, 6.8), (xt, 4.6), stroke: fig-thin-stroke)
+    line((xt, 8.9), (xt, 6.6), stroke: fig-thin-stroke)
   }
   for (k, s) in ((0, [A]), (1, [B]), (2, [C])) {
     let xl = x1 + k * w
     let xr = xl + w
-    line((xl, 5.7), (xr, 5.7), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-    lab((xl + w / 2, 1.5), [$Delta x_#s$])
+    line((xl, 7.8), (xr, 7.8), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+    lab((xl + w / 2, 3.6), [$Delta x_#s$])
   }
 })
 
@@ -623,13 +625,14 @@
 // ---------------------------------------------------------------------------
 // Fig. 23-18 (p.419, For Problem 15) 过原点直线：F = (4/3) s。
 // ---------------------------------------------------------------------------
-#let fig-23-18() = fig-canvas(620, 460, width: 70%, {
+#let fig-23-18() = fig-canvas(635, 427, width: 70%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   // 坐标取自扫描 200 dpi 裁图像素（y = 460 - 像素行，x 减 45）
-  let P(x, py) = (x - 45, 460 - py)
+  // M6：外框按扫描尺寸（左 88、右 537、上 61、下 98 px，相对 y 轴/x 轴）
+  let P(x, py) = (x - 45, 448 - py)
 
-  rect(P(50, 5), P(660, 455), stroke: fig-stroke, fill: none)
+  rect(P(50, 21), P(675, 448), stroke: fig-stroke, fill: none)
 
   line(P(138, 78), P(138, 350), stroke: fig-thin-stroke)
   line(P(138, 350), P(648, 350), stroke: fig-thin-stroke)
@@ -645,7 +648,7 @@
     lab(P(xx, 380), [#k])
   }
 
-  line(P(138, 350), P(645, 90), stroke: 1.6pt + fig-ink)
+  line(P(138, 350), P(648, 84), stroke: 1.6pt + fig-ink)
 })
 
 // ---------------------------------------------------------------------------

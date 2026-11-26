@@ -551,80 +551,76 @@
 // ---------------------------------------------------------------------------
 // Fig. 24-17 (p.439) 三幅力-压缩回线 (a)(b)(c)（习题 7）。
 // ---------------------------------------------------------------------------
-#let fig-24-17() = fig-canvas(200, 100, {
+#let fig-24-17() = fig-canvas(1390, 775, width: 85%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  rect((4, 4), (196, 97), stroke: fig-thin-stroke)
-  // newtons → 画布单位（600 → 16），米 → 画布单位（0.2 → 40）
-  let ys(f) = f * 16 / 600
-  // 沿曲线取点与切向箭头（sign: +1 顺切线 / -1 逆切线）
+  // M6 重测后重绘：坐标一律取自扫描 p.439 的 200 dpi 整页像素（框 248..1638 × 1188..1963，y 向下），
+  // 横轴 0.1 m = 135.5 px，纵轴 200 N = 72.5 px（与扫描一致，旧稿纵轴压缩一半）。
+  let T(x, y) = (x - 248, 1963 - y)
+  let TT(pts) = pts.map(q => T(q.at(0), q.at(1)))
+  let tk = fig-thin-stroke
+  rect(T(248, 1188), T(1638, 1963), stroke: fig-thin-stroke)
+
+  // 沿曲线在第 i 点画切向小箭头（sign +1 顺 pts 方向 / -1 逆方向）
   let curve-arrow(pts, i, sign) = {
     let p = pts.at(i)
     let t = (pts.at(i + 1).at(0) - pts.at(i - 1).at(0), pts.at(i + 1).at(1) - pts.at(i - 1).at(1))
     let n = calc.sqrt(t.at(0) * t.at(0) + t.at(1) * t.at(1))
-    let u = (sign * 7 * t.at(0) / n, sign * 7 * t.at(1) / n)
-    line(p, (p.at(0) + u.at(0), p.at(1) + u.at(1)), mark: (end: ">"), stroke: fig-stroke)
+    let u = (sign * 14 * t.at(0) / n, sign * 14 * t.at(1) / n)
+    line((p.at(0) - u.at(0) / 2, p.at(1) - u.at(1) / 2), (p.at(0) + u.at(0) / 2, p.at(1) + u.at(1) / 2), mark: (end: ">"), stroke: fig-stroke)
   }
-  let panel(x0, y0, sub) = {
-    line((x0, y0), (x0, y0 + 20), mark: (end: ">"), stroke: fig-thin-stroke)
-    line((x0, y0), (x0 + 66, y0), stroke: fig-thin-stroke)
-    for k in range(1, 4) {
-      line((x0 - 3, y0 + k * 16 / 3), (x0, y0 + k * 16 / 3), stroke: fig-thin-stroke)
+
+  // 坐标轴：原点 (ox, oy)，纵轴到 600，横轴到 0.3，刻度、数字、单位
+  let panel(ox, oy, sub, subx, suby, mx, my, ylab-dx: 32) = {
+    // y 轴：600 N 在 oy-218，每 200 N = 72.5 px
+    line(T(ox, oy), T(ox, oy - 218), stroke: tk)
+    for (k, dy) in ((600, 218), (400, 145), (200, 72.5)) {
+      line(T(ox, oy - dy), T(ox + 22, oy - dy), stroke: tk)
+      lab(T(ox - ylab-dx, oy - dy), [#k])
     }
-    for k in range(1, 4) {
-      line((x0 + k * 20, y0), (x0 + k * 20, y0 + 3), stroke: fig-thin-stroke)
+    lab(T(ox - 18, oy - 4), [0])
+    // x 轴：0.1 m = 135.5 px
+    line(T(ox, oy), T(ox + 406, oy), stroke: tk)
+    line(T(ox + 135, oy), T(ox + 135, oy - 22), stroke: tk)
+    line(T(ox + 271, oy), T(ox + 271, oy - 22), stroke: tk)
+    line(T(ox + 401, oy), T(ox + 401, oy - 23), stroke: tk)
+    for (t, dx) in (([0], 0), ([0.1], 135), ([0.2], 271), ([0.3], 401)) {
+      lab(T(ox + dx, oy + 25), t)
     }
-    lab((x0 - 4, y0), [0])
-    lab((x0 - 7, y0 + 16 / 3), [200])
-    lab((x0 - 7, y0 + 32 / 3), [400])
-    lab((x0 - 7, y0 + 16), [600])
-    lab((x0, y0 - 4), [0])
-    lab((x0 + 20, y0 - 4), [0.1])
-    lab((x0 + 40, y0 - 4), [0.2])
-    lab((x0 + 60, y0 - 4), [0.3])
-    lab((x0 + 28, y0 - 9), [meters])
-    lab((x0 - 13, y0 + 8), trotate(90deg)[newtons])
-    lab((x0 + 28, y0 + 21), sub)
+    lab(T(ox + mx, oy + my), [meters])
+    lab(T(subx, suby), sub)
+    // newtons 与向上箭头
+    lab(T(ox - 101, oy - 132), trotate(90deg)[newtons])
+    line(T(ox - 101, oy - 190), T(ox - 101, oy - 232), mark: (end: ">"), stroke: fig-stroke)
   }
-  // (a) 滞回回线：下支加载（箭头向尖端），上支卸载（箭头向原点），阴影在下支与轴之间
-  panel(24, 74, [(a)])
-  let lower-a = ()
-  let upper-a = ()
-  for i in range(0, 21) {
-    let v = i / 20
-    lower-a = lower-a + ((24 + 40 * v, 74 + ys(390 * calc.pow(v, 1.12))),)
-    upper-a = upper-a + ((24 + 40 * v, 74 + ys(390 * v * (1.598 + 1.005 * v - 1.603 * v * v))),)
-  }
-  line(..lower-a, (64, 74), (24, 74), close: true, fill: shade, stroke: none)
-  line(..lower-a, stroke: fig-stroke)
-  line(..upper-a, stroke: fig-stroke)
-  curve-arrow(lower-a, 12, -1)
-  curve-arrow(upper-a, 12, 1)
-  // (b) 单支上升曲线 + 曲线下阴影（两箭头均指向原点，按扫描）
-  panel(124, 74, [(b)])
-  let curvb = ()
-  for i in range(0, 21) {
-    let v = i / 20
-    curvb = curvb + ((124 + 40 * v, 74 + ys(420 * (2 * v - v * v))),)
-  }
-  line(..curvb, (164, 74), close: true, fill: shade, stroke: none)
-  line(..curvb, stroke: fig-stroke)
-  curve-arrow(curvb, 7, -1)
-  curve-arrow(curvb, 11, -1)
-  // (c) 滞回回线（同 a，位于下方中央）
-  panel(76, 24, [(c)])
-  let lower-c = ()
-  let upper-c = ()
-  for i in range(0, 21) {
-    let v = i / 20
-    lower-c = lower-c + ((76 + 40 * v, 24 + ys(520 * v * v)),)
-    upper-c = upper-c + ((76 + 40 * v, 24 + ys(520 * v * (0.655 + 3.195 * v - 2.85 * v * v))),)
-  }
-  line(..lower-c, close: true, fill: shade, stroke: none)
-  line(..lower-c, stroke: fig-stroke)
-  line(..upper-c, stroke: fig-stroke)
-  curve-arrow(lower-c, 14, 1)
-  curve-arrow(upper-c, 12, -1)
+
+  // (a) 回线：上支加载，下支卸载；阴影在下支与横轴之间，右缘在 0.2 m
+  let up-a = ((460, 1479), (500, 1430), (550, 1391), (575, 1374), (600, 1361), (630, 1349), (660, 1336), (695, 1325), (715, 1328), (727.5, 1337.5), (731, 1349))
+  let lo-a = ((731, 1350), (727.5, 1375), (710, 1395), (690, 1411), (660, 1426), (630, 1437.5), (600, 1446), (570, 1454), (540, 1463), (500, 1472), (460, 1479))
+  line(..TT(lo-a), T(731, 1479), close: true, fill: shade, stroke: none)
+  panel(460, 1479, [(a)], 612, 1252, 192, 63)
+  line(..TT(up-a), stroke: 1.6pt + fig-ink)
+  line(..TT(lo-a), stroke: 1.6pt + fig-ink)
+  curve-arrow(TT(up-a), 3, 1)
+  curve-arrow(TT(lo-a), 4, 1)
+
+  // (b) 单支曲线；阴影：曲线下至 300 N 水平线，右缘在 0.2 m
+  let cv-b = ((1120, 1479), (1140, 1455), (1170, 1427.5), (1200, 1409), (1230, 1391), (1260, 1375), (1280, 1367.5), (1310, 1355), (1350, 1344), (1390, 1334), (1415, 1327.5))
+  line(..TT(cv-b.slice(0, 6)), T(1395, 1374), T(1395, 1479), close: true, fill: shade, stroke: none)
+  panel(1120, 1479, [(b)], 1290, 1252, 202, 63)
+  line(..TT(cv-b), stroke: 1.6pt + fig-ink)
+  curve-arrow(TT(cv-b), 6, 1)
+  curve-arrow(TT(cv-b), 3, -1)
+
+  // (c) 回线：下支加载，上支卸载；阴影在下支与横轴之间，右缘在 0.2 m
+  let up-c = ((825, 1851), (850, 1805), (875, 1765), (900, 1732.5), (925, 1707.5), (950, 1687.5), (972, 1675), (1000, 1657.5), (1025, 1642.5), (1050, 1632.5), (1075, 1630), (1090, 1640), (1096, 1660), (1096.5, 1672.5))
+  let lo-c = ((1096.5, 1672.5), (1095, 1680), (1085, 1697.5), (1072.5, 1720), (1050, 1737.5), (1025, 1751), (1000, 1762.5), (975, 1775), (950, 1785), (900, 1805), (850, 1830), (825, 1851))
+  line(..TT(lo-c), T(1096, 1851), close: true, fill: shade, stroke: none)
+  panel(825, 1851, [(c)], 960, 1595, 207, 59, ylab-dx: 30)
+  line(..TT(up-c), stroke: 1.6pt + fig-ink)
+  line(..TT(lo-c), stroke: 1.6pt + fig-ink)
+  curve-arrow(TT(up-c), 5, -1)
+  curve-arrow(TT(lo-c), 5, -1)
 })
 
 // ---------------------------------------------------------------------------
@@ -635,142 +631,179 @@
 // ---------------------------------------------------------------------------
 // Fig. 24-19 (p.440) 弹簧枪剖面（习题 13）。
 // ---------------------------------------------------------------------------
-#let fig-24-19() = fig-canvas(110, 44, {
+#let fig-24-19() = fig-canvas(1392, 509, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  rect((2, 2), (108, 42), stroke: fig-thin-stroke)
-  // 枪管上下沿
-  line((40, 26), (100, 26), stroke: fig-stroke)
-  line((40, 16), (100, 16), stroke: fig-stroke)
-  // 枪托（左侧两条弧线）与扳机护圈
-  line((14, 22), (20, 24), (26, 24.5), (32, 23.5), (36, 24.5), (40, 26), stroke: fig-stroke)
-  line((16, 6), (24, 9), (32, 13), (40, 16), stroke: fig-stroke)
-  line((46, 16), (46, 12), (52, 10), (58, 12), (58, 16), stroke: fig-stroke)
-  // 弹簧（重叠圆圈）
-  for i in range(0, 6) {
-    circle((36 + i * 2.4, 21), radius: 4.5, stroke: fig-thin-stroke)
+  // M6 重测后重绘：坐标取自扫描 p.440 的 200 dpi 整页像素（框 238..1630 × 128..637，y 向下）。
+  let T(x, y) = (x - 238, 637 - y)
+  let TT(pts) = pts.map(q => T(q.at(0), q.at(1)))
+  rect(T(238, 128), T(1630, 637), stroke: fig-thin-stroke)
+
+  // 枪管上沿（与枪托上缘连成一线）与下沿
+  catmull(..TT(((352, 372), (500, 325), (530, 342), (560, 347), (600, 335), (650, 305), (690, 282), (715, 277))), stroke: fig-stroke, tension: 0.5)
+  line(T(715, 277), T(1515, 280), stroke: fig-stroke)
+  line(T(1160, 385), T(1515, 384), stroke: fig-stroke)
+  // 弹簧室左壁与室底、m 块下方包边
+  line(T(752, 278), T(752, 378), stroke: fig-stroke)
+  line(T(752, 380), T(1000, 388), T(1045, 393), T(1058, 380), T(1058, 372), stroke: fig-stroke)
+  line(T(1058, 402), T(1130, 402), T(1150, 390), T(1160, 385), stroke: fig-stroke)
+  // 枪托下缘、扳机护圈、扳机
+  catmull(..TT(((355, 585), (460, 520), (560, 450), (585, 448), (615, 472), (640, 483), (660, 462), (700, 413), (725, 400), (750, 398))), stroke: fig-stroke, tension: 0.5)
+  catmull(..TT(((745, 400), (752, 432), (775, 455), (800, 467), (862, 462), (878, 440), (890, 420), (900, 405), (930, 400), (1000, 400))), stroke: fig-stroke, tension: 0.5)
+  catmull(..TT(((822, 408), (820, 430), (832, 448), (838, 455))), stroke: fig-stroke, tension: 0.5)
+
+  // 弹簧（重叠椭圆圈）
+  for i in range(0, 11) {
+    circle(T(772 + i * 24, 331), radius: (21, 43), stroke: fig-thin-stroke)
   }
-  // m 小方块、M 圆、虚线末位置方块
-  rect((50, 17.5), (55, 24.5), fill: shade, stroke: fig-stroke)
-  lab((52.5, 21), [$m$])
-  circle((60, 21), radius: 4.5, stroke: fig-stroke)
-  lab((60, 21), [$M$])
-  rect((68, 17.5), (74, 24.5), stroke: (paint: fig-ink, dash: "dashed", thickness: fig-stroke))
+  // m 方块、M 圆、虚线末位置方块
+  rect(T(1005, 287), T(1068, 363), fill: white, stroke: fig-stroke)
+  lab(T(1036, 325), [$m$])
+  circle(T(1113, 325), radius: 42, fill: white, stroke: fig-stroke)
+  lab(T(1113, 325), [$M$])
+  rect(T(1232, 287), T(1295, 363), stroke: (paint: fig-ink, dash: "dashed", thickness: fig-stroke))
+
   // d 标距（枪管下方）
-  line((60, 16), (60, 10), stroke: fig-thin-stroke)
-  line((71, 16), (71, 10), stroke: fig-thin-stroke)
-  line((60, 11), (63.5, 11), mark: (start: ">"), stroke: fig-thin-stroke)
-  line((67.5, 11), (71, 11), mark: (end: ">"), stroke: fig-thin-stroke)
-  lab((65.5, 11), [$d$])
+  line(T(1065, 400), T(1065, 467), stroke: fig-thin-stroke)
+  line(T(1293, 385), T(1293, 467), stroke: fig-thin-stroke)
+  line(T(1065, 445), T(1150, 445), mark: (start: ">"), stroke: fig-thin-stroke)
+  line(T(1195, 445), T(1293, 445), mark: (end: ">"), stroke: fig-thin-stroke)
+  lab(T(1173, 445), [$d$])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 24-20 (p.440) 位移-时间网格：1 kg 与 3 kg 两条曲线（习题 16）。
 // ---------------------------------------------------------------------------
-#let fig-24-20() = fig-canvas(100, 62, {
+#let fig-24-20() = fig-canvas(1395, 1319, width: 68%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  rect((2, 2), (98, 60), stroke: fig-thin-stroke)
-  let x0 = 16
-  let y0 = 8
-  // 细网格：x 每 0.02 s（6 单位），y 每 0.01 m（1.6 单位）
-  for k in range(0, 13) { line((x0 + k * 6, y0), (x0 + k * 6, 56), stroke: fig-thin-stroke) }
-  for k in range(0, 31) { line((x0, y0 + k * 1.6), (88, y0 + k * 1.6), stroke: fig-thin-stroke) }
-  // 刻度标注
-  lab((13, 8), [0])
-  lab((12, 24), [0.10])
-  lab((12, 40), [0.20])
-  lab((12, 56), [0.30])
-  for k in range(0, 7) {
-    lab((x0 + k * 12, 5), if k == 0 { [0] } else if k == 1 { [0.04] } else if k == 2 { [0.08] } else if k == 3 { [0.12] } else if k == 4 { [0.16] } else if k == 5 { [0.20] } else { [0.24] })
+  // M6 重测后重绘：坐标取自扫描 p.440 的 200 dpi 整页像素（外框 235..1630 × 734..2053，y 向下）。
+  // 方格：竖线每 0.01 s 一条（x = 412.5 + 48.125 n，粗线在 0.04 的倍数），
+  // 横线每 0.01 m 一条（y = 1933 − 38.6 n，粗线在 0.05 m 的倍数；0.25 为细线，照扫描）。
+  let T(x, y) = (x - 235, 2053 - y)
+  let TT(pts) = pts.map(q => T(q.at(0), q.at(1)))
+  let gx0 = 412.5
+  let gx1 = 1567.5
+  let gy0 = 1933
+  let gy1 = 774.5
+  let cw = (gx1 - gx0) / 24
+  let ch = (gy0 - gy1) / 30
+  let wbox(p, w, h, body) = {
+    rect((p.at(0) - w, p.at(1) - h), (p.at(0) + w, p.at(1) + h), fill: white, stroke: none)
+    lab(p, body)
   }
-  lab((52, 1), [Time (seconds)])
-  lab((5, 32), trotate(90deg)[Displacement (meters)])
-  // 两条曲线：1 kg 自 (0, 0.10) 上凹升至 0.30；3 kg 自 0 起上凸升至 0.165
-  let p1 = ()
-  let p3 = ()
-  for i in range(0, 31) {
-    let u = i / 30
-    p1 = p1 + ((x0 + 72 * u, y0 + 160 * (0.10 + 0.20 * calc.pow(u, 1.6))),)
-    p3 = p3 + ((x0 + 72 * u, y0 + 26.4 * (1 - calc.pow(1 - u, 1.34))),)
+
+  rect(T(235, 734), T(1630, 2053), stroke: fig-thin-stroke)
+  for n in range(0, 25) {
+    let x = gx0 + n * cw
+    line(T(x, gy0), T(x, gy1), stroke: if calc.rem(n, 4) == 0 { fig-stroke } else { fig-thin-stroke })
   }
-  line(..p1, stroke: fig-stroke)
-  line(..p3, stroke: fig-stroke)
+  for n in range(0, 31) {
+    let y = gy0 - n * ch
+    line(T(gx0, y), T(gx1, y), stroke: if n == 0 or n == 30 or (calc.rem(n, 5) == 0 and n != 25) { fig-stroke } else { fig-thin-stroke })
+  }
+
+  // 刻度数字
+  lab(T(377, 774), [0.30])
+  lab(T(377, 1159), [0.20])
+  lab(T(377, 1546), [0.10])
+  lab(T(394, 1926), [0])
+  lab(T(413, 1951), [0])
+  lab(T(606, 1951), [0.04])
+  lab(T(799, 1951), [0.08])
+  lab(T(991, 1951), [0.12])
+  lab(T(1182, 1951), [0.16])
+  lab(T(1375, 1951), [0.20])
+  lab(T(1555, 1951), [0.24])
+  lab(T(979, 2000), [*Time* (seconds)])
+  lab(T(310, 1402), trotate(-90deg)[*Displacement* (meters)])
+
+  // 两条曲线：1 kg 自 (0, 0.10) 上凹升至 0.30；3 kg 自 0 起近直线升至约 0.165
+  let k1 = ((413, 1546), (503, 1541), (599, 1517.5), (695, 1489), (799, 1439), (920, 1357), (991, 1295), (1091, 1204), (1182, 1104), (1273, 1004), (1375, 877), (1462, 774))
+  let k3 = ((413, 1931), (514, 1856), (606, 1785), (799, 1661), (991, 1552), (1182, 1466), (1246, 1434), (1375, 1375), (1568, 1295))
+  catmull(..TT(k1), stroke: 1.6pt + fig-ink, tension: 0.5)
+  catmull(..TT(k3), stroke: 1.6pt + fig-ink, tension: 0.5)
+
   // 两处 d 竖向双箭头
-  line((21, y0), (21, 24), mark: (start: ">", end: ">"), stroke: fig-thin-stroke)
-  lab((17.5, 16), [$d$])
-  line((64, 28.8), (64, 40.7), mark: (start: ">", end: ">"), stroke: fig-thin-stroke)
-  lab((67, 35), [$d$])
-  // 曲线标签与指示箭头
-  cetz.draw.content((79, 43), text(size: fig-font-size)[1 kg mass])
-  line((73, 41.5), (67, 42), mark: (end: ">"), stroke: fig-thin-stroke)
-  cetz.draw.content((77, 26.5), text(size: fig-font-size)[3 kg mass])
-  line((71, 26.5), (66.5, 28.3), mark: (end: ">"), stroke: fig-thin-stroke)
+  line(T(428, 1925), T(428, 1552), mark: (start: ">", end: ">"), stroke: fig-thin-stroke)
+  wbox(T(423, 1699), 14, 14, [$d$])
+  line(T(1218, 1434), T(1218, 1081), mark: (start: ">", end: ">"), stroke: fig-thin-stroke)
+  wbox(T(1216, 1260), 14, 14, [$d$])
+
+  // 曲线标签与指示线
+  wbox(T(1367, 1022), 66, 17, [1 kg mass])
+  line(T(1302, 1012), T(1273, 1004), mark: (end: ">"), stroke: fig-thin-stroke)
+  wbox(T(1361, 1477), 66, 17, [3 kg mass])
+  line(T(1297, 1468), T(1249, 1434), mark: (end: ">"), stroke: fig-thin-stroke)
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 24-21 (p.441) 摩擦轨道：平台—谷底—45° 上坡（习题 18）。
 // ---------------------------------------------------------------------------
-#let fig-24-21() = fig-canvas(110, 56, {
+#let fig-24-21() = fig-canvas(1316, 489, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  rect((2, 2), (108, 54), stroke: fig-thin-stroke)
-  // 平台 — 曲线下坡 — 谷底 — 45° 直线上升（按扫描 p.441）
-  line((10, 34), (34, 34), stroke: fig-stroke)
-  line((34, 34), (37, 31), (40, 27), (43, 23.5), (46, 20), (49, 16), (52, 12), (58, 12), (61, 14.5), (64, 18), stroke: fig-stroke)
-  line((64, 18), (88, 50), stroke: fig-stroke)
-  // 45° 角记号：斜边与水平参考线
-  line((76, 34), (90, 34), stroke: fig-thin-stroke)
-  let arc = ()
-  for i in range(0, 9) {
-    let a = i * 53deg / 8
-    arc = arc + ((76 + 7 * calc.cos(a), 34 + 7 * calc.sin(a)),)
-  }
-  line(..arc, stroke: fig-thin-stroke)
-  lab((84, 38), [$45 degree$])
-  // 1 m 标距：平台面到谷底
-  line((54, 34), (54, 12), mark: (start: ">", end: ">"), stroke: fig-thin-stroke)
-  lab((57.5, 23), [1 m])
-  // 0.5 m 标距：平台面到 P 点高度
-  line((41, 25), (47, 25), stroke: fig-thin-stroke)
-  line((46, 34), (46, 25), mark: (start: ">", end: ">"), stroke: fig-thin-stroke)
-  lab((41, 29.5), [0.5 m])
-  // P 点小球（左侧下坡段）
-  circle((43.5, 25), radius: 3, stroke: fig-stroke)
-  lab((39, 25), [$P$])
+  // M6 重测后重绘：坐标取自扫描 p.441 的显示网格坐标（×1.07 即 200 dpi 页像素），框 246..1476 × 171..628。
+  let D(xd, yd) = (xd * 1.07 - 263, 672 - yd * 1.07)
+  let DD(pts) = pts.map(q => D(q.at(0), q.at(1)))
+  rect(D(246, 171), D(1476, 628), stroke: fig-thin-stroke)
+
+  // 平台、下坡、谷底、45° 斜坡
+  let track = ((298, 338), (440, 338), (490, 338), (520, 342), (545, 355), (565, 378), (590, 420), (615, 455), (640, 487), (680, 530), (720, 565), (760, 590), (800, 607), (840, 616), (880, 615), (920, 603), (950, 585), (985, 555), (1030, 515), (1080, 468), (1140, 412), (1190, 365), (1245, 312), (1280, 278), (1352, 181))
+  catmull(..DD(track), stroke: 1.6pt + fig-ink, tension: 0.5)
+
+  // 参考水平线与高度标距
+  line(D(515, 337), D(870, 337), stroke: fig-thin-stroke)
+  line(D(640, 477), D(760, 477), stroke: fig-thin-stroke)
+  line(D(715, 385), D(715, 338), mark: (end: ">"), stroke: fig-thin-stroke)
+  line(D(715, 430), D(715, 477), mark: (end: ">"), stroke: fig-thin-stroke)
+  lab(D(718, 408), [0.5 m])
+  line(D(839, 465), D(839, 338), mark: (end: ">"), stroke: fig-thin-stroke)
+  line(D(839, 495), D(839, 613), mark: (end: ">"), stroke: fig-thin-stroke)
+  lab(D(845, 480), [1 m])
+
+  // P 点小球
+  circle(D(644, 466), radius: 10, stroke: fig-stroke)
+  lab(D(604, 468), [$P$])
+
+  // 45° 角记号：水平参考线与斜坡之间的弧箭头
+  line(D(1190, 338), D(1360, 338), stroke: fig-thin-stroke)
+  line(D(1282, 250), D(1299, 270), D(1308, 282), mark: (start: ">"), stroke: fig-thin-stroke)
+  lab(D(1313, 292), [$45 degree$])
+  line(D(1316, 306), D(1316, 338), mark: (end: ">"), stroke: fig-thin-stroke)
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 24-22 (p.442) 小球自高度 h 落到弹簧上压缩 x（习题 21）。
 // ---------------------------------------------------------------------------
-#let fig-24-22() = fig-canvas(630, 500, width: 80%, {
+#let fig-24-22() = fig-canvas(628, 549, width: 70%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  // 扫描裁图像素坐标（p.442，200 dpi，y 向下）换算到画布
-  let tf(x, y) = (x, 500 - y)
-  rect(tf(3, 3), tf(628, 497), stroke: fig-thin-stroke)
+  // M6 重测后重绘：坐标取自扫描 p.442 的显示网格坐标（×1.07 即 200 dpi 页像素），框 913..1500 × 172..685。
+  let D(xd, yd) = (xd * 1.07 - 977, 733 - yd * 1.07)
+  rect(D(913, 172), D(1500, 685), stroke: fig-thin-stroke)
   // 小球
-  circle(tf(312, 110), radius: 45, stroke: fig-stroke)
-  lab(tf(312, 110), [$m$])
-  // 斜置平台
-  line(tf(243, 367), tf(405, 367), tf(405, 440), tf(190, 468), tf(243, 367), stroke: fig-stroke)
-  // 紧密螺旋弹簧（椭圆截面，约 6.5 圈）
+  circle(D(1207, 271), radius: 45, stroke: fig-stroke)
+  lab(D(1206, 271), [$m$])
+  // 台面（平行四边形）
+  line(D(1141, 511), D(1296, 511), D(1287, 607), D(1093, 604), close: true, stroke: fig-stroke)
+  // 紧密螺旋弹簧（椭圆截面，约 6.5 圈，自 y=435 至 y=570）
   let pts = ()
   for i in range(0, 131) {
     let t = i / 130 * 6.5 * 2 * calc.pi
-    pts.push(tf(315 + 40 * calc.cos(t), 288 + 20 * t / (2 * calc.pi) + 11 * calc.sin(t)))
+    pts.push(D(1208 + 35 * calc.cos(t), 436 + 134 * (t / (6.5 * 2 * calc.pi)) + 12 * calc.sin(t)))
   }
   line(..pts, stroke: fig-stroke)
   // 右侧 h 与 x 标距
-  line(tf(335, 155), tf(420, 155), stroke: fig-thin-stroke)
-  line(tf(360, 270), tf(420, 270), stroke: fig-thin-stroke)
-  line(tf(360, 330), tf(420, 330), stroke: fig-thin-stroke)
-  line(tf(392, 197), tf(392, 155), mark: (end: ">"), stroke: fig-thin-stroke)
-  line(tf(392, 233), tf(392, 270), mark: (end: ">"), stroke: fig-thin-stroke)
-  line(tf(392, 285), tf(392, 270), stroke: fig-thin-stroke)
-  line(tf(392, 315), tf(392, 330), mark: (end: ">"), stroke: fig-thin-stroke)
-  lab(tf(392, 215), [$h$])
-  lab(tf(392, 300), [$x$])
+  line(D(1228, 313), D(1302, 313), stroke: fig-thin-stroke)
+  line(D(1255, 423), D(1302, 423), stroke: fig-thin-stroke)
+  line(D(1255, 476), D(1305, 476), stroke: fig-thin-stroke)
+  line(D(1282, 355), D(1282, 316), mark: (end: ">"), stroke: fig-thin-stroke)
+  line(D(1282, 385), D(1282, 421), mark: (end: ">"), stroke: fig-thin-stroke)
+  lab(D(1281, 370), [$h$])
+  line(D(1282, 438), D(1282, 425), stroke: fig-thin-stroke)
+  line(D(1282, 462), D(1282, 474), mark: (end: ">"), stroke: fig-thin-stroke)
+  lab(D(1281, 450), [$x$])
 })
 
 // ---------------------------------------------------------------------------

@@ -77,17 +77,19 @@
 #let fig-6-2() = fig-canvas(100, 80, width: 90%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  line((8, 18), (95, 18), stroke: fig-stroke, mark: (end: ">"))
+  // M2/V2：x 轴右端按扫描止于 d2 箭头略外
+  line((2, 18), (71, 18), stroke: fig-stroke, mark: (end: ">"))
   line((30, 6), (30, 76), stroke: fig-stroke, mark: (end: ">"))
   content((28, 77), text(size: fig-font-size)[$y$])
-  content((95, 20), text(size: fig-font-size)[$x$])
+  content((74, 20), text(size: fig-font-size)[$x$])
   content((30, 14.5), text(size: fig-font-size)[$0$])
-  line((30, 18), (46, 55), stroke: fig-thin-stroke)
-  line((30, 18), (70, 68), stroke: fig-thin-stroke)
-  line((46, 55), (70, 68), stroke: fig-stroke, mark: (end: ">"))
-  content((37, 40), text(size: fig-font-size)[$arrow(bold(d))_1$])
+  // M2 实测修正：d1/d2 端点按扫描角度（68°、50°，Δd 23.5°）取
+  line((30, 18), (44, 53.6), stroke: fig-thin-stroke)
+  line((30, 18), (69, 64.4), stroke: fig-thin-stroke)
+  line((44, 53.6), (69, 64.4), stroke: fig-stroke, mark: (end: ">"))
+  content((35, 44), text(size: fig-font-size)[$arrow(bold(d))_1$])
   content((57, 41), text(size: fig-font-size)[$arrow(bold(d))_2$])
-  content((57, 71), text(size: fig-font-size)[$Delta arrow(bold(d))$])
+  content((55, 67), text(size: fig-font-size)[$Delta arrow(bold(d))$])
 })
 
 // ---------------------------------------------------------------- 6-3 p.84
@@ -141,26 +143,27 @@
 #let fig-6-4() = fig-canvas(100, 80, width: 88%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  line((8, 6), (95, 6), stroke: fig-stroke, mark: (end: ">"))
+  line((2, 6), (71, 6), stroke: fig-stroke, mark: (end: ">"))
   line((34, 4), (34, 78), stroke: fig-stroke, mark: (end: ">"))
   content((32, 78), text(size: fig-font-size)[$y$])
-  content((96, 7), text(size: fig-font-size)[$x$])
+  content((74, 7), text(size: fig-font-size)[$x$])
   content((34, 3), text(size: fig-font-size)[$0$])
   let O = (34, 6)
-  let A = (45, 35)
-  let B = (43, 71)
-  let C = (66, 60)
+  // M2 实测修正：按扫描 A/B/C 相对原点的位置（等比例）
+  let A = (46.6, 36)
+  let B = (43.4, 67.6)
+  let C = (68.3, 57.1)
   line(O, A, stroke: fig-thin-stroke, mark: (end: ">"))
   line(O, C, stroke: fig-thin-stroke, mark: (end: ">"))
   line(A, B, stroke: fig-stroke, mark: (end: ">"))
   line(B, C, stroke: fig-stroke, mark: (end: ">"))
   line(A, C, stroke: fig-stroke, mark: (end: ">"))
-  content((41, 31), text(size: fig-font-size)[$A$])
-  content((38, 73), text(size: fig-font-size)[$B$])
-  content((69, 61), text(size: fig-font-size)[$C$])
-  content((37, 52), text(size: fig-font-size)[$arrow(bold(p))$])
-  content((56, 70), text(size: fig-font-size)[$arrow(bold(q))$])
-  content((56, 47), text(size: fig-font-size)[$arrow(bold(t))$])
+  content((42, 32), text(size: fig-font-size)[$A$])
+  content((39, 70), text(size: fig-font-size)[$B$])
+  content((71.5, 58), text(size: fig-font-size)[$C$])
+  content((38, 52), text(size: fig-font-size)[$arrow(bold(p))$])
+  content((58, 66), text(size: fig-font-size)[$arrow(bold(q))$])
+  content((58, 47), text(size: fig-font-size)[$arrow(bold(t))$])
   content((36, 23), text(size: fig-font-size)[$arrow(bold(d))_1$])
   content((52, 23), text(size: fig-font-size)[$arrow(bold(d))_2$])
 })
@@ -171,16 +174,19 @@
 #let fig-6-5() = fig-canvas(100, 80, width: 90%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  line((8, 18), (95, 18), stroke: fig-stroke, mark: (end: ">"))
+  line((5, 18), (70, 18), stroke: fig-stroke, mark: (end: ">"))
   line((35, 5), (35, 78), stroke: fig-stroke, mark: (end: ">"))
   content((33, 78), text(size: fig-font-size)[$y$])
-  content((96, 19), text(size: fig-font-size)[$x$])
+  content((73, 19), text(size: fig-font-size)[$x$])
   content((35, 15), text(size: fig-font-size)[$0$])
   let O = (35, 18)
-  let P1 = (46, 49)
-  let P2 = (65, 69)
+  // M2 实测修正：P1/P2 相对 O 的角度按扫描（68°、56°）；路径点同样变换（x×1.065、y×0.93，相对 O）
+  let P1 = (46.7, 46.8)
+  let P2 = (67.1, 65.6)
+  // V2 复核：封闭路径为波浪曲线；以 d2 水平投影 (32.1) 为单位自扫描取点
+  let T(u, v) = (35 + u * 32.1, 18 + v * 32.1)
   // 任意弯曲路径：从 P1 向左上绕一圈后回到 P2
-  line(P1, (42, 53), (39, 58), (38, 63), (40, 68), (45, 71), (52, 72), (59, 72), (64, 70), P2, stroke: fig-thin-stroke)
+  catmull(P1, T(0.289, 1.02), T(0.332, 1.25), T(0.343, 1.49), T(0.42, 1.56), T(0.71, 1.63), T(0.93, 1.61), T(1.0, 1.56), P2, stroke: fig-thin-stroke, tension: 0.5)
   line(O, P1, stroke: fig-thin-stroke, mark: (end: ">"))
   line(O, P2, stroke: fig-thin-stroke, mark: (end: ">"))
   line(P1, P2, stroke: fig-stroke, mark: (end: ">"))
@@ -518,13 +524,14 @@
   line(P(446.5, 511), P(443.5, 501.5), P(453, 498.5), stroke: fig-thin-stroke)
   // (c)
   labq(118, 785, [(c)])
-  line(Q(253, 690), Q(437, 925), stroke: fig-stroke)
-  labq(243, 682, $M$)
-  labq(415, 935, $N$)
+  // M2 实测修正：扫描中 MN 与 A 垂直（92°），原 MN 倾角 52° 使二者夹角 86°；改为垂直
+  line(Q(262, 670), Q(431, 924), stroke: fig-stroke)
+  labq(252, 662, $M$)
+  labq(418, 936, $N$)
   line(Q(352, 805), Q(505, 700), stroke: fig-stroke, mark: (end: ">"))
   labq(400, 742, $arrow(bold(A))$)
   // 直角标记：沿 MN 向 N 方向与沿 A 方向各 14
-  line(Q(352 + 8.6, 805 + 11), Q(352 + 8.6 + 11.6, 805 + 11 - 7.9), Q(352 + 11.6, 805 - 7.9), stroke: fig-thin-stroke)
+  line(Q(352 + 7.75, 805 + 11.66), Q(352 + 7.75 + 11.5, 805 + 11.66 - 7.9), Q(352 + 11.5, 805 - 7.9), stroke: fig-thin-stroke)
 })
 
 // ---------------------------------------------------------------- 6-16 p.91
@@ -735,28 +742,28 @@
   // 第 1 行：加速度
   panel(172, 280, 15, 78, (0, 5, 10), [$a_h$ (m/sec²)], 160)
   line(P(172, 280), P(628, 280), stroke: thick)
-  lab(455, 230, $a_h = 0 "m/sec"^2$)
+  lab(455, 230, $a_h = 0 med "m/sec"^2$)
   panel(906, 280, 15, 78, (0, 5, 10), [$a_v$ (m/sec²)], 160)
   line(P(906, 133), P(1360, 133), stroke: thick)
-  lab(1175, 112, $a_v = +9.8 "m/sec"^2$)
+  lab(1175, 112, $a_v = +9.8 med "m/sec"^2$)
   // 第 2 行：速度
   panel(172, 714, 22.7, 432, (0, 5, 10), [$v_h$ (m/sec)], 565)
   line(P(172, 669), P(628, 669), stroke: thick)
-  lab(493, 638, $v_h = +2.00 "m/sec"$)
+  lab(493, 638, $v_h = +2.00 med "m/sec"$)
   panel(906, 714, 22.7, 432, (0, 5, 10), [$v_v$ (m/sec)], 565)
   line(P(906, 714), P(1228, 434), stroke: thick)
-  rlab(1058, 535, -41.5deg, $v_v = (+9.8 "m/sec"^2)t$)
+  rlab(1058, 535, -41.5deg, $v_v = (+9.8 med "m/sec"^2)t$)
   // 第 3 行：位置
   panel(172, 1282, 75.6, 865, (0, 1, 2, 3, 4, 5), [$x$ (m)], 1095)
   line(P(172, 1282), P(628, 1013), stroke: thick)
-  rlab(395, 1118, -30deg, $x = (+2.00 "m/sec")t$)
+  rlab(395, 1118, -30deg, $x = (+2.00 med "m/sec")t$)
   panel(906, 1282, 75.6, 865, (0, 1, 2, 3, 4, 5), [$y$ (m)], 1095)
   let parab = range(0, 41).map(k => {
-    let t = 1.09 * k / 40
+    let t = 1.066 * k / 40  // M2：扫描曲线末端 t≈1.07 s（原 1.09）
     P(906 + 256 * t, 1282 - 75.6 * 4.9 * t * t)
   })
   line(..parab, stroke: thick)
-  rlab(1055, 1075, -62deg, $y = +1/2 (9.8 "m/sec"^2)t^2$)
+  rlab(1055, 1075, -62deg, $y = +1/2 (9.8 med "m/sec"^2)t^2$)
 })
 
 // ---------------------------------------------------------------- 6-24 p.96

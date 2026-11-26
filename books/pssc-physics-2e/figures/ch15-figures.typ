@@ -55,6 +55,13 @@
   }
 }
 
+// 圆顶脉冲（问题图用，按扫描量得的丰满外形）：与 pv 同参数，另加指数 p（<1 更丰满）。
+#let dome(x, x0, xp, x1, amp, p: 0.8) = {
+  if x <= x0 or x >= x1 { 0 }
+  else if x <= xp { amp * calc.pow(0.5 - 0.5 * calc.cos(calc.pi * (x - x0) / (xp - x0)), p) }
+  else { amp * calc.pow(0.5 + 0.5 * calc.cos(calc.pi * (x - xp) / (x1 - xp)), p) }
+}
+
 // 采样画脉冲曲线（实线或虚线）。
 #let curve(x0, x1, base, f, n: 48, stroke: fig-stroke) = {
   import "@preview/cetz:0.4.2" as cetz
@@ -76,75 +83,69 @@
   let base = 11
   line((5, base), (95, base), stroke: fig-stroke)
   // 稍后的同一脉冲（虚线，向右平移）
-  curve(24, 90, base, x => pv(x, 26, 56, 88, 17), n: 60, stroke: dashy)
+  curve(19, 84, base, x => pv(x, 19, 51, 84, 19), n: 60, stroke: dashy)
   // 当前脉冲（实线）
-  curve(18, 84, base, x => pv(x, 20, 50, 82, 17), n: 60, stroke: fig-stroke)
+  curve(17.6, 79.5, base, x => pv(x, 17.6, 48, 79.5, 19.3), n: 60, stroke: fig-stroke)
   // 传播方向（空心大箭头，向右）
-  openarrow((9, 34), (20, 34))
+  openarrow((16.4, 37), (29.2, 37))
   // 左侧小箭头向下、右侧小箭头向上（线圈局部运动）
   for x in (28, 33, 38) {
-    let y = base + pv(x, 20, 50, 82, 17)
+    let y = base + pv(x, 17.6, 48, 79.5, 19.3)
     line((x, y + 0.6), (x, y - 3.4), stroke: fig-thin-stroke, mark: (end: ">"))
   }
   for x in (62, 67, 72) {
-    let y = base + pv(x, 20, 50, 82, 17)
+    let y = base + pv(x, 17.6, 48, 79.5, 19.3)
     line((x, y - 0.6), (x, y + 3.4), stroke: fig-thin-stroke, mark: (end: ">"))
   }
-  lab((10, 27), [pulse])
-  line((19, 25), (29, 20), stroke: fig-thin-stroke, mark: (end: ">"))
-  lab((62, 38), [the same pulse an \ instant later])
-  line((78, 33), (80, 23), stroke: fig-thin-stroke, mark: (end: ">"))
+  lab((16, 30), [pulse])
+  line((22, 29), (29.0, base + pv(29.0, 17.6, 48, 79.5, 19.3) + 0.4), stroke: fig-thin-stroke, mark: (end: ">"))
+  lab((77, 34), [the same pulse an \ instant later])
+  line((84.5, 27), (78.5, 17), stroke: fig-thin-stroke, mark: (end: ">"))
 })
 
 // ===========================================================================
 // Fig. 15-6 (p.258) 两脉冲叠加六幅（相向→相交→分离）。每个脉冲不对称。
 // ===========================================================================
-#let fig-15-6() = fig-canvas(100, 126, {
+#let fig-15-6() = fig-canvas(100, 190, width: 62%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  // 画一幅：xa/xb 为两脉冲峰位；ha/hb 为高度；mode 决定箭头。
-  let panel = (yb, xa, xb, mode) => {
-    let yb0 = yb + 8.5
-    let ha = 7.8
-    let hb = 5.0
-    let fa = x => pv(x, xa - 17, xa, xa + 9, ha, mirror: false)
-    let fb = x => pv(x, xb - 9, xb, xb + 17, hb, mirror: true)
-    line((6, yb0), (94, yb0), stroke: dashy)
+  // 按扫描 p.258 实测：A（右行，缓升陡降，高 11.6）、B（左行，高 7.0）。
+  // xa、xb 为两脉冲峰位；yb0 为基线。
+  let panel = (yb0, xa, xb) => {
+    let fa = x => pv(x, xa - 22.2, xa, xa + 14.9, 11.6, mirror: false)
+    let fb = x => pv(x, xb - 15.7, xb, xb + 16.2, 7.0, mirror: true)
+    line((0, yb0), (100, yb0), stroke: dashy)
     // 两个分量（虚线）
-    curve(6, 94, yb0, fa, n: 60, stroke: dashy)
-    curve(6, 94, yb0, fb, n: 60, stroke: dashy)
+    curve(0, 100, yb0, fa, n: 100, stroke: dashy)
+    curve(0, 100, yb0, fb, n: 100, stroke: dashy)
     // 合成曲线（实线，逐点取和）
     let pts = ()
-    for i in range(0, 61) {
-      let x = 6 + 88 * i / 60
+    for i in range(0, 121) {
+      let x = 100 * i / 120
       pts = pts + ((x, yb0 + fa(x) + fb(x)),)
     }
     line(..pts, stroke: fig-stroke)
     // 重叠区竖阴影线
-    let lo = calc.max(xa - 17, xb - 9)
-    let hi = calc.min(xa + 9, xb + 17)
+    let lo = calc.max(xa - 22.2, xb - 15.7)
+    let hi = calc.min(xa + 14.9, xb + 16.2)
     if hi > lo {
       for x in range(int(lo) + 1, int(hi), step: 3) {
         let h = fa(x) + fb(x)
         if h > 0.5 { line((x, yb0 + 0.3), (x, yb0 + h - 0.3), stroke: fig-thin-stroke) }
       }
     }
-    if mode == 1 {
-      openarrow((14, yb + 18), (23, yb + 18), sz: 1.8)
-      openarrow((68, yb + 18), (59, yb + 18), sz: 1.8)
-    }
-    if mode == 2 {
-      openarrow((31, yb + 18), (23, yb + 18), sz: 1.8)
-      openarrow((50, yb + 18), (59, yb + 18), sz: 1.8)
-    }
   }
-  panel(106, 30, 54, 1)
-  panel(85, 37, 44, 0)
-  panel(64, 45, 45, 0)
-  panel(43, 51, 36, 0)
-  panel(22, 57, 31, 0)
-  panel(1, 63, 25, 2)
+  panel(171.7, 30.8, 70.1)
+  panel(133.7, 40.5, 61.9)
+  panel(94.9, 50.3, 53.7)
+  panel(63.8, 60.0, 45.5)
+  panel(32.5, 69.8, 37.3)
+  panel(1.7, 79.5, 29.1)
+  openarrow((9.4, 186.7), (21.4, 186.7), sz: 2.0)
+  openarrow((87.7, 184.3), (75.8, 184.3), sz: 2.0)
+  openarrow((35.6, 19.2), (23.1, 19.2), sz: 2.0)
+  openarrow((62.1, 17.8), (74.4, 17.8), sz: 2.0)
 })
 
 // ===========================================================================
@@ -237,21 +238,21 @@
 // ===========================================================================
 // Fig. 15-14 (p.265, For Problem 6) 一段先上后下的脉冲向右传播。
 // ===========================================================================
-#let fig-15-14() = fig-canvas(100, 28, {
+#let fig-15-14() = fig-canvas(100, 30, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   // 按扫描 p.265 网格坐标换算：x 方向 0.286 单位/px
   let px(x) = 5 + (x - 135) * 0.286
-  let base = 12
+  let base = 13.2
   line((5, base), (95, base), stroke: fig-stroke)
-  // 连续的先上凸、再下凹的正弦形曲线
+  // 连续的先上凸、再下凹的正弦形曲线（扫描复测，以两端基线中值计：峰高 11.7、谷深 11.9，过零 x≈51）
   let f(x) = {
-    if x >= 12 and x <= 48 { 10.6 * calc.sin(calc.pi * (x - 12) / 36) }
-    else if x > 48 and x <= 90 { -9.2 * calc.sin(calc.pi * (x - 48) / 42) }
+    if x >= 12.5 and x <= 51 { 11.7 * calc.sin(calc.pi * (x - 12.5) / 38.5) }
+    else if x > 51 and x <= 88.5 { -11.9 * calc.sin(calc.pi * (x - 51) / 37.5) }
     else { 0 }
   }
   curve(5, 95, base, f, n: 90, stroke: fig-stroke)
-  openarrow((px(145), base + 13.4), (px(195), base + 13.4), sz: 2.4)
+  openarrow((px(145), base + 14), (px(195), base + 14), sz: 2.4)
 })
 
 // ===========================================================================
@@ -261,27 +262,27 @@
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   // 按扫描 p.265 网格坐标换算：0.286 单位/px；上、下基线相距 ≈27
-  let bt = 31.2
+  let bt = 32.5
   let bb = 4
   line((5, bt), (95, bt), stroke: fig-stroke)
-  curve(16, 60, bt, x => pv(x, 19.3, 38.6, 58, 20), n: 60, stroke: fig-stroke)
-  openarrow((9.3, bt + 18), (23.6, bt + 18), sz: 2.4)
+  curve(14, 63, bt, x => dome(x, 14.5, 38.3, 61.1, 20), n: 80, stroke: fig-stroke)
+  openarrow((8.3, bt + 17.8), (23.5, bt + 17.8), sz: 2.4)
   line((5, bb), (95, bb), stroke: fig-stroke)
-  curve(36, 80, bb, x => pv(x, 39, 58, 77.9, 20), n: 60, stroke: fig-stroke)
-  openarrow((89.4, bb + 17.2), (75, bb + 17.2), sz: 2.4)
+  curve(36, 82, bb, x => dome(x, 36.4, 58.3, 80.1, 20.9), n: 80, stroke: fig-stroke)
+  openarrow((89.2, bb + 18.8), (74, bb + 18.8), sz: 2.4)
 })
 
 // ===========================================================================
 // Fig. 15-16 (p.265, For Problem 12) 向右传播的不对称脉冲。
 // ===========================================================================
-#let fig-15-16() = fig-canvas(100, 26, {
+#let fig-15-16() = fig-canvas(100, 17, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let base = 6
+  let base = 5
   line((5, base), (95, base), stroke: fig-stroke)
-  // 缓升、陡降（扫描 p.265：基线 5–95，峰在 x≈67，高≈15）
-  curve(28, 78, base, x => pv(x, 30, 66, 75, 15), n: 60, stroke: fig-stroke)
-  openarrow((77, base + 8), (92, base + 8), sz: 2.4)
+  // 缓升、陡降（扫描 p.265 实测：基线 5–95，趾 x≈29.4，峰台 x≈62–66，陡降止于 74.4，高≈9.4）
+  curve(28, 76, base, x => if x <= 64 { dome(x, 29.4, 64, 64.001, 9.4, p: 0.6) } else { dome(x, 63.99, 64, 74.4, 9.4, p: 1.0) }, n: 90)
+  openarrow((75.8, base + 7.7), (92.1, base + 7.7), sz: 2.4)
 })
 
 // ===========================================================================

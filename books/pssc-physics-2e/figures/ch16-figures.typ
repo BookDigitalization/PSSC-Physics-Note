@@ -42,23 +42,23 @@
 // ---------------------------------------------------------------------------
 // Fig. 16-1 (p.268) 水面波剖面：crests / troughs 标注与箭头。
 // ---------------------------------------------------------------------------
-#let fig-16-1() = fig-canvas(100, 51, {
+#let fig-16-1() = fig-canvas(100, 56, width: 92%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
   // 按扫描 p.268 的 100 dpi 网格坐标换算（0.3175 单位/px）
   let px(x) = (x - 503) * 0.3175
-  let py(y) = (1070 - y) * 0.3175
-  let yw(x) = 1013 - 16 * calc.cos(2 * calc.pi * (x - 655) / 145)
+  let py(y) = (1086 - y) * 0.3175
+  let yw(x) = 1010.5 - 13 * calc.cos(2 * calc.pi * (x - 652) / 140.5)
   let pts = ()
   for i in range(0, 61) {
     let x = 503 + 315 * i / 60
     pts = pts + ((px(x), py(yw(x))),)
   }
   // 灰色水体 + 波面粗线 + 边框
-  line(..pts, (px(818), py(1070)), (px(503), py(1070)), close: true, fill: rgb("#E8E8E8"), stroke: none)
+  line(..pts, (px(818), py(1086)), (px(503), py(1086)), close: true, fill: rgb("#E8E8E8"), stroke: none)
   line(..pts, stroke: 1.6pt + fig-ink)
-  rect((px(503), py(1070)), (px(818), py(910)), stroke: fig-stroke, fill: none)
+  rect((px(503), py(1086)), (px(818), py(910)), stroke: fig-stroke, fill: none)
 
   // crests / troughs 的曲线箭头
   bezier((px(700), py(966)), (px(656), py(992)), (px(690), py(972)), (px(670), py(980)), stroke: fig-thin-stroke, mark: (end: ">"))
@@ -109,18 +109,18 @@
 // ---------------------------------------------------------------------------
 // Fig. 16-4 (p.269) 扩展中的圆形脉冲：内圈小圆、外圈大圆、沿半径向外的箭头。
 // ---------------------------------------------------------------------------
-#let fig-16-4() = fig-canvas(100, 62, {
+#let fig-16-4() = fig-canvas(100, 67, width: 88%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  let c = (50, 32)
+  // 按扫描 p.269 实测：内圈半径 r1=18，外圈（虚线）半径 29.6（比 1.64），箭头由内圈指向外圈
+  let c = (50, 35)
   circle(c, radius: 18, stroke: fig-stroke, fill: none)
-  circle(c, radius: 27, stroke: fig-thin-stroke, fill: none)
+  circle(c, radius: 29.6, stroke: dashy, fill: none)
 
-  // 八个方向的径向箭头（由内圈指向外圈）
   for a in (0, 45, 90, 135, 180, 225, 270, 315) {
-    let r1 = 19
-    let r2 = 26
+    let r1 = 18.8
+    let r2 = 29.6
     let x1 = c.at(0) + r1 * calc.cos(a * 1deg)
     let y1 = c.at(1) + r1 * calc.sin(a * 1deg)
     let x2 = c.at(0) + r2 * calc.cos(a * 1deg)
@@ -128,8 +128,10 @@
     line((x1, y1), (x2, y2), stroke: fig-stroke, mark: (end: ">"))
   }
 
-  lab((30, 28), [circular pulse])
-  lab((30, 5), [the same pulse later])
+  lab((50.9, 27.2), [circular pulse])
+  line((61.2, 28.6), (66.3, 29.2), stroke: fig-thin-stroke, mark: (end: ">"))
+  lab((66, 2), [the same pulse later])
+  line((62.5, 5.1), (64.4, 9.0), stroke: fig-thin-stroke, mark: (end: ">"))
 })
 
 // ---------------------------------------------------------------------------
@@ -142,119 +144,113 @@
   // 按扫描 p.270 的 100 dpi 网格坐标换算（0.31 单位/px）
   let px(x) = (x - 130) * 0.31
   let py(y) = (345 - y) * 0.31
-  let r = 120 * 0.31
-  let c = (px(247), py(225))
+  let r = 115.5 * 0.31
+  let c = (px(251), py(222.5))
 
   // 大圆
   circle(c, radius: r, stroke: fig-thin-stroke)
-  // 水平半径（由圆心附近向右，至圆的最右侧），箭头在圆上
-  line((px(225), py(225)), (px(367), py(225)), stroke: fig-stroke, mark: (end: ">"))
+  // 水平半径：自圆心向右延伸，越过圆周与切线，箭头在 x≈442（扫描实测）
+  line((px(251), py(222.5)), (px(442), py(222.5)), stroke: fig-stroke, mark: (end: ">"))
   // 竖直切线
   line((px(367), py(105)), (px(367), py(295)), stroke: fig-thin-stroke)
   // 小段：圆最右侧的一小段粗线
-  let sg = arcpts(c.at(0), c.at(1), r, 4, 14)
+  let sg = arcpts(c.at(0), c.at(1), r, -5, 8)
   line(..sg, stroke: 2.4pt + fig-ink)
 
   lab((px(398), py(116)), [tangent])
   line((px(380), py(124)), (px(369), py(142)), stroke: fig-thin-stroke, mark: (end: ">"))
   lab((px(328), py(204)), [segment])
   line((px(344), py(212)), (px(366), py(220)), stroke: fig-thin-stroke, mark: (end: ">"))
-  lab((px(410), py(262)), [direction of \ propagation \ of segment])
-  line((px(404), py(247)), (px(404), py(232)), stroke: fig-thin-stroke, mark: (end: ">"))
+  lab((px(410), py(270)), [direction of \ propagation \ of segment])
+  line((px(404), py(253)), (px(404), py(228)), stroke: fig-thin-stroke, mark: (end: ">"))
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 16-7 (p.270) 直脉冲入射斜挡板：入射/反射脉冲、角 i′/r′/a/i 与公式。
 // ---------------------------------------------------------------------------
-#let fig-16-7() = fig-canvas(100, 72, {
+#let fig-16-7() = fig-canvas(100, 74, width: 87%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  // 挡板：过 (8,20)~(92,52) 的斜线
-  let b0 = (8, 20)
-  let b1 = (92, 52)
-  line(b0, b1, stroke: 3pt + fig-ink)
+  // 按扫描 p.270 实测（图框宽 100 单位）：挡板倾角 25.7°，入射点 P 在挡板下缘
+  let b0 = (2.9, 25.4)
+  let b1 = (86.8, 65.8)
+  line(b0, b1, stroke: (paint: fig-ink, thickness: 9pt, cap: "butt"))
 
-  // 入射点
-  let P = (52, 36.8)
-  let bang = calc.atan2(52 - 20, 92 - 8) // 挡板倾角 ≈20.9°
-  let bd = bang / 1deg                   // 转为度数，供 arcpts 使用
+  let P = (39.3, 40.6)
+  let bd = calc.atan2(b1.at(0) - b0.at(0), b1.at(1) - b0.at(1)) / 1deg   // ≈25.7°
 
-  // 入射脉冲 crest：水平线（原图为白亮带，白纸上用墨线），传播箭头竖直向上
-  line(P, (92, 36.8), stroke: 1.8pt + fig-ink)
-  line((76, 40), (76, 52), stroke: fig-stroke, mark: (end: ">"))
-  // 反射脉冲 crest：自 P 向左下（远离挡板），传播箭头指向右下
-  line(P, (26, 8), stroke: 1.8pt + fig-ink)
-  line((32, 16), (44, 11), stroke: fig-stroke, mark: (end: ">"))
+  // 入射脉冲 crest：水平线；传播箭头竖直向上
+  line(P, (83.4, 40.6), stroke: 1.8pt + fig-ink)
+  line((68.6, 41.2), (68.6, 50), stroke: fig-stroke, mark: (end: ">"))
+  // 反射脉冲 crest：自 P 向左下（远离挡板），倾角 ≈ 2·bd 之补——扫描实测终点 (18.6, 13.1)
+  line(P, (18.6, 13.1), stroke: 1.8pt + fig-ink)
+  line((27.8, 24.2), (34.2, 19.5), stroke: fig-stroke, mark: (end: ">"))
 
-  // 两条示意传播方向细线（竖直线＝入射传播方向，斜线＝反射传播方向）
-  line(P, (52, 8), stroke: fig-thin-stroke)
-  line(P, (68, 8), stroke: fig-thin-stroke)
+  // 竖直线＝入射传播方向；斜线＝挡板法线（扫描实测终点 (51.5, 14.4)）
+  line((39.3, 38.5), (39.3, 4.7), stroke: fig-thin-stroke)
+  line((39.3, 38.5), (51.5, 14.4), stroke: fig-thin-stroke)
 
-  // 角 i'：挡板与水平入射 crest 之间（右）；角 r'：挡板与反射 crest 之间（左）
-  line(..arcpts(P.at(0), P.at(1), 13, 0, bd), stroke: fig-thin-stroke)
-  line(..arcpts(P.at(0), P.at(1), 13, bd + 180, 226), stroke: fig-thin-stroke)
-  // 角 a：挡板与反射传播方向之间；角 i：入射与反射传播方向之间
-  line(..arcpts(P.at(0), P.at(1), 10, -62, bd), stroke: fig-thin-stroke)
-  line(..arcpts(P.at(0), P.at(1), 9, -90, -62), stroke: fig-thin-stroke)
+  // 角 i'：挡板与入射 crest 之间；角 r'：挡板与反射 crest 之间
+  line(..arcpts(P.at(0), P.at(1), 17, 0, bd), stroke: fig-thin-stroke)
+  line(..arcpts(P.at(0), P.at(1), 14.5, bd + 180, 233.6), stroke: fig-thin-stroke)
+  // 角 a：自入射 crest 水平线（0°）量到法线；角 i：竖直线与法线之间（扫描实测，半径 17 / 16.5）
+  line(..arcpts(P.at(0), P.at(1), 17, -63.1, 0), stroke: fig-thin-stroke)
+  line(..arcpts(P.at(0), P.at(1), 16.5, -90, -63.1), stroke: fig-thin-stroke)
 
-  lab((12, 30), [barrier])
-  lab((78, 55), [incident pulse])
-  lab((8, 5), [reflected pulse])
-  lab((66, 41), [$i prime$])
-  lab((30, 25), [$r prime$])
-  lab((62, 25), [$a$])
-  lab((49, 18), [$i$])
+  lab((13.9, 49.7), [barrier])
+  line((13, 46), (16.4, 33), stroke: fig-thin-stroke, mark: (end: ">"))
+  lab((82.5, 49.5), [incident pulse])
+  lab((18.5, 6.6), [reflected pulse])
+  line((27, 11.9), (26.6, 21.2), stroke: fig-thin-stroke, mark: (end: ">"))
+  lab((60.7, 45.6), [$i prime$])
+  lab((24.6, 29.2), [$r prime$])
+  lab((53.4, 30.3), [$a$])
+  lab((43.6, 20.3), [$i$])
 
-  // 右下公式（原书：a + i = 90°、a + i' = 90°、∴ i = i'）
-  lab((62, 13), [$a + i = 90 degree$])
-  lab((62, 8), [$a + i prime = 90 degree$])
-  lab((62, 3), [$therefore i = i prime$])
+  // 右下公式（原书：a + i = 90°、a + i' = 90°、∴ i = i'），中心 x≈82.5
+  lab((82.5, 20.7), [$a + i = 90 degree$])
+  lab((82.5, 15.1), [$a + i prime = 90 degree$])
+  lab((82.5, 10.0), [$therefore i = i prime$])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 16-8 (p.271) 直波被直挡板反射：挡板、入射脉冲、反射脉冲(later)、法线、角 i、r。
 // ---------------------------------------------------------------------------
-#let fig-16-8() = fig-canvas(100, 68, width: 85%, {
+#let fig-16-8() = fig-canvas(100, 72, width: 85%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  // 按扫描 p.271 的 200 dpi 裁图坐标换算（y 向下 -> 向上，0.15 单位/px）
-  let px(x) = (x - 35) * 0.15
-  let py(y) = (400 - y) * 0.15
-  let C = (px(295), py(28))
-
-  // 斜挡板：自左下向右上约 22°，粗黑带
-  let ax = 45
-  let ay = 128
-  let bx = 485
-  let by = -48
-  let ang = calc.atan2(bx - ax, ay - by)
-  let hx = -calc.sin(ang) * 9
-  let hy = calc.cos(ang) * 9
-  line((px(ax + hx), py(ay + hy)), (px(bx + hx), py(by + hy)), (px(bx - hx), py(by - hy)), (px(ax - hx), py(ay - hy)), close: true, fill: fig-ink, stroke: none)
+  // 按扫描 p.271 实测（0.155 单位／显示像素）：挡板倾角 25.4°，i = r ≈ 29.6°
+  let C = (39.5, 50.4)
+  let b0 = (4.2, 35.7)
+  let b1 = (74.4, 69.4)
+  let ang = calc.atan2(b1.at(0) - b0.at(0), b1.at(1) - b0.at(1))
+  let hx = -calc.sin(ang) * 2.2
+  let hy = calc.cos(ang) * 2.2
+  line((b0.at(0) + hx, b0.at(1) + hy), (b1.at(0) + hx, b1.at(1) + hy), (b1.at(0) - hx, b1.at(1) - hy), (b0.at(0) - hx, b0.at(1) - hy), close: true, fill: fig-ink, stroke: none)
 
   // 法线（实线细线）、入射（虚线）、反射（虚线）
-  line(C, (px(425), py(300)), stroke: fig-thin-stroke)
-  line((px(268), py(370)), C, stroke: dashy)
-  line((px(274), py(285)), (px(277), py(240)), stroke: fig-stroke, mark: (end: ">"))
-  line(C, (px(480), py(160)), stroke: dashy, mark: (end: ">"))
+  line(C, (58.4, 11.6), stroke: fig-thin-stroke)
+  line((36.4, 1.2), C, stroke: dashy)
+  line((36.6, 13), (37.2, 19.4), stroke: fig-stroke, mark: (end: ">"))
+  line(C, (67.1, 31.5), stroke: dashy, mark: (end: ">"))
 
   // 波峰短线（原图为白色短条）
-  line((px(205), py(272)), (px(335), py(285)), stroke: fig-thin-stroke)
-  line((px(412), py(177)), (px(482), py(112)), stroke: fig-thin-stroke)
+  line((30.2, 14.0), (45.7, 13.2), stroke: fig-thin-stroke)
+  line((59.2, 29.5), (67.4, 41.9), stroke: fig-thin-stroke)
 
   // 角 i（入射—法线）、角 r（法线—反射）
-  line(..arcpts(C.at(0), C.at(1), 16.5, -94.5, -64.5), stroke: fig-thin-stroke)
-  line(..arcpts(C.at(0), C.at(1), 16.5, -64.5, -35.5), stroke: fig-thin-stroke)
-  lab((px(318), py(158)), [$i$])
-  lab((px(382), py(128)), [$r$])
+  line(..arcpts(C.at(0), C.at(1), 15.8, -93.6, -64, n: 20), stroke: fig-thin-stroke)
+  line(..arcpts(C.at(0), C.at(1), 15.8, -64, -34.4, n: 20), stroke: fig-thin-stroke)
+  lab((43.4, 32.2), [$i$])
+  lab((52.1, 36.3), [$r$])
 
-  lab((px(180), py(305)), [incident pulse])
-  lab((px(465), py(322)), [normal to the barrier])
-  lab((px(510), py(213)), [reflected pulse \ (later)])
-  lab((px(555), py(-8)), [barrier])
-  line((px(490), py(-30)), (px(515), py(-14)), stroke: fig-thin-stroke, mark: (start: ">"))
+  lab((23.3, 9.9), [incident pulse])
+  lab((64.3, 8.4), [normal to the barrier])
+  lab((73.6, 24.0), [reflected pulse \ (later)])
+  lab((71.6, 56.4), [barrier])
+  line((66.3, 57.3), (60.1, 59.5), stroke: fig-thin-stroke, mark: (end: ">"))
 })
 
 // ---------------------------------------------------------------------------
@@ -357,47 +353,50 @@
 // ---------------------------------------------------------------------------
 // Fig. 16-21 (p.278, For Problem 3) 两脉冲 (1)(2) 入射直挡板：对称角度标注。
 // ---------------------------------------------------------------------------
-#let fig-16-21() = fig-canvas(100, 56, {
+#let fig-16-21() = fig-canvas(100, 64, width: 88%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  rect((4, 4), (96, 54), stroke: fig-stroke, fill: none)
-  let O = (50, 8)
+  // 按扫描 p.278 实测（0.157 单位／显示像素）：外框 4..96 × 4..60.2；粗黑挡板条 4..7.6
+  rect((4, 4), (96, 60.2), stroke: fig-stroke, fill: none)
+  rect((4, 4), (96, 7.6), stroke: none, fill: fig-ink)
+  let O = (50, 7.6)
 
-  // barrier 底线（两条略斜的参考线，与放大图一致）
-  line((4, 22), (50, 8), stroke: fig-stroke)
-  line((50, 8), (96, 20), stroke: fig-stroke)
+  // 两条细参考线，与挡板成 20°
+  let t20 = calc.tan(20deg)
+  line((4, 7.6 + 46 * t20), O, stroke: fig-stroke)
+  line(O, (96, 7.6 + 46 * t20), stroke: fig-stroke)
 
-  // 中央法线（虚线）
-  line((50, 8), (50, 54), stroke: dashy)
+  // 中央法线（细实线）
+  line(O, (50, 55.5), stroke: fig-thin-stroke)
 
-  // 两个粗脉冲 (1)(2)
-  line((37, 50), (50, 8), stroke: 3pt + fig-ink)
-  line((63, 50), (50, 8), stroke: 3pt + fig-ink)
+  // 两个粗脉冲 (1)(2)：与法线各成 20°，长 49.8
+  line((33.0, 54.4), O, stroke: 3pt + fig-ink)
+  line((67.0, 54.4), O, stroke: 3pt + fig-ink)
 
-  // 传播方向小箭头（两支脉冲均朝挡板，即向右下）
-  line((38, 44), (46, 41), stroke: fig-stroke, mark: (end: ">"))
-  line((54, 44), (62, 41), stroke: fig-stroke, mark: (end: ">"))
+  // 传播方向小箭头（扫描：(1) 向右上，(2) 向右下）
+  line((37.0, 46.1), (43.7, 48.8), stroke: fig-stroke, mark: (end: ">"))
+  line((64.1, 45.3), (72.0, 42.9), stroke: fig-stroke, mark: (end: ">"))
 
-  // 角度弧：20°（脉冲-法线）、50°（脉冲-挡板）、20°（挡板-水平底边）
-  line(..arcpts(50, 8, 22, 70, 90), stroke: fig-thin-stroke)
-  line(..arcpts(50, 8, 22, 90, 110), stroke: fig-thin-stroke)
-  lab((40, 33), [$20 degree$])
-  lab((57, 33), [$20 degree$])
+  // 角度弧（半径取自扫描：20° 弧 33.8、50° 弧 29.4、底部 20° 弧 26.4）
+  line(..arcpts(50, 7.6, 33.8, 70, 90), stroke: fig-thin-stroke)
+  line(..arcpts(50, 7.6, 33.8, 90, 110), stroke: fig-thin-stroke)
+  lab((45.6, 37.4), [$20 degree$])
+  lab((55.8, 37.4), [$20 degree$])
 
-  line(..arcpts(50, 8, 34, 110, 160), stroke: fig-thin-stroke)
-  line(..arcpts(50, 8, 34, 20, 70), stroke: fig-thin-stroke)
-  lab((30, 27), [$50 degree$])
-  lab((68, 27), [$50 degree$])
+  line(..arcpts(50, 7.6, 29.4, 110, 160), stroke: fig-thin-stroke)
+  line(..arcpts(50, 7.6, 29.4, 20, 70), stroke: fig-thin-stroke)
+  lab((33.2, 26.1), [$50 degree$])
+  lab((66.9, 26.1), [$50 degree$])
 
-  line(..arcpts(50, 8, 42, 160, 180), stroke: fig-thin-stroke)
-  line(..arcpts(50, 8, 42, 0, 20), stroke: fig-thin-stroke)
-  lab((20, 15), [$20 degree$])
-  lab((76, 15), [$20 degree$])
+  line(..arcpts(50, 7.6, 26.4, 160, 180), stroke: fig-thin-stroke)
+  line(..arcpts(50, 7.6, 26.4, 0, 20), stroke: fig-thin-stroke)
+  lab((28.5, 11.5), [$20 degree$])
+  lab((72.3, 11.5), [$20 degree$])
 
-  lab((28, 51), [(1)])
-  lab((68, 51), [(2)])
-  lab((80, 9), [barrier])
+  lab((38.5, 54.1), [(1)])
+  lab((70.7, 54.1), [(2)])
+  lab((87.4, 10.0), [barrier])
 })
 
 // ---------------------------------------------------------------------------

@@ -149,10 +149,10 @@
   cetz.draw.line(P(178, 48), P(178, 96), stroke: fig-stroke, mark: (start: ">", end: ">"))
   lab(P(205, 74), [$b$])
   // 粒子路径：沿未偏折方向入射，在原子核下方折向
-  cetz.draw.line(P(35, 97), P(270, 97), P(635, 285), stroke: fig-stroke)
+  cetz.draw.line(..smooth-path(((35, 97), (240, 97), (293, 100), (335, 116.5), (376, 138.5), (635, 285)).map(p => P(..p)), samples: 6), stroke: fig-stroke)
   // θ：原方向（虚线）与偏折后方向间的角，两端带箭头
   let r = 2 * 10.3
-  let tharc = arcpts(27.5, 31 - 9.7, 20.5, 0deg, -28deg, n: 14)
+  let tharc = arcpts(27.5, 31 - 9.7, 20.5, 0deg, -30deg, n: 14)
   cetz.draw.line(..tharc, stroke: fig-stroke, mark: (start: ">", end: ">"))
   lab(P(490, 138), [$theta$])
 })

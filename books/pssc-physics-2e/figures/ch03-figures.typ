@@ -7,41 +7,41 @@
 // ---- Fig. 3-1  Measuring a distance by triangulation.  (扫描 p.24) ----
 // 虚线三角测量：T–A–B 共线（视线）、A–C–D 共线（量得的基线）、
 // T–C–E 共线（远视线）、D–E；A、D 各作直角（BAC、CDE）。
-#let fig-3-1() = fig-canvas(100, 52, {
+// 坐标取自 300 dpi 扫描裁图（墨迹外框 828×403 px，1 单位 = 8.28 px，y 向下量取）。
+#let fig-3-1() = fig-canvas(100, 48.67, {
   let trotate = rotate  // 捕获 Typst 原生 rotate（cetz.draw 里也有同名变换）
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   let dash = (paint: fig-ink, thickness: fig-stroke, dash: "dashed")
   let hair = (paint: fig-ink, thickness: fig-thin-stroke)
+  let s = 100 / 828
+  let P = (x, y) => (x * s, (403 - y) * s)
 
   // 视线 T–A–B
-  line((7.4, 42.8), (48.8, 11.6), stroke: dash)
+  line(P(50, 15), P(421, 360), stroke: dash)
   // 基线 A–C–D
-  line((36.2, 21.1), (78.2, 27.1), stroke: dash)
+  line(P(290, 242), P(640, 175), stroke: dash)
   // 远视线 T–C–E
-  line((7.4, 42.8), (87.6, 21.6), stroke: dash)
+  line(P(50, 15), P(762, 231), stroke: dash)
   // 直角边 D–E
-  line((78.2, 27.1), (87.6, 21.6), stroke: dash)
+  line(P(645, 177), P(762, 231), stroke: dash)
 
-  // A 处直角标记（BAC）
-  line((37.0, 23.2), (39.1, 23.5), stroke: hair)
-  line((39.1, 23.5), (39.4, 21.4), stroke: hair)
-  // D 处直角标记（CDE）
-  line((78.4, 29.2), (80.3, 28.9), stroke: hair)
-  line((80.3, 28.9), (80.0, 27.0), stroke: hair)
+  // A 处直角标记（BAC）与 D 处直角标记（CDE）
+  line(P(287, 238), P(303, 232), P(320, 244), P(304, 250), close: true, stroke: hair)
+  line(P(634, 176), P(655, 170), P(678, 183), P(657, 189), close: true, stroke: hair)
 
   // 图中字母（真文字）
-  content((6.0, 45.0), text(size: fig-font-size)[T])
-  content((33.0, 18.5), text(size: fig-font-size)[A])
-  content((49.5, 8.5), text(size: fig-font-size)[B])
-  content((69.5, 22.0), text(size: fig-font-size)[C])
-  content((76.5, 31.0), text(size: fig-font-size)[D])
-  content((91.0, 18.5), text(size: fig-font-size)[E])
+  content(P(16, 24), text(size: fig-font-size)[T])
+  content(P(270, 260), text(size: fig-font-size)[A])
+  content(P(393, 383), text(size: fig-font-size)[B])
+  content(P(598, 205), text(size: fig-font-size)[C])
+  content(P(690, 176), text(size: fig-font-size)[D])
+  content(P(796, 258), text(size: fig-font-size)[E])
 
   // 图中量得的数值（对应正文 AC = 60 m、DC = 2 m、DE = 6 m），沿线段斜写
-  content((52.0, 26.0), trotate(8deg)[#text(size: fig-font-size)[60 m]])
-  content((74.0, 30.0), trotate(-10deg)[#text(size: fig-font-size)[2 m]])
-  content((84.0, 27.0), trotate(-32deg)[#text(size: fig-font-size)[6 m]])
+  content(P(412, 196), trotate(11deg)[#text(size: fig-font-size)[60 m]])
+  content(P(618, 160), trotate(-5deg)[#text(size: fig-font-size)[2 m]])
+  content(P(740, 190), trotate(-30deg)[#text(size: fig-font-size)[6 m]])
 })
 
 // ---- Fig. 3-2  base line / two directions  (扫描 p.25) ----
@@ -75,73 +75,81 @@
 // 两条「to far star」竖虚线（顶端箭头），near star 在左虚线上；
 // 大三角形：竖直边 d、水平基线 b、斜边；相机内相似小三角形：l、s；
 // 相机底片两端分别为 image of far star / image of near star。
-#let fig-3-4() = fig-canvas(100, 220, {
+// 坐标取自 300 dpi 扫描裁图（外框 945×2576 显示像素，1 单位 = 9.45 px，y 向下量取）；
+// 近星在左虚线 y=728 处（扫描上近星到基线的竖边占整图约 50%）。
+#let fig-3-4() = fig-canvas(100, 272.6, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   let dash = (paint: fig-ink, thickness: fig-stroke, dash: "dashed")
   let hair = (paint: fig-ink, thickness: fig-thin-stroke)
+  let s = 100 / 945
+  let P = (x, y) => (x * s, (2576 - y) * s)
+  let T = (x, y, body) => content(P(x, y), text(size: fig-font-size)[#body])
 
   // 外围矩形边框
-  rect((2, 218), (98, 2), stroke: hair)
+  rect(P(2, 2), P(943, 2574), stroke: hair)
 
   // 左虚线上段（near star 以上）带向上箭头；右虚线整段带向上箭头
-  line((30, 180), (30, 216), stroke: dash, mark: (end: ">"))
-  line((72, 73), (72, 216), stroke: dash, mark: (end: ">"))
+  line(P(268, 728), P(268, 110), stroke: dash)
+  line(P(268, 110), P(268, 22), stroke: fig-stroke, mark: (end: ">", fill: fig-ink, scale: 1.6))
+  line(P(676, 2012), P(676, 110), stroke: dash)
+  line(P(676, 110), P(676, 22), stroke: fig-stroke, mark: (end: ">", fill: fig-ink, scale: 1.6))
 
   // 大三角形：竖直边 d、斜边、水平基线 b
-  line((30, 180), (30, 70), stroke: fig-stroke)
-  line((30, 180), (70, 73), stroke: fig-stroke)
-  line((30, 70), (68, 70), stroke: fig-stroke)
+  line(P(266, 728), P(266, 2024), stroke: fig-stroke)
+  line(P(266, 728), P(772, 2310), stroke: fig-stroke)
+  line(P(266, 2024), P(668, 2024), stroke: fig-stroke)
 
   // near star 黑点
-  circle((30, 180), radius: 1.0, fill: fig-ink)
+  circle(P(264, 728), radius: 1.0, fill: fig-ink)
 
   // 相机（灰底矩形）
-  rect((68, 73), (86, 28), fill: fig-ink.lighten(88%), stroke: fig-stroke)
+  rect(P(640, 1983), P(820, 2312), fill: fig-ink.lighten(88%), stroke: fig-stroke)
 
   // 相机内相似小三角形：竖边 l、斜边、底边 s
-  line((70, 73), (70, 29), stroke: fig-stroke)
-  line((70, 73), (81, 29), stroke: fig-stroke)
-  line((70, 29), (81, 29), stroke: fig-stroke)
-  circle((70, 29), radius: 1.0, fill: fig-ink)
-  circle((81, 29), radius: 1.0, fill: fig-ink)
+  line(P(672, 2024), P(672, 2310), stroke: fig-stroke)
+  line(P(672, 2024), P(770, 2310), stroke: fig-stroke)
+  line(P(672, 2310), P(770, 2310), stroke: fig-stroke)
+  circle(P(672, 2022), radius: 1.0, fill: fig-ink)
+  circle(P(675, 2310), radius: 1.0, fill: fig-ink)
+  circle(P(770, 2310), radius: 1.0, fill: fig-ink)
 
   // 指示箭头（细线）
-  bezier((88, 80), (78.5, 73.5), (88, 76), (83, 74), stroke: hair, mark: (end: ">"))   // camera
-  line((42, 59), (52, 69), stroke: hair, mark: (end: ">"))        // base line
-  bezier((46, 40), (69.5, 48), (58, 40), (66, 44), stroke: hair, mark: (end: ">"))      // length of path
-  bezier((52, 16), (69.5, 28.5), (62, 18), (68, 24), stroke: hair, mark: (end: ">"))    // image of far star
-  bezier((86, 17), (81.5, 28.5), (86, 22), (84, 26), stroke: hair, mark: (end: ">"))    // image of near star
+  bezier(P(800, 1912), P(773, 1980), P(808, 1948), P(790, 1972), stroke: hair, mark: (end: ">"))   // camera
+  line(P(498, 2068), P(532, 2008), stroke: hair, mark: (end: ">"))        // base line
+  bezier(P(505, 2355), P(664, 2224), P(580, 2345), P(640, 2290), stroke: hair, mark: (end: ">"))      // length of path
+  bezier(P(500, 2368), P(670, 2316), P(580, 2380), P(650, 2360), stroke: hair, mark: (end: ">"))    // image of far star
+  bezier(P(712, 2480), P(772, 2318), P(700, 2420), P(762, 2400), stroke: hair, mark: (end: ">"))    // image of near star
 
   // 图中文字（真文字）
-  content((22, 204), text(size: fig-font-size)[to])
-  content((22, 200), text(size: fig-font-size)[far])
-  content((22, 196), text(size: fig-font-size)[star])
-  content((78, 204), text(size: fig-font-size)[to])
-  content((78, 200), text(size: fig-font-size)[far])
-  content((78, 196), text(size: fig-font-size)[star])
+  T(225, 145, "to")
+  T(212, 185, "far")
+  T(212, 225, "star")
+  T(724, 145, "to")
+  T(724, 185, "far")
+  T(724, 225, "star")
 
-  content((22, 181), text(size: fig-font-size)[near])
-  content((22, 177), text(size: fig-font-size)[star])
+  T(204, 708, "near")
+  T(200, 748, "star")
 
-  content((18, 140), text(size: fig-font-size)[distance])
-  content((18, 136), text(size: fig-font-size)[to near])
-  content((18, 132), text(size: fig-font-size)[star])
-  content((25, 110), text(size: fig-font-size)[d])
-  content((49, 74), text(size: fig-font-size)[b])
+  T(172, 1262, "distance")
+  T(172, 1300, "to near")
+  T(206, 1340, "star")
+  T(298, 1482, "d")
+  T(445, 1990, "b")
 
-  content((28, 58), text(size: fig-font-size)[base line-diameter])
-  content((28, 54), text(size: fig-font-size)[of earth's orbit])
-  content((90, 84), text(size: fig-font-size)[camera])
-  content((26, 42), text(size: fig-font-size)[length of path of])
-  content((26, 38), text(size: fig-font-size)[light in camera])
-  content((74, 50), text(size: fig-font-size)[$ell$])
-  content((75, 32), text(size: fig-font-size)[s])
+  T(352, 2132, "base line-diameter")
+  T(322, 2170, "of earth's orbit")
+  T(822, 1892, "camera")
+  T(328, 2327, "length of path of")
+  T(310, 2368, "light in camera")
+  T(695, 2218, $ell$)
+  T(722, 2252, "s")
 
-  content((44, 14), text(size: fig-font-size)[image of])
-  content((44, 10), text(size: fig-font-size)[far star])
-  content((84, 14), text(size: fig-font-size)[image of])
-  content((84, 10), text(size: fig-font-size)[near star])
+  T(395, 2508, "image of")
+  T(400, 2548, "far star")
+  T(790, 2508, "image of")
+  T(790, 2548, "near star")
 }, width: 46%)
 
 // ---- Fig. 3-10b  micrometer caliper  (扫描 p.30 右栏) ----
@@ -262,88 +270,84 @@
 // (a) 扇形环：外弧刻度 0–10（刻度线朝外），内弧中部断开；指针（双线）自外弧约 3.1 处斜落至内缘，
 //     指针右侧小尺 0–6；黑点在指针左侧。(b) 剖开的圆筒：顶部竖线 0–8、右壁竖尺 0–9、
 //     活塞面上带 0–3 刻度的径向臂与黑点。
-#let fig-3-12() = fig-canvas(100, 160, width: 42%, {
+#let fig-3-12() = fig-canvas(100, 205.73, width: 36%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   let hair = (paint: fig-ink, thickness: fig-thin-stroke)
   let dot = (paint: fig-ink, thickness: fig-stroke)
   let tx(body) = text(size: fig-font-size, body)
+  // 坐标取自 300 dpi 扫描裁图（墨迹外框 786×1617 px，1 单位 = 7.86 px，y 向下量取）
+  let sc = 100 / 786
+  let P(x, y) = (x * sc, (1617 - y) * sc)
+  let pl(..pts) = pts.pos().map(q => P(q.at(0), q.at(1)))
 
   // ============ (a) ============
-  let sa = 0.082
-  let A(x, y) = (3 + x * sa, 160 - y * sa)
-  let acx = 570; let acy = 705   // 外弧圆心（裁剪图像素）
-  let ro = 600; let ri = 245
-  let apt(r, deg) = A(acx + r * calc.cos(deg * 1deg), acy - r * calc.sin(deg * 1deg))
+  // 外弧圆心 (390, 527.5)，半径 466，自 137.8° 至 42.2°；内弧半径 203
+  let acx = 390; let acy = 527.5
+  let apt(r, deg) = P(acx + r * calc.cos(deg * 1deg), acy - r * calc.sin(deg * 1deg))
   let arcA(r, d0, d1) = range(41).map(i => apt(r, d0 + (d1 - d0) * i / 40))
-  line(..arcA(ro, 140, 40), stroke: dot)
-  line(..arcA(ri, 140, 107), stroke: dot)
-  line(..arcA(ri, 88, 40), stroke: dot)
-  line(apt(ro, 140), apt(ri, 140), stroke: dot)
-  line(apt(ro, 40), apt(ri, 40), stroke: dot)
+  line(..arcA(466, 137.8, 42.2), stroke: dot)
+  line(..arcA(203, 137, 105), stroke: dot)
+  line(..arcA(203, 90, 43), stroke: dot)
+  line(apt(466, 137.8), apt(203, 137), stroke: dot)
+  line(apt(466, 42.2), apt(203, 43), stroke: dot)
   for i in range(11) {
-    let d = 140 - 10 * i
-    line(apt(ro, d), apt(ro + 25, d), stroke: hair)
-    content(apt(ro + 58, d), tx[#i])
+    let d = 137.8 - 9.56 * i
+    line(apt(466, d), apt(490, d), stroke: hair)
+    content(apt(520, d), tx[#i])
   }
-  // 指针（双线）：扫描上自外弧 3 与 4 之间（约 3.1）斜落至内缘
-  line(A(362, 143), A(490, 472), stroke: hair)
-  line(A(372, 142), A(500, 470), stroke: dot)
-  // 指针右侧小尺 0–6
+  // 指针（双线）与指针右侧小尺 0–6
+  line(P(240, 90), P(333, 334), stroke: hair)
+  line(P(247, 92), P(340, 333), stroke: dot)
   for i in range(7) {
-    let yy = 462 - i * 47.3
-    let xx = 372 + (yy - 142) * 128 / 328
-    line(A(xx + 2, yy), A(xx + 20, yy), stroke: hair)
-    content(A(xx + 38, yy - 2), tx[#i])
+    let yy = 318 - i * 36
+    let xx = 247 + (yy - 92) * 93 / 241
+    line(P(xx + 2, yy), P(xx + 22, yy), stroke: hair)
+    content(P(xx + 48, yy - 2), tx[#i])
   }
-  circle(A(400, 282), radius: 1.3, fill: fig-ink)
-  content(A(130, 568), tx[(a)])
+  circle(P(262, 190), radius: 1.3, fill: fig-ink)
+  content(P(65, 403), tx[(a)])
 
   // ============ (b) ============
-  let sb = 0.105
-  let B(x, y) = (13 + x * sb, 106 - y * sb)
-  let bl(..pts) = pts.pos().map(p => B(p.at(0), p.at(1)))
-  // 左侧壁（外面）与切口
-  line(..bl((40, 180), (40, 850), (60, 895), (150, 930)), stroke: dot)
-  line(..bl((150, 250), (162, 930)), stroke: dot)
-  line(..bl((155, 245), (170, 265)), stroke: hair)
   // 筒口后缘（顶部椭圆后半）
-  line(..bl((40, 175), (70, 130), (150, 95), (310, 82), (450, 95), (540, 125), (585, 160)), stroke: dot)
-  line(..bl((40, 185), (95, 215), (150, 245)), stroke: dot)
+  line(..pl((125, 800), (135, 765), (200, 725), (290, 700), (390, 692), (500, 700), (590, 725), (645, 760), (657, 800)), stroke: dot)
+  // 左壁、切口卷边、切口边
+  line(..pl((125, 790), (125, 1430), (135, 1480), (190, 1520), (245, 1540)), stroke: dot)
+  line(..pl((130, 775), (150, 820), (200, 845), (245, 858)), stroke: dot)
+  line(P(232, 862), P(232, 1535), stroke: dot)
+  line(P(244, 858), P(244, 1540), stroke: dot)
   // 右壁（双线）
-  line(..bl((575, 160), (575, 820)), stroke: dot)
-  line(..bl((587, 165), (584, 820)), stroke: hair)
-  line(..bl((575, 820), (584, 820)), stroke: hair)
-  // 顶部竖线 0–8：（x, 线下端 y, 标签 y）
-  for p in ((95, 215, 70), (135, 235, 50), (185, 510, 42), (245, 497, 35), (310, 495, 30),
-            (370, 497, 35), (435, 505, 42), (490, 520, 55), (528, 540, 62)).enumerate() {
-    let i = p.at(0)
-    let v = p.at(1)
-    line(B(v.at(0), 92 - (v.at(2) - 70) * 0.2 + 0), B(v.at(0), v.at(1)), stroke: hair)
-    content(B(v.at(0), v.at(2)), tx[#i])
+  line(P(652, 790), P(652, 1435), stroke: dot)
+  line(P(662, 790), P(662, 1432), stroke: dot)
+  // 筒底
+  line(..pl((245, 1498), (330, 1523), (440, 1518), (555, 1496), (655, 1432)), stroke: dot)
+  // 顶部竖线 0–8：（x, 线上端 y, 线下端 y, 标签 y）
+  for (i, v) in ((178, 700, 822, 683), (218, 678, 845, 660), (268, 665, 1125, 652),
+                 (328, 652, 1105, 645), (392, 650, 1105, 642), (453, 655, 1115, 647),
+                 (517, 665, 1130, 652), (572, 675, 1140, 665), (612, 690, 1155, 675)).enumerate() {
+    line(P(v.at(0), v.at(1)), P(v.at(0), v.at(2)), stroke: hair)
+    content(P(v.at(0), v.at(3)), tx[#i])
   }
-  // 活塞面（椭圆）及其下的实体
+  // 活塞面（椭圆，圆心 (445,1202)，a=205，b=88）
   let ell = range(49).map(i => {
     let a = i * 360deg / 48
-    B(368 + 205 * calc.cos(a), 590 - 90 * calc.sin(a))
+    P(445 + 205 * calc.cos(a), 1202 - 88 * calc.sin(a))
   })
   line(..ell, close: true, stroke: dot)
-  line(..bl((163, 590), (166, 885), (300, 915), (420, 900), (470, 880), (555, 830), (572, 590)), stroke: dot)
   // 径向臂：原点小圆点，刻度 0–3，黑点
-  line(B(310, 585), B(465, 525), stroke: dot)
-  circle(B(310, 585), radius: 0.5, fill: fig-ink)
-  for p in ((1, 375, 568, 375, 595), (2, 418, 552, 418, 580), (3, 460, 535, 458, 560)) {
-    line(B(p.at(1), p.at(2)), B(p.at(1) - 3, p.at(2) + 14), stroke: hair)
-    content(B(p.at(3), p.at(4)), tx[#p.at(0)])
-  }
-  content(B(317, 607), tx[0])
-  circle(B(403, 533), radius: 1.2, fill: fig-ink)
+  line(P(392, 1196), P(545, 1140), stroke: dot)
+  circle(P(392, 1196), radius: 0.5, fill: fig-ink)
+  content(P(400, 1220), tx[0])
+  content(P(460, 1207), tx[1])
+  content(P(500, 1190), tx[2])
+  content(P(540, 1172), tx[3])
+  circle(P(487, 1143), radius: 1.2, fill: fig-ink)
   // 右侧竖尺 0–9
-  for p in ((9, 283), (8, 333), (7, 384), (6, 435), (5, 486), (4, 537), (3, 587), (2, 635), (1, 685), (0, 737)) {
-    line(B(585, p.at(1)), B(610, p.at(1)), stroke: hair)
-    content(B(632, p.at(1)), tx[#p.at(0)])
+  for (i, y) in ((9, 890), (8, 942), (7, 993), (6, 1043), (5, 1094), (4, 1146), (3, 1195), (2, 1245), (1, 1297), (0, 1348)) {
+    line(P(668, y), P(692, y), stroke: hair)
+    content(P(712, y), tx[#i])
   }
-  content(B(30, 960), tx[(b)])
+  content(P(65, 1597), tx[(b)])
 })
 
 // ---- Fig. 3-13  measurement of a surface (hand on a grid)  (扫描 p.33) ----

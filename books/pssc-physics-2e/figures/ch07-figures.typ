@@ -89,20 +89,22 @@
 
   // 左下柱状图：黄最高，红蓝很低
   line((20, 8), (58, 8), stroke: fig-stroke)
-  line((20, 8), (20, 25), stroke: fig-stroke)
-  rect((26, 8), (30, 10.5), fill: none, stroke: fig-stroke)
-  rect((38, 8), (42, 22), fill: none, stroke: fig-stroke)
-  rect((50, 8), (54, 10.5), fill: none, stroke: fig-stroke)
+  // M2 实测：扫描柱高比 红:黄:蓝 = 36:178:36，纵轴高 150（黄柱高过纵轴）；按此比例重设
+  line((20, 8), (20, 21.5), stroke: fig-stroke)
+  rect((26, 8), (30, 11.2), fill: none, stroke: fig-stroke)
+  rect((38, 8), (42, 24), fill: none, stroke: fig-stroke)
+  rect((50, 8), (54, 11.2), fill: none, stroke: fig-stroke)
   content((28, 5.3), text(size: fig-font-size)[Red])
   content((40, 5.3), text(size: fig-font-size)[Yellow])
   content((52, 5.3), text(size: fig-font-size)[Blue])
 
   // 右下柱状图：红最高，黄中等，蓝最低
   line((64, 8), (102, 8), stroke: fig-stroke)
-  line((64, 8), (64, 25), stroke: fig-stroke)
-  rect((70, 8), (74, 22), fill: none, stroke: fig-stroke)
-  rect((82, 8), (86, 14.5), fill: none, stroke: fig-stroke)
-  rect((94, 8), (98, 10), fill: none, stroke: fig-stroke)
+  // M2 实测：扫描柱高比 红:黄:蓝 = 178:84:19，纵轴高 150
+  line((64, 8), (64, 21.5), stroke: fig-stroke)
+  rect((70, 8), (74, 24), fill: none, stroke: fig-stroke)
+  rect((82, 8), (86, 15.6), fill: none, stroke: fig-stroke)
+  rect((94, 8), (98, 9.7), fill: none, stroke: fig-stroke)
   content((72, 5.3), text(size: fig-font-size)[Red])
   content((84, 5.3), text(size: fig-font-size)[Yellow])
   content((96, 5.3), text(size: fig-font-size)[Blue])

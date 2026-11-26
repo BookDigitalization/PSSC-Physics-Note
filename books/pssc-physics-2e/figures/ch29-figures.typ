@@ -128,7 +128,7 @@
   cetz.draw.rect(P(148, 462), P(388, 547), stroke: none, fill: shade)
   cetz.draw.rect(P(388, 30), P(558, 547), stroke: none, fill: shade)
   // 坐标轴（无箭头）
-  cetz.draw.line(P(148, 22), P(148, 547), stroke: fig-stroke)
+  cetz.draw.line(P(148, 3), P(148, 547), stroke: fig-stroke)
   cetz.draw.line(P(148, 547), P(598, 547), stroke: fig-stroke)
   // 阶梯曲线与虚线
   cetz.draw.line(P(148, 462), P(388, 462), P(388, 30), P(558, 30), stroke: fig-stroke)
@@ -349,7 +349,7 @@
   for y in (102, 160, 218, 272) { cetz.draw.line(P(80, y), P(92, y), stroke: fig-thin-stroke) }
   for x in (190, 250, 310, 370, 428, 485, 543) { cetz.draw.line(P(x, 330), P(x, 318), stroke: fig-thin-stroke) }
   cetz.draw.catmull(P(80, 330), P(210, 180), P(340, 47), stroke: (paint: fig-ink, thickness: 2.2pt, dash: (array: (6pt, 3pt), phase: 0pt)), tension: 0.5)
-  cetz.draw.catmull(P(80, 330), P(140, 300), P(200, 268), P(250, 222), P(300, 190), P(350, 175), P(420, 166), P(480, 163), stroke: (paint: fig-ink, thickness: 2.2pt, dash: (array: (2.5pt, 1.5pt), phase: 0pt)), tension: 0.5)
+  cetz.draw.catmull(P(80, 330), P(140, 312), P(200, 273), P(250, 230), P(300, 203), P(350, 180), P(420, 168), P(480, 164), stroke: (paint: fig-ink, thickness: 2.2pt, dash: (array: (2.5pt, 1.5pt), phase: 0pt)), tension: 0.5)
   cetz.draw.catmull(P(80, 330), P(150, 320), P(250, 285), P(350, 235), P(450, 195), P(545, 170), stroke: thk, tension: 0.5)
 })
 

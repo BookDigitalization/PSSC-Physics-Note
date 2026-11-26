@@ -27,18 +27,21 @@
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  circle((24, 33), radius: 1.3, stroke: fig-stroke, fill: white)
-  circle((24, 21), radius: 1.3, stroke: fig-stroke, fill: white)
-  lab((27, 35), [$S_1$])
-  lab((27, 17), [$S_2$])
-  line((20, 21), (20, 33), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((14, 26), [$d$])
+  // 按扫描 p.296 实测（0.168 单位／显示像素，Y 下移 6）：两源相距仅 d ≈ 5，远小于 L ≈ 71
+  lab((18.8, 30.5), [$S_1$])
+  lab((18.8, 19.5), [$S_2$])
+  line((8.4, 27.9), (16.0, 27.9), stroke: (paint: fig-ink, dash: "dashed", thickness: 0.5pt))
+  line((8.4, 22.9), (16.0, 22.9), stroke: (paint: fig-ink, dash: "dashed", thickness: 0.5pt))
+  line((12.6, 31.0), (12.6, 28.0), stroke: fig-thin-stroke, mark: (end: ">"))
+  line((12.6, 18.8), (12.6, 22.5), stroke: fig-thin-stroke, mark: (end: ">"))
+  lab((5.4, 25.6), [$d$])
 
-  line((27, 27), (86, 27), stroke: fig-stroke, mark: (end: ">"))
-  lab((55, 31), [$L$])
+  line((19.3, 25.1), (50.5, 25.1), stroke: fig-stroke, mark: (start: ">"))
+  line((56.0, 25.1), (90.7, 25.1), stroke: fig-stroke, mark: (end: ">"))
+  lab((53.3, 25.1), [$L$])
 
-  line((89, 6), (89, 48), stroke: 1.6pt + fig-ink)
-  lab((89, 3), [screen])
+  line((90.7, 2.4), (90.7, 48.6), stroke: 1.6pt + fig-ink)
+  lab((83.3, 7.8), [screen])
 })
 
 // ---------------------------------------------------------------------------
@@ -150,21 +153,23 @@
 // Fig. 18-4 (p.299) 源远离狭缝：到两狭缝的光线近平行、距离近等。
 // 图来源：CeTZ 重绘（扫描 p.299；原为半色调示意图）
 // ---------------------------------------------------------------------------
-#let fig-18-4() = fig-canvas(100, 34, {
+#let fig-18-4() = fig-canvas(100, 25, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  for (dx, dy) in ((-2, -1), (0, 0), (2, 1), (-1, 2), (1, -2), (3, -1), (-3, 0)) {
-    circle((14 + dx, 18 + dy), radius: 0.7, stroke: none, fill: fig-ink)
+  // 按扫描 p.299 实测（0.0766 单位／显示像素）：source 在左，slits 在右（X≈92.3），
+  // 两条几乎平行的路径（扫描上为白细线）分别通向两条缝。
+  for (dx, dy) in ((-1.0, -0.5), (0, 0), (1.0, 0.5), (-0.5, 1.0), (0.5, -1.0), (1.5, -0.5), (-1.5, 0)) {
+    circle((5.7 + dx, 11.6 + dy), radius: 0.35, stroke: none, fill: fig-ink)
   }
-  lab((14, 25), [source])
+  lab((9.1, 14.3), [source])
 
-  for y0 in (9, 13, 17, 21, 25) {
-    line((17, 18), (88, y0), stroke: fig-thin-stroke, mark: (end: ">"))
-  }
-  line((89, 6), (89, 14), stroke: fig-stroke)
-  line((89, 22), (89, 30), stroke: fig-stroke)
-  lab((89, 33), [slits])
+  line((7.6, 11.8), (92.3, 12.0), stroke: fig-thin-stroke)
+  line((7.6, 11.4), (92.3, 10.9), stroke: fig-thin-stroke)
+  line((92.3, 16.1), (92.3, 12.3), stroke: 2.2pt + fig-ink)
+  line((92.3, 11.7), (92.3, 11.2), stroke: 2.2pt + fig-ink)
+  line((92.3, 10.5), (92.3, 7.3), stroke: 2.2pt + fig-ink)
+  lab((88.3, 14.7), [slits])
 })
 
 // ---------------------------------------------------------------------------
@@ -323,32 +328,41 @@
 // Fig. 18-11 (p.304) sinθ=3λ/2w：三区间，部分加强。
 // 图来源：CeTZ 重绘（扫描 p.304）
 // ---------------------------------------------------------------------------
-#let fig-18-11() = fig-canvas(100, 54, {
+#let fig-18-11() = fig-canvas(100, 74, width: 70%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  line((10, 14), (94, 14), stroke: fig-stroke)
-  for i in range(0, 30) {
-    circle((18 + i * 2.2, 14), radius: 0.8, stroke: none, fill: fig-ink)
+  // 按扫描 p.304 实测（0.1678 单位／显示像素）：光线仰角 52°，波前与基线成 θ ≈ 37°
+  let base = 22.0
+  line((7.6, base), (92.3, base), stroke: 2pt + fig-ink)
+  for (x0, n) in ((18.1, 6), (37.2, 7), (56.6, 7)) {
+    for i in range(0, n) { circle((x0 + i * 2.7, base), radius: 0.6, stroke: none, fill: fig-ink) }
   }
-  for x in (18, 40, 62, 84) {
-    line((x, 12), (x, 16), stroke: fig-thin-stroke)
-  }
-  line((18, 5), (84, 5), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((49, 1), [$w$])
+  line((17.8, 21.5), (17.8, 5.9), stroke: fig-stroke)
+  line((72.2, 21.5), (72.2, 5.9), stroke: fig-stroke)
+  line((17.8, 11.7), (72.2, 11.7), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  lab((43.8, 11.7), box(fill: white, inset: 1pt)[$w$])
 
-  line((16, 24), (86, 13), stroke: fig-stroke)
-  for x0 in (20, 34, 48, 62, 76) {
-    line((x0, 15), (x0 + 10, 50), stroke: fig-thin-stroke, mark: (end: ">"))
+  // 近平行射线（仰角 52°）
+  let t52 = calc.tan(52deg)
+  for (xo, ye) in ((18.1, 70.5), (29.9, 66.6), (42.5, 58.0), (55.9, 47.8), (71.8, 44.0)) {
+    line((xo, base), (xo + (ye - base) / t52, ye), stroke: fig-thin-stroke, mark: (end: ">"))
   }
-  line((22, 33), (48, 27), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((33, 36), [$3/2 lambda$])
-  line((40, 40), (62, 36), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((49, 43), [$lambda$])
-  line((62, 31), (78, 28), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((68, 34), [$1/2 lambda$])
-  arc((76, 22), radius: 7, start: 90deg, stop: 106deg, stroke: fig-thin-stroke)
-  lab((70, 27), [$theta$])
+  // 波前（自第一条光线垂直落到 C）与直角记号
+  let c = (71.8, 22.3)
+  let p1 = (38.6, 47.2)
+  line(p1, c, stroke: fig-stroke)
+  let uw = (0.8, -0.6)
+  let ur = (-0.616, -0.788)
+  line((p1.at(0) + 1.8 * uw.at(0), p1.at(1) + 1.8 * uw.at(1)),
+       (p1.at(0) + 1.8 * (uw.at(0) + ur.at(0)), p1.at(1) + 1.8 * (uw.at(1) + ur.at(1))),
+       (p1.at(0) + 1.8 * ur.at(0), p1.at(1) + 1.8 * ur.at(1)), stroke: fig-thin-stroke)
+  line(..arcpts-18(c.at(0), c.at(1), 8.4, 143.2, 180), stroke: fig-thin-stroke)
+
+  lab((22.8, 38.8), [$3/2 lambda$])
+  lab((38.9, 33.7), [$lambda$])
+  lab((53.4, 28.5), [$1/2 lambda$])
+  lab((60.7, 25.7), [$theta$])
 })
 
 // ---------------------------------------------------------------------------
@@ -420,46 +434,110 @@
 // Fig. 18-16 (p.308) 薄膜两条最重要的反射光线 1、2。
 // 图来源：CeTZ 重绘（扫描 p.308；原为半色调示意图）
 // ---------------------------------------------------------------------------
-#let fig-18-16() = fig-canvas(100, 56, {
+#let fig-18-16() = fig-canvas(100, 69, width: 56%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  rect((22, 22), (88, 30), fill: shade, stroke: fig-thin-stroke)
-  for x in range(24, 88, step: 7) {
-    line((x, 22), (x + 5, 30), stroke: fig-thin-stroke)
+  // 按扫描 p.308 实测（0.1695 单位／显示像素；入射线与竖直成 35°）
+  rect((11.9, 28.8), (89.5, 39.0), fill: shade, stroke: fig-thin-stroke)
+  for x in range(14, 89, step: 7) {
+    line((x, 28.8), (x + 3, 39.0), stroke: fig-thin-stroke)
   }
-  line((22, 52), (52, 30), stroke: fig-stroke, mark: (end: ">"))
-  line((52, 30), (78, 52), stroke: fig-stroke, mark: (end: ">"))
-  line((52, 30), (58, 22), (64, 30), (90, 52), stroke: fig-thin-stroke, mark: (end: ">"))
-  lab((78, 54), [1])
-  lab((90, 54), [2])
+  let t0 = (39.1, 39.0)
+  let b0 = (42.3, 28.8)
+  let t1 = (45.4, 39.0)
+  // 入射线（粗）、膜内折射线、出射线
+  line((20.8, 65.8), (30.0, 52.0), stroke: fig-stroke, mark: (end: ">"))
+  line((30.0, 52.0), t0, stroke: fig-stroke)
+  line(t0, b0, stroke: fig-stroke)
+  line(b0, (50.0, 17.0), stroke: fig-stroke)
+  line((50.0, 17.0), (57.6, 5.9), stroke: fig-stroke, mark: (end: ">"))
+  // 反射线 1：由 T0 向右上
+  line(t0, (51.0, 55.9), stroke: fig-stroke, mark: (end: ">"))
+  line((51.0, 55.9), (56.9, 65.6), stroke: fig-stroke)
+  // 反射线 2：由 B0 上行至 T1，再向右上
+  line(b0, t1, stroke: fig-stroke, mark: (end: ">"))
+  line(t1, (56.4, 55.4), stroke: fig-stroke, mark: (end: ">"))
+  line((56.4, 55.4), (63.6, 65.3), stroke: fig-stroke)
+  // 虚线小箭头（部分向内反射）
+  line((45.4, 38.5), (47.1, 33.9), stroke: (paint: fig-ink, dash: "dashed", thickness: 0.7pt), mark: (end: ">"))
+  lab((57.6, 63.4), [1])
+  lab((65.4, 63.2), [2])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 18-17 / 18-18 / 18-19 (p.308–p.309) 三种膜厚下反射光线 1、2。
 // 图来源：CeTZ 重绘（扫描 p.308–p.309；原为半色调示意图）
 // ---------------------------------------------------------------------------
-#let thin-film(bracket, ytop, ybot) = fig-canvas(100, 56, {
+
+// 18-17：λ 厚（扫描 p.308，0.1695 单位／显示像素）
+#let fig-18-17() = fig-canvas(100, 70, width: 55%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-
-  line((14, ybot), (14, ytop), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((5, (ytop + ybot) / 2), bracket)
-
-  rect((28, ybot), (90, ytop), fill: shade, stroke: fig-thin-stroke)
-  for x in range(30, 90, step: 7) {
-    line((x, ybot), (x + 5, ytop), stroke: fig-thin-stroke)
-  }
-  line((60, 52), (57, ytop), stroke: fig-stroke, mark: (end: ">"))
-  line((57, ytop), (53, 52), stroke: fig-stroke, mark: (end: ">"))
-  line((57, ytop), (60, ybot), (63, ytop), (67, 52), stroke: fig-thin-stroke, mark: (end: ">"))
-  lab((52, 54), [1])
-  lab((67, 54), [2])
+  rect((23.1, 26.3), (87.0, 28.7), fill: shade, stroke: fig-thin-stroke)
+  // λ 尺寸线（竖直，长 47，高于膜）
+  line((19.3, 52.5), (19.3, 5.4), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  line((17.0, 52.5), (21.6, 52.5), stroke: fig-thin-stroke)
+  line((17.0, 5.4), (21.6, 5.4), stroke: fig-thin-stroke)
+  lab((19.3, 28.8), box(fill: white, inset: 1pt)[$lambda$])
+  let h = (45.1, 28.3)
+  line((38.6, 60.5), (41.9, 44.0), stroke: fig-stroke, mark: (end: ">"))
+  line((41.9, 44.0), h, stroke: fig-stroke)
+  line(h, (47.3, 17.0), stroke: fig-stroke)
+  line((47.3, 17.0), (49.2, 6.3), stroke: fig-stroke, mark: (end: ">"))
+  line(h, (50.5, 59.2), stroke: fig-stroke, mark: (end: ">"))
+  line((45.1, 27.0), (52.4, 59.6), stroke: fig-stroke, mark: (end: ">"))
+  lab((47.5, 59.3), [1])
+  lab((54.2, 59.3), [2])
 })
 
-#let fig-18-17() = thin-film([$lambda$], 27, 24)
-#let fig-18-18() = thin-film([$1/4 lambda$], 31, 22)
-#let fig-18-19() = thin-film([$1/2 lambda$], 34, 19)
+// 18-18：λ/4 厚（扫描 p.309）
+#let fig-18-18() = fig-canvas(100, 67, width: 53%, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+  rect((16.3, 24.2), (93.2, 35.1), fill: shade, stroke: fig-thin-stroke)
+  line((11.5, 35.6), (11.5, 24.9), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  line((8.9, 35.6), (14.1, 35.6), stroke: fig-thin-stroke)
+  line((8.9, 24.9), (14.1, 24.9), stroke: fig-thin-stroke)
+  lab((6.4, 30.9), [$1/4 lambda$])
+  let t0 = (40.7, 34.2)
+  let b0 = (42.9, 24.6)
+  line((35.6, 63.6), (38.0, 48.0), stroke: fig-stroke, mark: (end: ">"))
+  line((38.0, 48.0), t0, stroke: fig-stroke)
+  line(t0, b0, stroke: fig-stroke)
+  line(b0, (45.5, 12.0), stroke: fig-stroke)
+  line((45.5, 12.0), (47.1, 2.5), stroke: fig-stroke, mark: (end: ">"))
+  line(t0, (43.5, 48.0), stroke: fig-stroke, mark: (end: ">"))
+  line((43.5, 48.0), (45.4, 63.6), stroke: fig-stroke)
+  line(b0, (46.8, 40.0), stroke: fig-stroke, mark: (end: ">"))
+  line((46.8, 40.0), (50.5, 63.0), stroke: fig-stroke)
+  lab((43.7, 62.7), [1])
+  lab((53.1, 62.7), [2])
+})
+
+// 18-19：λ/2 厚（扫描 p.309）
+#let fig-18-19() = fig-canvas(100, 81, width: 50%, {
+  import "@preview/cetz:0.4.2" as cetz
+  import cetz.draw: *
+  rect((16.6, 24.6), (88.3, 47.5), fill: shade, stroke: fig-thin-stroke)
+  line((10.7, 48.0), (10.7, 24.9), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  line((8.1, 48.0), (13.3, 48.0), stroke: fig-thin-stroke)
+  line((8.1, 24.9), (13.3, 24.9), stroke: fig-thin-stroke)
+  lab((11.5, 36.4), [$1/2 lambda$])
+  let t0 = (41.7, 47.5)
+  let b0 = (46.3, 24.6)
+  line((36.1, 76.3), (38.8, 62.0), stroke: fig-stroke, mark: (end: ">"))
+  line((38.8, 62.0), t0, stroke: fig-stroke)
+  line(t0, b0, stroke: fig-stroke)
+  line(b0, (48.0, 14.0), stroke: fig-stroke)
+  line((48.0, 14.0), (49.7, 3.7), stroke: fig-stroke, mark: (end: ">"))
+  line(t0, (44.5, 62.0), stroke: fig-stroke, mark: (end: ">"))
+  line((44.5, 62.0), (47.1, 75.4), stroke: fig-stroke)
+  line(b0, (50.5, 47.5), stroke: fig-stroke, mark: (end: ">"))
+  line((50.5, 47.5), (55.6, 75.4), stroke: fig-stroke)
+  lab((44.6, 74.1), [1])
+  lab((58.5, 73.7), [2])
+})
 
 // ---------------------------------------------------------------------------
 // Fig. 18-20 (p.310) 透射光：未反射光线 a 与两次反射光线 b 叠加。

@@ -606,11 +606,12 @@
   // 曲面基座
   cetz.draw.line(P(130, 285), P(190, 280), P(410, 280), P(470, 285), P(588, 438), P(300, 468), P(10, 445), P(130, 285), stroke: fig-stroke, fill: wh, close: true)
   // 同心环（前半）
-  for (rx, ry) in ((92, 48), (150, 74), (215, 98)) {
+  // 三环（中心 y、半轴）按扫描图重量：环 1 在漏斗颈下，环 2 在底部拐点，环 3 在外圈
+  for (cy, rx, ry) in ((267, 84, 21), (320, 142, 47), (347, 207, 76)) {
     let pts = ()
     for i in range(0, 41) {
       let a = 180deg + i * 180deg / 40
-      pts.push(P(298 + rx * calc.cos(a), 330 - ry * calc.sin(a)))
+      pts.push(P(296 + rx * calc.cos(a), cy - ry * calc.sin(a)))
     }
     cetz.draw.line(..pts, stroke: fig-stroke)
   }

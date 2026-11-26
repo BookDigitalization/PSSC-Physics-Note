@@ -243,7 +243,7 @@
   let P(x, y) = (x * k, 46 - y * k)
   let fx = 415
   let fy = 205
-  let mx(y) = 628 - (y - 205) * (y - 205) / 852
+  let mx(y) = 628 - (y - 205) * (y - 205) / 750
   // 抛物面镜（粗线）
   let pts = ()
   for i in range(0, 25) {
@@ -322,7 +322,7 @@
   let pts = ()
   for i in range(0, 21) {
     let y = 75 + i * 270 / 20
-    pts.push(P(606 - (y - 212) * (y - 212) / 1900, y))
+    pts.push(P(606 - (y - 212) * (y - 212) / 690, y))
   }
   line(..pts, stroke: 1.4pt + fig-ink)
   // 轴（带断口）
@@ -372,7 +372,7 @@
   let pts = ()
   for i in range(0, 21) {
     let y = 70 + i * 280 / 20
-    pts.push(P(606 - (y - 207) * (y - 207) / 1900, y))
+    pts.push(P(606 - (y - 207) * (y - 207) / 690, y))
   }
   line(..pts, stroke: 1.4pt + fig-ink)
   // 轴（带断口）

@@ -219,29 +219,29 @@
 // Fig. 9-9 (p.167) Boyle 定律曲线：方格纸上 N/V 随压载书本数 0–5 略升的直线。
 // 纵轴 N/V（无刻度数字），横轴 Mass pressing down (number of books)：0–5。
 // ---------------------------------------------------------------------------
-#let fig-9-9() = fig-canvas(100, 58, {
+#let fig-9-9() = fig-canvas(100, 90, width: 66%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  // 方格纸。
-  for i in range(0, 7) {
-    let x = 16 + i * 12
-    line((x, 10), (x, 52), stroke: fig-thin-stroke)
+  // V2 复核：扫描方格纸为 10 列 × 11 行近正方格（每 0.5 本一格），止于第 5 本。
+  for i in range(0, 11) {
+    let x = 16 + i * 6
+    line((x, 10), (x, 76), stroke: fig-thin-stroke)
   }
-  for j in range(0, 7) {
-    let y = 10 + j * 7
-    line((16, y), (88, y), stroke: fig-thin-stroke)
+  for j in range(0, 12) {
+    let y = 10 + j * 6
+    line((16, y), (76, y), stroke: fig-thin-stroke)
   }
 
   for t in range(0, 6) {
     let xx = 16 + t * 12
-    content((xx, 7), text(size: fig-font-size)[#t])
+    content((xx, 6.5), text(size: fig-font-size)[#t])
   }
-  content((52, 3), text(size: fig-font-size)[Mass pressing down \ (number of books)])
-  content((10, 31), rot(90deg, text(size: fig-font-size)[N/V]))
+  content((46, 1.5), text(size: fig-font-size)[Mass pressing down \ (number of books)])
+  content((10, 43), rot(90deg, text(size: fig-font-size)[N/V]))
 
-  // 直线：书本数 0 时 N/V 不为零（大气压），随载荷近似线性上升。
-  line((16, 30), (88, 45), stroke: fig-stroke)
+  // 直线：书本数 0 时 N/V 不为零（大气压），随载荷近似线性上升；扫描起点高 0.55、5 本处 0.82（占方格高）。
+  line((16, 46.3), (76, 64.1), stroke: fig-stroke)
 })
 
 // ---------------------------------------------------------------------------

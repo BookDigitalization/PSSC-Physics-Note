@@ -66,35 +66,36 @@
 
 // ---- Fig. 2-8  For Problem 1（三柱视错觉图）(扫描 p.18) ----
 // 外框内向右收敛的透视斜线（含上方两条自顶边出发的斜线、底部地面线）；三根圆端柱实际等高，
-// 由左至右竖向上移；数字 1、2、3 为真文字。坐标取自 200 dpi 扫描：1 单位 = 6.56 px。
-#let fig-2-8() = fig-canvas(100, 56, {
+// 由左至右竖向上移；数字 1、2、3 为真文字。坐标取自 300 dpi 扫描裁图（外框 955×605 px，
+// 1 单位 = 9.55 px，y 向下量取；逐列采样斜线位置后重量，画布高 63.35）。
+#let fig-2-8() = fig-canvas(100, 63.35, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  rect((0, 0), (100, 56), stroke: fig-stroke)
-  let py = v => (365 - v) * 0.1524
-  let px = v => (v - 12) * 0.1524
-  // 自左边出发的斜线 (左端 py, 右端 py)
-  for (l, r) in ((8, 150), (85, 175), (150, 200), (212, 222), (277, 250)) {
-    line((0, py(l)), (100, py(r)), stroke: fig-thin-stroke)
+  let s = 100 / 955
+  let P = (x, y) => (x * s, (605 - y) * s)
+  rect(P(0, 0), P(955, 605), stroke: fig-stroke)
+  // 自左边出发的五条斜线（左端 y，右端 y）
+  for (l, r) in ((76, 284), (188, 328), (290, 368), (379, 405), (479, 441)) {
+    line(P(0, l), P(955, r), stroke: fig-thin-stroke)
   }
   // 自顶边出发的两条斜线
-  line((px(240), 56), (100, py(100)), stroke: fig-thin-stroke)
-  line((px(420), 56), (100, py(70)), stroke: fig-thin-stroke)
+  line(P(187, 5), P(955, 239), stroke: fig-thin-stroke)
+  line(P(477, 5), P(955, 191), stroke: fig-thin-stroke)
   // 底部地面线
-  line((0, py(335)), (100, py(278)), stroke: fig-stroke)
-  line((0, py(327)), (100, py(272)), stroke: fig-thin-stroke)
-  line((px(255), 0.5), (100, py(298)), stroke: fig-thin-stroke)
-  line((px(350), 0.5), (100, py(310)), stroke: fig-thin-stroke)
+  line(P(0, 563), P(955, 471), stroke: fig-stroke)
+  line(P(0, 569), P(955, 478), stroke: fig-thin-stroke)
+  line(P(365, 603), P(955, 506), stroke: fig-thin-stroke)
+  line(P(460, 603), P(955, 514), stroke: fig-thin-stroke)
   // 三根等高圆端柱
   let pillar = (cx, top, bot) => {
-    rect((cx - 2, bot), (cx + 2, top), radius: 0.9, fill: white, stroke: fig-stroke)
+    rect(P(cx - 20, bot), P(cx + 20, top), radius: 0.9, fill: white, stroke: fig-stroke)
   }
-  pillar(px(190), py(122), py(348))
-  pillar(px(365), py(98), py(325))
-  pillar(px(532), py(80), py(303))
-  content((px(158), py(297)), text(size: fig-font-size)[1])
-  content((px(338), py(282)), text(size: fig-font-size)[2])
-  content((px(510), py(270)), text(size: fig-font-size)[3])
+  pillar(269, 245, 583)
+  pillar(530, 208, 548)
+  pillar(780, 183, 516)
+  content(P(222, 510), text(size: fig-font-size)[1])
+  content(P(488, 487), text(size: fig-font-size)[2])
+  content(P(746, 468), text(size: fig-font-size)[3])
 })
 
 // ---- Fig. 2-9  For Problem 14（落球计时装置）(扫描 p.19) ----

@@ -478,56 +478,79 @@
 // Fig. 26-24 (p.479) 二极管改成电子枪：圆柱上开孔，管端涂荧光物质。
 // 裁图 650×550 px。
 // ---------------------------------------------------------------------------
-#let fig-26-24() = fig-canvas(65, 55, width: 83%, {
+#let fig-26-24() = fig-canvas(628, 508, width: 83%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let P = mkP(550)
-  // 管子
-  pl(P, (200, 90), (330, 92), (480, 72))
-  pl(P, (195, 168), (330, 175), (470, 210))
-  ell(P, (180, 130), 18, 40)
-  ell(P, (505, 140), 50, 70)
-  // 圆柱（电极）
-  ell(P, (218, 105), 17, 8, fill: white)
-  pl(P, (201, 105), (201, 148))
-  pl(P, (235, 105), (235, 148))
-  bezier(P(201, 148), P(235, 148), P(206, 158), P(230, 158), stroke: fig-stroke)
+  // M6 位置修正：坐标取自扫描 p.479 的 200 dpi 页像素（面板 1015..1643 × 1124..1632，y 向下）。
+  let T(x, y) = (x - 1015, 1632 - y)
+  let TT(pts) = pts.map(q => T(q.at(0), q.at(1)))
+  let wire(..pts) = line(..TT(pts.pos()), stroke: fig-stroke)
+  let sm(..pts) = catmull(..TT(pts.pos()), stroke: fig-stroke, tension: 0.5)
+  let dot(x, y) = circle(T(x, y), radius: 5, fill: fig-ink, stroke: none)
+  let term(x, y) = rect(T(x - 4, y - 4), T(x + 4, y + 4), fill: white, stroke: fig-thin-stroke)
+
+  // 管壳：上沿、下沿、左端、右端外缘
+  sm((1180, 1184), (1250, 1190), (1307, 1194), (1380, 1184), (1475, 1169), (1492, 1170), (1505, 1180), (1517, 1215), (1514, 1260), (1502, 1295), (1482, 1315), (1462, 1320))
+  sm((1180, 1184), (1161, 1210), (1157, 1230), (1165, 1257), (1180, 1264))
+  sm((1180, 1264), (1250, 1266), (1310, 1272), (1380, 1290), (1430, 1305), (1462, 1320))
+  line(T(1176, 1255), T(1265, 1262), stroke: fig-thin-stroke)
+  // 屏面内椭圆（虚线）
+  circle(T(1477, 1242), radius: (33, 75), stroke: (paint: fig-ink, thickness: fig-stroke, dash: (6pt, 3pt)))
+
+  // 圆柱（电极）与小孔
+  line(T(1204, 1212), T(1204, 1246), stroke: fig-stroke)
+  line(T(1238, 1212), T(1238, 1246), stroke: fig-stroke)
+  sm((1204, 1246), (1221, 1252), (1238, 1246))
+  circle(T(1221, 1212), radius: (17, 9), fill: white, stroke: fig-stroke)
+  line(T(1221, 1222), T(1221, 1246), stroke: dashy)
+  rect(T(1232, 1225), T(1238, 1235), fill: white, stroke: none)
   // 电子束与亮点
-  pl(P, (238, 128), (480, 138))
-  pl(P, (238, 133), (480, 142))
-  ell(P, (485, 140), 6, 9, fill: white)
+  line(T(1237, 1227), T(1425, 1235), stroke: fig-thin-stroke)
+  line(T(1237, 1230), T(1445, 1245), stroke: fig-thin-stroke)
+  circle(T(1482, 1241), radius: (4, 6), fill: white, stroke: none)
+
   // 导线
-  pl(P, (140, 360), (140, 65), (218, 62), (218, 100))
-  pl(P, (222, 372), (222, 170))
-  pl(P, (243, 372), (243, 172))
-  circle(P(222, 170), radius: 0.5, fill: fig-ink, stroke: fig-stroke)
-  circle(P(243, 172), radius: 0.5, fill: fig-ink, stroke: fig-stroke)
-  circle(P(223, 222), radius: 0.7, fill: fig-ink, stroke: fig-stroke)
-  pl(P, (223, 222), (380, 290), (380, 345))
-  pl(P, (243, 172), (262, 198), (485, 290), (485, 345))
+  wire((1220, 1185), (1220, 1152), (1146, 1155), (1144, 1160), (1144, 1450), (1145, 1456))
+  wire((1224, 1266), (1224, 1472))
+  sm((1244, 1269), (1245, 1280), (1252, 1297), (1310, 1322), (1380, 1350), (1455, 1380), (1490, 1390), (1492, 1400))
+  wire((1492, 1400), (1492, 1457))
+  wire((1225, 1321), (1280, 1345), (1380, 1380), (1385, 1390), (1385, 1437))
+  sm((1162, 1457), (1162, 1437), (1170, 1430), (1200, 1430), (1207, 1440), (1205, 1467))
+  dot(1224, 1266)
+  dot(1244, 1269)
+  dot(1225, 1321)
+
   // 两个电池（圆筒）
-  rect(P(112, 360), P(172, 505), stroke: fig-stroke)
-  rect(P(175, 372), P(245, 520), stroke: fig-stroke)
-  ell(P, (142, 360), 30, 7)
-  ell(P, (210, 372), 35, 7)
-  pl(P, (152, 360), (152, 342), (190, 342), (190, 366))
-  // 电池
-  pl(P, (320, 370), (430, 350), (555, 372), (500, 392), close: true, fill: white)
-  pl(P, (320, 370), (500, 392), (500, 520), (320, 495), close: true, fill: white)
-  pl(P, (500, 392), (555, 372), (555, 500), (500, 520), close: true, fill: white)
-  for i in range(1, 6) {
-    let x = 500 + 55 * i / 6
-    pl(P, (x, 392 - 20 * i / 6), (x, 520 - 20 * i / 6), stroke: fig-thin-stroke)
+  line(T(1112, 1460), T(1112, 1597), stroke: fig-stroke)
+  line(T(1172, 1460), T(1172, 1597), stroke: fig-stroke)
+  sm((1112, 1597), (1142, 1605), (1172, 1597))
+  circle(T(1142, 1460), radius: (30, 10), fill: white, stroke: fig-stroke)
+  line(T(1175, 1472), T(1175, 1616), stroke: fig-stroke)
+  line(T(1240, 1472), T(1240, 1616), stroke: fig-stroke)
+  sm((1175, 1616), (1207, 1625), (1240, 1616))
+  circle(T(1207, 1472), radius: (33, 10), fill: white, stroke: fig-stroke)
+  term(1146, 1460)
+  term(1162, 1460)
+  term(1206, 1471)
+  term(1225, 1472)
+
+  // 电池箱：顶面、前面、右侧面（带条纹）
+  line(T(1322, 1451), T(1495, 1469), T(1557, 1466), T(1385, 1444), close: true, fill: white, stroke: fig-stroke)
+  line(T(1322, 1451), T(1495, 1469), T(1495, 1632), T(1325, 1600), close: true, fill: white, stroke: fig-stroke)
+  line(T(1495, 1469), T(1557, 1466), T(1557, 1622), T(1495, 1632), close: true, fill: white, stroke: fig-stroke)
+  for x in (1505, 1515, 1525, 1535, 1545) {
+    line(T(x, 1477), T(x, 1617), stroke: fig-thin-stroke)
   }
-  circle(P(380, 358), radius: 0.9, fill: fig-ink, stroke: fig-stroke)
-  circle(P(485, 372), radius: 0.9, fill: fig-ink, stroke: fig-stroke)
-  pl(P, (385, 360), (480, 372))
-  signs(P, ((365, 330, "-"), (512, 328, "+")))
-  // 文字
-  lab(P(270, 35), text(weight: "bold")[hole])
-  line(P(282, 48), P(230, 112), stroke: fig-stroke, mark: (end: "stealth", fill: fig-ink, scale: 0.5))
-  lab(P(570, 35), text(weight: "bold")[bright spot])
-  line(P(545, 52), P(492, 135), stroke: fig-stroke, mark: (end: "stealth", fill: fig-ink, scale: 0.5))
+  circle(T(1385, 1442), radius: 9, fill: fig-ink, stroke: fig-stroke)
+  circle(T(1492, 1460), radius: 9, fill: fig-ink, stroke: fig-stroke)
+  lab(T(1369, 1420), [$-$])
+  lab(T(1509, 1429), [$+$])
+
+  // 文字与指示箭头
+  lab(T(1290, 1137), text(weight: "bold")[hole])
+  catmull(..TT(((1290, 1155), (1280, 1200), (1238, 1226))), stroke: fig-stroke, tension: 0.5, mark: (end: "stealth", fill: fig-ink, scale: 0.5))
+  lab(T(1567, 1136), text(weight: "bold")[bright spot])
+  line(T(1545, 1160), T(1492, 1237), stroke: fig-stroke, mark: (end: "stealth", fill: fig-ink, scale: 0.5))
 })
 
 // ---------------------------------------------------------------------------
@@ -599,41 +622,59 @@
 // Fig. 26-26 (p.480) 示波管有第二对（水平）偏转板；使光点横扫屏面。
 // 裁图 730×520 px。
 // ---------------------------------------------------------------------------
-#let fig-26-26() = fig-canvas(73, 52, {
+#let fig-26-26() = fig-canvas(633, 492, width: 92%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  let P = mkP(520)
-  // 管子
-  pl(P, (225, 190), (360, 200), (605, 172))
-  pl(P, (215, 265), (330, 270), (580, 322))
-  ell(P, (212, 228), 14, 38)
-  ell(P, (610, 247), 40, 75)
-  // 圆柱
-  ell(P, (260, 204), 14, 8, fill: white)
-  pl(P, (246, 204), (246, 238))
-  pl(P, (274, 204), (274, 238))
-  bezier(P(246, 238), P(274, 238), P(250, 248), P(270, 248), stroke: fig-stroke)
+  // M6 位置修正：坐标取自扫描 p.480 的 200 dpi 页像素（面板 258..891 × 1111..1603，y 向下）。
+  let T(x, y) = (x - 258, 1603 - y)
+  let TT(pts) = pts.map(q => T(q.at(0), q.at(1)))
+  let wire(..pts) = catmull(..TT(pts.pos()), stroke: fig-stroke, tension: 0.5)
+  let dot(x, y) = circle(T(x, y), radius: 3, fill: fig-ink, stroke: none)
+
+  // 管壳：上沿、下沿、左端帽、右端外缘
+  catmull(..TT(((377, 1277), (420, 1281), (480, 1287), (520, 1289), (565, 1292), (610, 1285), (680, 1275), (745, 1272), (770, 1300), (775, 1340), (765, 1385), (752, 1415), (730, 1422))), stroke: fig-stroke, tension: 0.5)
+  catmull(..TT(((730, 1422), (715, 1420), (650, 1397), (600, 1380), (565, 1371), (550, 1367), (455, 1359), (372, 1349), (355, 1338), (350, 1315), (362, 1288), (377, 1277))), stroke: fig-stroke, tension: 0.5)
+  // 屏面内椭圆
+  circle(T(737, 1342), radius: (37, 60), stroke: fig-thin-stroke)
+
+  // 电子枪圆柱（带虚线中轴）
+  line(T(400, 1304), T(400, 1337), stroke: fig-stroke)
+  line(T(434, 1304), T(434, 1337), stroke: fig-stroke)
+  catmull(..TT(((400, 1337), (417, 1344), (434, 1337))), stroke: fig-stroke, tension: 0.5)
+  circle(T(417, 1304), radius: (17, 7), fill: white, stroke: fig-stroke)
+  line(T(417, 1312), T(417, 1336), stroke: dashy)
+
   // 垂直偏转板（上、下）
-  pl(P, (296, 208), (316, 202), (336, 206), (318, 214), close: true, fill: white)
-  pl(P, (296, 236), (315, 230), (337, 234), (318, 243), close: true, fill: white)
-  // 水平偏转板（右侧两块方板）
-  pl(P, (348, 222), (368, 215), (378, 220), (378, 240), (358, 246), (348, 240), close: true, fill: white)
-  pl(P, (358, 228), (378, 220))
-  pl(P, (358, 228), (358, 246))
+  line(T(447, 1310), T(480, 1304), T(482, 1309), T(450, 1316), close: true, fill: white, stroke: fig-stroke)
+  line(T(446, 1336), T(479, 1331), T(481, 1336), T(449, 1342), close: true, fill: white, stroke: fig-stroke)
+  // 水平偏转板（右侧两块方板：后板、前板）
+  line(T(510, 1312), T(532, 1312), T(532, 1337), T(522, 1337), stroke: fig-stroke)
+  line(T(497, 1320), T(522, 1320), T(522, 1345), T(497, 1345), close: true, fill: white, stroke: fig-stroke)
+
   // 电子束
-  pl(P, (280, 225), (600, 235))
-  pl(P, (380, 232), (600, 238))
-  // 出线
-  pl(P, (265, 145), (265, 190))
-  pl(P, (315, 168), (315, 205))
-  pl(P, (368, 168), (368, 215))
-  pl(P, (265, 265), (265, 318))
-  pl(P, (285, 268), (285, 312))
-  pl(P, (315, 262), (315, 322))
-  pl(P, (368, 262), (368, 320))
-  // 文字
-  lab(P(540, 90), text(weight: "bold", align(left)[horizontal deflectors \ connected to sweep]))
-  line(P(432, 110), P(372, 160), stroke: fig-stroke, mark: (end: "stealth", fill: fig-ink, scale: 0.5))
-  lab(P(330, 408), text(weight: "bold", align(left)[vertical deflectors connected \ to source of varying charge \ we want to measure]))
-  line(P(345, 362), P(320, 284), stroke: fig-stroke, mark: (end: "stealth", fill: fig-ink, scale: 0.5))
+  line(T(432, 1322), T(497, 1326), stroke: fig-thin-stroke)
+  line(T(522, 1329), T(735, 1328), stroke: fig-thin-stroke)
+  line(T(524, 1334), T(700, 1331), stroke: fig-thin-stroke)
+  line(T(705, 1330), T(738, 1329), stroke: dashy)
+
+  // 引线
+  wire((410, 1245), (414, 1257), (420, 1277), (420, 1297))
+  wire((462, 1240), (461, 1255), (466, 1270), (467, 1284), (469, 1305))
+  wire((522, 1237), (514, 1250), (515, 1270), (516, 1287), (520, 1300), (522, 1310))
+  wire((407, 1412), (415, 1405), (420, 1380), (419, 1362))
+  wire((430, 1412), (437, 1407), (439, 1385), (436, 1365))
+  wire((455, 1415), (462, 1405), (466, 1385), (464, 1367))
+  wire((522, 1432), (517, 1425), (516, 1390), (517, 1370), (510, 1355), (506, 1342))
+  dot(420, 1278)
+  dot(467, 1284)
+  dot(516, 1289)
+  dot(419, 1362)
+  dot(464, 1367)
+  dot(517, 1370)
+
+  // 文字与指示箭头
+  content(T(587, 1203), anchor: "west", text(size: fig-font-size, weight: "bold")[horizontal deflectors \ connected to sweep])
+  line(T(577, 1210), T(517, 1262), stroke: fig-stroke, mark: (end: "stealth", fill: fig-ink, scale: 0.5))
+  content(T(326, 1501), anchor: "west", text(size: fig-font-size, weight: "bold")[vertical deflectors connected \ to source of varying charge \ we want to measure])
+  catmull(..TT(((497, 1455), (487, 1420), (470, 1394))), stroke: fig-stroke, tension: 0.5, mark: (end: "stealth", fill: fig-ink, scale: 0.5))
 })

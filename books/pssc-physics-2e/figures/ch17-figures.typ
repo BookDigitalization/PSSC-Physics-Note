@@ -8,6 +8,32 @@
 #let dashy = (paint: fig-ink, dash: "dashed")
 #let lab(p, body) = cetz.draw.content(p, text(size: fig-font-size)[#body])
 
+#let arcpts(cx, cy, r, a0, a1, n: 16) = {
+  let pts = ()
+  for i in range(0, n + 1) {
+    let a = (a0 + (a1 - a0) * i / n) * 1deg
+    pts = pts + ((cx + r * calc.cos(a), cy + r * calc.sin(a)),)
+  }
+  pts
+}
+
+// 弹簧上的脉冲：左四分之一椭圆（半宽 L）+ 右四分之一椭圆（半宽 R），高 h（h<0 为倒置）；
+// 右侧以竖直台阶落回基线（扫描 p.283 实测的不对称形状）。返回点列（含两端基线点）。
+#let bump(cx, y0, L, R, h, n: 14) = {
+  let pts = ()
+  for i in range(0, n + 1) {
+    let t = i / n
+    let x = -L * (1 - t)
+    pts = pts + ((cx + x, y0 + h * calc.sqrt(calc.max(0, 1 - calc.pow(x / L, 2)))),)
+  }
+  for i in range(1, n + 1) {
+    let t = i / n
+    let x = R * t
+    pts = pts + ((cx + x, y0 + h * calc.sqrt(calc.max(0, 1 - calc.pow(x / R, 2)))),)
+  }
+  pts
+}
+
 // ---------------------------------------------------------------------------
 // Fig. 17-1 (p.283) 弹簧上两脉冲 b、a 朝反射端传播，间距 λ；脉冲处虚线。
 // ---------------------------------------------------------------------------
@@ -15,19 +41,19 @@
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  line((8, 16), (90, 16), stroke: fig-stroke)
-  for cx in (28, 62) {
-    arc((cx, 16), radius: 5.5, start: 0deg, stop: 180deg, stroke: fig-stroke)
-    line((cx, 8), (cx, 27), stroke: dashy)
-  }
-  line((38, 20), (48, 20), stroke: fig-stroke, mark: (end: ">"))
-  line((72, 20), (82, 20), stroke: fig-stroke, mark: (end: ">"))
-  line((28, 29), (62, 29), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((45, 31), [$lambda$])
-  lab((25, 26), [$b$])
-  lab((59, 26), [$a$])
-  rect((88, 7), (91, 30), fill: fig-ink, stroke: none)
-  lab((78, 3), [reflecting end \ (tied down)])
+  // 按扫描 p.283 实测的 x 位置（图框宽 100）：b 虚线 11.9，a 虚线 54.2，反射端 88.1–92.4
+  line((1.4, 16), (88.1, 16), stroke: fig-stroke)
+  line(..bump(11.9, 16, 7.6, 5.4, 5.9), stroke: fig-stroke)
+  line(..bump(54.2, 16, 6.8, 5.9, 5.9), stroke: fig-stroke)
+  for cx in (11.9, 54.2) { line((cx, 8), (cx, 27), stroke: dashy) }
+  line((16.1, 20), (22.0, 20), stroke: fig-stroke, mark: (end: ">"))
+  line((59.7, 20), (65.8, 20), stroke: fig-stroke, mark: (end: ">"))
+  line((11.9, 29), (54.2, 29), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  lab((32.7, 31), [$lambda$])
+  lab((12.2, 30.5), [$b$])
+  lab((54.2, 30.5), [$a$])
+  rect((88.1, 7), (92.4, 30), fill: fig-ink, stroke: none)
+  lab((87.3, 3), [reflecting end \ (tied down)])
 })
 
 // ---------------------------------------------------------------------------
@@ -37,23 +63,23 @@
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  line((8, 20), (92, 20), stroke: fig-stroke)
-  for cx in (20, 58) {
-    arc((cx, 20), radius: 5.5, start: 0deg, stop: 180deg, stroke: fig-stroke)
-    line((cx, 12), (cx, 31), stroke: dashy)
-  }
-  arc((80, 20), radius: 5.5, start: 180deg, stop: 360deg, stroke: dashy)
-  line((80, 12), (80, 31), stroke: dashy)
-  lab((17, 28), [$c$])
-  lab((55, 28), [$b$])
-  lab((78, 11), [$a$])
-  line((20, 32), (58, 32), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((39, 34), [$lambda$])
-  line((28, 23), (38, 23), stroke: fig-stroke, mark: (end: ">"))
-  line((66, 23), (74, 23), stroke: fig-stroke, mark: (end: ">"))
-  line((80, 14), (72, 14), stroke: fig-stroke, mark: (end: ">"))
-  lab((70, 25), [$P$])
-  rect((90, 11), (93, 34), fill: fig-ink, stroke: none)
+  // 按扫描 p.283 实测：c 虚线 16.3，b 虚线 57.1，a 虚线 75.4，反射端 88.1–92.4
+  line((7.1, 20), (88.1, 20), stroke: fig-stroke)
+  line(..bump(16.3, 20, 9.2, 4.6, 6.3), stroke: fig-stroke)
+  line(..bump(57.1, 20, 8.0, 5.3, 6.3), stroke: fig-stroke)
+  line(..bump(75.4, 20, 9.7, 7.6, -5.4), stroke: fig-stroke)
+  for cx in (16.3, 57.1, 75.4) { line((cx, 12), (cx, 31), stroke: dashy) }
+  lab((15.6, 33), [$c$])
+  lab((56.8, 33), [$b$])
+  lab((76.0, 10), [$a$])
+  line((16.3, 32), (57.1, 32), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  lab((33.9, 34), [$lambda$])
+  line((18.6, 24), (25.4, 24), stroke: fig-stroke, mark: (end: ">"))
+  line((61.0, 24), (67.0, 24), stroke: fig-stroke, mark: (end: ">"))
+  line((74.9, 14), (68.1, 14), stroke: fig-stroke, mark: (end: ">"))
+  lab((67.0, 26), [$P$])
+  circle((66.6, 20), radius: 0.7, stroke: none, fill: fig-ink)
+  rect((88.1, 11), (92.4, 34), fill: fig-ink, stroke: none)
 })
 
 // ---------------------------------------------------------------------------
@@ -63,22 +89,28 @@
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  line((8, 20), (92, 20), stroke: fig-stroke)
-  arc((22, 20), radius: 5.5, start: 0deg, stop: 180deg, stroke: fig-stroke)
-  line((22, 12), (22, 31), stroke: dashy)
-  lab((19, 28), [$c$])
-  arc((68, 20), radius: 5.5, start: 0deg, stop: 180deg, stroke: fig-stroke)
-  arc((68, 20), radius: 5.5, start: 180deg, stop: 360deg, stroke: dashy)
-  line((68, 12), (68, 31), stroke: dashy)
-  lab((65, 28), [$b$])
-  lab((65, 11), [$a$])
-  lab((76, 22), [$P$])
-  line((22, 32), (68, 32), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((45, 34), [$lambda$])
-  line((68, 35), (90, 35), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((79, 37), [$lambda / 2$])
-  line((60, 16), (52, 16), stroke: fig-stroke, mark: (end: ">"))
-  rect((90, 11), (93, 34), fill: fig-ink, stroke: none)
+  // 按扫描 p.283 实测：c 虚线 26.8，b/a 在同一虚线 x=68.1 处叠加（S 形实线 + 两段虚线圆弧），反射端 89.7–93.8
+  line((9.3, 20), (59.6, 20), stroke: fig-stroke)
+  line(..bump(26.8, 20, 7.1, 4.4, 6.6), stroke: fig-stroke)
+  line((26.8, 12), (26.8, 31), stroke: dashy)
+  lab((26.8, 33), [$c$])
+  // b、a 叠加：上凸分量与倒置分量（虚线圆弧）分居虚线两侧，其和为过 P 的 S 形实线
+  line((60.02, 20.0), (61.21, 21.58), (62.79, 23.8), (64.38, 24.75), (65.57, 24.44), (67.15, 21.82), (68.1, 20.24), (69.53, 17.86), (71.11, 15.88), (73.09, 14.93), (75.07, 16.28), (76.65, 20.0), stroke: fig-stroke)
+  line((76.6, 20), (89.7, 20), stroke: fig-stroke)
+  line(..arcpts(68.1, 20, 6.8, 28, 152), stroke: dashy)
+  line(..arcpts(68.1, 20, 6.1, 200, 335), stroke: dashy)
+  line((68.1, 12), (68.1, 31), stroke: dashy)
+  lab((68.1, 33), [$b$])
+  lab((68.1, 9), [$a$])
+  lab((76.6, 24.9), [$P$])
+  line((74.8, 24.0), (68.7, 20.6), stroke: fig-thin-stroke, mark: (end: ">"))
+  line((26.8, 32), (68.1, 32), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  lab((46.8, 34), [$lambda$])
+  line((68.1, 35), (89.7, 35), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  lab((79.3, 37), [$lambda / 2$])
+  line((60.7, 12.5), (55.2, 12.5), stroke: fig-stroke, mark: (end: ">"))
+  line((71.8, 30.3), (77.0, 30.3), stroke: fig-stroke, mark: (end: ">"))
+  rect((89.7, 11), (93.8, 34), fill: fig-ink, stroke: none)
 })
 
 // ---------------------------------------------------------------------------
@@ -198,139 +230,202 @@
 // ---------------------------------------------------------------------------
 // Fig. 17-12 (p.287) (a) 路程差 AS₁；(b) 远处 P 时 AS₁ = d sin θ。
 // ---------------------------------------------------------------------------
-#let fig-17-12() = fig-canvas(100, 52, {
+#let fig-17-12() = fig-canvas(100, 102, width: 55%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  let s1 = (10, 8)
-  let s2 = (28, 8)
-  let aa = (13, 20)
-  let pp = (56, 45)
-  line((7, 8), (33, 8), stroke: dashy)
-  line(s1, pp, stroke: fig-thin-stroke)
-  line(s2, pp, stroke: fig-thin-stroke)
+  // 按扫描 p.287 实测（0.17 单位／显示像素；光线与 d 成 56°）
+  // (a)
+  let s1 = (5.4, 13.8)
+  let s2 = (26.0, 13.8)
+  let aa = (10.5, 21.3)
+  let pp = (60.5, 95.9)
   line(aa, pp, stroke: fig-thin-stroke)
+  line(s2, pp, stroke: fig-thin-stroke)
   line(s1, aa, stroke: fig-stroke)
-  arc(aa, radius: 4, start: 0deg, stop: 62deg, stroke: fig-thin-stroke)
-  arc(aa, radius: 5.5, start: -62deg, stop: 0deg, stroke: fig-thin-stroke)
-  circle((54, 43), radius: 1.3, stroke: none, fill: fig-ink)
-  lab((53, 47), [$P$])
-  lab((7, 10), [$S_1$])
-  lab((26, 10), [$S_2$])
-  lab((9, 22), [$A$])
-  lab((17, 18), [1])
-  lab((21, 12), [2])
-  line((10, 5), (28, 5), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((17, 2), [$d$])
-  lab((17, 30), [(a)])
+  line(aa, s2, stroke: fig-stroke)
+  line(s1, s2, stroke: fig-stroke)
+  circle(pp, radius: 1.2, stroke: none, fill: fig-ink)
+  lab((64.1, 98.6), [$P$])
+  lab((5.4, 10.5), [$S_1$])
+  lab((26.4, 10.2), [$S_2$])
+  lab((7.6, 25.0), [$A$])
+  lab((13.6, 22.8), [1])
+  lab((25.2, 17.3), [2])
+  lab((14.8, 10.9), [$d$])
+  lab((7.6, 48.8), [(a)])
 
-  let t1 = (60, 8)
-  let t2 = (78, 8)
-  let bb = (63, 20)
-  line((57, 8), (81, 8), stroke: dashy)
+  // (b)：P 在很远处，两光线平行
+  let t1 = (52.2, 13.8)
+  let t2 = (72.6, 13.8)
+  let bb = (58.1, 21.3)
   line(t1, bb, stroke: fig-stroke)
-  line(bb, (94, 40), stroke: fig-thin-stroke)
-  line(t2, (97, 30), stroke: fig-thin-stroke)
-  arc(bb, radius: 4, start: 0deg, stop: 62deg, stroke: fig-thin-stroke)
-  arc(bb, radius: 5.5, start: -62deg, stop: 0deg, stroke: fig-thin-stroke)
-  lab((58, 10), [$S_1$])
-  lab((76, 10), [$S_2$])
-  lab((60, 22), [$A$])
-  lab((67, 18), [1])
-  lab((71, 12), [2])
-  lab((64, 10), [$theta$])
-  lab((70, 30), [(b)])
+  line(bb, t2, stroke: fig-stroke)
+  line(t1, t2, stroke: fig-stroke)
+  line(bb, (95.2, 76.0), stroke: fig-thin-stroke)
+  line(t2, (95.4, 46.2), stroke: fig-thin-stroke)
+  line(..arcpts(t2.at(0), t2.at(1), 8, 147.5, 180), stroke: fig-thin-stroke)
+  lab((52.5, 9.9), [$S_1$])
+  lab((74.1, 9.9), [$S_2$])
+  lab((55.4, 24.1), [$A$])
+  lab((61.5, 23.3), [1])
+  lab((72.6, 17.3), [2])
+  lab((63.1, 9.9), [$d$])
+  lab((63.2, 15.6), [$theta$])
+  lab((54.7, 48.4), [(b)])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 17-13 (p.288) 远处几何：θₙ + a = 90°，sin θₙ = xₙ/L。
 // ---------------------------------------------------------------------------
-#let fig-17-13() = fig-canvas(62, 98, {
+#let fig-17-13() = fig-canvas(62, 168, width: 57%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  let s1 = (10, 8)
-  let cc = (26, 8)
-  let s2 = (42, 8)
-  let pp = (52, 90)
-  let aa = (14, 21)
-  line((6, 8), (46, 8), stroke: dashy)
-  line(cc, (26, 94), stroke: dashy)
+  // 按扫描 p.288 实测（0.0977 单位／200dpi 像素；原图细长，等比绘制）
+  let s1 = (10.55, 8.9)
+  let cc = (21.6, 8.9)
+  let s2 = (32.9, 8.9)
+  let pp = (50.9, 161.7)
+  let aa = (12.2, 14.5)
+  line(s1, s2, stroke: fig-stroke)
+  line(cc, (21.6, 164.3), stroke: dashy)
   line(s1, pp, stroke: fig-stroke)
   line(cc, pp, stroke: fig-stroke)
-  line(s2, pp, stroke: fig-thin-stroke)
-  line(aa, cc, stroke: fig-stroke)
-  line((13, 19), (16, 20), (15, 23), stroke: fig-thin-stroke)
-  lab((7, 23), [$A$])
-  lab((21, 60), [center \ line])
-  line((26, 94), (52, 94), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((37, 96), [$x_n$])
-  lab((40, 50), [$L$])
-  arc(cc, radius: 9, start: 62deg, stop: 79deg, stroke: fig-thin-stroke)
-  lab((27, 21), [$theta_n$])
-  arc(s2, radius: 8, start: 0deg, stop: 72deg, stroke: fig-thin-stroke)
-  lab((35, 12), [$theta_n'$])
-  lab((30, 11), [$a$])
-  line((10, 4), (42, 4), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((24, 1), [$d$])
-  lab((6, 6), [$S_1$])
-  lab((24, 6), [$C$])
-  lab((42, 6), [$S_2$])
-  lab((54, 92), [$P$])
+  line(aa, s2, stroke: fig-stroke)
+  // A 处直角记号
+  let u1 = (-0.255, -0.967)
+  let u2 = (0.967, -0.262)
+  let q1 = (aa.at(0) + 1.6 * u1.at(0), aa.at(1) + 1.6 * u1.at(1))
+  let q2 = (q1.at(0) + 1.6 * u2.at(0), q1.at(1) + 1.6 * u2.at(1))
+  let q3 = (aa.at(0) + 1.6 * u2.at(0), aa.at(1) + 1.6 * u2.at(1))
+  line(q1, q2, q3, stroke: fig-thin-stroke)
+  lab((9.8, 14.5), [$A$])
+  // x_n：由中心线至 P 的水平线
+  line((21.4, 161.7), pp, stroke: fig-stroke)
+  lab((36.3, 163.5), [$x_n$])
+  circle(pp, radius: 0.9, stroke: none, fill: fig-ink)
+  lab((52.8, 161.7), [$P$])
+  lab((37.8, 86.8), [$L$])
+  content((19.3, 98.3), angle: 90deg, text(size: fig-font-size)[center line])
+  // θn'：两线之间的短弧（y = 26.4）
+  line((21.6, 26.4), (24.96, 26.4), stroke: fig-thin-stroke)
+  lab((23.4, 28.5), [$theta_n'$])
+  // a：C 处弧；θn：S2 处弧
+  line(..arcpts(cc.at(0), cc.at(1), 3.8, 0, 79, n: 12), stroke: fig-thin-stroke)
+  lab((25.5, 7.1), [$a$])
+  line(..arcpts(s2.at(0), s2.at(1), 3.9, 165, 180, n: 8), stroke: fig-thin-stroke)
+  line((29.0, 12.0), (26.7, 10.0), stroke: fig-thin-stroke)
+  lab((29.6, 13.7), [$theta_n$])
+  // d 标注
+  line((10.55, 3.6), (32.9, 3.6), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  line((10.55, 8.0), (10.55, 3.0), stroke: fig-thin-stroke)
+  line((32.9, 8.0), (32.9, 3.0), stroke: fig-thin-stroke)
+  lab((21.6, 3.6), box(fill: white, inset: 1pt)[$d$])
+  lab((8.8, 8.1), [$S_1$])
+  lab((35.5, 8.1), [$S_2$])
+  lab((21.6, 6.6), [$C$])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 17-14 (p.289) 两源不同相：S₂ 延迟，对应波峰半径差 l = r₁ − r₂ = pλ。
 // ---------------------------------------------------------------------------
-#let fig-17-14() = fig-canvas(100, 56, {
+#let fig-17-14() = fig-canvas(100, 36, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  let s1 = (36, 14)
-  let s2 = (66, 14)
-  for r in (6, 12, 18, 24, 30) {
-    circle(s1, radius: r, stroke: fig-stroke)
-    circle(s2, radius: r - 3, stroke: dashy)
+  // 按扫描 p.289 实测（0.1597 单位／200dpi 像素）：S1 (35.5, 9.3)，S2 (63.9, 9.3)；
+  // 原图为灰底白圈（背景波峰）+ 粗黑圈 r1（S1）、实线 r2 与虚线（S2），底边 y=0 处裁切。
+  let H = 36
+  let s1 = (35.5, 9.3)
+  let s2 = (63.9, 9.3)
+  let ring(c, r, stroke) = {
+    let seg = ()
+    for i in range(0, 361) {
+      let ang = i * 1deg
+      let x = c.at(0) + r * calc.cos(ang)
+      let y = c.at(1) + r * calc.sin(ang)
+      if x >= 0 and x <= 100 and y >= 0 and y <= H { seg = seg + ((x, y),) }
+      else {
+        if seg.len() > 1 { line(..seg, stroke: stroke) }
+        seg = ()
+      }
+    }
+    if seg.len() > 1 { line(..seg, stroke: stroke) }
   }
-  line(s1, (36, 38), stroke: fig-thin-stroke, mark: (end: ">"))
-  lab((32, 30), [$r_1$])
-  line(s2, (66, 35), stroke: fig-thin-stroke, mark: (end: ">"))
-  lab((69, 27), [$r_2$])
-  line((78, 30), (92, 30), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
-  lab((85, 33), [$l = p lambda$])
-  circle(s1, radius: 1.3, stroke: none, fill: fig-ink)
-  circle(s2, radius: 1.3, stroke: none, fill: fig-ink)
-  lab((31, 9), [$S_1$])
-  lab((63, 9), [$S_2$])
+  // 背景波峰圈（细线）
+  for k in (1, 3, 4) { ring(s1, 10.25 * k, fig-thin-stroke) }
+  for k in (1, 3, 4) { ring(s2, 10.25 * k - 4.5, fig-thin-stroke) }
+  // 粗圈：S1 半径 r1 = 20.2；S2 实线半径 r2 = 15.7，虚线半径 18.3
+  ring(s1, 20.2, 1.6pt + fig-ink)
+  ring(s2, 15.7, 1.6pt + fig-ink)
+  ring(s2, 18.3, (paint: fig-ink, dash: "dashed", thickness: 1.6pt))
+
+  line(s1, (35.5, 29.2), stroke: fig-thin-stroke, mark: (end: ">"))
+  lab((34.7, 16.1), [$r_1$])
+  line((64.8, 14.2), (67.1, 27.4), stroke: fig-thin-stroke, mark: (end: ">"))
+  lab((65.8, 19.3), [$r_1$])
+  line(s2, (66.4, 13.0), stroke: fig-thin-stroke)
+  line((72.8, 15.8), (77.6, 18.4), stroke: fig-thin-stroke, mark: (end: ">"))
+  lab((70.5, 13.3), [$r_2$])
+  // λ 标记
+  line((23.0, 23.2), (29.1, 17.1), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  lab((25.6, 19.3), [$lambda$])
+  line((55.6, 21.2), (60.7, 14.9), stroke: fig-thin-stroke, mark: (start: ">", end: ">"))
+  lab((57.5, 17.4), [$lambda$])
+  // l = pλ
+  line((73.7, 7.7), (79.2, 7.3), stroke: fig-thin-stroke, mark: (end: ">"))
+  line((86.5, 6.2), (82.0, 6.5), stroke: fig-thin-stroke, mark: (end: ">"))
+  lab((88.8, 9.3), [$l = p lambda$])
+  circle(s1, radius: 0.9, stroke: none, fill: fig-ink)
+  circle(s2, radius: 0.9, stroke: none, fill: fig-ink)
+  lab((31.4, 5.3), [$S_1$])
+  lab((64.9, 5.3), [$S_2$])
 })
 
 // ---------------------------------------------------------------------------
 // Fig. 17-18 (p.291) 白点行（同相双波峰）、黑点行（延迟后）、S₂ 虚线圆。
 // ---------------------------------------------------------------------------
-#let fig-17-18() = fig-canvas(100, 56, {
+#let fig-17-18() = fig-canvas(100, 78, width: 72%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
 
-  let s1 = (42, 12)
-  let s2 = (62, 12)
-  for r in (5, 10, 15, 20, 25, 30, 35) {
-    circle(s1, radius: r, stroke: fig-thin-stroke)
-    circle(s2, radius: r, stroke: fig-thin-stroke)
+  // 按扫描 p.291 实测（0.1704 单位／显示像素，灰底框 100 × 77）：
+  // S1 (35.8, 6.0)、S2 (65.1, 6.0)，两源相距 3λ，λ ≈ 9.8；S2 的延迟波圈半径小 pλ（p = 1/3）。
+  let H = 77
+  let s1 = (35.8, 6.0)
+  let s2 = (65.1, 6.0)
+  let lam = 9.77
+  let ring(c, r, stroke) = {
+    let seg = ()
+    for i in range(0, 361) {
+      let ang = i * 1deg
+      let x = c.at(0) + r * calc.cos(ang)
+      let y = c.at(1) + r * calc.sin(ang)
+      if x >= 0 and x <= 100 and y >= 0 and y <= H { seg = seg + ((x, y),) }
+      else {
+        if seg.len() > 1 { line(..seg, stroke: stroke) }
+        seg = ()
+      }
+    }
+    if seg.len() > 1 { line(..seg, stroke: stroke) }
   }
-  circle(s2, radius: 16, stroke: dashy)
-  circle(s2, radius: 24, stroke: dashy)
-  for yy in (18, 23, 28, 33, 38, 43, 48) {
-    let xx = 50 - (yy - 18) * 0.18
-    circle((xx, yy), radius: 1.3, stroke: fig-stroke, fill: white)
+  for k in range(1, 8) {
+    ring(s1, lam * k, fig-thin-stroke)
+    ring(s2, lam * k, fig-thin-stroke)
+    ring(s2, lam * k - lam / 3, (paint: fig-ink, dash: "dashed", thickness: 0.5pt))
   }
-  for yy in (20, 26, 32, 38, 44, 50) {
-    let xx = 60 + (yy - 20) * 0.22
-    circle((xx, yy), radius: 1.3, stroke: none, fill: fig-ink)
+  // 白点（同相的双峰线）与黑点（S2 延迟后的双峰线）
+  for yy in (72.8, 62.9, 52.8, 42.4, 31.5, 19.1) {
+    circle((50.6, yy), radius: 1.0, stroke: fig-stroke, fill: white)
   }
-  circle(s1, radius: 1.3, stroke: none, fill: fig-ink)
-  circle(s2, radius: 1.3, stroke: none, fill: fig-ink)
-  lab((37, 8), [$S_1$])
-  lab((64, 8), [$S_2$])
+  for pt in ((59.5, 70.2), (58.7, 60.3), (57.3, 50.3), (55.9, 39.9), (54.5, 28.8), (53.0, 15.3)) {
+    circle(pt, radius: 1.0, stroke: none, fill: fig-ink)
+  }
+  circle(s1, radius: 1.0, stroke: none, fill: fig-ink)
+  circle(s2, radius: 1.0, stroke: none, fill: fig-ink)
+  lab((32.4, 2.8), [$S_1$])
+  lab((68.5, 2.8), [$S_2$])
 })
 
 // ---------------------------------------------------------------------------

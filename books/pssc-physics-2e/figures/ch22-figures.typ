@@ -51,7 +51,7 @@
 
   // 坐标轴（无箭头）
   line(tf(130, 60), tf(130, 407), stroke: fig-thin-stroke)
-  line(tf(130, 407), tf(545, 407), stroke: fig-thin-stroke)
+  line(tf(130, 407), tf(657, 407), stroke: fig-thin-stroke) // 横轴右端按扫描延至 rect 右缘外 126 px（旧稿 545 截于窗口边）
 
   rect(tf(302, 193), tf(528, 407), fill: shade, stroke: fig-thin-stroke)
   line(tf(302, 193), tf(528, 193), stroke: fig-stroke)
@@ -116,35 +116,36 @@
 // ---------------------------------------------------------------------------
 // Fig. 22-3 (p.379) 连续变化力的 F-t 曲线：取一窄条 Δt，面积 FΔt。
 // ---------------------------------------------------------------------------
-#let fig-22-3() = fig-canvas(100, 68, width: 97%, {
+#let fig-22-3() = fig-canvas(100, 69, width: 97%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  // 扫描裁图像素坐标（取窗口 x60–700、y215–650）换算到画布
-  let tf(x, y) = ((x - 60) * 100 / 640, (650 - y) * 100 / 640)
+  // 按扫描 p.379 重量（灰底框 636×439 px，1 单位 = 6.36 px，y 向下）。旧稿曲线纵向偏高 ~38%
+  // （峰值高出横轴 340 px，实测 253 px；F 虚线 307 → 实测 221 px），窄条 Δt 的位置也偏。
+  let tf(x, y) = (x * 100 / 636, (439 - y) * 100 / 636)
   let wl(p, body) = content(tf(..p), box(fill: white, inset: 1pt, text(size: fig-font-size)[#body]))
   let dv = (start: ">", end: ">", fill: fig-ink)
 
-  line(tf(152, 255), tf(152, 545), stroke: fig-thin-stroke)
-  line(tf(152, 545), tf(690, 545), stroke: fig-thin-stroke)
+  line(tf(85, 43), tf(85, 331), stroke: fig-thin-stroke)
+  line(tf(85, 331), tf(588, 331), stroke: fig-thin-stroke)
 
-  // 窄条 Δt（右缘虚线）与曲线
-  rect(tf(337, 238), tf(358, 545), fill: shade, stroke: fig-thin-stroke)
-  line(tf(358, 238), tf(358, 545), stroke: dashy)
-  line(tf(152, 238), tf(358, 238), stroke: dashy)
+  // 窄条 Δt（两侧虚线）与曲线
+  rect(tf(271, 120), tf(292, 331), fill: shade, stroke: none)
+  line(tf(271, 120), tf(271, 331), stroke: dashy)
+  line(tf(292, 100), tf(292, 331), stroke: dashy)
+  line(tf(88, 110), tf(285, 110), stroke: dashy)
   catmull(
     ..(
-      (172, 545), (195, 520), (215, 492), (240, 440), (265, 375), (290, 305), (315, 255), (340, 225),
-      (365, 210), (395, 205), (430, 208), (470, 225), (500, 250), (525, 300), (545, 350),
-      (575, 420), (605, 480), (625, 520), (631, 545),
+      (107, 330), (150, 283), (200, 222), (250, 143), (292, 100), (330, 84), (365, 78), (400, 83),
+      (430, 95), (450, 115), (470, 150), (500, 200), (540, 250), (558, 285), (565, 330),
     ).map(q => tf(q.at(0), q.at(1))),
     tension: 0.5, stroke: fig-stroke,
   )
 
-  line(tf(215, 238), tf(215, 545), stroke: fig-thin-stroke, mark: dv)
-  wl((215, 395), [$F$])
-  lab(tf(347, 578), [$Delta t$])
-  lab(tf(375, 615), [Time])
-  content(tf(130, 400), text(size: fig-font-size)[Force], angle: 90deg)
+  line(tf(150, 110), tf(150, 330), stroke: fig-thin-stroke, mark: dv)
+  wl((150, 180), [$F$])
+  lab(tf(285, 355), [$Delta t$])
+  lab(tf(312, 395), [Time])
+  content(tf(60, 190), text(size: fig-font-size)[Force], angle: 90deg)
 })
 
 // ---------------------------------------------------------------------------
@@ -153,7 +154,7 @@
 #let fig-22-5() = fig-canvas(100, 112.3, width: 65%, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  // 扫描页图像素坐标（100 dpi，取窗口 x478–828、y95–488，y 向下）换算到画布
+  // 扫描页图像素坐标（100 dpi，取窗口 x478–828、y95–488，y 向下）换算到画布；速度箭头长度按扫描实测（.40 : .25 = 58 : 37.5 px，旧稿 75 : 61）
   let tf(x, y) = ((x - 478) * 100 / 350, (488 - y) * 100 / 350)
 
   // (a) 互推前：男孩与男人相贴站立
@@ -167,10 +168,10 @@
   person(tf(550, 0).at(0), tf(0, 453).at(1), dir: 1, scale: 1.8)
   person(tf(735, 0).at(0), tf(0, 453).at(1), dir: -1, scale: 1.9)
   lab(tf(510, 322), [(b)])
-  lab(tf(513, 357), [.40 m/sec])
-  line(tf(575, 380), tf(500, 380), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
-  lab(tf(795, 357), [.25 m/sec])
-  line(tf(765, 380), tf(826, 380), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
+  lab(tf(524, 358), [.40 m/sec])
+  line(tf(553, 378), tf(495, 378), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
+  lab(tf(806, 358), [.25 m/sec])
+  line(tf(791, 378), tf(829, 378), stroke: fig-stroke, mark: (end: ">", fill: fig-ink))
 })
 
 // ---------------------------------------------------------------------------
@@ -674,7 +675,7 @@
 // ---------------------------------------------------------------------------
 // Fig. 22-22 (p.398) 两轨道小车：cart A 与 cart B 由销连接，烧断后分开。
 // ---------------------------------------------------------------------------
-#let fig-22-22() = fig-canvas(100, 31.1, {
+#let fig-22-22() = fig-canvas(100, 36.4, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
   // 扫描裁图像素坐标（p.398，200 dpi，窗口 1350×420，y 向下）换算到画布
@@ -704,7 +705,8 @@
     }
   }
 
-  rect(tf(2, 2), tf(1348, 418), stroke: fig-stroke, fill: none)
+  // 外框按扫描实测：高 489 px（旧稿 416），内容上下留白 51/91 px → 框自 y=-42 至 449（x 向不变）
+  rect(tf(2, -42), tf(1348, 449), stroke: fig-stroke, fill: none)
   // 上层：连接状态
   track(88, 75, 1228)
   cart(657, 790, 70)

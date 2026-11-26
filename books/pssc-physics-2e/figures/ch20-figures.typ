@@ -332,16 +332,16 @@
   line(P(345, 15), P(345, 640), stroke: fig-thin-stroke)
   line(P(120, 368), P(700, 368), stroke: fig-thin-stroke)
   circle(P(345, 368), radius: 19, stroke: fig-stroke)
-  line(P(345, 368), P(495, 266), stroke: fig-stroke, mark: (end: ">"))
-  line(P(345, 368), P(495, 368), stroke: fig-stroke, mark: (end: ">"))
-  line(P(497, 368), P(497, 270), stroke: dashy)
-  circle(P(497, 263), radius: 0.7, stroke: none, fill: fig-ink)
-  line(P(497, 263), P(475, 236), stroke: fig-stroke, mark: (end: ">"))
+  line(P(345, 368), P(500, 271), stroke: fig-stroke, mark: (end: ">"))
+  line(P(345, 368), P(500, 368), stroke: fig-stroke, mark: (end: ">"))
+  line(P(502, 368), P(502, 274), stroke: dashy)
+  circle(P(502, 268), radius: 0.7, stroke: none, fill: fig-ink)
+  line(P(502, 268), P(480, 241), stroke: fig-stroke, mark: (end: ">"))
   content(P(325, 100), angle: 90deg, text(size: fig-font-size)[y—axis])
   t((630, 392), [x—axis])
   t((395, 300), [$arrow(bold(R))$])
   t((415, 393), [$arrow(bold(x))$])
-  t((522, 252), [$m$])
+  t((527, 257), [$m$])
 })
 
 // ---------------------------------------------------------------------------
@@ -483,30 +483,31 @@
 // ---------------------------------------------------------------------------
 // Fig. 20-23 (p.355, For Problem 33) 冰块 puck 与四根弹簧、销 A/B、位移 d。
 // ---------------------------------------------------------------------------
-#let fig-20-23() = fig-canvas(142, 34, {
+#let fig-20-23() = fig-canvas(142, 39.5, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
-  // 坐标取自扫描 200 dpi 裁图（1420×340 px，1 单位 = 10 px，y 向上）。
-  let P(x, y) = (x / 10, (340 - y) / 10)
-  rect(P(18, 5), P(1405, 335), stroke: fig-stroke, fill: none)
-  // 两面墙（斜线影线）
+  // 坐标取自扫描 p.355（200 dpi，1 单位 = 10 px）：x 自裁图左缘；y 为自外框上缘向下的像素（外框高 395 px，
+  // 旧稿误按 330 px 且内容竖向比例失真：墙 61–348、puck 148–245、弹簧中线 195、销 127–265）。
+  let P(x, y) = (x / 10, (395 - y) / 10)
+  rect(P(18, 3), P(1405, 392), stroke: fig-stroke, fill: none)
+  // 两面墙（"/" 向影线）
   for (wx, dir) in ((235, -1), (1190, 1)) {
-    line(P(wx, 20), P(wx, 295), stroke: fig-stroke)
-    for yy in range(30, 300, step: 18) {
-      line(P(wx, yy), P(wx + dir * 45, yy - 25), stroke: fig-thin-stroke)
+    line(P(wx, 61), P(wx, 348), stroke: fig-stroke)
+    for yy in range(75, 350, step: 18) {
+      line(P(wx, yy), P(wx + dir * 45, yy - dir * 25), stroke: fig-thin-stroke)
     }
   }
   // 滑轨（puck 下方的水平线）
-  line(P(235, 232), P(1190, 232), stroke: 1.4pt)
+  line(P(235, 245), P(1190, 245), stroke: 1.4pt)
   // 四根弹簧：左右各两根，销 A、B 位于两根之间
   let zig(x0, x1, x2, x3) = {
     let n = 16
-    let pts = ((x0, 155), (x1, 155))
+    let pts = ((x0, 195), (x1, 195))
     for i in range(0, n + 1) {
       let xx = x1 + (x2 - x1) * i / n
-      pts.push((xx, if calc.odd(i) { 125 } else { 185 }))
+      pts.push((xx, if calc.odd(i) { 223 } else { 167 }))
     }
-    pts.push((x2, 155)); pts.push((x3, 155))
+    pts.push((x2, 195)); pts.push((x3, 195))
     line(..pts.map(q => P(..q)), stroke: fig-stroke)
   }
   zig(235, 265, 420, 445)
@@ -514,14 +515,14 @@
   zig(770, 795, 950, 972)
   zig(972, 1000, 1155, 1190)
   // 小 puck
-  rect(P(650, 108), P(770, 232), stroke: fig-stroke, fill: white)
+  rect(P(650, 148), P(770, 245), stroke: fig-stroke, fill: white)
   // 销 A、B
   for px in (442, 972) {
-    line(P(px, 88), P(px, 255), stroke: fig-stroke)
-    line(P(px - 9, 90), P(px + 9, 90), stroke: 1.4pt)
+    line(P(px, 131), P(px, 265), stroke: fig-stroke)
+    line(P(px - 9, 131), P(px + 9, 131), stroke: 1.4pt)
   }
-  content(P(443, 70), text(size: fig-font-size, weight: "bold")[A])
-  content(P(975, 70), text(size: fig-font-size, weight: "bold")[B])
+  content(P(443, 113), text(size: fig-font-size, weight: "bold")[A])
+  content(P(975, 113), text(size: fig-font-size, weight: "bold")[B])
 })
 
 // ---------------------------------------------------------------------------

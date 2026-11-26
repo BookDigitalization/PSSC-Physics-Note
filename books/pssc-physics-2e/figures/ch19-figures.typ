@@ -160,21 +160,22 @@
 // ---------------------------------------------------------------------------
 // Fig. 19-12 (p.330) 三力矢量示意：向左 1 N、向右 3 N、合力向右 2 N。
 // ---------------------------------------------------------------------------
-#let fig-19-12() = fig-canvas(100, 40, {
+#let fig-19-12() = fig-canvas(100, 44, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 按扫描 p.330 实测：三竖线 x 比例 0 : 0.33 : 1，箭头高度比 0.25/0.49/0.74。
 
-  line((12, 5), (12, 35), stroke: fig-stroke)
-  line((42, 5), (42, 35), stroke: fig-stroke)
-  line((90, 5), (90, 35), stroke: fig-stroke)
+  line((12, 3), (12, 40), stroke: fig-stroke)
+  line((37.8, 3), (37.8, 40), stroke: fig-stroke)
+  line((90, 3), (90, 40), stroke: fig-stroke)
 
-  line((42, 27), (13, 27), stroke: fig-stroke, mark: (end: ">"))
-  line((13, 20), (89, 20), stroke: fig-stroke, mark: (end: ">"))
-  line((42, 12), (89, 12), stroke: fig-stroke, mark: (end: ">"))
+  line((37.8, 30.9), (12.5, 30.9), stroke: fig-stroke, mark: (end: ">"))
+  line((12.5, 22.1), (89.5, 22.1), stroke: fig-stroke, mark: (end: ">"))
+  line((37.8, 12.8), (89.5, 12.8), stroke: fig-stroke, mark: (end: ">"))
 
-  lab((27, 32), [$arrow(bold(F))_1$])
-  lab((66, 25), [$arrow(bold(F))_2$])
-  lab((66, 6), [$arrow(bold(F))$])
+  lab((25, 35), [$arrow(bold(F))_1$])
+  lab((54, 26), [$arrow(bold(F))_2$])
+  lab((64, 8), [$arrow(bold(F))$])
 })
 
 // ---------------------------------------------------------------------------
@@ -185,8 +186,8 @@
   import cetz.draw: *
 
   let o = (12, 23)
-  let a = (46, 38)
-  let b = (44, 9)
+  let a = (46.8, 36.7) // 扫描实测：F1 水平分量 0.51 F、仰角 21.4°（此前 (46,38)，23.8°）
+  let b = (46.8, 8.5) // F2 俯角 22.7°（此前 (44,9)）
   let c = (80, 23)
 
   line((5, 23), (95, 23), stroke: dashy)
@@ -290,38 +291,40 @@
 // ---------------------------------------------------------------------------
 // Fig. 19-17 (p.333, For Problem 21) 速度—时间折线图。
 // ---------------------------------------------------------------------------
-#let fig-19-17() = fig-canvas(105, 60, {
+#let fig-19-17() = fig-canvas(105, 66.4, {
   import "@preview/cetz:0.4.2" as cetz
   import cetz.draw: *
+  // 按扫描 p.333 实测（画框 587×371 显示像素，1 单位 = 5.59 像素）：
+  // 轴原点 (373,1437)，横轴 1 秒 = 17.7 px，纵轴 1 m/sec = 3.54 px。
+  let s = 105 / 587
+  let P(x, y) = ((x - 210) * s, (1563 - y) * s)
+  let V(t, v) = P(373 + 17.7 * t, 1437 - 3.54 * v)
 
-  rect((7, 3), (101, 55), stroke: fig-stroke, fill: none)
+  rect(P(210, 1563), P(797, 1192), stroke: fig-stroke, fill: none)
 
-  line((16, 6), (16, 52), stroke: fig-stroke)
-  line((16, 6), (98, 6), stroke: fig-stroke)
+  line(P(373, 1437), P(373, 1225), stroke: fig-stroke)
+  line(P(373, 1437), P(748, 1437), stroke: fig-stroke)
 
   // 纵轴刻度 0/10/20/30/40/50
-  for (v) in (10, 20, 30, 40, 50) {
-    let y = 6 + v * 0.88
-    line((16, y), (18.5, y), stroke: fig-stroke)
-    lab((13, y), [#v])
+  for v in (10, 20, 30, 40, 50) {
+    line(V(0, v), P(393, 1437 - 3.54 * v), stroke: fig-stroke)
+    lab(P(350, 1437 - 3.54 * v), [#v])
   }
-  lab((13, 3), [0])
+  lab(P(350, 1437), [0])
 
-  // 横轴刻度 0/4/8/12/16/20（每 2 秒一个小刻度）
-  for t in (0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20) {
-    let x = 16 + t * 4
-    line((x, 6), (x, 8), stroke: fig-stroke)
+  // 横轴刻度（每 2 秒一个）与数字 0/4/8/12/16/20
+  for t in (2, 4, 6, 8, 10, 12, 14, 16, 18, 20) {
+    line(V(t, 0), V(t, 6), stroke: fig-stroke)
   }
-  for (t) in (0, 4, 8, 12, 16, 20) {
-    lab((16 + t * 4, 3), [#t])
+  for t in (0, 4, 8, 12, 16, 20) {
+    lab(P(373 + 17.7 * t, 1460), [#t])
   }
 
   // 折线：(0,10)-(2,10)-(6,30)-(8,50)-(12,50)-(14,20)-(20,0)
-  let pts = ((16, 14.8), (24, 14.8), (40, 32.4), (48, 50), (64, 50), (72, 23.6), (96, 6))
-  line(..pts, stroke: fig-stroke)
+  line(V(0, 10), V(2, 10), V(6, 30), V(8, 50), V(12, 50), V(14, 20), V(20, 0), stroke: 1.4pt)
 
-  lab((9, 29), [Velocity (m/sec)], angle: 90deg)
-  lab((58, -1), [Time (seconds)])
+  lab(P(293, 1342), [Velocity (m/sec)], angle: 90deg)
+  lab(P(556, 1511), [Time (seconds)])
 })
 
 // ---------------------------------------------------------------------------
