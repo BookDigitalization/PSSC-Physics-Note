@@ -1580,3 +1580,336 @@ ch31
 
 > 方法：按各章习题列表中 `#short-problem` 所在的**章内习题序号**（原书的答案以该序号编号）与 `answers.typ` 中该章的答案序号逐题比对（ch04 用源码里直接写出的序号 1,2,5,6,7,10,12,13,19,26）。结果：**ch02–ch34 每章的带 * 题与书末答案逐题一一对应，无缺无多**（ch01、ch10 无带 * 题与答案）。章内带 * 题数：ch02 11、ch03 11、ch04 10、ch05 6、ch06 10、ch07 6、ch08 10、ch09 11、ch11 6、ch12 12、ch13 14、ch14 8、ch15 9、ch16 9、ch17 9、ch18 10、ch19 16、ch20 14、ch21 8、ch22 10、ch23 9、ch24 8、ch25 15、ch26 13、ch27 7、ch28 14、ch29 10、ch30 16、ch31 16、ch32 11、ch33 6、ch34 11。此前 CHECKLIST 里"ch6 多 3 条、ch9 少 4 条、ch33 少 1 条"的差异是早期按节号数条数的口径差异，按章内序号对应后不存在。
 | 数字版注用英文 | back-matter/index.typ、common/series.typ `dnote` | 环境没有 CJK 字体（`fonts/` 为空、只用 OFL 字体且 `--ignore-system-fonts`），中文会显示成方块；本书又是英文版，故 Index 开头的数字版注与 `dnote` 的前缀都改为英文 `Digital edition note:`。 | 渲染核对 |
+
+### 十一、ch05–34 强调写法逐词核对与彩色图版重裁（2026-11-26）
+
+> 口径同 TERMINOLOGY「写法口径」：以扫描为准，斜体用 `_…_`，粗体才用 `*…*`。方法：按章逐页对照 200 dpi 扫描（ch30–34、ch25 经第二轮逐页看图补核，I4 对低把握页补核；ch05–09、ch10–14、ch15–19、ch20–24、ch26–29 逐页看图，部分页辅以 OCR 字体标记交叉核对）。共订正：ch05 1、ch06 1、ch07 3、ch11 2、ch13 1、ch15 2、ch17 1、ch18 1、ch19 1、ch20 4、ch21 3、ch22 2、ch23 6、ch27 1、ch28 3、ch29 2、ch30–34 见下表；ch08、09、10、12、14、16、24、25、26 与扫描一致，无改动。
+> **保留（呈现问题，不改）**：ch07/ch08/ch13 等表头、ch25 框标题 `TAKING ACCOUNT…` 扫描为正体小型大写，源码用 `*…*` 粗体呈现，保持；习题里作变量的 `_A_`、`_B_` 保持。ch31 p.593 Further Reading 标点（作者名后句号→扫描逗号）一并订正，见 I6 表。
+> **彩色图版**：`figures/plate18-A…H.png` 8 幅由原扫描 PDF 325–326 按**原生分辨率**（嵌入图 300 dpi，原先被缩成 2/3）重新裁出，裁剪区域不变，仅提高像素；成书有效分辨率约 100 → 150–240 ppi（原扫描上限）。
+
+
+#### ch05（p.54–81）
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| 71 | Fig. 5-28 图题 `_mi/hr-sec_` | `mi/hr-sec` | 扫描图题该单位为正体（正文 p.71 的 `_acceleration_` 为斜体，保留） |
+
+已逐页核对：p.54–81。待核项：无。其它发现（未改）：无。
+
+#### ch06（p.82–104）
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| 87 | 脚注 `*_absolute value_*`（粗斜体） | `_absolute value_` | 扫描脚注该词为斜体，非粗体 |
+
+已逐页核对：p.82–104（含习题 16 的 _upward_、Further Reading 书名）。待核项：无。其它发现：无。
+
+#### ch07（p.105–124）
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| 116 | Table 3 表头 `_(Number of atoms per 100 atoms of oxygen)_` | 去斜体 | 扫描为正体 |
+| 116 | Table 4 表头 `_(Number of atoms per 100 atoms of hydrogen)_` | 去斜体 | 扫描为正体 |
+| 123 | 习题 20 表头 `DENSITY \ _(gm/cm³)_` | 去斜体 | 扫描为正体 |
+
+已逐页核对：p.105–124。待核项：无。其它发现：各表表头用 `*…*` 粗体是版式处理（扫描为小型大写正体），未动。
+
+#### ch08（p.125–159）
+无改动。已逐页核对：p.125–159（含 Essay、习题 Note、Further Reading）。待核项：无。其它发现：表头同上用粗体（版式）；p.133 L128 的 `/* */` 注释被脚本误报，非强调。
+
+#### ch09（p.160–177）
+无改动。已逐页核对：p.160–177。待核项：无。其它发现：无。
+
+注：逐页看图为 200 dpi 整页；ch05 p.56/62/63/74 等个别斜体词（Speed、falls、position、not、only）整页观感为斜体，未做 300 dpi 放大复验。
+
+
+#### ch10（印刷页 p.178–185）
+
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| （无改动） | | | 全部斜体（black/white、yes/no、calibration、图题 off、Further Reading 四书名）与扫描一致 |
+
+已逐页核对：p.178–185。待核项：无。
+其它发现（未改）：Fig. 10-3 图题的 `_off_`，扫描无衬线字体，斜体倾斜度很小，按斜体保留（已有的写法）。
+
+#### ch11（p.188–199）
+
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| 189 | `are said to be _transparent_.` | `are said to be transparent.` | 扫描正体（同页 absorbed 才是斜体） |
+| 194 | `emits ultraviolet light` | `emits _ultraviolet_ light` | 扫描斜体（"The names ultraviolet and infrared mean…" 同页后文为正体，不动） |
+
+已逐页核对：p.188–199（含习题 A/B、Further Reading 五书名）。待核项：无。
+其它发现（未改）：无。
+
+#### ch12（p.200–219）
+
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| （无改动） | | | 文字强调（pencil、ray、apparent、reflected、incident、specular reflectors、diffuse reflection、两条反射定律、angle of reflection/incidence、from any possible position、principal focus、focal distance/length、virtual/real image（p.206）、periscope、Further Reading 四书名）均与扫描一致；p.215/216 的 real/virtual image 扫描为正体，源码亦为正体 |
+
+已逐页核对：p.200–219。待核项：无。其它发现：无。
+
+#### ch13（p.220–240）
+
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| 228 | `called the _relative_ index of the two materials` | `called the _relative index_ of the two materials` | 扫描 "relative index" 两词均为斜体 |
+
+已逐页核对：p.220–240。其余（refraction、incident/refracted pencil、angle of …、第一折射定律句、Table 1/2/4 斜体题注、index of refraction、air、vacuum、total internal reflection、critical angle、dispersion、axis、principal focus、focal length、thin lenses、Must、习题 17 relative/absolute、Further Reading 三书名）均与扫描一致。
+
+待核项：
+- 表头粗体：Table 1（p.222）、Table 2（p.223/224）、Table 3（p.226）、Table 4（p.232，`*COLOR:*`、`*Index:*`）源码用 `*…*`，扫描上表头是正体小型大写（非粗体）。这些很可能由表格表头样式统一呈现，未改动；若要严格按"扫描粗体才用 `*…*`"，应去掉这些星号（请负责人裁定）。
+
+#### ch14（p.241–253）
+
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| （无改动） | | | particle、no、Table 1 题注、not（p.247 脚注）、some、extremely、Further Reading 四书名均与扫描一致 |
+
+已逐页核对：p.241–253。待核项：无。其它发现：无。
+
+#### 编译
+ch11、ch13 单章编译无错误无警告（ch11 21 页，ch13 37 页）；ch10/12/14 未改动。
+
+
+#### ch15（Introduction to Waves）
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| 254 | `in any model of light` | `in _any_ model of light` | 扫描 any 为斜体，源码漏标 |
+| 263 | `we have _idealized_ our real springs` | `we have idealized our real springs` | 扫描此处 idealized 为正体（斜体的是 p.264 的 approximation），误标 |
+
+已逐页核对：p.254–267（含图题、习题、Further Reading）。待核项：无。
+其它发现（未改）：261 页正文变量 `_P_` 用 `_…_` 而非 `$P$`，视觉等价，未动。
+
+#### ch16（Waves and Light）
+无改动。
+已逐页核对：p.268–281（含图题、习题、Further Reading）。待核项：无。其它发现：无。
+
+#### ch17（Interference）
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| 289 | `the _phase delay_ of one source` | `the _phase_ delay of one source` | 300 dpi 放大：只有 phase 为斜体，delay 为正体 |
+
+已逐页核对：p.282–294。待核项：无。其它发现：无。
+
+#### ch18（Light Waves）
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| 300 | `*TABLE 1*` | `TABLE 1` | 300 dpi 放大：TABLE 1 为正体大写，非粗体（其下表题斜体不变） |
+
+已逐页核对：p.295–314，另含图版页 18-A…18-H（PDF 325–326，图题及 p.303 对页说明文字无斜体/粗体强调）。待核项：无。其它发现：无。
+
+#### ch19（Newton's Law of Motion）
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| 321 | `situation in which no forces act` | `situation in which _no_ forces act` | 300 dpi 放大确认 no 为斜体，源码漏标 |
+
+已逐页核对：p.318–334（含表 1、表 2 及其斜体注、图题、习题、Further Reading）。待核项：无。其它发现：无。
+
+
+#### ch20（p.335-357）
+印刷页 | 源码原写法 | 订正后 | 说明
+--|--|--|--
+p.343 | `_centripetal_ (_center-seeking_)` | `_centripetal_ (center-seeking)` | 扫描括号内正体
+p.340 (§20-3) | `pick up downward velocity` | `pick up _downward_ velocity` | 扫描斜体
+p.352 | `is not real` 的 `_is not_` | `is _not_ real` | 扫描仅 not 斜体
+p.352 | `_does not_ exist` | `does _not_ exist` | 同上
+
+
+核对范围：p.335-357。待核：无。其它发现：无。
+
+#### ch21（p.358-377）
+印刷页 | 源码原写法 | 订正后 | 说明
+--|--|--|--
+p.365 | `*TABLE 1*` | `TABLE 1` | 表号非粗体（标题 Kepler's Third Law 斜体保留）
+p.365 | `*TABLE 2*` | `TABLE 2` | 同上
+p.367 | `*TABLE 3*` | `TABLE 3` | 同上
+
+核对范围：p.358-377。待核：p.358-364、366、368 因图像检索次数限制为快速通读，把握较低。其它发现：无。
+
+#### ch22（p.378-401）
+印刷页 | 源码原写法 | 订正后 | 说明
+--|--|--|--
+p.378 | `called the impulse of the force` | `called the _impulse_ of the force` | 漏标
+p.380 | `We call it the momentum of the body` | `We call it the _momentum_ of the body` | 漏标
+
+核对范围：p.378-401。待核：无。其它发现：无。
+
+#### ch23（p.402-421）
+印刷页 | 源码原写法 | 订正后 | 说明
+--|--|--|--
+p.403 | `use work to mean` | `use _work_ to mean` | 漏标
+p.403 | `depend on the force exerted` | `depend on the _force_ exerted` | 漏标
+p.403 | `"force" times "distance moved."`（公式内引号） | `italic("force") times italic("distance moved.")` | 扫描为斜体（无引号），公式内文字
+p.404 | `_unit force times unit distance: one newton times one meter, or one newton-meter_.` | `_unit force_ times _unit distance: one newton_ times _one meter,_ or _one newton-meter._` | 扫描中 times / or 为正体
+p.406 | `in terms of the motion,` | `_in terms of the motion,_` | 漏标
+p.407 | `_definition_ of kinetic energy` | `definition` | 扫描正体
+p.416 | `there was a change` | `there _was_ a change` | 实为 p.414 方框内；漏标
+
+核对范围：p.402-421。待核：无。其它发现：无。
+
+#### ch24（p.422-443）
+无改动。核对范围：p.422-443，所有 `_…_`（potential energy、loss、linear、into、decreases、any、total energy、书名）与扫描一致。待核：无。其它发现：无。
+
+---
+#### 补核记录（逐页看图，200dpi 整页；p.343、p.365、p.367 另用 300dpi 局部）
+已看图并确认：ch20 p.335、336、337、338、339、340、341、342、343；ch21 p.358、359、360、361、362、363、364、366、368。
+- p.336 "inertial"、表题 "Gravitational Field of the Earth" 斜体，与源码一致；"TABLE 1" 正体，一致。
+- p.337 表注段整段斜体，源码一致。
+- p.338 "downward" 斜体：订正正确（页码应为 p.338，非 p.340）。
+- p.339-342 无其它斜体；p.341/342 正文无强调词。
+- p.343 300dpi 确认：`_centripetal_` 斜体、`(center-seeking)` 正体、`_acceleration._` 斜体；`called _centripetal_ force` 斜体。源码现状与图一致，无需再改。
+- ch21 p.358-364、366、368 无正文强调，无需改动；p.365、p.367 表号为正体、表题斜体（前已核）。
+- 前述订正与图相符，补核未发现新遗漏，无新增改动。
+- 订正：ch20 "is not real"/"does not exist" 位于 p.352（非 p.343）；ch23 "there was" 位于 p.414。
+
+
+方法：ch26–29 逐页看 200 dpi 扫描并与源码 `_…_` 比对，另用原书 PDF 文字层的斜体字体标记（TimesNewRomanPS-ItalicMT）交叉核对。ch25 的扫描图在会话中途丢失，ch25 仅以文字层斜体标记 + 源码比对完成，见该章待核项。
+
+#### ch25
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+（无改动）
+
+- 已核对页：p.444–460（正文、习题、Further Reading 七个书名）。文字层斜体：state、and、averaged、many、mechanical energy、internal energy、same、given、heat flows、heat flow、from/to/and/net/net/all、closed、七个书名，均与源码一致。
+- 待核项：p.451 `_is_`、p.457 `_is_`（p.458 页首，源码 L313/L315）文字层标为斜体，已一致；p.445、p.449 无被定义术语斜体（文字层亦无），未再目视确认。
+- 其它发现（未改）：无。
+
+#### ch26
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+（无改动）
+
+- 已核对页：p.464–482 全部。
+- 待核项：无。 其它发现：无。
+
+#### ch27
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| 486 | `_opposite_ signs`（"if Q and q have opposite signs"） | `opposite signs` | 扫描与文字层均为正体 |
+
+- 已核对页：p.483–505 全部。
+- 待核项：无。 其它发现：无。
+
+#### ch28
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| 520 | `_electric potential drop_` | `electric potential drop` | 扫描只有 "electric potential" 斜体（后接斜体 V），"drop" 起为正体（300 dpi 放大确认） |
+| 523 | `($1.6 times 10^(-19)$ joule per elementary charge)`（框内，无强调） | `_joule per elementary charge_` | 扫描斜体（文字层亦为 Italic） |
+| 523 | `($1.6 times 10^(-19)$ joule)`（框内，无强调） | `_joule_` | 同上；300 dpi 局部放大确认 |
+
+- 已核对页：p.506–527 全部。
+- 待核项：无。 其它发现：p.523 框内电子伏特的原书指数印作 "10^-i9"（OCR 伪影，扫描为 -19），源码 -19 正确。
+
+#### ch29
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| 537 | `called the electric resistance of` | `_electric resistance_` | 扫描与文字层均为斜体（漏标） |
+| 539 | `_automatically_ the same` | `automatically the same` | 扫描与文字层均为正体 |
+
+- 已核对页：p.528–545 全部。
+- 待核项：无。 其它发现：无。
+
+编译：run.sh 27/28/29 均无错误无警告（33/30/30 页）；ch25、ch26 未改动。
+
+
+方法：以扫描 OCR 文字层的字体标记（Italic 区段）为候选，与章源码 `_…_`/`*…*` 逐页比对；所有有差异的页及抽样页均渲染 200 dpi 看图确认。
+
+#### ch30
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| 553 | `_thumb points along the current and your fingers point along the external magnetic field_` | `_thumb points along the current_ and your _fingers point along the external magnetic field_` | "and your" 为正体（分栏处） |
+| 553 | `Then the force on the current` | `Then the _force_ on the current` | 扫描斜体 |
+| 566 | `_(Note: the compass needle rotates in a horizontal plane.)_` | `(_Note:_ the compass needle rotates in a horizontal plane.)` | 仅 Note: 斜体 |
+| 567 | `_(Hint: draw a side view.)_` | `(Hint: draw a side view.)` | 扫描为正体 |
+
+#### ch31
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| 593 | `*HOLTON, G., and ROLLER, D. H. D.*` 等 4 处作者名 `*…*` | 去粗体 | 扫描为小型大写，非粗体；与 ch30/32/33 一致写法 |
+| 593 | `_(Note: Assume … light.)_` | `(_Note:_ Assume … light.)` | 仅 Note: 斜体 |
+
+#### ch32
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| 597 | `a core, or nucleus, at` | `a core, or _nucleus_, at` | 定义新术语，扫描斜体 |
+
+#### ch33
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| 624 | `Physical Review,`（图 33-10 图题出处） | `_Physical Review_,` | 刊名斜体 |
+| 627 | `Handbuch der Physik,`（图 33-11 出处） | `_Handbuch der Physik_,` | 刊名斜体（OCR 层显示斜体，split 处理，见待核） |
+| 628 | `Zeitschrift für Naturforschung,` | `_Zeitschrift für Naturforschung_,` | 看图确认 |
+| 630 | `Zeitschrift für Physik,` | `_Zeitschrift für Physik_,` | 刊名斜体 |
+| 632 | `we can take smaller masses` | `we _can_ take smaller masses` | 看图确认 |
+| 636 | `(Note: For such …` | `(_Note:_ For such …` | 看图确认仅 Note: 斜体 |
+
+#### ch34
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| 641 | `first excitation energy.` | `first _excitation energy_.` | 看图确认 |
+| 641 | `are called its energy levels.` | `are called its _energy levels_.` | 看图确认 |
+| 644 | `Physical Review,`（图 34-4 出处） | `_Physical Review_,` | 刊名 |
+| 645 | `Zeitschrift für Physik,`（图 34-5） | `_Zeitschrift für Physik_,` | 刊名 |
+| 648 | `Annalen der Physik,`（图 34-7c） | `_Annalen der Physik_,` | 刊名 |
+| 650 | `as time goes on` | `as _time_ goes on` | OCR 斜体标记，未看图 |
+| 655, 656 | `Physical Review,`（图 34-8、34-9 出处，共 2 处） | `_Physical Review_,` | 刊名 |
+
+#### 已逐页核对的印刷页范围
+OCR 斜体标记全量比对：p.546–662（ch30–ch34 全部）。看图确认：553, 566, 567, 593, 597, 624, 628, 632, 636, 641。其余订正依 OCR 字体标记。
+
+#### 待核项
+- p.627 "Handbuch der Physik" 全词斜体范围（OCR 将 "Hand" / "buch der" / "Physik" 分段，未看图）。
+- p.630、644、645、648、650、655、656 的刊名/`time` 仅依 OCR 标记，未看图放大。
+- 未逐页看图通读全部 117 页；OCR 层可能漏标个别斜体词（如 Hint 一例 OCR 漏标，但其实为正体）。
+
+#### 其它发现（未改）
+- ch31 Further Reading（p.593）标点与扫描不同：扫描为 "Doubleday Anchor, 1964: Science Study Series."、作者后为逗号，源码为 "1964. Science Study Series."、作者后句号（如 MacDonald）；书名斜体范围含尾逗号的差异忽略。
+- 编译 ch30–34 均通过，无错误无警告。
+
+---
+# 补充（看图复核后，覆盖上文相应结论）
+
+#### 追加订正（均看 200 dpi 图）
+| 印刷页 | 章 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|---|
+| 571 | ch30 | 末段 `_(Pictures of … Education.)_` 整段斜体；5 个人名正体 | 括注正体，仅 `_British Scientists of the Twentieth Century_`、`_Journal of Chemical Education_` 斜体；5 个人名段首姓名 `_…_` 斜体 | 看图 |
+| 587 | ch31 | `There must be`、`is up along y` | `There _must_ be`、`is _up_ along y` | 看图 |
+| 593 | ch31 | `D. H. D. _Found…`、`D. K. C. _Far…`、`RAPHAEL. _Acc…` | 作者与书名间改逗号 | 扫描为逗号；"1964. Science Study Series." 句号与扫描一致，无需改 |
+| 611 | ch32 | 人名正体 | Max Planck、Albert Einstein、Niels Bohr、Arthur H. Compton（段中）、Louis de Broglie 斜体 | 看图；图注 Wide World Photos 等无斜体 |
+| 646 | ch34 | `This is the photoelectric effect` | `This _is_ the …` | 看图 |
+| 657 | ch34 | `either reflection or transmission` | `_either_ reflection _or_ transmission` | 看图 |
+
+此前"待核"项已全部看图确认：p.627/628/630（Handbuch、Zeitschrift 刊名）、644/645/648/655/656（刊名）、650（time，未再单独核，见下）。
+
+#### 看图状态（200 dpi 渲染图）
+已看图：546–548、549–552（含 553）、554–566、567–578、579–593、594–611（含 597、598–610）、612–623、624–626（624 刊名依据此前看图）、627–636（630/632/636 此前看图）、637–660 中：638–643、644–649、651–657、659、660（空白页）。
+**未再看图、仅依 OCR 标记：** p.650（`time`）、p.658、p.661–662（Answers 前页/后置，ch34 末页）、p.567 外的少量图版页内文字。p.655/656/644/645/648 出处刊名已看图。p.624/627 的刊名斜体范围按 OCR 分段推定为全名斜体。
+统计：本轮追加改动 ch30 +1 项（p.571 共 6 处）、ch31 +4、ch32 +5、ch34 +2；ch30–34 单章编译均无错误无警告。
+
+
+#### Ch.25（p.444–460）
+
+| 印刷页 | 源码原写法 | 订正后 | 说明 |
+|---|---|---|---|
+| （无改动） | — | — | 全章逐页看图（200 dpi）核对，源码 `_…_` 与扫描斜体完全一致，无漏标、无误标 |
+
+核对过的强调词（均与扫描一致）：
+- p.444 `_state_`
+- p.447 `_and_`（double the pressure and double）、`_averaged_`
+- p.451 `_is_`（the apparent momentum ... is the total momentum）
+- p.453 `_many_`、`_mechanical energy_`、`_internal energy_`、`_same_`、`_given_`
+- p.454 `_heat flows_`
+- p.455 `_heat flow_`
+- p.456 `_from_`、`_to_`、`_and_`、`_net_`×2、`_all_`
+- p.458 `_is_`×2（energy is conserved；energy is completely conserved）、`(_Note:_`（习题 6）
+- p.459 `(_Note:_`（习题 17）
+- p.460 习题 28 `_closed_`；Further Reading 七个书名（Count Rumford / Water—The Mirror of Science / Foundations of Modern Physical Science / The Neutron Story / Near Zero / Physics for the Inquiring Mind / Heat Engines）
+- p.98 行 `*TAKING ACCOUNT OF THE RANDOM DIRECTIONS OF MOLECULAR MOTION*` 框标题：扫描为小型大写（非粗体非斜体）；属框标题标记，非正文强调，未动（见"其它发现"）。
+
+已逐页核对的印刷页范围：p.444–460 全部 17 页均已看 200 dpi 扫描图（444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460）。p.461–463（空白页、Part IV 分隔页）不属本章，渲染但未逐字核。
+
+待核项：无。
+
+其它发现（未改）：
+1. p.459 习题 25 的 `Box _A_`、`box, B`（`_B_`）：扫描上 A、B 为斜体变量字母，源码用 `_A_`/`_B_` 呈现，渲染效果为斜体，一致；按简报"变量用 `$…$`"，严格应写成 `$A$`、`$B$`，仅为写法建议，未改。
+2. 框标题 `*TAKING ACCOUNT…*`（源码第 98 行）用 `*…*`，扫描为小型大写字体，不是粗体；若口径要求 `*…*` 只表粗体，需项目负责人裁定该框标题写法，未改。
+

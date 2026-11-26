@@ -99,7 +99,7 @@ $ lambda_("b-v") = 4.5 times 10^(-7) "m". $
 
 Other typical wavelengths, similarly measured, are given in Table 1. Our early conjecture that color is associated with wavelength is borne out by experiment.
 
-*TABLE 1*
+TABLE 1
 
 _Wavelengths of Light in Vacuum_
 

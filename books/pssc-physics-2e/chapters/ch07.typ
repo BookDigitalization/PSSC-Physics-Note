@@ -269,7 +269,7 @@ Most of the material of the earth is in the form of compounds of elements. Almos
   table.header(
     [],
     table.cell(align: center)[*PERCENT OF \ TOTAL MASS*],
-    table.cell(align: center)[*RELATIVE ABUNDANCE* \ _#text(size: 0.9em)[(Number of atoms per \ 100 atoms of oxygen)]_],
+    table.cell(align: center)[*RELATIVE ABUNDANCE* \ #text(size: 0.9em)[(Number of atoms per \ 100 atoms of oxygen)]],
   ),
   table.hline(stroke: 0.4pt),
   [*ELEMENT*], [], [],
@@ -301,7 +301,7 @@ Most of the material of the earth is in the form of compounds of elements. Almos
   table.header(
     [],
     table.cell(align: center)[*PERCENT OF TOTAL \ BODY MASS*],
-    table.cell(align: center)[*RELATIVE ABUNDANCE* \ _#text(size: 0.9em)[(Number of atoms per \ 100 atoms of hydrogen)]_],
+    table.cell(align: center)[*RELATIVE ABUNDANCE* \ #text(size: 0.9em)[(Number of atoms per \ 100 atoms of hydrogen)]],
   ),
   table.hline(stroke: 0.4pt),
   [*ELEMENT*], [], [],
@@ -530,7 +530,7 @@ In the next chapter we shall investigate whether there is yet a more basic unit 
       table.hline(stroke: 0.8pt),
       table.header(
         [*SUBSTANCE*],
-        table.cell(align: center)[*DENSITY \ _#text(size: 0.9em)[(gm/cm³)]_*],
+        table.cell(align: center)[*DENSITY \ #text(size: 0.9em)[(gm/cm³)]*],
         table.cell(align: center)[*MELTING \ POINT*],
         table.cell(align: center)[*COLD \ WATER*],
         table.cell(align: center)[*HOT \ WATER*],

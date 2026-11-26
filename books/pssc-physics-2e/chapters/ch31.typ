@@ -320,11 +320,11 @@ Let us consider a magnetic field $arrow(bold(B))$, uniform where it exists but w
 $ Delta phi_B = B v l Delta t. $
 
 // p.587
-This expression looks very familiar: it is, in fact, much like an equation near the end of Section 31-4. It is true that there we were dealing with a real circuit and here our loop is imaginary, but we have found that the circulation law holds just as well for imaginary loops as for real wire circuits. There is a flux change through the surface bounded by the loop, and therefore an EMF. If we look to see what contributes to the sum of all the $E_l l$'s, we notice that the right end of the loop is far away, and the contributions from the two sides parallel to x would cancel each other as one traverses the whole loop. There must be an $arrow(E)$ somewhere to satisfy the circulation law, and an $arrow(E)$ upward in the y direction along the back segment of the loop will just do it. We can get the magnitude of $arrow(E)$ from
+This expression looks very familiar: it is, in fact, much like an equation near the end of Section 31-4. It is true that there we were dealing with a real circuit and here our loop is imaginary, but we have found that the circulation law holds just as well for imaginary loops as for real wire circuits. There is a flux change through the surface bounded by the loop, and therefore an EMF. If we look to see what contributes to the sum of all the $E_l l$'s, we notice that the right end of the loop is far away, and the contributions from the two sides parallel to x would cancel each other as one traverses the whole loop. There _must_ be an $arrow(E)$ somewhere to satisfy the circulation law, and an $arrow(E)$ upward in the y direction along the back segment of the loop will just do it. We can get the magnitude of $arrow(E)$ from
 
 $ (Delta phi_B)/(Delta t) = B v l = E l. $
 
-Therefore, $E = v B$ at the left of the loop. Can you check that $arrow(E)$ is up along y, not down, by Lenz's law?
+Therefore, $E = v B$ at the left of the loop. Can you check that $arrow(E)$ is _up_ along y, not down, by Lenz's law?
 
 This electric field, at right angles to $arrow(bold(B))$, must exist everywhere to the left of the moving edge of $arrow(bold(B))$, since to apply the circulation law for $arrow(E)$ we could use any loop which is partly inside and partly outside the region. Thus the field $arrow(bold(B))$ whose boundary moves with velocity $arrow(v)$ is accompanied by an electric field with right angles to both $arrow(v)$ and $arrow(bold(B))$, of magnitude $E = v B$. But the circulation law relating $B$ to the change of _electric_ flux must also be satisfied. If we consider a rectangular loop in the x-z plane, at right angles to the loop we considered before, there is a change of electric flux through its surface in time $Delta t$, and therefore an induced magnetic field somewhere along the perimeter of the loop [Fig. 31-19 (b)]. Using the arguments which are exactly similar to those we have just used, we get:
 
@@ -487,7 +487,7 @@ All these electromagnetic radiations carry energy. When they are absorbed, the b
   + In a betatron electrons are accelerated to very high energies by a changing magnetic flux. The electrons move in a circle around the inside of an evacuated glass "doughnut" and speed up when the flux through the hole in the doughnut increases. A separate magnetic field passes through/* p.593 */
     the doughnut perpendicular to its plane to keep the electrons moving in a circle.
 
-    An electron is traveling in a circle of 50 cm radius at 98 percent of the speed of light in the doughnut of a betatron. If the flux inside the doughnut increases at a rate of 24 newton-meters/amp-sec for $1/240$ second, how much energy (in electron volts) will be transferred to the electron? _(Note: Assume that the speed stays constant at approximately the speed of light.)_
+    An electron is traveling in a circle of 50 cm radius at 98 percent of the speed of light in the doughnut of a betatron. If the flux inside the doughnut increases at a rate of 24 newton-meters/amp-sec for $1/240$ second, how much energy (in electron volts) will be transferred to the electron? (_Note:_ Assume that the speed stays constant at approximately the speed of light.)
 
   + #short-problem("31-7")[What determines the "equivalent current" between two parallel plates in an electric circuit? (Section 7.)]
 
@@ -511,10 +511,10 @@ All these electromagnetic radiations carry energy. When they are absorbed, the b
 
 These suggestions are not exhaustive but are limited to works that have been found especially useful and at the same time generally available.
 
-*HOLTON, G., and ROLLER, D. H. D.* _Foundations of Modern Physical Science._ Addison-Wesley, 1958. (Chapters 28 and 29)
+HOLTON, G., and ROLLER, D. H. D., _Foundations of Modern Physical Science._ Addison-Wesley, 1958. (Chapters 28 and 29)
 
-*MACDONALD, D. K. C.* _Faraday, Maxwell and Kelvin._ Doubleday Anchor, 1964. Science Study Series. (Chapter 2)
+MACDONALD, D. K. C., _Faraday, Maxwell and Kelvin._ Doubleday Anchor, 1964. Science Study Series. (Chapter 2)
 
-*PIERCE, JOHN R.,* _Electrons and Waves._ Doubleday Anchor, 1964. Science Study Series. (Chapters 5, 6, and 7)
+PIERCE, JOHN R., _Electrons and Waves._ Doubleday Anchor, 1964. Science Study Series. (Chapters 5, 6, and 7)
 
-*WILSON, ROBERT R., and LITTAUER, RAPHAEL.* _Accelerators._ Doubleday Anchor, 1960. Science Study Series. An interesting, detailed description of modern high-energy machines of physics. (Chapters 5 and 6)
+WILSON, ROBERT R., and LITTAUER, RAPHAEL, _Accelerators._ Doubleday Anchor, 1960. Science Study Series. An interesting, detailed description of modern high-energy machines of physics. (Chapters 5 and 6)

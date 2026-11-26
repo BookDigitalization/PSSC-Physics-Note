@@ -118,7 +118,7 @@ Suppose, to begin with, that we hang a flexible wire in a magnetic field (Fig. 3
 
 Let us try to discover the rules describing the force experienced by a current in a magnetic field. We can find this force by measuring the force needed to hold a movable section of wire in place when a magnetic field is applied. Using experimental arrangements like that in Fig. 30-12, we find the following:
 
-(i) _The force is perpendicular to both the magnetic field and the current._ Here is a simple rule to enable you to remember the actual arrangement of directions. Stretch out your _right_ arm with your hand open and your thumb sticking out at right angles to your fingers. Turn your right hand till the _thumb points along the current and your fingers point along the external magnetic field_. Then the force on the current is in the direction pointing _straight out from the palm of your hand_; the force is in the direction in which you would push with your hand (Fig. 30-13).
+(i) _The force is perpendicular to both the magnetic field and the current._ Here is a simple rule to enable you to remember the actual arrangement of directions. Stretch out your _right_ arm with your hand open and your thumb sticking out at right angles to your fingers. Turn your right hand till the _thumb points along the current_ and your _fingers point along the external magnetic field_. Then the _force_ on the current is in the direction pointing _straight out from the palm of your hand_; the force is in the direction in which you would push with your hand (Fig. 30-13).
 
 // FIG 30-13: 照片（左侧为 Fig. 30-11 装置的一部分：磁场中的载流导线，标 F、I、B；右侧为一只摊开的手掌示意同方向的 F、I、B），印刷页 p.553 顶部通栏；原书图题全文：30-13 A rule to give the direction of the magnetic force on a current. Extend the fingers of your right hand in the direction of the magnetic field, and turn your hand so your thumb points along the current. The magnetic force then points out from your palm—in the direction you would push with your hand.
 // 图来源：扫描裁剪 p.553
@@ -444,7 +444,7 @@ Looking back at the contents of this and the previous chapters, you will realize
 
   + A horizontal uniform magnetic field $arrow(bold(B))$ is perpendicular to the horizontal component $arrow(bold(B))_e$ of the earth's magnetic field and points east. \
     #h(1em)\(a) The ratio $B\/B_e = sqrt(3)$; in which direction will a compass needle point? \
-    _(Note: the compass needle rotates in a horizontal plane.)_ \
+    (_Note:_ the compass needle rotates in a horizontal plane.) \
     #h(1em)\(b) If the compass needle points northeast, what is the magnitude of $B$ now?
 
   // p.567
@@ -471,7 +471,7 @@ Looking back at the contents of this and the previous chapters, you will realize
     #fig("30-32", fig-30-32())[For Problem 12.]
 
   + \(a) Show that a square loop of wire carrying a current will always tend to align itself in a magnetic field so that the plane of the loop is perpendicular to the field. \
-    #h(1em)\(b) What do the magnetic forces tend to do to the loop in this position? _(Hint: draw a side view.)_
+    #h(1em)\(b) What do the magnetic forces tend to do to the loop in this position? (Hint: draw a side view.)
 
   // p.568
   + In the moving-coil ammeter of Fig. 30-16, the magnetic force on the coil is balanced by a torsion spring. An ammeter can also be constructed as shown in Fig. 30-33, using a small spring balance to measure the magnetic force on the coil. By adjustment of the position of the support, the conductors can be kept in the same position in the magnetic field for different currents. One such coil, 4.0 cm wide by 25 cm high, was constructed of 100 turns and weighed 2.4 newtons. The spring balance had a scale of 0 to 5 newtons. \
@@ -591,14 +591,14 @@ WILSON, ROBERT R., and LITTAUER, RAPHAEL, _Accelerators_. Doubleday Anchor, 1960
 // 图来源：扫描裁剪 p.571
 #fig("30-42", image("/books/pssc-physics-2e/figures/fig30-42.png", width: 100%))[Ernest Rutherford]
 
-Michael Faraday (1791–1867) was one of the great electrical pioneers. Among his discoveries were electromagnetic induction and the laws of electrolysis. He emphasized the significance of the ideas of electric and magnetic fields.
+_Michael Faraday_ (1791–1867) was one of the great electrical pioneers. Among his discoveries were electromagnetic induction and the laws of electrolysis. He emphasized the significance of the ideas of electric and magnetic fields.
 
-James Clerk Maxwell (1831–1879) built on the work of Faraday; he developed the formal electromagnetic theory. He introduced the idea that a changing electric flux produces a magnetic field equivalent to that produced by an electric current. His theory shows that electromagnetic waves should behave like light.
+_James Clerk Maxwell_ (1831–1879) built on the work of Faraday; he developed the formal electromagnetic theory. He introduced the idea that a changing electric flux produces a magnetic field equivalent to that produced by an electric current. His theory shows that electromagnetic waves should behave like light.
 
-Heinrich Hertz (1857–1894) established the existence of what are today called radio waves, seventeen years after they were predicted by Maxwell. He generated the waves with electric sparks and demonstrated their wave nature by forming standing waves.
+_Heinrich Hertz_ (1857–1894) established the existence of what are today called radio waves, seventeen years after they were predicted by Maxwell. He generated the waves with electric sparks and demonstrated their wave nature by forming standing waves.
 
-J. J. Thomson (1856–1940) contributed further to electromagnetic theory: for example, he introduced the idea of electromagnetic momentum. He established the existence of the electron and showed that it must be a particle with a negative electric charge and a mass very small compared to even the lightest atom. He pointed out that electrons are one of the building blocks of all atoms.
+_J. J. Thomson_ (1856–1940) contributed further to electromagnetic theory: for example, he introduced the idea of electromagnetic momentum. He established the existence of the electron and showed that it must be a particle with a negative electric charge and a mass very small compared to even the lightest atom. He pointed out that electrons are one of the building blocks of all atoms.
 
-The experiments done by Ernest Rutherford (1871–1937) and his students established the nature of alpha particles. He then used these particles to explore the structure of atoms, establishing the nuclear model.
+The experiments done by _Ernest Rutherford_ (1871–1937) and his students established the nature of alpha particles. He then used these particles to explore the structure of atoms, establishing the nuclear model.
 
-_(Pictures of Faraday, Maxwell, and Thomson, courtesy British Information Services. Picture of Rutherford from British Scientists of the Twentieth Century, 1952, Routledge & Kegan Paul Limited. Picture of Hertz, courtesy Journal of Chemical Education.)_
+(Pictures of Faraday, Maxwell, and Thomson, courtesy British Information Services. Picture of Rutherford from _British Scientists of the Twentieth Century_, 1952, Routledge & Kegan Paul Limited. Picture of Hertz, courtesy _Journal of Chemical Education_.)

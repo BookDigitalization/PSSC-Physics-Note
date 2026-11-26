@@ -338,7 +338,7 @@ We have already studied the case in which the instantaneous velocity equals the 
 
 A driver might observe that his car can reach 50 mi/hr in 10 seconds starting "from a standstill." He would be talking about the _acceleration_ of his car, how fast its velocity changes. Let us suppose that Fig. 5-28 is the graph of the velocity versus time for the car. For simplicity we start with a straight-line graph; for a real car the graph might not be straight, but we shall consider more complicated graphs shortly. Figure 5-28 says that the car speeds up to 50 mi/hr in 10 seconds, or 5.0 mi/hr in each second. (We write this as 5.0 mi/hr/sec or 5.0 mi/hr-sec and read it "5.0 miles per hour per second.") The quantity 50 mi/hr in 10 seconds or 5.0 miles per hour per second is a measure of the _acceleration_.
 
-#fig("5-28", fig-5-28())[A velocity-time graph for an acceleration of 5.0 _mi/hr-sec_.]
+#fig("5-28", fig-5-28())[A velocity-time graph for an acceleration of 5.0 mi/hr-sec.]
 // FIG 5-28: 线条图、印刷页 p.71、图题全文：A velocity-time graph for an acceleration of 5.0 mi/hr-sec.（图题中 mi/hr-sec 为斜体）
 // 图来源：CeTZ 重绘 p.71
 

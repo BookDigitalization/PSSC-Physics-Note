@@ -271,7 +271,7 @@ It may seem that in going from the form $sin i\/sin r = "const"$ to $n_1 sin the
 
 $ (sin i)/(sin r) = (sin theta_1)/(sin theta_2) = n_2/n_1. $
 
-It still says that the ratio of the sines of the angle of incidence and refraction is a constant since $n_2\/n_1$ is constant. This constant is called the _relative_ index of the two materials or the index of refraction of light passing from material 1 into material 2. It is often written $n_(12)$ (read $n_"one two"$).
+It still says that the ratio of the sines of the angle of incidence and refraction is a constant since $n_2\/n_1$ is constant. This constant is called the _relative index_ of the two materials or the index of refraction of light passing from material 1 into material 2. It is often written $n_(12)$ (read $n_"one two"$).
 
 // FIG 13-10: 线条图（光经空气层从玻璃进入水的光路图，分层标注 glass、air、water，角度 theta_glass、theta_air、theta_air、theta_water），印刷页 p.228 右栏下部；原书图注全文：13-10 Light passing from glass to water through a layer of air.
 // 图来源：CeTZ 重绘

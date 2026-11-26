@@ -113,7 +113,7 @@ Kepler then set to work to find a connection between the size of a planet's orbi
 
 // 以下 Table 1、Table 2 原书跨双栏印于 p.365 页首，此处按内容顺序置于引用段之后。
 #align(center)[
-  *TABLE 1* \
+  TABLE 1 \
   _Kepler's Third Law_
 ]
 
@@ -137,7 +137,7 @@ The values of the orbits and periods in this table are those used by Kepler. In 
 
 #block(breakable: false)[
 #align(center)[
-  *TABLE 2* \
+  TABLE 2 \
   _The Solar System_
 ]
 
@@ -208,7 +208,7 @@ When we wish to explain planetary motions, however, the situation is different. 
 #fig("21-12", fig-21-12())[The approximate sizes of the planets compared to the sun. The total mass of all the planets equals only $1.34 times 10^(-3)$ of the sun's mass.]
 
 #align(center)[
-  *TABLE 3* \
+  TABLE 3 \
   _A Scale Model of the Solar System_
 ]
 
