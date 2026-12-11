@@ -5,14 +5,14 @@ description: Turn a local technical book or PDF into a standalone Chinese or req
 
 # Book to Typst Self-Study
 
-> **本项目（PSSC Physics 自学教材）使用须知**：本 skill 是本仓库的主工作流，先读 `CLAUDE.md`。
-> - 源书：`original/` 下的 PSSC《Physics, Second Edition》扫描 PDF（715 页）。页码映射、OCR 文字层不可靠等情况见 `CLAUDE.md`；该 PDF 是扫描图 + OCR，**公式、数据、图中标注必须看渲染出的页面图**，OCR 只用于检索。
+> **本项目（PSSC Physics 自学教材）使用须知**：本 skill 是本仓库的主工作流，开始前先读仓库根的 `AGENTS.md`（约定、页码映射、工作流）与 `notes/v1/AGENTS.md`（讲义体例）。
+> - 源书：`original/` 下的 PSSC《Physics, Second Edition》扫描 PDF（715 页）。页码映射、OCR 文字层不可靠等情况见 `AGENTS.md`；该 PDF 是扫描图 + OCR，**公式、数据、图中标注必须看渲染出的页面图**，OCR 只用于检索。
 > - 输出：讲义放 `notes/<版本>/`，不改动 `original/`；已有版本不覆盖。
 > - 目标语言为中文，保留原书章节、图号与有编号的公式；补充推导不编号。
-> - 排版用 **Typst**（本机已有 `typst` 0.15.1，无需 TeX Live）。包用固定版本，本机缓存已有 `cetz`、`orange-book`、`showybox` 等；缓存里没有的包首次使用要联网（代理见 `CLAUDE.local.md`）。
+> - 排版用 **Typst**（本机已有 `typst` 0.15.1，无需 TeX Live）。包用固定版本，本机缓存已有 `cetz`、`orange-book`、`showybox` 等；缓存里没有的包首次使用要联网（代理见 `AGENTS.local.md`）。
 > - 渲染页面：本机没有 `pdftoppm`，原书页用 `tools/render.py`、裁图用 `tools/crop.py`（均经 `uv run --with pypdfium2 --with pillow python -I`）；成品页可直接 `typst compile --format png --ppi 150`。Python 一律经 `uv`，禁止直接 `python`/`pip`。
 > - **字体**：系统没有中文字体，用项目 `fonts/` 里的开源字体（Noto Serif/Sans SC、LXGW WenKai，Typst 族名 `霞鶩文楷`），编译带 `--font-path fonts --ignore-system-fonts`；不得用 SimSun 等商业字体。
-> - 按章分批推进；每批完成后向用户汇报并等确认，再做下一批。具体的分章并行流程、栏目框规则、图的处理见 `CLAUDE.md` 的"工作流程"与"讲义体例"两节。
+> - 按章分批推进；每批完成后向用户汇报并等确认，再做下一批。具体的分章并行流程、栏目框规则、图的处理见 `AGENTS.md` 的 “WORKFLOW” 与 `notes/v1/AGENTS.md` 的 “CONVENTIONS”。
 
 ## Objective
 
@@ -33,7 +33,7 @@ Use a derivation-first order: introduce assumptions and governing laws, derive i
    - derivations that the source omits but a beginner needs;
    - figures worth redrawing or selectively cropping;
    - examples, limitations, and exercises.
-5. Use the `anthropic-skills:pdf` skill when the source or deliverable is a PDF. Prefer text extraction for searching and rendered pages for visual decisions. For scanned books, OCR text is only a search aid; read the rendered page images before transcribing anything.
+5. When the source or deliverable is a PDF, use the PDF tooling available on the machine: text extraction for searching, rendered pages for visual decisions. On this machine PyMuPDF is unavailable - render pages with pypdfium2 through `tools/render.py`. For scanned books, OCR text is only a search aid; read the rendered page images before transcribing anything.
 
 ### 2. Establish the Typst contract
 
