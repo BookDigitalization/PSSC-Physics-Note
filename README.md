@@ -4,7 +4,7 @@
 
 ## 状态
 
-第 1–25 章（Part I–III）已完成；第 26–34 章（Part IV 电学与原子结构）、附录与索引尚未做。已知疑点见 `notes/v1/KNOWN-ISSUES.md`。
+全书已完成：第 1–34 章（Part I–IV）、各 Part 扉页、附录 1–3、索引、短题答案，909 页、零编译警告（2026-11-20）。已知疑点见 `notes/v1/KNOWN-ISSUES.md`。
 
 ## 目录
 
@@ -13,7 +13,7 @@ original/        原书扫描 PDF（不入库，不发布）
 fonts/           开源中文字体（不入库）
 tools/           render.py 渲染原书页；crop.py 裁剪插图
 notes/v1/        讲义源码：main.typ、lib.typ（共用样式）、chNN.typ、figures/
-.claude/skills/  生成讲义用的工作流 skill
+.agents/skills/  生成讲义用的工作流 skill
 ```
 
 ## 编译
@@ -38,4 +38,4 @@ uv run --with pypdfium2 --with pillow python -I tools/crop.py <PDF页> x0 y0 x1 
 - 公式编号用原书编号（`srceq`），补充推导不编号；图号表号照原书。
 - 数据、图中标注以渲染的页面图为准，OCR 文字层仅用于定位。
 - 术语表见 `notes/v1/GLOSSARY.md`。
-- 开发约定与工作流程见 `CLAUDE.md`。
+- 开发约定与工作流程见 `AGENTS.md`（目录级细节见 `notes/v1/AGENTS.md`、`notes/v1/figures/AGENTS.md`）。

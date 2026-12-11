@@ -11,7 +11,7 @@ __pycache__/
 .pytest_cache/
 
 # 本机环境（SSH 别名、代理设置）与助手本地记忆，不入库
-CLAUDE.local.md
+AGENTS.local.md
 .workbuddy/
 
 # 系统与编辑器
