@@ -22,18 +22,50 @@
 | sidebar (FOR HOME, DESK, AND LAB) | 栏目框 | 标题译法逐条登记 |
 | Digital edition note | 数字版注 | 前缀保留英文 `Digital edition note:` |
 
+## 已定：学科术语（T1 全册节标题词频预扫描，2026-12-18）
+
+> 来源：289 个节标题词频统计（`build/scan-terms.py`）。以下为物理学标准译法，属"通顺汉化意译"的共识部分，直接采用；逐章翻译遇具体语境可微调，但同一术语全书一致。
+
+| 英文 | 中文译法 | 英文 | 中文译法 |
+|---|---|---|---|
+| energy | 能量 | light | 光 |
+| electric / electricity | 电的／电 | magnetic | 磁的 |
+| motion | 运动 | force / forces | 力 |
+| mass | 质量 | law | 定律 |
+| interference | 干涉 | refraction | 折射 |
+| reflection | 反射 | potential | 势／势能 |
+| field / fields | 场 | velocity | 速度 |
+| conservation | 守恒 | wave / waves | 波 |
+| momentum | 动量 | kinetic | 动能的 |
+| newton | 牛顿 | theory | 理论 |
+| particle / particles | 粒子 | matter | 物质 |
+| measurement / measuring | 测量 | molecular | 分子的 |
+| model | 模型 | acceleration | 加速度 |
+| vector | 矢量 | speed | 速率 |
+| atom / atomic | 原子／原子的 | gas | 气体 |
+| temperature | 温度 | time | 时间 |
+| position | 位置 | displacement | 位移 |
+| slope | 斜率 | scale / scaling | 标度 |
+| gravitation | 引力 | circuit | 电路 |
+| charge | 电荷 | current | 电流 |
+| induction | 感应 | photon | 光子 |
+| quantum | 量子 | system | 系统 |
+
 ## 已定：保留英文（不译）
 
 - 图内坐标、字母/数字标注、公式符号、单位符号（`cm/sec`、`newton`、`Å`、`cgs`）。
 - 人名与机构名首次可译名加括号注英文原名；后续按术语表统一。
+- 编号（`2-3`、`Fig. 2-1`、`18-A`）照原书，连字符不改。
 
 ## 候选（待项目负责人确认）
 
-| 英文 | 候选译法 | 状态 |
-|---|---|---|
-| Fig. | 图 / 保留 `Fig.` | 待定 |
-| Unofficial Digital Reset | 非官方数字重排版 / 非官方数字重排本 | 待定 |
-| 章名中文译名 | 见各章骨架首部注释 | 待定稿 |
+| 英文 | 候选译法 | 出现规模 | 状态 |
+|---|---|---|---|
+| Fig. | `图 2-1` / 保留 `Fig. 2-1` | 正文引用 1301 处、图号 751 处 | 待定（影响面最大，优先定） |
+| Section | `第 2-3 节` / `§2-3` / 保留 `Section 2-3` | 正文引用 478 处 | 待定 |
+| Unofficial Digital Reset | 非官方数字重排版 / 非官方数字重排本 | 封面+版权页 | 待定 |
+| 章名中文译名 | 见各章骨架首部注释 | 34 章 | 待定稿 |
+| potential / 势能 | 语境区分"势"（potential）与"势能"（potential energy） | 8 处节标题 | 待定 |
 
 ## 写法口径
 
