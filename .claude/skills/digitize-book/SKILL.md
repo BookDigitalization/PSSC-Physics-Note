@@ -7,7 +7,7 @@ description: PSSC《Physics, Second Edition》及同类英文扫描教材的数�
 
 本 skill 只讲"怎么做"。**规则在别处，先读规则再动手**：
 
-1. `CLAUDE.md`：项目规则（内容忠实、英文编号、orange-book 彩色现代教材版式、字体、插图做法、**Python 一律 uv**、发版规则）。
+1. `AGENTS.md`：项目规则（内容忠实、英文编号、orange-book 彩色现代教材版式、字体、插图做法、**Python 一律 uv**、发版规则）。
 2. `common/TERMINOLOGY.md`：用词／符号／单位对照表，以及 OCR 伪影与断字的处理规则（还原／加注／照录／待定）。
 3. `books/pssc-physics-2e/REVISIONS.md`：相对原书的全部改动；`CHECKLIST.md`：逐章核对记录。
 
@@ -15,7 +15,7 @@ description: PSSC《Physics, Second Edition》及同类英文扫描教材的数�
 
 | 阶段 | 做什么 | 细则 |
 |---|---|---|
-| 1 录入 | 渲染扫描页，逐页看图录入 Typst，页界用 `/* p.N */` 标注 | `CLAUDE.md` 的"工作流程" |
+| 1 录入 | 渲染扫描页，逐页看图录入 Typst，页界用 `/* p.N */` 标注 | `AGENTS.md` 的"工作流程" |
 | 2 逐章核对 | 对着放大的扫描逐项核对文字、数字、图中标注，结论写进 CHECKLIST | [verify-scans.md](verify-scans.md) |
 | 3 改订 | A：原书错误；B：OCR 伪影、断字、术语与单位。先登记，再改源码 | [revise-book.md](revise-book.md) |
 | 4 版面通读 | `scripts/audit-pdf.py` 自动检查 + 缩略图目测 | 见下"版面通读" |
@@ -28,7 +28,7 @@ description: PSSC《Physics, Second Edition》及同类英文扫描教材的数�
 - **先登记，再改源码。** 术语／符号处理先进 `TERMINOLOGY.md`，具体改动进 `REVISIONS.md`，然后才改 `.typ`。
 - **哪些要先问项目负责人**：任何改变原书数字或结论的改动（题目、答案、例题）、新的用词处理方式、推送到远程、打 tag、公开 Release。"原书错误"不要自行判断后直接改。
 - **不要凭常识补内容或猜数字，也不要复制 OCR 文字层。** 看不清写 `#unclear[猜测]`；可用书末答案、算式反推并在 REVISIONS 里写明依据。
-- **页码必须从源码 `/* p.N */` 标记里取，不要估**；原书页码与 PDF 页序是分段映射（见 `CLAUDE.md`）。
+- **页码必须从源码 `/* p.N */` 标记里取，不要估**；原书页码与 PDF 页序是分段映射（见 `AGENTS.md`）。
 - 每批改动后 `just check`（必须"无错误、无警告"）再提交；提交信息用文件传入（`git commit -F`）。**不要自行 push**。
 - **所有 Python 调用一律 `uv run ...`**，禁止裸 `python` / `pip`。
 

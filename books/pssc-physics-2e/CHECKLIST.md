@@ -279,7 +279,7 @@
 - 无文本层页 `[10, 190, 298]` 均为**完全空白页**（文本／图片／绘图数皆为 0），系目录分页与 Part 分页产生，属模板正常行为。
 - `just todo`：**425 处遗留** = 424 处 `#todofig`（预期占位）+ 1 处 `figures/ch06-figures.typ` 的 `#unclear[1 ?]`（p.84 已登记待人工确认）。第七批新增 70 处占位：ch18 14（含 4 个彩色图版）、ch19 9、ch20 10、ch21 6、ch22 17、ch23 14。
 - 6 章单章编译全部无错误无警告；notes 六份齐全（ch19/ch21 续录报告由主会话复核补写——两章录入 agent 因服务端错误中断未产出报告，正文经断点抽查与编译复核确认完整；ch22 报告由续录 agent 兼写并如实标注前半依据）。
-- **扫描 PDF 重命名**：`original/` 下扫描件由 `Physics, 2nd Edition (PSSC (Physical Science Study Commitee)).pdf` 改名为 `Physics, 2nd Edition.pdf`（经 47 条书签与 p.2 文本核验为同一文件）；全库引用（CLAUDE.md、3 份 skill 文档、justfile、notes）已同步，渲染验证通过。
+- **扫描 PDF 重命名**：`original/` 下扫描件由 `Physics, 2nd Edition (PSSC (Physical Science Study Commitee)).pdf` 改名为 `Physics, 2nd Edition.pdf`（经 47 条书签与 p.2 文本核验为同一文件）；全库引用（AGENTS.md、3 份 skill 文档、justfile、notes）已同步，渲染验证通过。
 - **Part III 扉页结构核实**：p.315 空白页、p.316 为 `part III` 装饰扉页、p.317 为 `Mechanics` 标题 + 照片扉页；ch18 正文实际止于 p.314，权威表口径已在 CHECKLIST 备注注明。
 - 停点：ch22 p.390 完整句边界（p.391 顶部为 Fig. 22-18 整幅图，从图注接续）；ch23 p.414 末句 "but observation shows" 跨页断句（p.415 首句已渲染确认）。
 
@@ -290,7 +290,7 @@
 - 无文本层页 `[8, 10, 190, 292]` 均为**完全空白页**（文本／图片／绘图数皆为 0），系模板封面与目录分页、Part 分页产生；新增的 2 页来自 Part III 分页与目录扩页，属模板正常行为，非内容丢失。
 - `just todo`：**355 处遗留** = 354 处 `#todofig`（预期占位）+ 1 处 `figures/ch06-figures.typ` 的 `#unclear[1 ?]`（p.84 已登记待人工确认）。第六批新增 86 处占位：ch16 6、ch17 23、ch18 17（含 4 个彩色图版）、ch19 12、ch20 14、ch21 14。
 - 6 章单章编译由主会话逐一复编译，全部无错误无警告；6 份 notes 齐全，停点均为显式注释（ch18 "When the hole is so small, or"、ch19 "In fact, such experiments have been done"、ch21 "…suspect that the" 为跨页未完句，ch20 停在完整句）。
-- **权威表订正**：彩色图版编号由 `18-A…18-G` 订正为 `18-A…18-H`（PDF 326 扫描核实另有 18-H 及说明文字），涉及 `CLAUDE.md`、`CHAPTERS.md`、`CHECKLIST.md`、`scripts/render-pages.py`；已登记 `REVISIONS.md` 第二节。
+- **权威表订正**：彩色图版编号由 `18-A…18-G` 订正为 `18-A…18-H`（PDF 326 扫描核实另有 18-H 及说明文字），涉及 `AGENTS.md`、`CHAPTERS.md`、`CHECKLIST.md`、`scripts/render-pages.py`；已登记 `REVISIONS.md` 第二节。
 - ch16 跨页断词 `originat-` 按 `TERMINOLOGY.md`「已定：还原」拼为 `originating`，`/* p.279 */` 保留在拼接处。
 
 ## 整书验证（2026-11-13，第五批正文后）

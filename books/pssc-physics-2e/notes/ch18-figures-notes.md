@@ -3,7 +3,7 @@
 插图员：第 18 章彩色图版插页录入员
 章文件：`books/pssc-physics-2e/chapters/ch18.typ`
 图源：`original/Physics, 2nd Edition.pdf`（只读，未改）
-执行规范：`CLAUDE.md`、`.claude/skills/digitize-book/figures.md`、`pitfalls.md`；本任务特别要求保留彩色。
+执行规范：`AGENTS.md`、`.claude/skills/digitize-book/figures.md`、`pitfalls.md`；本任务特别要求保留彩色。
 工具：一律 `uv run`（PyMuPDF 渲染/裁剪、PIL 微调），Typst 0.15.1 编译。
 
 ## 一、定位与页码映射（重要）

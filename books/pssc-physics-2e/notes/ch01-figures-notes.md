@@ -2,7 +2,7 @@
 
 插图员：第 1 章插图员
 章号：1　章文件：`books/pssc-physics-2e/chapters/ch01.typ`
-执行规范：`.claude/skills/digitize-book/figures.md`（插图批次，本任务以它为准）；总规则 `CLAUDE.md`
+执行规范：`.claude/skills/digitize-book/figures.md`（插图批次，本任务以它为准）；总规则 `AGENTS.md`
 图源：`original/Physics, 2nd Edition.pdf`（只读，未改）
 工具：全部 Python 调用经 `uv run`；渲染/裁剪 PyMuPDF；编译 Typst 0.15.1。
 
@@ -66,7 +66,7 @@
 ## ⑤ 未完成或障碍
 
 1. **无未完成项**：7 张图全部裁剪、核对、替换、编译、导出核对完成。
-2. **已知模板限制（CLAUDE.md 已登记，未处理）**：页眉/目录层级编号硬编码为 `1.1`，正文节号为 `1-1`（如 c-8 节标题「1-1 The Tools of Physics」、c-9 页眉「1.1 The Tools of Physics」）。属模板限制，按规则不改章文件、不改 `common/`。
+2. **已知模板限制（AGENTS.md 已登记，未处理）**：页眉/目录层级编号硬编码为 `1.1`，正文节号为 `1-1`（如 c-8 节标题「1-1 The Tools of Physics」、c-9 页眉「1.1 The Tools of Physics」）。属模板限制，按规则不改章文件、不改 `common/`。
 3. **单章排版留白**：7 张图在单章导出中多独占一页、页下留白较多（figure 块不可拆分 + `width: 100%` 浮动所致），属模板浮动行为，非错误；任务范围为插图，未调整模板或 `common/`。
 4. **Bash fork 错误**：替换脚本执行时 Git Bash 报 `add_item ... failed` fork 错误（第一批 `ch01-notes.md` 亦记录）；该步与后续 typst 编译/导出改用 **PowerShell** 正常。渲染与裁剪的 `uv run` 在 Bash 下均成功。所有 Python 调用经 `uv run`，未用裸 python/pip。
 5. **MuPDF 无害告警**：诊断脚本 `clip.py` 首次运行打印大量 `MuPDF error: syntax error: unknown keyword: 'Qq'`（原扫描 PDF 的 OCR 内容流含非法 token，页面重绘时触发）；已加 `pymupdf.TOOLS.mupdf_display_errors(False)`（与 `crop-figure.py`/`render-pages.py` 一致）抑制后重跑，图像正常，不影响任何裁剪结果。

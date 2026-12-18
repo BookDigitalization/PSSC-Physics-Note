@@ -93,8 +93,8 @@
 ## ⑥ 障碍
 
 1. **`#include` 作用域（已解决，但需主会话注意）**：任务给的 `main.typ` 里 `#import "/common/series.typ": *` 无法传递给被 `#include` 的章文件，导致章文件里所有组件（`todofig`、`fig`、`sidebar` 等）`unknown variable`。我在**自己的章文件**内补了一行 `#import "/common/series.typ": *` 解决（未改 `common/`、书主 `main.typ`、他人章文件）。**书主 `main.typ` 若沿用 `#import *` + `#include` 且各章不自行导入，整书编译仍会同样失败**——建议主会话在 `common/series.typ` 或各章模板层面统一处理。
-2. **`=== FURTHER READING` 被模板自动编号**：渲染为 "1.2.1 FURTHER READING"（正文标题与 Contents 目录里均为 "1.2.1"），与任务「`=== 小标题` 不编号」的预期不符。编号来自 orange-book 对 level-3 heading 的默认 numbering，非录入错误。按 CLAUDE.md「已知模板限制不要为此改章文件」「组件样式只在 `common/series.typ` 定义」及「不得改 `common/` 或其它文件」**未做处理**（若在章文件加 `#show heading.where(level: 3): set heading(numbering: none)` 可关，但可能造成正文无编号、目录仍有 "1.2.1" 的不一致，且属样式层改动，故不擅自做），留待主会话／整书通读阶段决定。
-3. **模板目录/页眉层级编号**：Contents 与页眉为 `1.1`/`1.2`/`1.2.1` 形式，正文节号为 `1-1`/`1-2`——CLAUDE.md 已登记的已知模板限制，未处理。
+2. **`=== FURTHER READING` 被模板自动编号**：渲染为 "1.2.1 FURTHER READING"（正文标题与 Contents 目录里均为 "1.2.1"），与任务「`=== 小标题` 不编号」的预期不符。编号来自 orange-book 对 level-3 heading 的默认 numbering，非录入错误。按 AGENTS.md「已知模板限制不要为此改章文件」「组件样式只在 `common/series.typ` 定义」及「不得改 `common/` 或其它文件」**未做处理**（若在章文件加 `#show heading.where(level: 3): set heading(numbering: none)` 可关，但可能造成正文无编号、目录仍有 "1.2.1" 的不一致，且属样式层改动，故不擅自做），留待主会话／整书通读阶段决定。
+3. **模板目录/页眉层级编号**：Contents 与页眉为 `1.1`/`1.2`/`1.2.1` 形式，正文节号为 `1-1`/`1-2`——AGENTS.md 已登记的已知模板限制，未处理。
 4. **插图未重绘**：7 幅图均为 `#todofig` 占位，图中标注（图内字母、刻度、照片内印字）本批次未录入、未核对，留待插图批次；PNG 核对仅覆盖文字/数字/图题/Fig 引用。
 5. **工具**：Bash（Git Bash）首次调用报 `add_item ... failed` fork 错误，改用 PowerShell 工具后全部命令（uv 渲染、typst 编译/导出）正常；所有 Python 调用均经 `uv run`，未用裸 python/pip。
 

@@ -4,7 +4,7 @@
 
 ## 一、先读
 
-1. `CLAUDE.md`（质量要求、编号、orange-book 版式、插图规则、**Python 一律 uv**、不要做的事）。
+1. `AGENTS.md`（质量要求、编号、orange-book 版式、插图规则、**Python 一律 uv**、不要做的事）。
 2. `.claude/skills/digitize-book/SKILL.md`、`verify-scans.md`、`pitfalls.md`；图多的段另读 `figures.md`。
 3. `common/TERMINOLOGY.md`：已登记的处理方式**一开始就照着写**；表里没有的一律照原书，别自行现代化；发现新写法记在报告里。
 4. `books/pssc-physics-2e/CHAPTERS.md`：章号／印刷页范围／Part 归属；章标题以扫描章首页为准。

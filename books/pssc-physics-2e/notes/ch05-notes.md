@@ -47,7 +47,7 @@
 1. **章名以扫描章首页为准**：源码 `= Motion along a straight-line path`（章首页装饰大字为 `Motion` / `along` / `a straight-line` / `path`，介词与冠词小写）。`CHAPTERS.md` 书签作 `Motion Along a Straight-Line Path`、页眉作全大写 `MOTION ALONG A STRAIGHT-LINE PATH`，按任务步骤 3 均不采用。
 2. **斜体强调**：原书斜体术语（displacement、velocity、Speed、TABLE 1 标题）用 Typst 原生 `_…_`；斜体变量（x、d、v、t 及 a–e、x₁/x₂/x₃、d₁–d₄、v₁–v₄）用行内数学 `$…$` 或 `#table` 单元格内 `$a$`。简报只列了 `*…*` 粗体，此处为忠实原书斜体采用 `_…_` / 数学，供负责人确认是否统一为粗体。
 3. **单位平方与乘号**：`cm² or in.²` 用 Unicode 上标 ²（文本，未换算 SI）；`hours × mi/hr = miles` 用 Typst 数学 `times`（量纲说明）。表中未列此写法，依「公式用 Typst 原生数学、单位写文本」处理。
-4. **标点**：原书弯引号/弯撇号统一用 ASCII 直引号 `"`、`'`（英文标点）；em dash `directions—scales` 用 Typst `---`；图号引用统一连字符 `Fig. 5-1`（CLAUDE.md 规则；扫描印刷体为短横样式）。
+4. **标点**：原书弯引号/弯撇号统一用 ASCII 直引号 `"`、`'`（英文标点）；em dash `directions—scales` 用 Typst `---`；图号引用统一连字符 `Fig. 5-1`（AGENTS.md 规则；扫描印刷体为短横样式）。
 5. **断字连字符还原**：行末断字（connections、without、describe、Consider、description、direction、present、moving、Conversely、opposite、motions、designates、complicated、velocity、displacement、presentation 等）按 TERMINOLOGY 已定「还原」拼回完整词。跨印刷页断字 `direc-`/`tion`（p.55→p.56）合并为 "direction" 并在词内插 `/* p.56 */`；p.59 页内跨栏断字 `al-`/`most` 合并为 "almost"（均在 p.59 内，不涉及 p.60）。
 6. **章文件第 2 行补 `#import "/common/series.typ": *`**：单章 `main.typ` 模板为 `#import …: *` + `#show: series` + `#include`，但被 include 的章文件不继承 main 的导入，直接调用 `#todofig` 会报 `unknown variable: todofig`。为保持第一行 `= 章名`，把 import 放在第 2 行。整书 `main.typ` 未改、未验证（禁止改）。
 7. **行内堆叠分式行框修正**：`#show math.equation.where(block: false): set text(top-edge: "bounds", bottom-edge: "bounds")` 放在章文件内，供 p.56 "we have from v = d/t," 的 `frac(d,t)` 正常显示（pitfalls.md 推荐）。
@@ -60,7 +60,7 @@
 - `main.typ`（`build/agents/ch05/main.typ`）按任务给定内容建立（含 `#counter(heading).update(4)`）。
 - 编译命令：`typst compile build/agents/ch05/main.typ build/agents/ch05/out.pdf --root . --font-path fonts --ignore-system-fonts` → **最终无错误、无警告**（stdout/stderr 均为空，exit 0）。首次编译因 ④-6 的 `unknown variable: todofig` 失败，已在章文件内修复，未改 `common/`。
 - 导出 PNG：`--ppi 80 --pages 1-4` 得 `c-1..c-4`——这 4 页均为 orange-book 模板 front matter（封面 / 版权页 / Contents / 空白页），**不含正文**。为完整逐段核对，另导出全部 9 页（`c-1..c-9`），正文在 `c-5..c-9`，**5 页正文全部 ViewImage 逐段核对**（文字、数字、公式、单位、图题、表格；图中标注为占位，不核对）。核对结论：与扫描一致，跨页/跨栏连写处（`center of town`、`direction`、`for each succeeding interval`、`velocities occur`、`just the sum`、`almost every instant`）均无断裂；行间/行内分式、下标、正负号、`cm² or in.²`、`hours × mi/hr = miles`、`d = (+10 cm) + (−18 cm) = −8 cm.`、TABLE 1 数值均正确；8 个占位框与图题齐全。
-- 模板已知限制（CLAUDE.md 已登记，未为统一它改章文件/common）：Contents 节号显示 `5.1/5.2/5.3`（点号），正文节号为 `5-1/5-2/5-3`（连字符）；章标题渲染为 `5. Motion along a straight-line path`（模板自动加 `5.`）。
+- 模板已知限制（AGENTS.md 已登记，未为统一它改章文件/common）：Contents 节号显示 `5.1/5.2/5.3`（点号），正文节号为 `5-1/5-2/5-3`（连字符）；章标题渲染为 `5. Motion along a straight-line path`（模板自动加 `5.`）。
 
 ## ⑥ 障碍 / 未决
 

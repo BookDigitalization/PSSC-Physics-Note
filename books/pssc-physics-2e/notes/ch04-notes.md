@@ -81,7 +81,7 @@
 - Git Bash 偶发 `*** fatal error - add_item ... errno 1`（Cygwin 初始化），重试或改用单条命令即恢复。
 - PyMuPDF 渲染时输出 `MuPDF error: syntax error: unknown keyword: 'Qq'`（原扫描 PDF 的 OCR 文字层无害警告），图片正常生成。
 - 模板 front matter 占 4 页，任务给的 `--pages 1-4` 落在封面/版权/目录/空白；正文在第 5-10 页，故补导 5-10 页用于核对。
-- 已知模板限制（按 CLAUDE.md 不改）：目录节号显示 `4.1/4.2/4.3`（点号），正文节号为 `4-1/4-2/4-3`；未改 `common/` 或章文件去统一它。
+- 已知模板限制（按 AGENTS.md 不改）：目录节号显示 `4.1/4.2/4.3`（点号），正文节号为 `4-1/4-2/4-3`；未改 `common/` 或章文件去统一它。
 - 本段**无** FOR HOME, DESK, AND LAB 栏目、**无**带 `*` 的 short problem、**无**章末 Problems（在 p.46–53），均未编造；未写 Part、未手写节号、未写 `===` 小标题。
 
 ## ⑦ 本段之外未录入的页

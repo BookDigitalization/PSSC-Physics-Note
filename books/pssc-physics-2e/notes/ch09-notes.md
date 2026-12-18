@@ -103,7 +103,7 @@
 - **退出码 0，stdout/stderr 均为空（compile.log 0 字节）——无错误、无警告。**
 - 成书 9 页：模板前置页 1–4，正文 PDF 页 5–13。节标题渲染为 `9-1` … `9-5`（连字符，符合原书）。
 - 导出 `c-{p}.png --ppi 110 --pages 5-20`，逐页用 `ViewImage` 看过 `c-5.png`…`c-13.png`，与原书 p.160–170 逐段核对文字、数字、公式、图注；另用 PyMuPDF 文本层复核关键串：`Every solid or liquid can be made into a gas`、`Section 8-7`、`5 × 10−6 meter`、`2.70 × 1025`、`2.81 × 10−24`、`3.84 × 10−24`、`proportionality factor`、`Boyle's law straight-line plot`、`100°C (or 100° K)`、`At 5° K`、`200° K to 400° K`、`mv2`、`superfluid`、结尾 `It is easy to see approximately how these` 等，全部命中。**不核对版面。**
-- 页眉中的 `9.2` / `9.3` 是 CLAUDE.md 已登记的模板硬编码 `1.1` 形式，与正文 `9-2` / `9-3` 不一致；未为此改章文件或 `common/`。
+- 页眉中的 `9.2` / `9.3` 是 AGENTS.md 已登记的模板硬编码 `1.1` 形式，与正文 `9-2` / `9-3` 不一致；未为此改章文件或 `common/`。
 
 ---
 

@@ -88,7 +88,7 @@
 
 ## ⑤ 表外写法／新发现（登记供主会话参考，未改 TERMINOLOGY／REVISIONS）
 
-- **彩色图版实际到 18-H**：CHAPTERS.md / CLAUDE.md 记为 "18-A … 18-G"，但 PDF 326 上还有 **18-H**（"Formation of a white light diffraction pattern from the diffraction patterns of the spectral colors."）及整段说明 "How a Colored Diffraction Pattern Is Formed by White Light"。本批正文只引用 18-A…18-D。
+- **彩色图版实际到 18-H**：CHAPTERS.md / AGENTS.md 记为 "18-A … 18-G"，但 PDF 326 上还有 **18-H**（"Formation of a white light diffraction pattern from the diffraction patterns of the spectral colors."）及整段说明 "How a Colored Diffraction Pattern Is Formed by White Light"。本批正文只引用 18-A…18-D。
 - **章首页装饰字**为 "Light waves"（w 小写、两行艺术字）。按 `common/TERMINOLOGY.md`「已定：照录」中"章标题大小写按 Contents 的 Title Case；章首页大字装饰的艺术字大小写不作为内容依据"，章名采用 **"Light Waves"**（与 CHAPTERS.md、ch16 的 `= Waves and Light` 口径一致）。
 - **TABLE 1 用普通大写 "A"** 表示 angstrom（"4000 A"、"< 4500 A"、"1 A = 10⁻¹⁰ m"），**不是**带圈 Å；照录 "A"。
 - **Fig. 18-4 图注无编号前缀**（直接以 "Because" 开头），而正文引用作 "Fig. 18-4"；按 `fig` 组件口径，todofig caption 不带编号，组件自动输出 "Fig. 18-4"。
@@ -124,7 +124,7 @@
 ### ① 完成页范围
 
 - 完成：**印刷页 p.306–314 的全部正文**（节 18-8 余下、18-9、18-10、18-11、18-12、FOR HOME, DESK, AND LAB 题 1–31、FURTHER READING 6 条）。
-- **p.315 为空白页、p.316 为 "part III" 扉页**（下一 Part 的分隔页）。按 `CLAUDE.md`／`parallel-brief.md`，`#part(...)` 只在 `main.typ` 用、章文件不写 Part，故二者均不录入章文件；p.316 也非本章正文。
+- **p.315 为空白页、p.316 为 "part III" 扉页**（下一 Part 的分隔页）。按 `AGENTS.md`／`parallel-brief.md`，`#part(...)` 只在 `main.typ` 用、章文件不写 Part，故二者均不录入章文件；p.316 也非本章正文。
 - 续句处理：在 `When the hole is so small, or` 后以行内 `/* p.306 */` 紧接 `the sources are so close …`，**不另起新段、不重复前文**。跨页断句 7 处（`/* p.306 */`–`/* p.310 */`、`/* p.313 */`、`/* p.314 */`）用行内标记，段落间用 `// p.311`、`// p.312`。
 - 改动文件：`books/pssc-physics-2e/chapters/ch18.typ`（续录 p.306–314）、`books/pssc-physics-2e/notes/ch18-notes.md`（本小节、第 ⑧ 节标题注）、`build/agents/cont-ch18b/` 下临时文件（`main.typ`、`clips.py`、`clips2.py`、`clips3.py`、`pages/`、`clips/`、`c-5.png … c-20.png`、`hi-16.png`、`out.pdf`）。**未改其它任何文件，未执行 git 操作。**
 - 新增 4 个节标题（自动编号 18-9 … 18-12）与 `=== FURTHER READING`；章标题与 `#import` 未动，p.295–305 已有正文未重写。

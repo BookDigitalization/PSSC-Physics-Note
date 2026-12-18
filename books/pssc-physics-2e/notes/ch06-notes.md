@@ -31,7 +31,7 @@
 
 未改：`common/`、`main.typ`、`CHAPTERS.md`、`REVISIONS.md`、`CHECKLIST.md`、`TERMINOLOGY.md`、其它章文件、`original/`、`build/pssc-physics-2e.pdf`；未执行 git add/commit/push。
 
-> 说明：`git status` 另显示 `CLAUDE.md`、`.claude/skills/digitize-book/*`、`common/series.typ`、`scripts/todo.py`、`ch01.typ` 等有改动，这些是本次并行批次其它 agent／项目初始化的既有改动（开始录入前工作区即如此，`common/series.typ` 我一开始读到的已是含 `todofig`/`section-numbering` 的版本），**均非本 agent 所改**；本 agent 全程只写上述自己的两个源码/报告文件与 `build/agents/ch06/` 临时文件。
+> 说明：`git status` 另显示 `AGENTS.md`、`.claude/skills/digitize-book/*`、`common/series.typ`、`scripts/todo.py`、`ch01.typ` 等有改动，这些是本次并行批次其它 agent／项目初始化的既有改动（开始录入前工作区即如此，`common/series.typ` 我一开始读到的已是含 `todofig`/`section-numbering` 的版本），**均非本 agent 所改**；本 agent 全程只写上述自己的两个源码/报告文件与 `build/agents/ch06/` 临时文件。
 
 ---
 
@@ -106,7 +106,7 @@
   ```
 - 命令：`typst compile build/agents/ch06/main.typ build/agents/ch06/out.pdf --root . --font-path fonts --ignore-system-fonts`
 - **结果：退出码 0，stdout/stderr 均为空（compile.log 为 0 字节）——无错误、无警告。** 出错时只修改了 `ch06.typ`，未碰 `common/` 或其它文件。
-- 成书 9 页：模板前置页 1–4（标题/版权/目录/空白），正文 PDF 页 5–9。节标题渲染为 `6-1` / `6-2` / `6-3` / `6-4`（连字符，符合原书）；页眉中的 `6.2` / `6.3` 是 CLAUDE.md 已登记的模板硬编码 `1.1` 形式，未为统一它改章文件或 common/。
+- 成书 9 页：模板前置页 1–4（标题/版权/目录/空白），正文 PDF 页 5–9。节标题渲染为 `6-1` / `6-2` / `6-3` / `6-4`（连字符，符合原书）；页眉中的 `6.2` / `6.3` 是 AGENTS.md 已登记的模板硬编码 `1.1` 形式，未为统一它改章文件或 common/。
 - 导出：`c-{p}.png --ppi 80 --pages 1-4`（按指定参数）；另补导 `--pages 5-9` 以覆盖正文页。逐页用 `ViewImage` 看过 `c-5.png`…`c-9.png`，与原书对应段落逐段核对文字、数字、公式、图中标注，一致；另用 PyMuPDF 文本层复核关键数字与短语（`5.5 miles west and 1.2 miles north`、`5.0 cm`、`? .`、`√ 2`、`10 km/hr`、`3 kilometers northeast`、`k = 2`、`k = 1/4`、`−3.5`、结尾 `The` 等）全部存在。**不核对版面。**
 - `fonts/` 为空，但 `--font-path fonts --ignore-system-fonts` 下编译与渲染无警告（模板自带字体），未改动。
 

@@ -20,6 +20,8 @@ ALLOWED = (
     "Libertinus",
     "Noto Serif SC",
     "Noto Sans SC",
+    "NotoSerifSC",  # 可变字体实例化后的嵌入名（如 NotoSerifSC-ExtraLight）
+    "NotoSansSC",  # 同上（如 NotoSansSC-Thin）
     "LXGW",
     "DejaVu",
 )

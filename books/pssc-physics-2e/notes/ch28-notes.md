@@ -135,7 +135,7 @@
 
 ## 终校记录（Part IV，2026-11-24，待主会话登记）
 
-> 终校员批次：只核对、不修订源码。范围印刷页 p.506–527（22 页）。先读 `CLAUDE.md`、`common/TERMINOLOGY.md`、`REVISIONS.md`（第三节已登记存疑不算新发现）、`.claude/skills/digitize-book/verify-scans.md`、本笔记、`CHAPTERS.md`。
+> 终校员批次：只核对、不修订源码。范围印刷页 p.506–527（22 页）。先读 `AGENTS.md`、`common/TERMINOLOGY.md`、`REVISIONS.md`（第三节已登记存疑不算新发现）、`.claude/skills/digitize-book/verify-scans.md`、本笔记、`CHAPTERS.md`。
 > 渲染：`uv run python scripts/render-pages.py "original/Physics, 2nd Edition.pdf" 506-527 --dpi 200 --out build/agents/ProofIV-ch28/scan`（首次因并行 uv 会话竞争环境锁而挂起，改用 `--offline --no-sync` 完成，输出 22 页）；另渲染 p.684 核 Answers。放大用 `uv run --with pymupdf python build/agents/ProofIV-ch28/*.py`。未改任何源码，未编译整书，未 git。
 
 ### 1. 实际逐页看图清单（22/22 全看，未跳页）

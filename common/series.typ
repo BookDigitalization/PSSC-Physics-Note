@@ -46,7 +46,7 @@
       Not an official edition of the original publisher.
     ],
   )
-  // PDF 元数据：明确这是非官方数字重排版（CLAUDE.md「质量要求」）
+  // PDF 元数据：明确这是非官方数字重排版（AGENTS.md「质量要求」）
   set document(title: "Physics, Second Edition — Unofficial Digital Reset of the PSSC Physics (1965)", author: "Physical Science Study Committee (original); digital reset")
   // 原书脚注每页从 * 重新计起；符号序列在序号 >6 时会重复符号（¶¶¶¶），故每页清零脚注计数器。
   set page(background: counter(footnote).update(0))

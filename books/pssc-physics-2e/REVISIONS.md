@@ -23,13 +23,13 @@
 | p.2 / p.7 / p.22 / p.40 / p.54 / p.82 | **章标题大小写按原书目录统一**：章首页大字装饰是艺术字大小写（如 `An introduction to physics`），数字版统一采用 Contents（PDF 17–21）的 Title Case。属版式还原，不改措辞 | 6 | 扫描目录、`CHAPTERS.md` |
 | p.9–12（图 2-1…2-6） | 原书图注以 `2-N ` 编号开头；数字版由 `#fig` 统一输出 `Fig. 2-N`，故去掉 caption 里的编号前缀，其余文字（含出处）逐字照录 | 6 | 扫描图注、`common/series.typ` |
 | 全册插图 | 图号统一由 `#fig` / `#plate` 组件呈现；照片保留灰度层次不做二值化；线条图 CeTZ 矢量重绘 | 46 | `.claude/skills/digitize-book/figures.md` |
-| 全册 | 节号分隔符由模板默认 `2.3` 改为原书 `2-3`；行间公式不编号；`===` 小标题不编号、不进目录与书签 | — | `common/series.typ`、`CLAUDE.md` |
+| 全册 | 节号分隔符由模板默认 `2.3` 改为原书 `2-3`；行间公式不编号；`===` 小标题不编号、不进目录与书签 | — | `common/series.typ`、`AGENTS.md` |
 | 全册 | 负指数源码写法统一为 `$10^(-N)$` 括号形式（`$10^-N$` 在 Typst 0.15.1 渲染成负号单独上标，内容不变） | 94 | `pitfalls.md`、第三批提交 |
 | p.201 | Fig. 12-3 图注：原书编号印作 `2-3`（放大两次确认），数字版按图序取 `12-3` | 1 | `notes/ch12-notes.md` |
 | p.146 | §8-14 跨页断句：p.145 末 `In a sheet of aluminum the` / p.146 起 `crystal structure…`，用行内 `/* p.146 */` 拼接，不补字 | 1 | 页界标记规则 |
 | p.153 | 无编号 "stretched formula" 结构式：不编造图号，仅以 `// FIG` 注释登记，留插图批次处理 | 1 | 忠实原则、`notes/ch08-notes.md` |
 | p.278 / p.279 | FOR HOME 第 7 题断词 `originat-`：第五批标 `/* p.279 */` 作停点，第六批按 `TERMINOLOGY.md`「已定：还原」拼为 `originating`，行内标记保留在拼接处、不断行 | 1 | 页界标记规则、`notes/ch16-notes.md` |
-| 项目文档（非原书内容） | 彩色图版编号范围由 `18-A…18-G` 订正为 `18-A…18-H`：PDF 326 扫描核实该页除 18-G 外另有 **18-H**（"Formation of a white light diffraction pattern…"）及说明 "How a Colored Diffraction Pattern Is Formed by White Light"；同步订正 `CLAUDE.md` / `CHAPTERS.md` / `CHECKLIST.md` / `render-pages.py` | 4 处 | PDF 326 扫描（主会话复核）、`notes/ch18-notes.md` |
+| 项目文档（非原书内容） | 彩色图版编号范围由 `18-A…18-G` 订正为 `18-A…18-H`：PDF 326 扫描核实该页除 18-G 外另有 **18-H**（"Formation of a white light diffraction pattern…"）及说明 "How a Colored Diffraction Pattern Is Formed by White Light"；同步订正 `AGENTS.md` / `CHAPTERS.md` / `CHECKLIST.md` / `render-pages.py` | 4 处 | PDF 326 扫描（主会话复核）、`notes/ch18-notes.md` |
 
 ## 三、存疑照录
 
@@ -1484,7 +1484,7 @@ ch31
 | 后置部分页眉与小目录编号残留 | Appendix、Index、Answers 的页眉（`Chapter 34. …`、`34.7 …`）及 Part IV 小目录里的 `34.7` | `main.typ` 在后置部分前把标题计数器清零，使这些无编号一级标题不再继承 34.7；并为后置部分单独设页眉（左页：页码＋标题，右页：标题＋页码，标题取最近的一级标题，章首页不显示）。 | 通读 V12 |
 | Index 栏流错位 | back-matter/index.typ，PDF 约 922–936 | 原源码每个原书页一个 `#columns(3)` 块，每块内容多于数字版一页的三栏容量，被拆开后最后几条溢成页底的一行三列横排，与父条目分离或叠行。**合并为一个连续的三栏流**（去掉块间的 `]`／`#columns(3…)[`，原书页界改为行内 `/* p.N */` 注释），由 Typst 自动分页。条目顺序、内容、强调均不变。 | 通读 V12 发现 924/926/928/930/932 页栏流错位 |
 | 脚注标记显示为重复符号串 | 全书各章脚注（ch16、23、24、25–28、30、31 等） | 各章 `#set footnote(numbering: "*")` 的符号序列 `* † ‡ § ¶ ‖` 在序号超过 6 后重复符号（如 `¶¶¶¶`），而脚注计数器从全书开头累计，越往后符号越多。原书每页脚注重新从 `*` 开始。`common/series.typ` 在每页背景里把脚注计数器清零，使每页脚注标记从 `*` 起、不再累积。 | 通读 V8、V9、V10 发现 |
-| 封面与文档元数据 | 封面（PDF 1）与 PDF 元数据 | 封面副标题由重复作者的 `Second Edition — Physical Science Study Committee` 改为 `Second Edition — Unofficial Digital Reset`（作者行仍为 Physical Science Study Committee）；PDF 元数据 title 设为 `Physics, Second Edition — Unofficial Digital Reset of the PSSC Physics (1965)`，明确这是非官方数字重排版，不含糊成官方版本。第 2 页的版权说明小字保留。 | CLAUDE.md「版权与发版」「质量要求」 |
+| 封面与文档元数据 | 封面（PDF 1）与 PDF 元数据 | 封面副标题由重复作者的 `Second Edition — Physical Science Study Committee` 改为 `Second Edition — Unofficial Digital Reset`（作者行仍为 Physical Science Study Committee）；PDF 元数据 title 设为 `Physics, Second Edition — Unofficial Digital Reset of the PSSC Physics (1965)`，明确这是非官方数字重排版，不含糊成官方版本。第 2 页的版权说明小字保留。 | AGENTS.md「版权与发版」「质量要求」 |
 
 ### 七、通读后的图标注与版面修复（2026-11-25，F1／L1）
 
@@ -1514,8 +1514,8 @@ ch31
 | 表不跨页 | ch27 Table 1 | 表题+表体外包 `#block(breakable: false)` | 成书通读：末行 E 孤立；纯版式 |
 | 栏目框标题孤立 | ch14 FOR HOME, DESK, AND LAB 标题（p.251 起） | 标题行包 `#block(sticky: true)`，与首题同页 | 成书通读：标题条在页底、首题在下页；纯版式 |
 | 栏目框标题孤立 | ch34 "The Dissection of the Spectrum of Mercury" 标题 | 标题行包 `#block(sticky: true)`，与框体同页 | 成书通读：标题在页底、框体在下页；纯版式 |
-| 页界断行 | ch08 §8-2 "making thin gold / leaves for the glittering…"（p.127/128 页界） | 删除句中空行与独占一行的 `// p.128`，改为行内 `/* p.128 */`，句子连成一段 | CLAUDE.md 页界规则；原文为同一句 |
-| 页界断行 | ch08 §8-5 "common sugar 1.0 gram / of hydrogen to 6.5 grams…"（p.133/134 页界） | 删除句中空行与独占一行注释，改为行内 `/* p.133 */ /* p.134 */`（保留"p.133 为 Fig. 8-6 整页插图"说明于行内注释） | CLAUDE.md 页界规则；原文为同一句 |
+| 页界断行 | ch08 §8-2 "making thin gold / leaves for the glittering…"（p.127/128 页界） | 删除句中空行与独占一行的 `// p.128`，改为行内 `/* p.128 */`，句子连成一段 | AGENTS.md 页界规则；原文为同一句 |
+| 页界断行 | ch08 §8-5 "common sugar 1.0 gram / of hydrogen to 6.5 grams…"（p.133/134 页界） | 删除句中空行与独占一行注释，改为行内 `/* p.133 */ /* p.134 */`（保留"p.133 为 Fig. 8-6 整页插图"说明于行内注释） | AGENTS.md 页界规则；原文为同一句 |
 | 图题被裁 | ch08 Fig. 8-3（p.129） | 图宽 `width: 100%` 改 `78%`，使图题末行（Courtesy … Oxford University Press）完整落在版心内 | 成书通读：图题末行掉出版心；纯版式 |
 | 句号另起一行 | ch30 §30-4 单位分式 `1 newton/(1 ampere)(1 meter)` 后的句号（p.554） | 行间公式 `$ … $` 改为行内 `$display(…)$`，句号紧随分式（与扫描一致：分式右侧即句号，句子不断） | 扫描 p.554：". A magnetic field of 1 newton/amp-meter…" 紧接分式 |
 | 多余反斜杠 | ch30 §30-7 公式 `1.3 × 10^5 "m\/sec"` | 字符串内的 `\/` 照字面输出反斜杠，改为 `"m/sec"` | 排版伪影，非原书内容；全书其余处均作 m/sec |
@@ -1574,7 +1574,7 @@ ch31
 | p.647 | 34 | figures/ch34-figures.typ fig-34-6 多行标注 y 间距仅约 25 单位 | energy/levels/of atom、energy/of atom、photon/absorbed、same/as 行距 ≈25，行间重叠 | 行距加到约 38 单位（中心位置不变）；文字内容不变 | 图标注排版 | 高 |
 | p.648 | 34 | figures/ch34-figures.typ fig-34-7a 左轴刻度标注 `t(158, y, s)` | 标注居中于 x=158，"13.6" 右端压到刻度线/轴 | 改为右对齐（anchor east，x=168），内容不变 | 图标注排版 | 高 |
 | ch04 栏目题头 | ch04.typ `*FOR HOME, DESK, AND LAB*` | 同其他章，包进 `#block(sticky: true)[…]`，使题头与首题同页。 | 页面通读 |
-| Index 数字版注 | back-matter/index.typ 开头 | 在 `Index` 标题后加一行小号斜体的数字版注：`Digital edition note: page numbers in this Index refer to the pages of the original book, not of this digital edition.`（Index 条目后的页码是原书页码，数字版页码不同，读者否则无法定位；R1、W6 均建议。）条目文字不变。 | CLAUDE.md「数字版注只能用脚注并标明数字版注」的精神；通读 V12 |
+| Index 数字版注 | back-matter/index.typ 开头 | 在 `Index` 标题后加一行小号斜体的数字版注：`Digital edition note: page numbers in this Index refer to the pages of the original book, not of this digital edition.`（Index 条目后的页码是原书页码，数字版页码不同，读者否则无法定位；R1、W6 均建议。）条目文字不变。 | AGENTS.md「数字版注只能用脚注并标明数字版注」的精神；通读 V12 |
 
 ### 十、BACK-03 对应记录：章内带 * 的 short problems ↔ 书末答案（2026-11-25）
 
@@ -1940,3 +1940,13 @@ OCR 斜体标记全量比对：p.546–662（ch30–ch34 全部）。看图确�
 > 方法二（视读）：4 页各派 1 名转录员，**不看源码、不用 PDF 文字层**，把扫描按 400 dpi 切成每片 5 行的条带（每页 9 片）逐片读图，逐格抄成 `T663–T666.txt`，再用 `notes/trig-check/diff.py` 与源码比对；差异格放大到 600–700 dpi 判定。87°–89° 行另放大 600 dpi。报告 `T66?-report.md`。第一次转录读的是整页 200 dpi 图，经追问后全部按条带重读，结论不变。
 > 结果：**四页共 1980 格，扫描与源码只有 1 处差异**：p.663 12° 行 .8 列，扫描印作 `.2115`（400 dpi 放大图清楚），源码为正确值 `.2215`——即此前已登记的原书印刷错误（本文件第十五节 Appendix 正弦表，源码注释 "原书印作 .2115"），无新增。p.664、p.665、p.666 与扫描逐格一致。
 > 其它：p.665 右侧 69°、68° 的度数符号印刷残缺（像上标 c 的开口弧，700 dpi 放大确认），数值仍是 69°、68°，源码不需改。表头、页底提示行、表题与页码均与源码一致。
+
+## 二十、项目文档变更：CLAUDE.md 改名 AGENTS.md + 新增简体中文分册（2026-12-18，负责人指令）
+
+> 本节记录**项目文档与结构变更**，不涉及英文分册 `books/pssc-physics-2e/` 的原书内容，英文成书源码未改动。
+
+- **改名**：`CLAUDE.md` → `AGENTS.md`（`git mv`），全库 34 处引用同步（skill 文档、CHECKLIST、REVISIONS、各章 notes、`common/series.typ` 注释、AGENTS.md 自身），无 `CLAUDE.md` 残留；本机不入库的 `CLAUDE.local.md` 保持原名。
+- **新增分册**：`books/pssc-physics-2e-zh-hans/`（简体中文翻译版）。首轮为骨架：main.typ + 34 章占位 + 书末 3 占位 + README.md + CHECKLIST.md；中文样式 `common/series-zh.typ`（复用英文版组件，`lang: "zh", region: "CN"`），中文术语表 `common/TERMINOLOGY-zh.md`；justfile 新增 `check-zh`。
+- **翻译约定（负责人 2026-12-18 确认）**：底本为英文数字版源码；图内英文标注保留、正文/图题/栏目框译中文；风格为通顺汉化意译；术语先登记 `TERMINOLOGY-zh.md` 再改源码。
+- **验证**：`just check-zh` 编译 85 页、无错误无警告，Noto CJK 字体嵌入、中文文本层可检索、目录与书签正常；`just todo` 仍零遗留（骨架 TODO 写在 `//` 注释中不计数）。
+- **状态**：中文分册处于骨架阶段，正文翻译未开始；发布须负责人另行审批，与英文版发版规则一致。
