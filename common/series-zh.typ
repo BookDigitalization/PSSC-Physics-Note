@@ -1,8 +1,9 @@
 // 简体中文数字版共用样式：复用英文版 series.typ 的组件与配色，
 // 只把 book.with 的语言、标题、版权改为中文，并指定 Noto CJK 字体。
 // 各中文分册 main.typ 用 `#import "/common/series-zh.typ": *` 后 `#show: series-zh`。
-// 组件（fig / plate / todofig / plainfig / exercise / short-problem / answers /
-// sidebar / unclear / dnote / fig-canvas / part / chapter）全部复用英文版，不重复定义。
+// 组件（plainfig / exercise / short-problem / answers / sidebar / unclear /
+// dnote / fig-canvas / part / chapter）复用英文版；fig / plate / todofig 因图题
+// 前缀需译为中文（T3 决策）而在本文件末尾覆写。
 #import "/common/series.typ": *
 #import "@preview/orange-book:0.7.1": book, part, chapter
 
@@ -44,4 +45,40 @@
   show heading: set text(font: (zh-sans, western-serif), lang: "zh", region: "CN")
   show math.equation: set text(font: math-font)
   doc
+}
+
+// 中文版覆写图题前缀（英文版 series.typ 为 Fig./Plate）。
+// 图号仍照原书（连字符不改），只把 supplement 与 caption 前缀译为中文（T3 负责人确认）。
+#let fig(no, body, caption) = {
+  figure(
+    body,
+    caption: [#text(weight: "bold")[图 #no]  #caption],
+    supplement: [图 #no],
+    numbering: none,
+    outlined: false,
+  )
+}
+#let plate(no, body, caption) = {
+  figure(
+    body,
+    caption: [#text(weight: "bold")[图版 #no]  #caption],
+    supplement: [图版 #no],
+    numbering: none,
+    outlined: false,
+  )
+}
+#let todofig(no, caption) = {
+  figure(
+    block(
+      fill: note-color.lighten(55%),
+      width: 100%,
+      inset: 12pt,
+      radius: 3pt,
+      stroke: 1pt + accent-color,
+    )[#text(fill: accent-color, weight: "bold")[图 #no] — 插图待重绘],
+    caption: caption,
+    supplement: [图 #no],
+    numbering: none,
+    outlined: false,
+  )
 }
