@@ -1,0 +1,119 @@
+name: Release
+
+# 打 tag（v*）自动构建三个版本并发布 GitHub Release；也可手动指定已存在的 tag。
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "要发布的 tag（须已存在，如 v0.0.1）"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  TYPST_VERSION: "0.15.1"
+  UV_VERSION: "0.13.7"
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+
+      - name: Install Typst
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-x86_64-unknown-linux-musl.tar.xz" -o /tmp/typst.tar.xz
+          tar -xJf /tmp/typst.tar.xz -C /tmp
+          sudo mv "/tmp/typst-x86_64-unknown-linux-musl/typst" /usr/local/bin/typst
+          typst --version
+
+      - name: Install fonts (OFL)
+        run: |
+          set -euo pipefail
+          mkdir -p fonts books/pssc-physics-2e-adapted/fonts
+          curl -fsSL "https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf" -o fonts/NotoSerifSC-VF.ttf
+          curl -fsSL "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf" -o fonts/NotoSansSC-VF.ttf
+          cp fonts/NotoSerifSC-VF.ttf fonts/NotoSansSC-VF.ttf books/pssc-physics-2e-adapted/fonts/
+          curl -fsSL "https://github.com/lxgw/LxgwWenKai/releases/download/v1.530/LXGWWenKai-Regular.ttf" -o books/pssc-physics-2e-adapted/fonts/LXGWWenKai-Regular.ttf
+          ls -lh fonts books/pssc-physics-2e-adapted/fonts
+
+      - name: Install Python dependencies
+        run: uv sync
+
+      - name: Build English edition (pssc-physics-2e)
+        run: |
+          set -euo pipefail
+          typst compile books/pssc-physics-2e/main.typ build/pssc-physics-2e.pdf \
+            --root . --font-path fonts --ignore-system-fonts
+          uv run python scripts/audit-pdf.py build/pssc-physics-2e.pdf --strict
+
+      - name: Build Chinese translation (pssc-physics-2e-zh-hans)
+        run: |
+          set -euo pipefail
+          typst compile books/pssc-physics-2e-zh-hans/main.typ build/pssc-physics-2e-zh-hans.pdf \
+            --root . --font-path fonts --ignore-system-fonts
+          uv run python scripts/audit-pdf.py build/pssc-physics-2e-zh-hans.pdf --strict
+
+      - name: Build Chinese adapted edition (pssc-physics-2e-adapted)
+        run: |
+          set -euo pipefail
+          typst compile books/pssc-physics-2e-adapted/notes/v1/main.typ build/pssc-physics-2e-adapted.pdf \
+            --root books/pssc-physics-2e-adapted \
+            --font-path books/pssc-physics-2e-adapted/fonts \
+            --ignore-system-fonts
+
+      - name: Package release assets
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            TAG="${INPUT_TAG}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          echo "TAG=${TAG}" >> "$GITHUB_ENV"
+          for name in pssc-physics-2e pssc-physics-2e-zh-hans pssc-physics-2e-adapted; do
+            cp "build/${name}.pdf" "build/${name}-${TAG}.pdf"
+            sha256sum "build/${name}-${TAG}.pdf" > "build/${name}-${TAG}.pdf.sha256"
+          done
+          cp books/pssc-physics-2e/REVISIONS.md "build/pssc-physics-2e-${TAG}-REVISIONS.md"
+          cp books/pssc-physics-2e-zh-hans/REVISIONS.md "build/pssc-physics-2e-zh-hans-${TAG}-REVISIONS.md"
+          ls -lh build/*.pdf build/*.sha256
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "${TAG}" \
+            build/pssc-physics-2e-${TAG}.pdf \
+            build/pssc-physics-2e-${TAG}.pdf.sha256 \
+            build/pssc-physics-2e-zh-hans-${TAG}.pdf \
+            build/pssc-physics-2e-zh-hans-${TAG}.pdf.sha256 \
+            build/pssc-physics-2e-adapted-${TAG}.pdf \
+            build/pssc-physics-2e-adapted-${TAG}.pdf.sha256 \
+            build/pssc-physics-2e-${TAG}-REVISIONS.md \
+            build/pssc-physics-2e-zh-hans-${TAG}-REVISIONS.md \
+            --title "PSSC Physics 2e 数字版 ${TAG}" \
+            --notes-file .github/release-notes.md \
+            --verify-tag
