@@ -98,7 +98,7 @@ jobs:
           echo "TAG=${TAG}" >> "$GITHUB_ENV"
           for name in pssc-physics-2e pssc-physics-2e-zh-hans pssc-physics-2e-adapted; do
             cp "build/${name}.pdf" "build/${name}-${TAG}.pdf"
-            sha256sum "build/${name}-${TAG}.pdf" > "build/${name}-${TAG}.pdf.sha256"
+            (cd build && sha256sum "${name}-${TAG}.pdf" > "${name}-${TAG}.pdf.sha256")
           done
           cp books/pssc-physics-2e/REVISIONS.md "build/pssc-physics-2e-${TAG}-REVISIONS.md"
           cp books/pssc-physics-2e-zh-hans/REVISIONS.md "build/pssc-physics-2e-zh-hans-${TAG}-REVISIONS.md"
@@ -109,15 +109,22 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh release create "${TAG}" \
-            build/pssc-physics-2e-${TAG}.pdf \
-            build/pssc-physics-2e-${TAG}.pdf.sha256 \
-            build/pssc-physics-2e-zh-hans-${TAG}.pdf \
-            build/pssc-physics-2e-zh-hans-${TAG}.pdf.sha256 \
-            build/pssc-physics-2e-adapted-${TAG}.pdf \
-            build/pssc-physics-2e-adapted-${TAG}.pdf.sha256 \
-            build/pssc-physics-2e-${TAG}-REVISIONS.md \
-            build/pssc-physics-2e-zh-hans-${TAG}-REVISIONS.md \
-            --title "PSSC Physics 2e 数字版 ${TAG}" \
-            --notes-file .github/release-notes.md \
-            --verify-tag
+          ASSETS=(
+            "build/pssc-physics-2e-${TAG}.pdf"
+            "build/pssc-physics-2e-${TAG}.pdf.sha256"
+            "build/pssc-physics-2e-zh-hans-${TAG}.pdf"
+            "build/pssc-physics-2e-zh-hans-${TAG}.pdf.sha256"
+            "build/pssc-physics-2e-adapted-${TAG}.pdf"
+            "build/pssc-physics-2e-adapted-${TAG}.pdf.sha256"
+            "build/pssc-physics-2e-${TAG}-REVISIONS.md"
+            "build/pssc-physics-2e-zh-hans-${TAG}-REVISIONS.md"
+          )
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "${ASSETS[@]}" --clobber
+            gh release edit "${TAG}" --title "PSSC Physics 2e 数字版 ${TAG}" --notes-file .github/release-notes.md
+          else
+            gh release create "${TAG}" "${ASSETS[@]}" \
+              --title "PSSC Physics 2e 数字版 ${TAG}" \
+              --notes-file .github/release-notes.md \
+              --verify-tag
+          fi
