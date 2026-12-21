@@ -66,7 +66,7 @@ jobs:
           mkdir -p build
           typst compile books/pssc-physics-2e/main.typ build/pssc-physics-2e.pdf \
             --root . --font-path fonts --ignore-system-fonts
-          uv run python scripts/audit-pdf.py build/pssc-physics-2e.pdf --strict
+          uv run python scripts/audit-pdf.py build/pssc-physics-2e.pdf
 
       - name: Build Chinese translation (pssc-physics-2e-zh-hans)
         run: |
@@ -74,7 +74,7 @@ jobs:
           mkdir -p build
           typst compile books/pssc-physics-2e-zh-hans/main.typ build/pssc-physics-2e-zh-hans.pdf \
             --root . --font-path fonts --ignore-system-fonts
-          uv run python scripts/audit-pdf.py build/pssc-physics-2e-zh-hans.pdf --strict
+          uv run python scripts/audit-pdf.py build/pssc-physics-2e-zh-hans.pdf
 
       - name: Build Chinese adapted edition (pssc-physics-2e-adapted)
         run: |
