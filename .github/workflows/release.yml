@@ -31,6 +31,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
 
       - name: Setup uv
         uses: astral-sh/setup-uv@v6
@@ -62,6 +63,7 @@ jobs:
       - name: Build English edition (pssc-physics-2e)
         run: |
           set -euo pipefail
+          mkdir -p build
           typst compile books/pssc-physics-2e/main.typ build/pssc-physics-2e.pdf \
             --root . --font-path fonts --ignore-system-fonts
           uv run python scripts/audit-pdf.py build/pssc-physics-2e.pdf --strict
@@ -69,6 +71,7 @@ jobs:
       - name: Build Chinese translation (pssc-physics-2e-zh-hans)
         run: |
           set -euo pipefail
+          mkdir -p build
           typst compile books/pssc-physics-2e-zh-hans/main.typ build/pssc-physics-2e-zh-hans.pdf \
             --root . --font-path fonts --ignore-system-fonts
           uv run python scripts/audit-pdf.py build/pssc-physics-2e-zh-hans.pdf --strict
@@ -76,6 +79,7 @@ jobs:
       - name: Build Chinese adapted edition (pssc-physics-2e-adapted)
         run: |
           set -euo pipefail
+          mkdir -p build
           typst compile books/pssc-physics-2e-adapted/notes/v1/main.typ build/pssc-physics-2e-adapted.pdf \
             --root books/pssc-physics-2e-adapted \
             --font-path books/pssc-physics-2e-adapted/fonts \
