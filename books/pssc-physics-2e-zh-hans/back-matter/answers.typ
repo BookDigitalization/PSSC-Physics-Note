@@ -3,7 +3,7 @@
 // PDF 的 OCR 文字层只用于定位坐标，未作为录入依据。
 // 章分组标题、题号与答案一律照原书；答案只覆盖正文带 * 的 short problems。
 // 题号是原书章内习题序号，正文 #short-problem("N-M") 用的是节号，两套编号并存；
-// 差异见 notes/answers-notes.md，本文不改题号。
+// 差异见英文版 notes/answers-notes.md，本文不改题号。
 #import "/common/series-zh.typ": *
 #import "/books/pssc-physics-2e/figures/answers-figures.typ": *
 
@@ -203,7 +203,7 @@
 
 5.
 
-#fig("AN-1", fig-AN-1())[first surveyor / real position of tower / mirror / second surveyor / apparent position of tower]
+#fig("AN-1", fig-AN-1())[第一位测量员 / 塔的实际位置 / 镜子 / 第二位测量员 / 塔的视位置]
 // FIG AN-1: 线条示意图，印刷页 p.680，答案 12-5 配图；原书无图号与图题，
 // 图中文字标注：first surveyor、real position of tower、mirror、second surveyor、apparent position of tower。
 // 图来源：CeTZ 重绘（扫描 p.680）
@@ -247,7 +247,7 @@
 
 12.
 
-#fig("AN-2", fig-AN-2())[air / glass]
+#fig("AN-2", fig-AN-2())[空气 / 玻璃]
 // FIG AN-2: 线条示意图，印刷页 p.681，答案 13-12 配图；原书无图号与图题，
 // 图中文字标注：air、glass；另有入射、反射、折射光线与法线。
 // 图来源：CeTZ 重绘（扫描 p.681）
@@ -296,7 +296,7 @@
 
 12.
 
-#fig("AN-3", fig-AN-3())[incident pulse and reflected pulse (no text labels in the original)]
+#fig("AN-3", fig-AN-3())[入射脉冲与反射脉冲（原图无文字标注）]
 // FIG AN-3: 线条示意图，印刷页 p.681，答案 15-12 配图；原书无图号与图题，
 // 图中为一条脉冲曲线与一支向左的空心箭头，无文字标注。
 // 图来源：CeTZ 重绘（扫描 p.681）
@@ -333,7 +333,7 @@
 
 1.
 
-#fig("AN-4", fig-AN-4())[incident pulse and reflected pulse (no text labels in the original)]
+#fig("AN-4", fig-AN-4())[入射脉冲与反射脉冲（原图无文字标注）]
 // FIG AN-4: 线条示意图，印刷页 p.682，答案 17-1 配图；原书无图号与图题，
 // 图中为一条脉冲曲线与一支向左的空心箭头，无文字标注。
 // 图来源：CeTZ 重绘（扫描 p.682）
@@ -608,9 +608,9 @@
 
 3. $7.64 times 10^(-6)$ 秒。
 
-6. $I = 2 times 10^16$ 个基本电荷/秒。
+6. $I = 2 times 10^16$ 个元电荷/秒。
 
-7. $I = 3.6 times 10^16$ 个基本电荷/秒。
+7. $I = 3.6 times 10^16$ 个元电荷/秒。
 
 11. $4.50 times 10^22$ 个铜原子。
 
@@ -622,11 +622,11 @@
 
 20. 1.7 焦耳/秒 = 1.7 瓦。
 
-21. 距离 $r$ 处的势能为 $U = k q$（1 个基本电荷）/$r$。在无穷远处，这些能量将全部转化为运动电荷的动能。
+21. 距离 $r$ 处的势能为 $U = k q$（1 个元电荷）/$r$。在无穷远处，这些能量将全部转化为运动电荷的动能。
 
-22. $arrow(E) = 9 times 10^(-18)$ 牛顿/基本电荷，指向该物体。$V = -5 times 10^(-18)$ 焦耳/基本电荷。
+22. $arrow(E) = 9 times 10^(-18)$ 牛顿/元电荷，指向该物体。$V = -5 times 10^(-18)$ 焦耳/元电荷。
 
-28. $cal(E)$ = $1.9 times 10^(-18)$ 焦耳/基本电荷 = 12 伏。
+28. $cal(E)$ = $1.9 times 10^(-18)$ 焦耳/元电荷 = 12 伏。
 
 29. $I = 5.00$ 安。
 

@@ -167,7 +167,7 @@ $ nu = c / lambda = (3 times 10^8 "m/sec") / (5 times 10^(-7) "m") approx 6 time
 
 $ (6.62 times 10^(-34) "joule-sec")(6 times 10^14 "cycles/sec") = 4 times 10^(-19) "joule". $
 
-当我们用普通单位写出这个数值时，其中巨大的十的负幂次立刻表明：与日常力学系统的能量相比，单个光子的能量是何等微小。这清楚地说明有必要采用适合电子能量的单位，即第 28 章中的电子伏特。由于每电子伏特合 $1.6 times 10^(-19)$ joule，我们这个可见光光子的能量约为 2.5 电子伏特。（波长与光子能量之间的关系在栏目框中作了推导。）可见光光子的整个能量范围，从红光的大约两电子伏特一直到蓝光略高于三电子伏特。
+当我们用普通单位写出这个数值时，其中巨大的十的负幂次立刻表明：与日常力学系统的能量相比，单个光子的能量是何等微小。这清楚地说明有必要采用适合电子能量的单位，即第 28 章中的电子伏特。由于每电子伏特合 $1.6 times 10^(-19)$ 焦耳，我们这个可见光光子的能量约为 2.5 电子伏特。（波长与光子能量之间的关系在栏目框中作了推导。）可见光光子的整个能量范围，从红光的大约两电子伏特一直到蓝光略高于三电子伏特。
 
 这种每个光子几个电子伏特的能量，恰好落在能够引起重要化学变化的最低能量范围内；大概——正如我们将在下一章看到的——是因为这些能量已足以扰乱原子内的电子，甚至把它们逐出。因此，照相化学材料、光电表面以及眼睛的视网膜本身只对这样的能量敏感，对更低的能量则不敏感。这些装置的"可见"范围彼此有别，这很有意思，但实际上差别相当小。已知的任何光敏表面都不会对波长比人眼响应极限还长十倍的红外光作出反应。
 
@@ -283,7 +283,7 @@ $ lambda = h / p, $
 // p.628
 // FIG 33-12: 装置图＋照片组合（(a) 玻璃双棱镜 visible light 双缝干涉示意与 region of overlap；(b) 20,000-volt 电子枪＋银石英丝静电双棱镜示意；右侧两幅干涉条纹照片及其出处），印刷页 p.628 整页；原书图题全文：33-12 Two analogous experiments showing the interference of waves. Both show interference fringes from a biprism—a device that takes waves from a single slit as the source and produces the effect of waves from two slits. The likeness of the patterns obtained with light and with electrons is striking. The bending would happen in just the same way if electrons behaved simply as charged particles; but the peculiarity is that where the two streams of electrons overlap there are bright and dark bands just like those of light waves, though on a very small scale. (a) With visible light, a glass biprism (two wedges of glass pointing opposite ways) bends the two halves of the beam of light from the original slit so that they overlap on a remote photographic film. The light passing through the upper half is bent down and the lower half bent up so that in the region of overlap on the photographic film light appears to come from two slits $S_1$ and $S_2$. Interference is observed in this region of overlap. At some places on the photographic plate, crests that seem to come from $S_1$ arrive along with troughs that seem to come from $S_2$, making a dark fringe. At other places crests arrive together, making a bright fringe. (Above) The interference pattern painted by light. (Valasek, op. cit.) (b) The electron source is a 20,000-volt gun which provides electrons with a de Broglie wavelength of 0.086 angstrom. The electric field "biprism" is made by a fine silvered quartz thread, a few microns in diameter, suspended in a wide slit in a metal screen. The thread is kept about 6 volts positive with respect to the slit. The diagrams show the electrostatic biprism and its electric field lines. The electric field bends the streams of electrons that pass each side of the wire. They overlap on the photographic film, arriving there as if they came from two sources. (Above) The interference pattern painted by electrons. It has been hugely magnified by an electron microscope. (From: H. Düker, "Lichtstarke Interferenzen mit einem Biprisma für Elektronenwellen," Zeitschrift für Naturforschung, Volume 10A, 1955.)
 // 图来源：CeTZ 重绘
-#fig("33-12", fig-33-12())[两个展示波的干涉的类似实验。两者都显示由双棱镜产生的干涉条纹——双棱镜是一种把单缝发出的波作为源、并产生出仿佛来自双缝的效应的装置。用光和用电子得到的图样极为相似，令人注目。如果电子只是简单的带电粒子，偏折会以完全相同的方式发生；但奇特之处在于，两束电子重叠的地方会出现像光波那样的明暗条纹，尽管尺度非常小。(a) 对可见光，玻璃双棱镜（两块方向相反放置的玻璃楔）把原来狭缝光束的两半偏折，使它们在远处的照相底片上重叠。通过上半部的光向下偏折，下半部的光向上偏折，于是在底片的重叠区域，光看起来仿佛来自 $S_1$ 和 $S_2$ 两条狭缝。在这一重叠区域观察到干涉。在底片的某些地方，似乎来自 $S_1$ 的波峰与似乎来自 $S_2$ 的波谷同时到达，形成暗纹；在另一些地方波峰与波峰同时到达，形成亮纹。（上图）由光画出的干涉图样。（Valasek，前引书。）(b) 电子源是一台 20,000-volt 电子枪，提供德布罗意波长为 0.086 埃的电子。电场"双棱镜"由一根直径几微米、悬挂在金属屏宽缝中的细镀银石英丝构成。石英丝保持比狭缝高约 6 伏的电势。图中画出了静电双棱镜及其电场线。电场使从丝两侧通过的电子束偏折。它们在照相底片上重叠，仿佛来自两个源。（上图）由电子画出的干涉图样，已用电子显微镜大大放大。（摘自 H. Düker，《用双棱镜获得电子波强干涉》，_Zeitschrift für Naturforschung_，第 10A 卷，1955 年。）]
+#fig("33-12", fig-33-12())[两个展示波的干涉的类似实验。两者都显示由双棱镜产生的干涉条纹——双棱镜是一种把单缝发出的波作为源、并产生出仿佛来自双缝的效应的装置。用光和用电子得到的图样极为相似，令人注目。如果电子只是简单的带电粒子，偏折会以完全相同的方式发生；但奇特之处在于，两束电子重叠的地方会出现像光波那样的明暗条纹，尽管尺度非常小。(a) 对可见光，玻璃双棱镜（两块方向相反放置的玻璃楔）把原来狭缝光束的两半偏折，使它们在远处的照相底片上重叠。通过上半部的光向下偏折，下半部的光向上偏折，于是在底片的重叠区域，光看起来仿佛来自 $S_1$ 和 $S_2$ 两条狭缝。在这一重叠区域观察到干涉。在底片的某些地方，似乎来自 $S_1$ 的波峰与似乎来自 $S_2$ 的波谷同时到达，形成暗纹；在另一些地方波峰与波峰同时到达，形成亮纹。（上图）由光画出的干涉图样。（Valasek，前引书。）(b) 电子源是一台 20,000 伏特电子枪，提供德布罗意波长为 0.086 埃的电子。电场"双棱镜"由一根直径几微米、悬挂在金属屏宽缝中的细镀银石英丝构成。石英丝保持比狭缝高约 6 伏的电势。图中画出了静电双棱镜及其电场线。电场使从丝两侧通过的电子束偏折。它们在照相底片上重叠，仿佛来自两个源。（上图）由电子画出的干涉图样，已用电子显微镜大大放大。（摘自 H. Düker，《用双棱镜获得电子波强干涉》，_Zeitschrift für Naturforschung_，第 10A 卷，1955 年。）]
 
 // p.629
 // FIG 33-13a: 线条装置图（氦原子束射向晶体光栅，标 sin θ = λ/d，反射束到探测器），印刷页 p.629 上部；原书图题全文：33-13a The general idea of an atomic beam experiment for observing the interference of helium matter waves reflected from a grating spectroscope. A beam of helium is directed at the surface of a crystal which acts as the grating because of the natural repeated spacing of its molecules. The source of the beam is a slightly warmed box fed with a very small amount of gas. Because of the regular vertical "rulings" made by the atomic spacing, the reflected waves show constructive interference at angles that depend on the wavelength. When used this way, the crystal acts for helium waves in the same way that a ruled optical grating does for light. You can measure the wavelength of the matter waves from the angles of constructive interference just as you can measure the wavelength of light with a reflection grating. See Fig. 33-13(b) and 33-13(c).
@@ -375,19 +375,19 @@ $ (0.91 times 10^(-30) "kg") times (5.6 times 10^6 "m/sec") = 5.0 times 10^(-24)
 #sidebar[
   #block(sticky: true)[#align(center)[#text(size: 1.15em, weight: "bold")[家庭、书桌与实验室]]]
 
-  + #short-problem("33-1")[如果按照光的波动模型逐出电子，图 33-2 中的两幅曲线会是什么样子？（§1。）]
+  + #short-problem("33-1")[如果按照光的波动模型逐出电子，图 33-2 中的两幅曲线会是什么样子？（§33-1）]
 
   + 在黄昏时，某台相机透过镜头的光线很暗，以至于在 $1/100$ 秒内，平均只有一个光子落到底片的 $10 "mm"^2$ 面积上。如果你想拍一张细节丰富、清晰锐利的照片，应该怎么办？
 
-  + #short-problem("33-4")[某表面受绿光照射时会逐出电子，受黄光照射时则不会。你认为当该表面受到 \(a) 红光照射时，\(b) 蓝光照射时，会有电子逐出吗？（§4。）]
+  + #short-problem("33-4")[某表面受绿光照射时会逐出电子，受黄光照射时则不会。你认为当该表面受到 \(a) 红光照射时，\(b) 蓝光照射时，会有电子逐出吗？（§33-4）]
 
   + 某些照相材料在红光下可以安全操作，但白光一开就立即损坏。你如何解释这一点？
 
-  + #short-problem("33-5")[在图 33-9 中，曲线上哪些点是用紫光得到的？（§5。）]
+  + #short-problem("33-5")[在图 33-9 中，曲线上哪些点是用紫光得到的？（§33-5）]
 
-  + #short-problem("33-5")[光子要从图 33-9 所用的光电表面逐出电子，所需的最小能量是多少电子伏特？（§5。）]
+  + #short-problem("33-5")[光子要从图 33-9 所用的光电表面逐出电子，所需的最小能量是多少电子伏特？（§33-5）]
 
-  + 在 §33-3 所述的三个月实验中，G. I. 泰勒估计了到达其照相底片的光能。他发现它是每秒 $5 times 10^(-13)$ joule。（他是通过把底片的平均黑度与 2 码外一支蜡烛在 10 秒内产生的黑度相比较而得到这个数值的，中间没有任何烟熏玻璃吸收屏。）根据这一估计，计算光子之间的平均距离，步骤如下：\
+  + 在 §33-3 所述的三个月实验中，G. I. 泰勒估计了到达其照相底片的光能。他发现它是每秒 $5 times 10^(-13)$ 焦耳。（他是通过把底片的平均黑度与 2 码外一支蜡烛在 10 秒内产生的黑度相比较而得到这个数值的，中间没有任何烟熏玻璃吸收屏。）根据这一估计，计算光子之间的平均距离，步骤如下：\
     #h(1em)\(a) 假设所用光的有效波长约为 5000 埃。每个光子携带多少能量？\
     #h(1em)\(b) 根据给定的能流，计算相继两个光子到达之间的平均时间。\
     #h(1em)\(c) 由平均时间计算光束中相继两个光子之间的平均距离。\
@@ -439,10 +439,10 @@ $ (0.91 times 10^(-30) "kg") times (5.6 times 10^6 "m/sec") = 5.0 times 10^(-24)
 
   + 已知（由密度和阿伏伽德罗数）晶体中原子层相距几个埃，比如 $3 times 10^(-10)$ m。人们发现，普通商用 X 射线管发出的 X 射线被这种充当干涉光栅的晶体以相当大的角度（如 $10 degree$）衍射。试粗略估计这种 X 射线中光子的能量。
 
-  + #short-problem("33-8")[速度为 $1.0 times 10^7$ m/sec 的电子的波长是多少？（§8。）]
+  + #short-problem("33-8")[速度为 $1.0 times 10^7$ m/sec 的电子的波长是多少？（§33-8）]
 
   // p.637
-  + #short-problem("33-8")[随着图 33-14(b) 中的角度 $theta$ 增大，束流会再次强烈地从晶体中反射出来。在这个角度上 $2 d sin theta$ 必须等于多少？（§8。）]
+  + #short-problem("33-8")[随着图 33-14(b) 中的角度 $theta$ 增大，束流会再次强烈地从晶体中反射出来。在这个角度上 $2 d sin theta$ 必须等于多少？（§33-8）]
 
   + 一束很细的 100-ev 电子射向两条靠得很近的平行狭缝。估计两缝间距为 10 埃。穿过狭缝的电子到达 3 米外的屏，形成干涉条纹图样。\
     \[在任何由原子（其直径本身就有 1 埃或更大）构成的真实物质片上，几乎都不可能做出这样一对狭缝；由于光的波长有数千埃，测量它们的间距更加不可能。然而，这对狭缝的等效装置是可以做出来的——已经做成并使用过了。它就是图 33-12(b) 中的"双棱镜"。\] \
@@ -460,7 +460,7 @@ $ (0.91 times 10^(-30) "kg") times (5.6 times 10^6 "m/sec") = 5.0 times 10^(-24)
     #h(1em)\(d) 你更愿意用哪种能量的中子来尝试测量核的大小？
 
   + \(a) 光子各携带 40,000 电子伏特能量的 X 射线，其波长是多少？\
-    #h(1em)\(b) 电子在什么能量下具有与 40,000-volt X 射线相等的德布罗意波长？（答案用电子伏特表示。）\
+    #h(1em)\(b) 电子在什么能量下具有与 40,000 伏特 X 射线相等的德布罗意波长？（答案用电子伏特表示。）\
     #h(1em)\(c) 棒球要在什么能量下？\
     #h(1em)\(d) 以 10 米/秒运动的棒球的波长是多少？
 

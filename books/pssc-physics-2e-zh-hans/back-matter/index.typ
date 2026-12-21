@@ -6,7 +6,7 @@
 
 #heading(level: 1, numbering: none)[索引]
 
-#text(size: 8.5pt, style: "italic")[Digital edition note: page numbers in this Index refer to the pages of the original book, not of this digital edition.]
+#text(size: 8.5pt, style: "italic")[Digital edition note: 本索引中的页码指原书页码，而非本数字版的页码。]
 
 
 #set text(size: 9pt)
@@ -1303,7 +1303,7 @@
 #h(1em)两相互作用物体的， 426–430 \
 #h(1em)零值的选择， 431 \
 *势垒，* 520, 599–601 \
-*电位计，* 534 \
+*电势差计，* 534 \
 *功率，* 433, 518 \
 #h(1em)并联与串联电路中， 539–540 \
 *幂律，* 42–44 \

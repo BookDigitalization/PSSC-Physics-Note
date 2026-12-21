@@ -1,13 +1,13 @@
 # 简体中文数字版（zh-hans）— 任务说明
 
 > 本分册是 PSSC《Physics, Second Edition》英文数字版的**简体中文翻译**，非官方版本、非原出版社版本。
-> 状态（2026-12-18）：**骨架阶段**——目录结构、中文样式、34 章与书末占位已建立并通过编译；正文翻译尚未开始。
+> 状态（2026-12-21）：**翻译完成**——34 章正文与书末 Appendix / Index / Answers 均已译出并通过编译与锚点核对；逐章复核与术语、单位统一已完成（见 `REVISIONS.md`、`CHECKLIST.md`）。尚未发布，发布须项目负责人明确同意。
 
 ## 分册定位
 
-- 底本：英文数字版 `books/pssc-physics-2e/`（已结案，949 页、零遗留），逐章对应。
+- 底本：英文数字版 `books/pssc-physics-2e/`（已结案，零遗留），逐章对应。
 - 源结构：4 个 Part、34 章（`chapters/ch01.typ` … `ch34.typ`）、书末 Appendix / Index / Answers（`back-matter/`）。
-- 中文暂译名见各章骨架首部注释，**正式译名待术语表定稿**；章节编号、图号沿用原书（连字符 `-`），不本地化为 `·`。
+- 章名与节名中文译名见各章章标题与 `CHECKLIST.md`；术语与用词以 `common/TERMINOLOGY-zh.md` 为准。章节编号、图号沿用原书（连字符 `-`），不本地化为 `·`。
 
 ## 翻译约定（项目负责人 2026-12-18 确认）
 
@@ -25,17 +25,19 @@
 ```
 books/pssc-physics-2e-zh-hans/
 ├── main.typ              # 总入口（Part + 34 章 + 书末）
-├── chapters/ch01–34.typ  # 逐章翻译（当前为骨架）
-├── back-matter/          # appendix / index / answers 骨架
-├── figures/              # 复用英文版插图（占位，翻译时按需引用）
-├── CHECKLIST.md          # 逐章翻译核对记录
+├── chapters/ch01–34.typ  # 逐章译文
+├── back-matter/          # appendix / index / answers 译文
+├── figures/              # 本分册不单独存放插图；章文件直接引用英文版 figures/ 的 CeTZ 源码与位图
+├── REVISIONS.md          # 相对英文底本的翻译层改动与复核修订记录
+├── CHECKLIST.md          # 逐章翻译与复核核对记录
 └── README.md             # 本文件
 ```
 
 ## 构建与验收
 
 - 编译：`just check-zh`（等价 `typst compile books/pssc-physics-2e-zh-hans/main.typ build/pssc-physics-2e-zh-hans.pdf --root . --font-path fonts --ignore-system-fonts`）。
-- 遗留检查：`just todo` 对全库生效；骨架 TODO 写在 `//` 注释中，不计为遗留，翻译正文时不要把 TODO 写进正文行。
+- 遗留检查：`just todo` 对全库生效，当前零遗留；不要在正文行写 TODO。
+- 结构核对：`uv run python scripts/verify-anchors.py`（节数 / 图号序列 / 简答题数，当前 34/34 章 GREEN）。
 - 字体：`fonts/` 需含 `NotoSerifSC-VF.ttf`（正文）与 `NotoSansSC-VF.ttf`（标题），均为 OFL；`fonts/` 不入库，换机器须自备。
 - 中文样式集中在 `common/series-zh.typ`；英文版 `common/series.typ` 的组件全部复用，不改英文版源码。
 

@@ -374,7 +374,7 @@ $ "strength" = k ("thickness")^2, $
   #block(breakable: false)[#table(
     columns: (auto, auto, auto, auto),
     align: center,
-    [温度 \ ($degree C.$)], [压强 \ (_atmospheres_)], [温度 \ ($degree C.$)], [压强 \ (_atmospheres_)],
+    [温度 \ ($degree C.$)], [压强 \ (大气压)], [温度 \ ($degree C.$)], [压强 \ (大气压)],
     [0], [$6.05 times 10^(-3)$], [70], [$3.12 times 10^(-1)$],
     [10], [$1.21 times 10^(-2)$], [80], [$4.67 times 10^(-1)$],
     [20], [$2.30 times 10^(-2)$], [90], [$6.92 times 10^(-1)$],
