@@ -3,9 +3,11 @@
 
 book     := "pssc-physics-2e"
 book-zh  := "pssc-physics-2e-zh-hans"
+book-adapted := "pssc-physics-2e-adapted"
 pdf      := "original/Physics, 2nd Edition.pdf"
 out      := "build/" + book + ".pdf"
 out-zh   := "build/" + book-zh + ".pdf"
+out-adapted := "build/" + book-adapted + ".pdf"
 
 # 编译整书并检查成书 PDF；typst 有任何警告输出即失败
 check:
@@ -20,6 +22,10 @@ todo:
 check-zh:
     typst compile books/{{book-zh}}/main.typ {{out-zh}} --root . --font-path fonts --ignore-system-fonts
     uv run python scripts/audit-pdf.py {{out-zh}}
+
+# 编译中文改编版（自学教材，独立子项目）；字体需放在 books/{{book-adapted}}/fonts
+check-adapted:
+    typst compile books/{{book-adapted}}/notes/v1/main.typ {{out-adapted}} --root books/{{book-adapted}} --font-path books/{{book-adapted}}/fonts --ignore-system-fonts
 
 # 按印刷页码渲染原书扫描页
 pages range dpi="150":

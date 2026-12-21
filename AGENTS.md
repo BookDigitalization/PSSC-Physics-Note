@@ -7,7 +7,7 @@
 - 不是 OCR 后叠一层文字，也不是照着原书版面复刻：正文、公式、表格、插图全部重建。
 - **重现内容，不重现版面**：文字、公式、数据、编号、章节结构必须忠实原书；版式一律用现代教材风格（见下节）。
 - 原书是双栏、黑白、论文式的排版。数字版**不保留双栏、原页眉样式、密集小字**，也不追求与原书逐页对应。
-- **两个分册**：`books/pssc-physics-2e/`（英文数字版，已结案）与 `books/pssc-physics-2e-zh-hans/`（简体中文翻译版，2026-12-18 建立骨架）。中文版以英文数字版源码为底本翻译，约定见该分册 `README.md`。
+- **三个分册**：`books/pssc-physics-2e/`（英文数字版，已结案）、`books/pssc-physics-2e-zh-hans/`（简体中文翻译版，2026-12-18 建立、2026-12-21 翻译完成）与 `books/pssc-physics-2e-adapted/`（中文改编版自学教材，独立子项目，自带 `AGENTS.md`/`README.md`/`notes/v1/`，2026-12-21 并入）。中文翻译版以英文数字版源码为底本翻译，约定见该分册 `README.md`；改编版不共用本文件的样式与模板约定，以 `books/pssc-physics-2e-adapted/AGENTS.md` 为准。
 
 ## 版式与模板（硬性要求）
 
@@ -39,10 +39,16 @@ books/pssc-physics-2e/          英文数字版分册（已结案）
   back-matter/                  Appendix、Index、Answers to Short Problems
   REVISIONS.md                  相对原书的全部改动
   CHECKLIST.md                  逐章核对记录
-books/pssc-physics-2e-zh-hans/  简体中文翻译版分册（骨架阶段，2026-12-18 建立）
-  main.typ / chapters/ / back-matter/ / figures/
+books/pssc-physics-2e-zh-hans/  简体中文翻译版分册（2026-12-21 翻译完成）
+  main.typ / chapters/ / back-matter/
   README.md                     翻译约定、目录结构、构建与版权
+  REVISIONS.md                  相对英文版的修订记录
   CHECKLIST.md                  逐章翻译核对记录
+books/pssc-physics-2e-adapted/  中文改编版（自学教材，独立子项目）
+  README.md / AGENTS.md         改编版自己的约定与构建说明
+  notes/v1/                     讲义源码（main.typ、lib.typ、chNN.typ、figures/）
+  tools/                        改编版渲染与裁图脚本
+  .agents/skills/               改编版工作流 skill
 common/
   series.typ                    英文版共用样式与组件（orange-book 配置 + 自定义组件）
   series-zh.typ                 中文版样式封装（复用 series.typ 组件，lang: zh + region: CN）
@@ -79,7 +85,7 @@ build/                     编译产物（不入库）
 ## 技术栈
 
 - **Typst 0.15.1** + `@preview/orange-book:0.7.1`。模板在 `common/series.typ` 中封装为 `series` 函数（内部 `#import "@preview/orange-book:0.7.1": book` + `#show: book.with(...)`，参数 `title`、`subtitle`、`author`、`lang: "en"`、`main-color`、`supplement-part`、`supplement-chapter`、`part-style`、`copyright` 等以模板 0.7.1 为准）；各书 `main.typ` 用 `#import "/common/series.typ": *` 后 `#show: series`，**不得直接 import 模板**。
-- 构建：英文版 `just check`（`typst compile books/pssc-physics-2e/main.typ build/pssc-physics-2e.pdf --root . --font-path fonts --ignore-system-fonts`）；中文版 `just check-zh`（同参数，路径换 `books/pssc-physics-2e-zh-hans/` 与 `build/pssc-physics-2e-zh-hans.pdf`）；写作时用 `typst watch`。
+- 构建：英文版 `just check`（`typst compile books/pssc-physics-2e/main.typ build/pssc-physics-2e.pdf --root . --font-path fonts --ignore-system-fonts`）；中文版 `just check-zh`（同参数，路径换 `books/pssc-physics-2e-zh-hans/` 与 `build/pssc-physics-2e-zh-hans.pdf`）；中文改编版 `just check-adapted`（以 `books/pssc-physics-2e-adapted` 为 Typst 根目录，字体路径 `books/pssc-physics-2e-adapted/fonts`，入口 `notes/v1/main.typ`）；写作时用 `typst watch`。
   导出某几页 PNG 核对：把输出改成 `"build/check-{p}.png"` 并加 `--pages 5-8 --ppi 150`。
 - 字体**只用开源免费字体**（OFL）：西文正文 `New Computer Modern`／`Libertinus Serif`，标题与强调用无衬线 OFL 字体，公式 New Computer Modern；**中文分册**正文 `Noto Serif SC`、标题 `Noto Sans SC`（均 OFL）。**禁止** Times New Roman、SimSun、Microsoft YaHei 等商业／系统字体。字体文件在 `fonts/`（不入库），编译必须带 `--font-path fonts --ignore-system-fonts`；英文字体选择集中在 `common/series.typ`，中文字体集中在 `common/series-zh.typ`。
 - 公式必须是真正的 Typst 数学（`$ v = s / t $`），不能是图片；单位写成 `"cm/sec"` 文本。
